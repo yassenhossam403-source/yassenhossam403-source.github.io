@@ -1,0 +1,327 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القارئ 2 - قارئ نصوص عربي</title>
+<style>
+:root{--bg:#000;--fg:#fff;--ac:#ffd400;--pn:#111;--bd:#fff;--bt:#222;--fc:#00e5ff;--wr:#ff8a80;--mu:#bbb}
+body.t2{--bg:#fff;--fg:#000;--ac:#0033cc;--pn:#f2f2f2;--bd:#000;--bt:#e4e4e4;--fc:#d50000;--wr:#b00020;--mu:#444}
+body.t3{--bg:#000;--fg:#fff;--ac:#00ff66;--pn:#0b0b0b;--bd:#00ff66;--bt:#161616;--fc:#ffd400;--wr:#ff8a80;--mu:#ccc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,Arial,sans-serif;font-size:22px;line-height:1.7}
+header{background:var(--ac);color:var(--bg);padding:12px 18px;font-size:28px;font-weight:bold}
+main{padding:14px;max-width:960px;margin:auto}
+.skip{position:absolute;right:-999px}.skip:focus{right:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
+label{display:block;margin:12px 0 6px;font-weight:bold;color:var(--ac)}
+textarea,input[type=text]{width:100%;background:var(--pn);color:var(--fg);border:3px solid var(--ac);border-radius:10px;padding:10px;font-size:24px;font-family:inherit}
+textarea#txt{height:200px}textarea.small{height:110px;font-size:20px}
+button,select{font-family:inherit;font-size:22px;border-radius:12px;border:3px solid var(--bd);background:var(--bt);color:var(--fg);padding:10px 14px;margin:4px;min-height:54px;cursor:pointer}
+button:focus,select:focus,textarea:focus,input:focus,summary:focus{outline:5px solid var(--fc)}
+button.main{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:bold}
+button.stop{background:#b00020;border-color:#b00020;color:#fff}
+input[type=range]{width:100%;height:36px}
+input[type=file]{font-size:20px;color:var(--fg);max-width:100%}
+#status{margin:12px 0;padding:12px;border:2px dashed var(--fc);border-radius:10px;min-height:56px}
+#reader{background:var(--pn);border:3px solid #666;border-radius:10px;padding:12px;margin-top:12px;max-height:240px;overflow:auto;display:none}
+.s.cur{background:var(--ac);color:var(--bg);border-radius:6px}
+.row{display:flex;flex-wrap:wrap}
+.hint{color:var(--mu);font-size:18px}
+details{border:2px solid #666;border-radius:10px;margin:12px 0;padding:6px 12px;background:var(--pn)}
+summary{font-weight:bold;font-size:24px;cursor:pointer;padding:8px 0;color:var(--ac)}
+#stats{color:var(--mu);font-size:19px}
+#warn{color:var(--wr)}
+</style>
+</head>
+<body class="t1">
+<a class="skip" href="#play">تخطي إلى أزرار القراءة</a>
+<header role="banner">القارئ 2 — بيقرأ لك أي نص بالعربي</header>
+<main>
+<div id="status" role="status" aria-live="polite">جاهز. اكتب أو الصق نص، وبعدين اضغط زر "اقرأ".</div>
+<div id="warn" role="alert"></div>
+
+<label for="txt">النص</label>
+<textarea id="txt" placeholder="الصق النص هنا..."></textarea>
+<div id="stats" aria-live="off"></div>
+
+<div class="row" role="group" aria-label="أزرار القراءة">
+<button id="play" class="main" aria-label="اقرأ النص من الأول">▶ اقرأ</button>
+<button id="pause" aria-label="إيقاف مؤقت">⏸ إيقاف مؤقت</button>
+<button id="resume" aria-label="كمل القراءة">⏯ كمّل</button>
+<button id="stop" class="stop" aria-label="أوقف القراءة">⏹ أوقف</button>
+</div>
+<div class="row" role="group" aria-label="التنقل">
+<button id="prev" aria-label="الجملة السابقة">⏮ اللي فاتت</button>
+<button id="next" aria-label="الجملة التالية">⏭ اللي بعدها</button>
+<button id="repeat" aria-label="أعد الجملة الحالية">🔁 أعد الجملة</button>
+<button id="fromcur" aria-label="اقرأ من مكان المؤشر في النص">📍 اقرأ من المؤشر</button>
+<button id="bm" aria-label="كمّل من آخر مكان وقفت عنده في هذا النص">🔖 كمّل من حيث وقفت</button>
+</div>
+
+<label for="rate">السرعة: <span id="rv">1.0</span></label>
+<input type="range" id="rate" min="0.5" max="2.5" step="0.1" value="1">
+<label for="pitch">درجة الصوت: <span id="pv">1.0</span></label>
+<input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+<label for="vol">مستوى الصوت: <span id="vv">100</span>%</label>
+<input type="range" id="vol" min="0.1" max="1" step="0.1" value="1">
+
+<div class="row" role="group" aria-label="أدوات سريعة">
+<button id="time" aria-label="قول الساعة والتاريخ">🕒 الساعة والتاريخ</button>
+<button id="help" aria-label="اقرأ لي التعليمات بصوت عالي">❓ اقرأ التعليمات</button>
+<button id="voicecmd" aria-label="تشغيل الأوامر الصوتية" aria-pressed="false">🎤 أوامر صوتية</button>
+</div>
+
+<details open><summary>تحميل نص</summary>
+<div class="row">
+<button id="paste" aria-label="الصق من الحافظة">📋 الصق</button>
+<button id="readclip" aria-label="الصق من الحافظة واقرأ فورًا">📋▶ الصق واقرأ</button>
+<button id="clear" aria-label="امسح النص">🗑 امسح</button>
+<button id="export" aria-label="نزّل النص كملف">💾 نزّل كملف</button>
+</div>
+<label for="file">افتح ملف نصي (txt)</label>
+<input type="file" id="file" accept=".txt,text/plain">
+<label for="find">ابحث عن كلمة واقرأ من عندها</label>
+<div class="row"><input type="text" id="find" style="width:60%" aria-label="الكلمة المطلوبة"><button id="findgo" aria-label="ابحث واقرأ">🔎 ابحث</button></div>
+</details>
+
+<details><summary>مكتبتي (نصوص محفوظة)</summary>
+<label for="name">اسم النص</label>
+<input type="text" id="name">
+<div class="row"><button id="save" aria-label="احفظ النص في المكتبة">💾 احفظ</button></div>
+<label for="lib">النصوص المحفوظة</label>
+<select id="lib" aria-label="قائمة النصوص المحفوظة"></select>
+<div class="row"><button id="load" aria-label="افتح النص المختار">📂 افتح</button><button id="del" aria-label="احذف النص المختار">❌ احذف</button></div>
+</details>
+
+<details><summary>إعدادات</summary>
+<label for="voice">الصوت</label>
+<select id="voice" aria-label="اختيار الصوت"></select>
+<label for="theme">شكل الألوان</label>
+<select id="theme" aria-label="شكل الألوان"><option value="t1">أصفر على أسود</option><option value="t2">أسود على أبيض</option><option value="t3">أخضر على أسود</option></select>
+<div class="row"><button id="big" aria-label="كبّر الخط">🔍+ كبّر الخط</button><button id="small" aria-label="صغّر الخط">🔍− صغّر الخط</button></div>
+<label for="gap">وقفة بين الجمل (ثواني): <span id="gv">0.0</span></label>
+<input type="range" id="gap" min="0" max="3" step="0.5" value="0">
+<label for="sleep">مؤقت النوم (يوقف القراءة بعد)</label>
+<select id="sleep" aria-label="مؤقت النوم"><option value="0">بدون</option><option value="5">5 دقايق</option><option value="10">10 دقايق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة</option></select>
+<label><input type="checkbox" id="optdia" checked> تجاهل التشكيل (الحركات) عند القراءة</label>
+<label><input type="checkbox" id="optnum" checked> قراءة الأرقام ككلمات (مثال: 25 = خمسة وعشرون)</label>
+<label><input type="checkbox" id="opten" checked> استخدم صوت إنجليزي للجمل الإنجليزي</label>
+</details>
+
+<details><summary>قاموس النطق</summary>
+<p class="hint">لو كلمة بتتنطق غلط، اكتبها في سطر كده: الكلمة=طريقة النطق. مثال: ياسين=يَاسِين</p>
+<textarea id="dict" class="small" aria-label="قاموس النطق"></textarea>
+</details>
+
+<details><summary>التعليمات والاختصارات</summary>
+<div id="helptext">
+<p>١. اكتب أو الصق النص، أو افتح ملف txt، أو من المكتبة. بعدين اضغط اقرأ.</p>
+<p>٢. الأزرار: اقرأ، إيقاف مؤقت، كمّل، أوقف، الجملة اللي فاتت، الجملة اللي بعدها، أعد الجملة.</p>
+<p>٣. اقرأ من المؤشر: حط المؤشر في أي مكان في النص واضغط الزر. كمّل من حيث وقفت: بيفتكر آخر مكان وقفت عنده في كل نص.</p>
+<p>٤. اختصارات الكيبورد: Ctrl+Enter قراءة، Ctrl+Space إيقاف مؤقت أو كمّل، Esc إيقاف، Ctrl+سهم يمين الجملة التالية، Ctrl+سهم شمال الجملة السابقة، Ctrl+سهم فوق وتحت السرعة.</p>
+<p>٥. الأوامر الصوتية بتقول: اقرأ، وقف، كمل، التالي، السابق، أعد، أسرع، أبطأ، الساعة. بتشتغل بس في المتصفحات اللي بتدعمها وتحتاج إنترنت.</p>
+<p>٦. النصوص والإعدادات بتتحفظ على الجهاز ده فقط.</p>
+</div>
+</details>
+
+<div id="reader" aria-hidden="true"></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var synth=window.speechSynthesis, txt=$('txt'), st=$('status'), voiceSel=$('voice');
+var sentences=[], idx=0, playing=false, paused=false, token=0, fs=24, sleepT=null, wl=null, rec=null, gapT=null;
+var S={rate:1,pitch:1,vol:1,gap:0,theme:'t1',fs:24,dia:true,num:true,en:true,voice:''};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function saveS(){S.voice=voiceSel.options.length?voiceSel.options[voiceSel.selectedIndex].textContent:S.voice;ls('qari2_set',JSON.stringify(S))}
+function say(m){st.textContent=m}
+function fmt(n,d){return parseFloat(n).toFixed(d)}
+
+/* ---------- text preparation ---------- */
+var ones=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+var tens=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+var hund=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+function below1000(n){var p=[],h=Math.floor(n/100),r=n%100;if(h)p.push(hund[h]);
+ if(r){if(r<20)p.push(ones[r]);else if(r%10)p.push(ones[r%10]+' و'+tens[Math.floor(r/10)]);else p.push(tens[r/10])}
+ return p.join(' و')}
+function grp(n,one,two,few,many){if(n===1)return one;if(n===2)return two;if(n<=10)return below1000(n)+' '+few;return below1000(n)+' '+many}
+function numWords(n){
+ if(n===0)return 'صفر';var p=[],m=Math.floor(n/1e6),t=Math.floor((n%1e6)/1000),r=n%1000;
+ if(m)p.push(grp(m,'مليون','مليونان','ملايين','مليون'));
+ if(t)p.push(grp(t,'ألف','ألفان','آلاف','ألف'));
+ if(r)p.push(below1000(r));return p.join(' و')}
+function digitsOnly(s){return s.split('').map(function(c){return ones[+c]}).join(' ')}
+function toLatinDigits(s){return s.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x660)}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x6F0)})}
+function convNums(s){
+ s=toLatinDigits(s).replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+ return s.replace(/\d+(?:\.\d+)?/g,function(m){
+  var a=m.split('.'),ip=a[0],o;
+  if(ip.length>9||(ip.length>1&&ip.charAt(0)==='0'))o=digitsOnly(ip);else o=numWords(parseInt(ip,10));
+  if(a[1])o+=' فاصلة '+digitsOnly(a[1]);return o})}
+function stripDia(s){return s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/\u0640/g,'')}
+function applyDict(s){
+ var lines=$('dict').value.split('\n');
+ lines.forEach(function(l){var i=l.indexOf('=');if(i<1)return;var a=l.slice(0,i).trim(),b=l.slice(i+1).trim();if(a&&b)s=s.split(a).join(b)});
+ return s}
+function prep(s){
+ s=applyDict(s);if(S.dia)s=stripDia(s);else s=s.replace(/\u0640/g,'');
+ if(S.num)s=convNums(s);
+ return s.replace(/[\*\#\_\~\|\^\<\>\[\]\{\}]/g,' ').replace(/\s+/g,' ').trim()}
+function isLatin(s){var l=(s.match(/[A-Za-z]/g)||[]).length,a=(s.match(/[\u0600-\u06FF]/g)||[]).length;return l>3&&l>a*2}
+function split(t){
+ var parts=t.replace(/\r/g,'').replace(/([\.\!\?\؟\؛\u061B。])\s*/g,'$1\n').split(/\n+/);
+ var out=[];parts.forEach(function(p){p=p.trim();if(!p)return;
+  while(p.length>180){var c=p.lastIndexOf(' ',180);if(c<60)c=180;out.push(p.slice(0,c).trim());p=p.slice(c).trim()}
+  if(p)out.push(p)});
+ return out}
+function idxAt(pos){
+ var pre=txt.value.slice(0,pos),n=split(pre).length;
+ if(!n)return 0;if(/[\.\!\?\؟\؛\u061B。\n]\s*$/.test(pre))return n;return n-1}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'qari2_pos_'+h+'_'+s.length}
+
+/* ---------- voices ---------- */
+function loadVoices(){
+ if(!synth)return;var vs=synth.getVoices(),prev=S.voice;voiceSel.innerHTML='';
+ var ar=[],other=[];vs.forEach(function(v,i){(/^ar/i.test(v.lang)?ar:other).push([v,i])});
+ if(!ar.length)$('warn').textContent='تنبيه: مفيش صوت عربي مثبت على الجهاز ده. القراءة هتبقى بصوت تاني وممكن تبقى مش مفهومة. على الآيفون: الإعدادات > تسهيلات الاستخدام > المحتوى المنطوق > الأصوات > عربي. على ويندوز: الإعدادات > الوقت واللغة > الكلام > إضافة أصوات.';
+ else $('warn').textContent='';
+ ar.concat(other).forEach(function(p){var o=document.createElement('option');o.value=p[1];o.textContent=p[0].name+' ('+p[0].lang+')';voiceSel.appendChild(o)});
+ for(var i=0;i<voiceSel.options.length;i++)if(voiceSel.options[i].textContent===prev){voiceSel.selectedIndex=i;break}
+}
+function pickVoice(latin){
+ var vs=synth.getVoices();
+ if(latin&&S.en){for(var i=0;i<vs.length;i++)if(/^en/i.test(vs[i].lang))return vs[i]}
+ return vs[parseInt(voiceSel.value,10)]}
+
+/* ---------- speaking ---------- */
+function speakRaw(text,onend,my){
+ var u=new SpeechSynthesisUtterance(text),v=pickVoice(isLatin(text));
+ if(v){u.voice=v;u.lang=v.lang}else u.lang='ar-SA';
+ u.rate=S.rate;u.pitch=S.pitch;u.volume=S.vol;
+ u.onend=onend;
+ u.onerror=function(e){if(my!==token)return;if(e.error==='canceled'||e.error==='interrupted')return;playing=false;say('حصل خطأ في الصوت: '+e.error)};
+ setTimeout(function(){if(my===token)synth.speak(u)},50)}
+function mark(){
+ var o=document.querySelector('.s.cur');if(o)o.classList.remove('cur');
+ var c=$('s'+idx);if(c){c.classList.add('cur');$('reader').scrollTop=c.offsetTop-$('reader').offsetTop-20}}
+function render(){
+ var r=$('reader');r.innerHTML='';sentences.forEach(function(s,i){var sp=document.createElement('span');sp.className='s';sp.id='s'+i;sp.textContent=s+' ';r.appendChild(sp)});
+ r.style.display=sentences.length?'block':'none'}
+function speakCur(){
+ if(!synth)return;var my=++token;synth.cancel();clearTimeout(gapT);
+ if(idx>=sentences.length){playing=false;releaseWL();ls(hash(txt.value),'0');say('خلص النص. اضغط اقرأ لو عايز تسمعه تاني.');return}
+ ls(hash(txt.value),String(idx));
+ var t=prep(sentences[idx]);
+ mark();say('بقرأ الجملة '+(idx+1)+' من '+sentences.length);
+ if(!t){idx++;speakCur();return}
+ speakRaw(t,function(){if(my!==token||!playing)return;idx++;if(S.gap>0){gapT=setTimeout(function(){if(my===token&&playing)speakCur()},S.gap*1000)}else speakCur()},my)}
+function ensure(){
+ var t=txt.value.trim();if(!t){say('مفيش نص. اكتب أو الصق نص الأول.');return false}
+ sentences=split(txt.value);render();return true}
+function startAt(i){
+ if(!ensure())return;idx=Math.max(0,Math.min(sentences.length-1,i));playing=true;paused=false;getWL();speakCur();mediaMeta()}
+function play(){startAt(0)}
+function stop(){playing=false;paused=false;token++;clearTimeout(gapT);if(synth)synth.cancel();releaseWL()}
+function pause(){if(playing&&synth){synth.pause();paused=true;say('إيقاف مؤقت')}}
+function resume(){if(!synth)return;if(paused){synth.resume();paused=false;say('كمّلت القراءة')}else if(!playing&&sentences.length){playing=true;getWL();speakCur()}}
+function jump(d){if(!sentences.length){say('اضغط اقرأ الأول');return}idx=Math.max(0,Math.min(sentences.length-1,idx+d));playing=true;paused=false;speakCur()}
+function speakMsg(m){if(!synth)return;playing=false;token++;var my=token;synth.cancel();say(m);speakRaw(m,function(){},my)}
+
+/* ---------- features ---------- */
+function setRate(v){v=Math.max(0.5,Math.min(2.5,Math.round(v*10)/10));S.rate=v;$('rate').value=v;$('rv').textContent=fmt(v,1);saveS();return v}
+function nowText(){var d=new Date();return 'الساعة الآن '+d.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})+'، واليوم '+d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function stats(){var t=txt.value.trim();var w=t?t.split(/\s+/).length:0;var m=Math.max(0,Math.round(w/(150*S.rate)));
+ $('stats').textContent=w?('عدد الكلمات: '+w+' — وقت القراءة تقريبًا: '+(m<1?'أقل من دقيقة':m+' دقيقة')):''}
+function lib(){try{return JSON.parse(ls('qari2_lib')||'{}')}catch(e){return {}}}
+function refreshLib(){var L=lib(),sel=$('lib'),k=Object.keys(L);sel.innerHTML='';
+ if(!k.length){var o=document.createElement('option');o.value='';o.textContent='(المكتبة فاضية)';sel.appendChild(o);return}
+ k.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
+function saveLib(){var n=$('name').value.trim()||('نص '+new Date().toLocaleDateString('ar-EG'));if(!txt.value.trim()){say('مفيش نص تحفظه');return}
+ var L=lib();L[n]=txt.value;ls('qari2_lib',JSON.stringify(L));refreshLib();$('lib').value=n;say('اتحفظ النص باسم: '+n)}
+function loadLib(){var n=$('lib').value;if(!n){say('اختار نص الأول');return}var L=lib();if(L[n]===undefined)return;txt.value=L[n];txt.oninput();$('name').value=n;say('اتفتح النص: '+n+'. اضغط اقرأ أو كمّل من حيث وقفت.')}
+function delLib(){var n=$('lib').value;if(!n)return;var L=lib();delete L[n];ls('qari2_lib',JSON.stringify(L));refreshLib();say('اتحذف النص: '+n)}
+function bookmark(){var p=parseInt(ls(hash(txt.value))||'0',10);if(!txt.value.trim()){say('مفيش نص');return}if(!p){say('مفيش مكان محفوظ للنص ده، هبدأ من الأول.');startAt(0);return}startAt(p);say('كمّلت من الجملة '+(p+1))}
+function findGo(){var q=$('find').value.trim();if(!q){say('اكتب الكلمة الأول');return}
+ var i=txt.value.indexOf(q);if(i<0){say('الكلمة "'+q+'" مش موجودة في النص');return}
+ startAt(idxAt(i));say('لقيت الكلمة وبقرأ من عندها')}
+var wake=navigator.wakeLock;
+function getWL(){try{if(wake&&wake.request)wake.request('screen').then(function(l){wl=l},function(){})}catch(e){}}
+function releaseWL(){try{if(wl){wl.release();wl=null}}catch(e){}}
+function mediaMeta(){try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:$('name').value||'القارئ',artist:'القارئ 2'});
+ var h=[['play',resume],['pause',pause],['nexttrack',function(){jump(1)}],['previoustrack',function(){jump(-1)}]];
+ h.forEach(function(x){try{navigator.mediaSession.setActionHandler(x[0],x[1])}catch(e){}})}}catch(e){}}
+function setSleep(m){clearTimeout(sleepT);if(+m>0){sleepT=setTimeout(function(){stop();say('انتهى مؤقت النوم، اتوقفت القراءة.')},m*60000)}}
+function applyTheme(t){document.body.className=t;S.theme=t}
+function setFs(d){fs=Math.max(16,Math.min(56,fs+d));S.fs=fs;txt.style.fontSize=fs+'px';$('reader').style.fontSize=fs+'px';saveS();say('حجم الخط '+fs)}
+function command(t){
+ t=stripDia(String(t)).trim();var m=function(w){return t.indexOf(w)>=0};
+ if(m('وقف')||m('اوقف')||m('أوقف')){stop();say('اتوقفت القراءة');return 'stop'}
+ if(m('كمل')||m('كمّل')||m('استمر')){resume();return 'resume'}
+ if(m('التالي')||m('بعدها')||m('اللي بعد')){jump(1);return 'next'}
+ if(m('السابق')||m('فاتت')||m('اللي قبل')){jump(-1);return 'prev'}
+ if(m('اعد')||m('أعد')||m('كرر')){jump(0);return 'repeat'}
+ if(m('اسرع')||m('أسرع')||m('زود')){setRate(S.rate+0.2);if(playing)speakCur();return 'faster'}
+ if(m('ابطأ')||m('أبطأ')||m('بطئ')||m('بطيء')){setRate(S.rate-0.2);if(playing)speakCur();return 'slower'}
+ if(m('الساعة')||m('الوقت')){speakMsg(nowText());return 'time'}
+ if(m('اقرا')||m('اقرأ')||m('ابدا')||m('ابدأ')){play();return 'play'}
+ say('ما فهمتش الأمر: '+t);return 'unknown'}
+function toggleVoiceCmd(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say('المتصفح ده مش بيدعم الأوامر الصوتية. استخدم الأزرار أو الكيبورد.');return}
+ var b=$('voicecmd');
+ if(rec){var r=rec;rec=null;try{r.stop()}catch(e){}b.setAttribute('aria-pressed','false');say('اتقفلت الأوامر الصوتية');return}
+ rec=new SR();rec.lang='ar-EG';rec.continuous=true;rec.interimResults=false;
+ rec.onresult=function(e){var t=e.results[e.results.length-1][0].transcript;command(t)};
+ rec.onend=function(){if(rec){try{rec.start()}catch(x){}}};
+ rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){rec=null;b.setAttribute('aria-pressed','false');say('الأوامر الصوتية محتاجة إذن الميكروفون وإنترنت.')}};
+ try{rec.start();b.setAttribute('aria-pressed','true');say('الأوامر الصوتية شغالة. قول: اقرأ، وقف، كمل، التالي، السابق، أسرع، أبطأ.')}catch(e){rec=null;say('معرفتش أشغل الأوامر الصوتية')}}
+
+/* ---------- init & events ---------- */
+if(!synth||!window.SpeechSynthesisUtterance)$('warn').textContent='المتصفح ده مش بيدعم القراءة بالصوت. جرّب Chrome أو Safari أو Edge حديث.';
+try{var sv=JSON.parse(ls('qari2_set')||'{}');for(var k in sv)S[k]=sv[k]}catch(e){}
+txt.value=ls('qari2_text')||ls('qari_text')||'';$('dict').value=ls('qari2_dict')||'';
+$('rate').value=S.rate;$('rv').textContent=fmt(S.rate,1);$('pitch').value=S.pitch;$('pv').textContent=fmt(S.pitch,1);
+$('vol').value=S.vol;$('vv').textContent=Math.round(S.vol*100);$('gap').value=S.gap;$('gv').textContent=fmt(S.gap,1);
+$('theme').value=S.theme;applyTheme(S.theme);fs=S.fs;txt.style.fontSize=fs+'px';$('reader').style.fontSize=fs+'px';
+$('optdia').checked=S.dia;$('optnum').checked=S.num;$('opten').checked=S.en;
+if(synth){loadVoices();if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=loadVoices}
+refreshLib();stats();
+$('play').onclick=play;$('pause').onclick=pause;$('resume').onclick=resume;
+$('stop').onclick=function(){stop();say('اتوقفت القراءة')};
+$('next').onclick=function(){jump(1)};$('prev').onclick=function(){jump(-1)};$('repeat').onclick=function(){jump(0)};
+$('fromcur').onclick=function(){startAt(idxAt(txt.selectionStart||0))};
+$('bm').onclick=bookmark;
+$('rate').oninput=function(){var v=setRate(parseFloat(this.value));if(playing)speakCur();say('السرعة '+fmt(v,1));stats()};
+$('pitch').oninput=function(){S.pitch=parseFloat(this.value);$('pv').textContent=fmt(S.pitch,1);saveS();if(playing)speakCur()};
+$('vol').oninput=function(){S.vol=parseFloat(this.value);$('vv').textContent=Math.round(S.vol*100);saveS();if(playing)speakCur()};
+$('gap').oninput=function(){S.gap=parseFloat(this.value);$('gv').textContent=fmt(S.gap,1);saveS()};
+voiceSel.onchange=function(){saveS();if(playing)speakCur()};
+$('theme').onchange=function(){applyTheme(this.value);saveS()};
+$('sleep').onchange=function(){setSleep(this.value);say(this.value>0?'هتوقف القراءة بعد '+this.value+' دقيقة':'اتلغى مؤقت النوم')};
+$('optdia').onchange=function(){S.dia=this.checked;saveS()};$('optnum').onchange=function(){S.num=this.checked;saveS()};$('opten').onchange=function(){S.en=this.checked;saveS()};
+$('dict').oninput=function(){ls('qari2_dict',this.value)};
+txt.oninput=function(){ls('qari2_text',txt.value);stats()};
+$('clear').onclick=function(){txt.value='';txt.oninput();stop();sentences=[];render();say('اتمسح النص');txt.focus()};
+function pasteThen(cb){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(t){txt.value=t;txt.oninput();say('اتلصق النص');if(cb)cb()},function(){say('المتصفح منع اللصق. اضغط داخل المربع واعمل لصق بإيدك.');txt.focus()})}else{say('اضغط داخل المربع واعمل لصق بإيدك.');txt.focus()}}
+$('paste').onclick=function(){pasteThen()};$('readclip').onclick=function(){pasteThen(play)};
+$('export').onclick=function(){try{var b=new Blob(['\ufeff'+txt.value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='qari-text.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);say('اتنزّل الملف qari-text.txt')}catch(e){say('معرفتش أنزل الملف')}};
+$('big').onclick=function(){setFs(4)};$('small').onclick=function(){setFs(-4)};
+$('save').onclick=saveLib;$('load').onclick=loadLib;$('del').onclick=delLib;$('findgo').onclick=findGo;
+$('find').onkeydown=function(e){if(e.key==='Enter')findGo()};
+$('time').onclick=function(){speakMsg(nowText())};
+$('help').onclick=function(){speakMsg($('helptext').textContent.replace(/\s+/g,' '))};
+$('voicecmd').onclick=toggleVoiceCmd;
+$('file').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){txt.value=r.result;txt.oninput();$('name').value=f.name.replace(/\.txt$/i,'');say('اتفتح الملف '+f.name+'. اضغط اقرأ.')};r.onerror=function(){say('معرفتش أفتح الملف')};r.readAsText(f,'UTF-8')};
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){$('stop').onclick()}
+ else if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();play()}
+ else if(e.ctrlKey&&e.code==='Space'){e.preventDefault();if(paused)resume();else pause()}
+ else if(e.ctrlKey&&e.key==='ArrowRight'){e.preventDefault();jump(1)}
+ else if(e.ctrlKey&&e.key==='ArrowLeft'){e.preventDefault();jump(-1)}
+ else if(e.ctrlKey&&e.key==='ArrowUp'){e.preventDefault();setRate(S.rate+0.1);if(playing)speakCur()}
+ else if(e.ctrlKey&&e.key==='ArrowDown'){e.preventDefault();setRate(S.rate-0.1);if(playing)speakCur()}});
+window.__qari={split:split,prep:prep,numWords:numWords,convNums:convNums,command:command,idxAt:idxAt,isLatin:isLatin};
+})();
+</script>
+</body>
+</html>
