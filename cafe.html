@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <script>
 /* =====================================================================
+   📖 طريقة الاستخدام (اقرأها أول مرة بس):
+   كل اللي هتغيره موجود في CONFIG تحت. أهم 6 سطور هتلمسهم:
+   1) name: اسم الكافيه
+   2) phone: رقم الواتساب اللي بيوصل عليه الطلب (بكود مصر 20 من غير + أو صفر)
+   3) menu: الأصناف والأسعار. عشان تضيف صنف انسخ سطر وغيّره، وعشان تمسح امسح السطر
+   4) hoursOpen / hoursClose: مواعيد الشغل (سيبهم فاضيين = مفتوح دايما)
+   5) discountPercent / happyHour: الخصومات
+   6) theme: شكل الألوان ("gold" دهبي / "green" / "blue" / "light" فاتح)
+   باقي السطور اختيارية وكل سطر جنبه شرح. بعد أي تعديل: احفظ الملف وافتحه من تاني.
+   ===================================================================== */
+/* =====================================================================
    ⚙️ الإعدادات (CONFIG) - ده المكان الوحيد اللي بتغيره لأي كافيه جديد
    ===================================================================== */
 var CONFIG = {
@@ -41,6 +52,10 @@ var CONFIG = {
   tips: [5, 10, 20],                    // أزرار إكرامية (بالجنيه) بتظهر في شاشة المراجعة. اكتب [] لو مش عايزها
   tagFilter: true,                      // أزرار فلترة بالتاجات اللي في المنيو (زي "بدون كافيين"). false يقفلها
   pwaHint: true,                        // تلميح للعميل يضيف المنيو على شاشة موبايله (بيظهر مرة واحدة). false يقفله
+  langToggle: true,                     // زر EN/ع فوق يترجم أزرار الصفحة (أسماء الأصناف نفسها بتفضل زي ما انت كاتبها). false يخفيه
+  hideSoldOut: false,                   // true = الصنف الخالص يتخفى من المنيو خالص. false = يظهر رمادي "غير متاح"
+  // بانر موسمي بيظهر لو تاريخ النهاردة جوه المدة (شهر-يوم "MM-DD"). بيشتغل حتى لو المدة بتاعدي رأس السنة. اكتب [] لو مفيش
+  seasonal: [ { from: "12-25", to: "01-05", text: "🎄 عروض آخر السنة شغالة! اسأل الويتر" } ],
   combosTitle: "عروض الكومبو",           // عنوان قسم العروض (بيظهر أول المنيو لو فيه عروض)
   // عروض الكومبو: صنف بسعر واحد أوفر (مثال: قهوة + عصير). نفس أسطر المنيو بالظبط. اكتب combos: [] لو مفيش عروض
   combos: [
@@ -210,6 +225,8 @@ var CONFIG = {
   }
   .waiter-btn:active { background: var(--gold); color: var(--btn-text); }
   .confirm { display: none; text-align: center; font-size: 13px; color: var(--gold-light); margin-bottom: 8px; }
+  @keyframes confPop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+  .confirm.show { animation: confPop 0.5s; }
 
   /* شريط الأقسام الثابت */
   .tabs { position: sticky; top: 0; z-index: 5; background: var(--brown); display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; margin: 0 -2px; }
@@ -255,6 +272,7 @@ var CONFIG = {
   .qty.pop { animation: pop 0.25s; }
   @keyframes pop { 50% { transform: scale(1.5); color: var(--gold-light); } }
   .footer { text-align: center; font-size: 13px; opacity: 0.8; margin-top: 26px; line-height: 1.9; }
+  .footer a { color: var(--gold-light); text-decoration: none; border-bottom: 1px dashed var(--line40); }
 
   /* شاشة مراجعة الطلب */
   .overlay { display: none; position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,0.6); align-items: flex-end; justify-content: center; }
@@ -318,6 +336,7 @@ var CONFIG = {
 <div class="wrap">
   <header>
     <button class="textbtn" onclick="toggleBig()" title="تكبير الخط">Aa</button>
+    <button class="textbtn" id="langBtn" onclick="toggleLang()" title="English / عربي" style="right:10px; left:auto; display:none">EN</button>
     <button class="themebtn" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌓</button>
     <div class="logo" id="logo"></div>
     <h1 id="cafeName"></h1>
@@ -326,6 +345,7 @@ var CONFIG = {
     <div class="banner offer" id="happyBanner" style="display:none"></div>
     <div class="banner" id="statusBanner" style="display:none"></div>
     <div class="banner" id="waitBanner" style="display:none"></div>
+    <div class="banner" id="seasonBanner" style="display:none"></div>
     <div class="banner" id="pwaBanner" style="display:none">📲 ضيف المنيو على شاشة موبايلك: من قائمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" <b style="cursor:pointer" onclick="hidePwa()">✖</b></div>
   </header>
 
@@ -334,6 +354,7 @@ var CONFIG = {
 
   <!-- الأقسام بتتعمل من الإعدادات -->
   <div id="sections"></div>
+  <div class="banner" id="emptyState" style="display:none"></div>
 
   <div class="table-box">
     <label for="tableNum" id="tableLabel"></label>
@@ -531,8 +552,14 @@ function isDefaultMode() {
 (function() {
   var parts = [];
   if (CONFIG.address) parts.push("📍 " + CONFIG.address);
-  if (CONFIG.instagram) parts.push("📷 <span dir=\"ltr\">" + CONFIG.instagram + "</span>");
-  if (CONFIG.tiktok) parts.push("🎵 <span dir=\"ltr\">" + CONFIG.tiktok + "</span>");
+  if (CONFIG.instagram) {
+    var ig = CONFIG.instagram.replace(/^@/, ""); // نشيل @ لو مكتوبة
+    parts.push("📷 <a href=\"https://instagram.com/" + ig + "\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">@" + ig + "</a>");
+  }
+  if (CONFIG.tiktok) {
+    var tt = CONFIG.tiktok.replace(/^@/, "");
+    parts.push("🎵 <a href=\"https://www.tiktok.com/@" + tt + "\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">@" + tt + "</a>");
+  }
   if (CONFIG.footerNote) parts.push(CONFIG.footerNote);
   document.getElementById("footer").innerHTML = parts.join("<br>");
 })();
@@ -582,6 +609,7 @@ CONFIG.menu.forEach(function(section, si) {
     var i = items.length;
     items.push(item);
     qty[i] = 0;
+    if (!isAvailable(item) && CONFIG.hideSoldOut) return; // الصنف الخالص يتخفى لو hideSoldOut = true
 
     var div = document.createElement("div");
     div.className = "item" + (isAvailable(item) ? "" : " off");
@@ -638,6 +666,14 @@ function applyFilter() {
     });
     sec.h.style.display = any ? "block" : "none";
   });
+  // رسالة لطيفة لو مفيش أي نتيجة ظاهرة
+  var anyAtAll = sections.some(function(sec) { return sec.els.some(function(x) { return x.el.style.display !== "none"; }); });
+  var es = document.getElementById("emptyState");
+  if (anyAtAll) { es.style.display = "none"; return; }
+  es.textContent = favOnly ? "لسه مضفتش مفضلة ♡ دوس على القلب جنب أي صنف يعجبك"
+                : activeTag ? "مفيش أصناف بالعلامة دي حاليا"
+                : "مفيش نتائج لـ \"" + q + "\"، جرّب كلمة تانية";
+  es.style.display = "block";
 }
 document.getElementById("search").addEventListener("input", applyFilter);
 
@@ -922,8 +958,8 @@ function renderSheet() {
   var tr = document.getElementById("tipRow");
   if (CONFIG.tips && CONFIG.tips.length) {
     tr.style.display = "flex";
-    tr.innerHTML = '<span style="font-size:13px">إكرامية:</span>' +
-      '<button class="' + (tipVal === 0 ? "on" : "") + '" onclick="setTip(0)">بدون</button>' +
+    tr.innerHTML = '<span style="font-size:13px">' + T("tip") + '</span>' +
+      '<button class="' + (tipVal === 0 ? "on" : "") + '" onclick="setTip(0)">' + T("noTip") + '</button>' +
       CONFIG.tips.map(function(n) {
         return '<button class="' + (tipVal === n ? "on" : "") + '" onclick="setTip(' + n + ')">' + n + '</button>';
       }).join("");
@@ -1010,8 +1046,10 @@ function sendOrder() {
 
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
   closeSheet();
-  // نظهر جملة التأكيد بعد الإرسال
-  document.getElementById("confirmMsg").style.display = "block";
+  // نظهر جملة التأكيد بعد الإرسال بحركة صغيرة
+  var cm = document.getElementById("confirmMsg");
+  cm.style.display = "block";
+  cm.classList.remove("show"); void cm.offsetWidth; cm.classList.add("show");
 }
 
 // الضغط على سطر العرض: بيفتح واتساب برسالة سؤال عن العروض (لازم رقم الطاولة)
@@ -1048,6 +1086,52 @@ function rate(n) {
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
 }
 
+// ===== لغة واجهة الصفحة (عربي / English) - بتتحفظ في المتصفح =====
+// بترجم الأزرار والعناوين الثابتة بس. أسماء الأصناف ورسايل واتساب بتفضل زي ما انت كاتبها
+var LANG_KEY = "cafeLang:" + CONFIG.name;
+var LANGS = {
+  ar: { btn: "EN", search: "🔍 دوّر على مشروب...", table: CONFIG.tableLabel, pay: "طريقة الدفع", mode: "نوع الطلب",
+        notes: "ملاحظات (اختياري)", notesPh: "مثال: من غير تلج، أو أي طلب خاص", review: "راجع طلبك",
+        send: "ابعت الطلب على واتساب", cont: "كمّل اختيار", clear: "امسح الطلب كله", total: "الإجمالي",
+        hist: "طلباتي السابقة", rate: "قيّم تجربتك", share: "🔗 شارك المنيو مع صحابك",
+        again: "🔁 اطلب مرة تانية (آخر طلب ليك)", fav: "♥ المفضلة", tip: "إكرامية:", noTip: "بدون" },
+  en: { btn: "ع", search: "🔍 Search drinks...", table: "Table number", pay: "Payment", mode: "Order type",
+        notes: "Notes (optional)", notesPh: "e.g. no ice, or any special request", review: "Review your order",
+        send: "Send order on WhatsApp", cont: "Keep browsing", clear: "Clear order", total: "Total",
+        hist: "My past orders", rate: "Rate your visit", share: "🔗 Share the menu",
+        again: "🔁 Order again (your last order)", fav: "♥ Favorites", tip: "Tip:", noTip: "None" }
+};
+var lang = "ar";
+function T(k) { return LANGS[lang][k]; }
+function setLang(l) {
+  lang = (l === "en") ? "en" : "ar";
+  document.getElementById("langBtn").textContent = T("btn");
+  document.getElementById("search").placeholder = T("search");
+  document.getElementById("tableLabel").textContent = T("table");
+  var pl = document.querySelector("#payBox label"); if (pl) pl.textContent = T("pay");
+  var ml = document.querySelector("#modeBox label"); if (ml) ml.textContent = T("mode");
+  var nl = document.querySelector(".notes-box label"); if (nl) nl.textContent = T("notes");
+  document.getElementById("notes").placeholder = T("notesPh");
+  document.querySelector(".sheet h3").textContent = T("review");
+  document.querySelector(".sheet .order-btn").textContent = T("send");
+  var lbs = document.querySelectorAll(".sheet .link-btn");
+  if (lbs[0]) lbs[0].textContent = T("cont");
+  if (lbs[1]) lbs[1].textContent = T("clear");
+  var ts = document.querySelector(".total span"); if (ts) ts.textContent = T("total");
+  var hl = document.querySelector("#histBox label"); if (hl) hl.textContent = T("hist");
+  var rl = document.querySelector("#rateBox label"); if (rl) rl.textContent = T("rate");
+  var sh = document.querySelector('button[onclick="shareMenu()"]'); if (sh) sh.textContent = T("share");
+  document.getElementById("againBtn").textContent = T("again");
+  if (typeof favTab !== "undefined") favTab.textContent = T("fav");
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  if (document.getElementById("overlay").style.display === "flex") renderSheet();
+}
+function toggleLang() { setLang(lang === "ar" ? "en" : "ar"); }
+if (CONFIG.langToggle) {
+  document.getElementById("langBtn").style.display = "block";
+  try { if (localStorage.getItem(LANG_KEY) === "en") setLang("en"); } catch (e) {}
+}
+
 // ===== تكبير الخط (للي نظره ضعيف) - بيتحفظ =====
 var BIG_KEY = "cafeBig:" + CONFIG.name;
 function setBig(on) { document.body.style.zoom = on ? "1.18" : "1"; }
@@ -1065,6 +1149,22 @@ function callWaiter() {
   var message = CONFIG.waiterText.replace("{table}", table);
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
 }
+
+// ===== البانر الموسمي: بيظهر لو تاريخ النهاردة جوه مدة من CONFIG.seasonal =====
+(function() {
+  if (!CONFIG.seasonal || !CONFIG.seasonal.length) return;
+  var d = new Date();
+  var t = ((d.getMonth() + 1) < 10 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate();
+  for (var k = 0; k < CONFIG.seasonal.length; k++) {
+    var b = CONFIG.seasonal[k];
+    var inRange = b.from <= b.to ? (t >= b.from && t <= b.to) : (t >= b.from || t <= b.to); // منـ-to الأصغر = المدة بتاعدي رأس السنة
+    if (inRange) {
+      document.getElementById("seasonBanner").textContent = b.text;
+      document.getElementById("seasonBanner").style.display = "block";
+      return;
+    }
+  }
+})();
 
 // ===== تلميح "ضيف المنيو على شاشتك": بيظهر مرة واحدة بس =====
 var PWA_KEY = "cafePwa:" + CONFIG.name;
