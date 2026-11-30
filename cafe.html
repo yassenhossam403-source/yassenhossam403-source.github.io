@@ -52,6 +52,17 @@ var CONFIG = {
   tips: [5, 10, 20],                    // أزرار إكرامية (بالجنيه) بتظهر في شاشة المراجعة. اكتب [] لو مش عايزها
   tagFilter: true,                      // أزرار فلترة بالتاجات اللي في المنيو (زي "بدون كافيين"). false يقفلها
   pwaHint: true,                        // تلميح للعميل يضيف المنيو على شاشة موبايله (بيظهر مرة واحدة). false يقفله
+  promoCodes: [],                   // أكواد خصم يكتبها العميل في شاشة المراجعة. مثال: [ { code: "WELCOME", percent: 10 } ]
+  minOrder: 0,                      // أقل إجمالي للطلب (من غير إكرامية) بالجنيه. 0 = مفيش حد أدنى
+  vatPercent: 0,                    // نسبة ضريبة % بتتضاف على الطلب (بعد الخصم والخدمة). 0 = من غير ضريبة
+  askName: false,                   // true = خانة اسم العميل تظهر مع رقم الطاولة واسمه يجي في أول الرسالة
+  itemNotes: false,                 // true = خانة ملاحظة صغيرة لكل صنف (مثال: من غير بصل) بتظهر في سطره في الرسالة
+  showCalories: false,              // true = سعرات الصنف تظهر في نافذة التفاصيل (اكتب calories: 120 في سطر الصنف)
+  callBtn: true,                    // true = زر "كلمنا" بيتصل بالكافيه على طول. false يخفيه
+  mapsUrl: "",                      // لينك جوجل ماب بتاع الكافيه، بيظهر تحت الصفحة (سيبه "" لو مش عايزه)
+  lockQrTable: true,                // true = رقم الطاولة الجاي من لينك الـ QR يتقفل والعميل مش بيغيره
+  menuUpdated: "",                  // تاريخ آخر تحديث للمنيو بيظهر تحت الصفحة، مثال "نوفمبر 2026" (سيبه "" لو مش عايزه)
+  orderNumbers: false,                  // true = يضيف رقم طلب متسلسل في أول الرسالة (الرقم بيعد على جهاز كل عميل لوحده)
   langToggle: true,                     // زر EN/ع فوق يترجم أزرار الصفحة (أسماء الأصناف نفسها بتفضل زي ما انت كاتبها). false يخفيه
   hideSoldOut: false,                   // true = الصنف الخالص يتخفى من المنيو خالص. false = يظهر رمادي "غير متاح"
   // بانر موسمي بيظهر لو تاريخ النهاردة جوه المدة (شهر-يوم "MM-DD"). بيشتغل حتى لو المدة بتاعدي رأس السنة. اكتب [] لو مفيش
@@ -126,6 +137,10 @@ var CONFIG = {
 /* ============ آخر الإعدادات - من هنا لتحت مش محتاج تغيّر حاجة ============ */
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="themeColorMeta" content="#241611">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title id="pageTitle">اطلب من طاولتك</title>
 <style>
   /* ألوان الصفحة: بني غامق ودهبي */
@@ -329,6 +344,17 @@ var CONFIG = {
   .tiprow { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 10px 0; flex-wrap: wrap; }
   .tiprow button { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line40); background: transparent; color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer; }
   .tiprow button.on { background: var(--gold); color: var(--btn-text); font-weight: bold; }
+  .oldp { opacity: 0.55; font-size: 13px; font-weight: normal; }
+  .savep { display: inline-block; font-size: 11px; background: var(--gold); color: var(--btn-text); border-radius: 8px; padding: 1px 6px; font-weight: bold; margin-right: 4px; }
+  .tiprow input { background: var(--brown); border: 1px solid var(--line40); border-radius: 10px; padding: 6px 8px; color: var(--text); font-family: inherit; font-size: 13px; }
+  /* طباعة الطلب: لما العميل يدوس "اطبع الطلب" في شاشة المراجعة بتتطبع المراجعة بس */
+  @media print {
+    body > *:not(.overlay) { display: none !important; }
+    .overlay { display: block !important; position: static; background: #fff; padding: 0; }
+    .sheet { background: #fff !important; box-shadow: none !important; max-height: none; }
+    .sheet button, .tiprow, #promoRow { display: none !important; }
+    .sheet, .sheet * { color: #000 !important; }
+  }
   .order-btn:active { opacity: 0.85; }
 </style>
 </head>
@@ -359,6 +385,7 @@ var CONFIG = {
   <div class="table-box">
     <label for="tableNum" id="tableLabel"></label>
     <input id="tableNum" type="number" min="1" max="99" placeholder="مثال: 5">
+    <input id="custName" placeholder="اسمك" style="display:none; margin-top:8px">
     <button class="again-btn" id="againBtn" onclick="orderAgain()">🔁 اطلب مرة تانية (آخر طلب ليك)</button>
   </div>
 
@@ -388,6 +415,7 @@ var CONFIG = {
   <div class="btnrow">
     <button class="waiter-btn" id="waiterBtn" onclick="callWaiter()"></button>
     <button class="waiter-btn" id="billBtn" onclick="askBill()"></button>
+    <button class="waiter-btn" id="callBtn" style="display:none" onclick="location.href = 'tel:+' + CONFIG.phone">📞 كلمنا</button>
   </div>
 
   <div class="table-box" id="rateBox" style="display:none; margin-top:14px">
@@ -408,6 +436,7 @@ var CONFIG = {
       <div class="mdesc" id="mDesc"></div>
       <div id="mTags"></div>
       <div class="price" id="mPrice" style="color: var(--gold-light); margin: 6px 0 10px"></div>
+      <div id="mKcal" style="font-size:12px; opacity:0.8; margin-bottom:6px"></div>
       <button class="order-btn" id="mAdd">ضيف للطلب</button>
       <button class="link-btn" style="width:100%; margin-top:8px; padding:10px; border-radius:12px; background:transparent; color:var(--text); border:1px solid var(--line40); cursor:pointer; font-family:inherit" onclick="closeItem()">قفل</button>
     </div>
@@ -420,10 +449,25 @@ var CONFIG = {
     <h3>راجع طلبك</h3>
     <div id="sheetItems"></div>
     <div class="tiprow" id="tipRow" style="display:none"></div>
+    <div class="tiprow" id="promoRow" style="display:none">
+      <span style="font-size:13px">كود الخصم:</span>
+      <input id="promoIn" dir="ltr" placeholder="CODE" style="width:90px">
+      <button onclick="applyPromo()">طبّق</button>
+      <span id="promoState" style="font-size:12px"></span>
+    </div>
+    <div class="tiprow" id="splitRow">
+      <span style="font-size:13px">اقسم الحساب على:</span>
+      <button id="sp1" class="on" onclick="setSplit(1)">1</button>
+      <button id="sp2" onclick="setSplit(2)">2</button>
+      <button id="sp3" onclick="setSplit(3)">3</button>
+      <button id="sp4" onclick="setSplit(4)">4</button>
+    </div>
     <div class="ssum" id="sheetSummary"></div>
     <button class="order-btn" onclick="sendOrder()">ابعت الطلب على واتساب</button>
     <button class="link-btn" onclick="closeSheet()">كمّل اختيار</button>
     <button class="link-btn" onclick="clearCart()">امسح الطلب كله</button>
+    <button class="link-btn" onclick="copyOrder()">📋 انسخ الطلب</button>
+    <button class="link-btn" onclick="window.print()">🖨 اطبع الطلب</button>
   </div>
 </div>
 
@@ -457,6 +501,7 @@ function applyTheme(name) {
   st.setProperty("--line35", hexToRgba(t.accent, 0.35));
   st.setProperty("--line18", hexToRgba(t.accent, 0.18));
   st.setProperty("--line40", hexToRgba(t.accent, 0.4));
+  var m = document.getElementById("themeColorMeta"); if (m) m.setAttribute("content", t.bg); // لون شريط المتصفح على الموبايل بيتبع الشكل
 }
 var THEME_KEY = "cafeTheme:" + CONFIG.name;
 function toggleTheme() {
@@ -560,7 +605,9 @@ function isDefaultMode() {
     var tt = CONFIG.tiktok.replace(/^@/, "");
     parts.push("🎵 <a href=\"https://www.tiktok.com/@" + tt + "\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">@" + tt + "</a>");
   }
+  if (CONFIG.mapsUrl) parts.push("🗺 <a href=\"" + CONFIG.mapsUrl + "\" target=\"_blank\" rel=\"noopener\">موقعنا على جوجل ماب</a>");
   if (CONFIG.footerNote) parts.push(CONFIG.footerNote);
+  if (CONFIG.menuUpdated) parts.push("آخر تحديث للمنيو: " + CONFIG.menuUpdated);
   document.getElementById("footer").innerHTML = parts.join("<br>");
 })();
 
@@ -581,6 +628,15 @@ function thumbHtml(item) {
   }
   var emoji = item.emoji || (item.sugar ? "☕" : "🍹");
   return '<div class="thumb">' + emoji + '</div>';
+}
+
+// سعر الصنف في الكرت: لو كاتب oldPrice في سطر الصنف بيظهر مشطوب جنب السعر الجديد
+function priceHtml(item) {
+  var p = item.price + " " + CONFIG.currency;
+  if (item.oldPrice && item.oldPrice > item.price) {
+    p = '<s class="oldp">' + item.oldPrice + '</s> ' + p + ' <span class="savep">وفّر ' + (item.oldPrice - item.price) + '</span>';
+  }
+  return p;
 }
 
 // قسم عروض الكومبو بيتحط أول المنيو لو فيه عروض في الإعدادات
@@ -621,7 +677,7 @@ CONFIG.menu.forEach(function(section, si) {
       (item.desc ? '<div class="desc">' + item.desc + '</div>' : '') +
       (item.tags ? '<div>' + item.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' : '') +
       (isAvailable(item)
-        ? '<div class="price">' + item.price + ' ' + CONFIG.currency + '</div>'
+        ? '<div class="price">' + priceHtml(item) + '</div>'
         : '<div class="soldout">غير متاح</div>') + '</div></div>' +
       '<div class="counter">' +
       '<button onclick="changeQty(' + i + ', -1)">−</button>' +
@@ -646,6 +702,10 @@ CONFIG.menu.forEach(function(section, si) {
         ob += '<span>الحجم:</span><select id="size' + i + '" onchange="optChanged()">' + sopts + '</select>';
       }
       div.innerHTML += ob + '</div>';
+    }
+    // ملاحظة لكل صنف (لو itemNotes = true): خانة صغيرة بتظهر جنب السكر والحجم لما يختار كمية
+    if (CONFIG.itemNotes) {
+      div.innerHTML += '<div class="sugar" id="noteBox' + i + '"><span>ملاحظة:</span><input id="note' + i + '" placeholder="مثال: من غير بصل" onchange="optChanged()"></div>';
     }
     list.appendChild(div);
     sec.els.push({ el: div, name: item.name, i: i });
@@ -739,7 +799,8 @@ function openItem(i) {
   document.getElementById("mName").textContent = it.name;
   document.getElementById("mDesc").textContent = it.desc || "";
   document.getElementById("mTags").innerHTML = (it.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join("");
-  document.getElementById("mPrice").textContent = isAvailable(it) ? (it.price + " " + CONFIG.currency) : "غير متاح";
+  document.getElementById("mPrice").innerHTML = isAvailable(it) ? priceHtml(it) : "غير متاح";
+  document.getElementById("mKcal").textContent = (CONFIG.showCalories && it.calories) ? "🔥 " + it.calories + " سعرة حرارية" : "";
   var add = document.getElementById("mAdd");
   add.style.display = isAvailable(it) ? "block" : "none";
   add.onclick = function() { changeQty(i, 1); closeItem(); };
@@ -762,13 +823,15 @@ var STORE_KEY = "cafeCart:" + CONFIG.name;
 var HIST_KEY = "cafeHist:" + CONFIG.name;     // آخر 5 طلبات
 var LOY_KEY = "cafeLoyalty:" + CONFIG.name;   // عدد الأختام
 function snapshot() {
-  var st = { q: {}, s: {}, z: {}, table: document.getElementById("tableNum").value,
+  var st = { q: {}, s: {}, z: {}, nt: {}, table: document.getElementById("tableNum").value,
              notes: document.getElementById("notes").value, pay: document.getElementById("payMethod").value,
-             mode: currentMode(), tip: tipVal };
+             mode: currentMode(), tip: tipVal,
+             cname: (document.getElementById("custName") || {}).value || "", promo: promoCode };
   items.forEach(function(item, i) {
     st.q[i] = qty[i];
     if (item.sugar) st.s[i] = document.getElementById("sugar" + i).value;
     if (item.sizes) st.z[i] = document.getElementById("size" + i).value;
+    if (CONFIG.itemNotes) { var ne2 = document.getElementById("note" + i); if (ne2) st.nt[i] = ne2.value; }
   });
   return st;
 }
@@ -781,10 +844,14 @@ function applyOrder(st) {
     var n = parseInt(st.q && st.q[i], 10) || 0;
     qty[i] = (n > 0 && isAvailable(item)) ? n : 0;
     document.getElementById("qty" + i).textContent = qty[i];
-    var box = document.getElementById("sugarBox" + i);
-    if (box) box.style.display = qty[i] > 0 ? "flex" : "none";
+    var boxIds2 = ["sugarBox", "noteBox"];
+    for (var bi2 = 0; bi2 < boxIds2.length; bi2++) {
+      var bx2 = document.getElementById(boxIds2[bi2] + i);
+      if (bx2) bx2.style.display = qty[i] > 0 ? "flex" : "none";
+    }
     if (item.sugar && st.s && st.s[i]) document.getElementById("sugar" + i).value = st.s[i];
     if (item.sizes && st.z && st.z[i]) document.getElementById("size" + i).value = st.z[i];
+    if (CONFIG.itemNotes && st.nt && st.nt[i]) { var ne3 = document.getElementById("note" + i); if (ne3) ne3.value = st.nt[i]; }
   });
 }
 function loadState() {
@@ -797,10 +864,13 @@ function loadState() {
     if (st.pay) document.getElementById("payMethod").value = st.pay;
     if (st.mode && document.getElementById("orderMode")) document.getElementById("orderMode").value = st.mode;
     if (st.tip) tipVal = parseInt(st.tip, 10) || 0;
+    if (st.cname && document.getElementById("custName")) document.getElementById("custName").value = st.cname;
+    if (st.promo) promoCode = st.promo;
   } catch (e) {}
 }
 document.getElementById("tableNum").addEventListener("input", saveState);
 document.getElementById("notes").addEventListener("input", saveState);
+document.getElementById("custName").addEventListener("input", saveState);
 
 // لما العميل يغيّر السكر أو الحجم
 function optChanged() {
@@ -886,8 +956,11 @@ function changeQty(i, diff) {
   q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop");
   if (diff > 0 && navigator.vibrate) navigator.vibrate(15);
   if (diff > 0) beep();
-  var box = document.getElementById("sugarBox" + i);
-  if (box) box.style.display = qty[i] > 0 ? "flex" : "none";
+  var boxIds = ["sugarBox", "noteBox"];
+  for (var bi = 0; bi < boxIds.length; bi++) {
+    var bx = document.getElementById(boxIds[bi] + i);
+    if (bx) bx.style.display = qty[i] > 0 ? "flex" : "none";
+  }
   document.getElementById("confirmMsg").style.display = "none";
   updateTotal();
   saveState();
@@ -896,17 +969,44 @@ function changeQty(i, diff) {
 }
 
 // حساب الإجمالي: المجموع - الخصم + الخدمة
+function promoApplied() {
+  if (!promoCode) return null;
+  var list = CONFIG.promoCodes || [];
+  for (var k = 0; k < list.length; k++) {
+    if (String(list[k].code).toUpperCase() === promoCode.toUpperCase()) return list[k];
+  }
+  return null;
+}
+function applyPromo() {
+  var v = document.getElementById("promoIn").value.trim();
+  if (!v) { promoCode = ""; }
+  else {
+    var list = CONFIG.promoCodes || [], ok = false;
+    for (var k = 0; k < list.length; k++) if (String(list[k].code).toUpperCase() === v.toUpperCase()) ok = true;
+    if (!ok) { promoCode = ""; alert("الكود ده مش صح 🙂"); }
+    else promoCode = v;
+  }
+  saveState();
+  renderSheet();
+}
+// تقسيم الحساب على أكتر من واحد (بتظهر في شاشة المراجعة بس)
+function setSplit(n) { splitN = n; renderSheet(); }
 function calcTotals() {
   var sub = 0;
   items.forEach(function(item, i) { if (isAvailable(item)) sub += unitPrice(i) * qty[i]; });
   var pct = (CONFIG.discountPercent || 0) + (happyActive() ? CONFIG.happyHour.percent : 0);
   var discount = Math.round(sub * pct / 100);
-  var service = Math.round((sub - discount) * (CONFIG.servicePercent || 0) / 100);
-  return { sub: sub, pct: pct, discount: discount, service: service, total: sub - discount + service + tipVal };
+  var promo = promoApplied();
+  var promoCut = promo ? Math.round((sub - discount) * promo.percent / 100) : 0;
+  var service = Math.round((sub - discount - promoCut) * (CONFIG.servicePercent || 0) / 100);
+  var vat = Math.round((sub - discount - promoCut + service) * (CONFIG.vatPercent || 0) / 100);
+  return { sub: sub, pct: pct, discount: discount, promo: promo, promoCut: promoCut, service: service, vat: vat, total: sub - discount - promoCut + service + vat + tipVal };
 }
 
 // ===== الإكرامية: أزرار بتظهر في شاشة المراجعة (لو tips فيه أرقام) =====
-var tipVal = 0;   // 0 = من غير إكرامية، ورسالة الطلب بتفضل زي ما هي
+var tipVal = 0;
+var promoCode = "";   // كود الخصم اللي العميل طبّقه (فاضي = مفيش)
+var splitN = 1;       // تقسيم الحساب على كام واحد في شاشة المراجعة (للعرض بس، مش بيتبعت)   // 0 = من غير إكرامية، ورسالة الطلب بتفضل زي ما هي
 function setTip(n) {
   tipVal = n;
   saveState();
@@ -924,6 +1024,7 @@ function detailsOf(i) {
   var d = [];
   if (items[i].sugar) d.push("سكر: " + document.getElementById("sugar" + i).value);
   if (items[i].sizes) d.push("حجم: " + document.getElementById("size" + i).value);
+  if (CONFIG.itemNotes) { var ne = document.getElementById("note" + i); if (ne && ne.value.trim()) d.push("ملاحظة: " + ne.value.trim()); }
   return d.join("، ");
 }
 
@@ -963,14 +1064,30 @@ function renderSheet() {
       CONFIG.tips.map(function(n) {
         return '<button class="' + (tipVal === n ? "on" : "") + '" onclick="setTip(' + n + ')">' + n + '</button>';
       }).join("");
+    // خانة مبلغ إكرامية حر غير الأزرار الجاهزة
+    tr.innerHTML += '<input id="tipCustom" type="number" min="0" placeholder="مبلغ تاني" style="width:84px" onchange="setTip(parseInt(this.value, 10) || 0)"' +
+      (CONFIG.tips.indexOf(tipVal) === -1 && tipVal > 0 ? ' value="' + tipVal + '"' : '') + '>';
   }
+  // صف كود الخصم بيظهر لو فيه أكواد في الإعدادات
+  var pr = document.getElementById("promoRow");
+  if (CONFIG.promoCodes && CONFIG.promoCodes.length) {
+    pr.style.display = "flex";
+    document.getElementById("promoIn").value = promoCode;
+    var ap = promoApplied();
+    document.getElementById("promoState").textContent = ap ? "اتطبق ✅ خصم " + ap.percent + "%" : "";
+  } else pr.style.display = "none";
+  // أزرار تقسيم الحساب
+  for (var sn = 1; sn <= 4; sn++) document.getElementById("sp" + sn).className = (splitN === sn ? "on" : "");
   var t = calcTotals();
   var sum = "طاولة: <b>" + document.getElementById("tableNum").value.trim() + "</b>";
-  if (t.discount > 0 || t.service > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
+  if (t.discount > 0 || t.service > 0 || t.promoCut > 0 || t.vat > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
   if (t.discount > 0) sum += "<br>خصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
+  if (t.promoCut > 0) sum += "<br>خصم كود " + t.promo.code + ": -" + t.promoCut + " " + CONFIG.currency;
   if (t.service > 0) sum += "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
+  if (t.vat > 0) sum += "<br>ضريبة " + CONFIG.vatPercent + "%: " + t.vat + " " + CONFIG.currency;
   if (tipVal > 0) sum += "<br>إكرامية: " + tipVal + " " + CONFIG.currency;
   sum += "<br>الإجمالي: <b>" + t.total + " " + CONFIG.currency + "</b>";
+  if (splitN > 1) sum += "<br>نصيب الواحد (على " + splitN + "): " + Math.ceil(t.total / splitN) + " " + CONFIG.currency;
   if (CONFIG.payments && CONFIG.payments.length) sum += "<br>الدفع: " + document.getElementById("payMethod").value;
   if (!isDefaultMode()) sum += "<br>الاستلام: " + currentMode();
   var notes = document.getElementById("notes").value.trim();
@@ -982,6 +1099,10 @@ function renderSheet() {
 function openSheet() {
   if (!isOpenNow()) { alert(CONFIG.closedText.replace("{open}", CONFIG.hoursOpen)); return; }
   if (orderLines().length === 0) { alert("اختار حاجة من المنيو الأول 🙂"); return; }
+  if ((CONFIG.minOrder || 0) > 0) {
+    var mo = calcTotals();
+    if ((mo.total - tipVal) < CONFIG.minOrder) { alert("أقل طلب " + CONFIG.minOrder + " " + CONFIG.currency + " 🙂"); return; }
+  }
   if (document.getElementById("tableNum").value.trim() === "") {
     alert("اكتب رقم الطاولة الأول 🙂");
     document.getElementById("tableNum").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1008,6 +1129,55 @@ function clearCart() {
   refreshAgainBtn();
 }
 
+// بناء رسالة الطلب بالشكل اللي الكاشير متعود عليه (مكان واحد بس يتغير منه الشكل)
+function buildOrderMessage(table, lines, t, notes, reward, orderNo) {
+  var cname = (CONFIG.askName && document.getElementById("custName")) ? document.getElementById("custName").value.trim() : "";
+  var message = "طلب جديد" + (orderNo ? " رقم " + orderNo : "") + " من " + (cname ? cname + " - " : "") + "طاولة " + table + ":\n" +
+                lines.join("\n") +
+                "\n----------";
+  if (t.discount > 0) message += "\nخصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
+  if (t.promoCut > 0) message += "\nخصم كود " + t.promo.code + ": -" + t.promoCut + " " + CONFIG.currency;
+  if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
+  if (t.vat > 0) message += "\nضريبة " + CONFIG.vatPercent + "%: " + t.vat + " " + CONFIG.currency;
+  if (tipVal > 0) message += "\nإكرامية: " + tipVal + " " + CONFIG.currency;
+  message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
+  // طريقة الدفع لو مفعّلة
+  if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
+  if (!isDefaultMode()) message += "\nالاستلام: " + currentMode();
+  if (reward) message += "\n🎁 العميل يستحق المكافأة: " + CONFIG.loyalty.reward;
+  // الملاحظات لو موجودة
+  if (notes !== "") message += "\nملاحظات: " + notes;
+  return message;
+}
+
+// نسخ الطلب كنص (لو واتساب مش راضي يفتح، العميل يبعته بنفسه)
+function copyOrder() {
+  var table = document.getElementById("tableNum").value.trim();
+  var lines = orderLines();
+  if (lines.length === 0) { alert("اختار حاجة من المنيو الأول 🙂"); return; }
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
+  var msg = buildOrderMessage(table, lines, calcTotals(), document.getElementById("notes").value.trim(), false);
+  function done() {
+    closeSheet();
+    var cm = document.getElementById("confirmMsg");
+    cm.textContent = "اتنسخ الطلب ✅ ابعته في أي شات";
+    cm.style.display = "block";
+    cm.classList.remove("show"); void cm.offsetWidth; cm.classList.add("show");
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = msg;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(done, fallback);
+  } else fallback();
+}
+
 // تجميع الطلب وفتح واتساب (بيتنادى من شاشة المراجعة)
 function sendOrder() {
   var table = document.getElementById("tableNum").value.trim();
@@ -1020,19 +1190,13 @@ function sendOrder() {
   // الولاء: لو ده الطلب اللي يستحق المكافأة بنكتب سطر للكاشير
   var L = CONFIG.loyalty, reward = false, stamps = getStamps();
   if (L && L.every > 0) { stamps++; if (stamps >= L.every) { reward = true; stamps = 0; } }
-  var message = "طلب جديد من طاولة " + table + ":\n" +
-                lines.join("\n") +
-                "\n----------";
-  if (t.discount > 0) message += "\nخصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
-  if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
-  if (tipVal > 0) message += "\nإكرامية: " + tipVal + " " + CONFIG.currency;
-  message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
-  // طريقة الدفع لو مفعّلة
-  if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
-  if (!isDefaultMode()) message += "\nالاستلام: " + currentMode();
-  if (reward) message += "\n🎁 العميل يستحق المكافأة: " + L.reward;
-  // الملاحظات لو موجودة
-  if (notes !== "") message += "\nملاحظات: " + notes;
+  // رقم طلب متسلسل (اختياري): بيتحفظ في متصفح العميل ويزيد مع كل إرسال
+  var orderNo = 0;
+  if (CONFIG.orderNumbers) {
+    try { orderNo = (parseInt(localStorage.getItem("cafeOrdNo:" + CONFIG.name), 10) || 0) + 1; } catch (e) { orderNo = 1; }
+    try { localStorage.setItem("cafeOrdNo:" + CONFIG.name, String(orderNo)); } catch (e) {}
+  }
+  var message = buildOrderMessage(table, lines, t, notes, reward, orderNo);
 
   // نحفظ الطلب في السجل (آخر 5) وعداد الأختام
   try {
@@ -1048,6 +1212,7 @@ function sendOrder() {
   closeSheet();
   // نظهر جملة التأكيد بعد الإرسال بحركة صغيرة
   var cm = document.getElementById("confirmMsg");
+  cm.textContent = CONFIG.confirmText;
   cm.style.display = "block";
   cm.classList.remove("show"); void cm.offsetWidth; cm.classList.add("show");
 }
@@ -1094,12 +1259,12 @@ var LANGS = {
         notes: "ملاحظات (اختياري)", notesPh: "مثال: من غير تلج، أو أي طلب خاص", review: "راجع طلبك",
         send: "ابعت الطلب على واتساب", cont: "كمّل اختيار", clear: "امسح الطلب كله", total: "الإجمالي",
         hist: "طلباتي السابقة", rate: "قيّم تجربتك", share: "🔗 شارك المنيو مع صحابك",
-        again: "🔁 اطلب مرة تانية (آخر طلب ليك)", fav: "♥ المفضلة", tip: "إكرامية:", noTip: "بدون" },
+        again: "🔁 اطلب مرة تانية (آخر طلب ليك)", fav: "♥ المفضلة", tip: "إكرامية:", noTip: "بدون", copy: "📋 انسخ الطلب" },
   en: { btn: "ع", search: "🔍 Search drinks...", table: "Table number", pay: "Payment", mode: "Order type",
         notes: "Notes (optional)", notesPh: "e.g. no ice, or any special request", review: "Review your order",
         send: "Send order on WhatsApp", cont: "Keep browsing", clear: "Clear order", total: "Total",
         hist: "My past orders", rate: "Rate your visit", share: "🔗 Share the menu",
-        again: "🔁 Order again (your last order)", fav: "♥ Favorites", tip: "Tip:", noTip: "None" }
+        again: "🔁 Order again (your last order)", fav: "♥ Favorites", tip: "Tip:", noTip: "None", copy: "📋 Copy order" }
 };
 var lang = "ar";
 function T(k) { return LANGS[lang][k]; }
@@ -1117,6 +1282,7 @@ function setLang(l) {
   var lbs = document.querySelectorAll(".sheet .link-btn");
   if (lbs[0]) lbs[0].textContent = T("cont");
   if (lbs[1]) lbs[1].textContent = T("clear");
+  if (lbs[2]) lbs[2].textContent = T("copy");
   var ts = document.querySelector(".total span"); if (ts) ts.textContent = T("total");
   var hl = document.querySelector("#histBox label"); if (hl) hl.textContent = T("hist");
   var rl = document.querySelector("#rateBox label"); if (rl) rl.textContent = T("rate");
@@ -1176,11 +1342,20 @@ if (CONFIG.pwaHint) {
   try { if (!localStorage.getItem(PWA_KEY)) document.getElementById("pwaBanner").style.display = "block"; } catch (e) {}
 }
 
+// زر الاتصال وخانة اسم العميل بيظهروا لو متفعّلين في الإعدادات
+if (CONFIG.callBtn) document.getElementById("callBtn").style.display = "";
+if (CONFIG.askName) document.getElementById("custName").style.display = "block";
+
 // نرجّع الطلب المحفوظ (لو فيه)، وبعدين رقم الطاولة من اللينك (?table=7) لو موجود
 loadState();
 var urlTable = new URLSearchParams(window.location.search).get("table");
 if (urlTable && /^\d{1,3}$/.test(urlTable)) {
   document.getElementById("tableNum").value = urlTable;
+  // قفل الرقم لو جاي من QR (العميل مش بيغيره بالغلط)
+  if (CONFIG.lockQrTable) {
+    document.getElementById("tableNum").readOnly = true;
+    document.getElementById("tableNum").title = "رقم الطاولة جاي من الـ QR بتاعك";
+  }
   saveState();
 }
 updateTotal();
