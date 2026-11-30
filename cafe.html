@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قهوة النور - اطلب من طاولتك</title>
+<style>
+  /* ألوان الصفحة: بني غامق ودهبي */
+  :root {
+    --brown: #241611;
+    --brown2: #332016;
+    --card: #3d2a1c;
+    --gold: #d9a441;
+    --gold-light: #f2c879;
+    --text: #f5ead6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--brown);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; padding-bottom: 110px; }
+
+  header { text-align: center; padding: 18px 0 10px; }
+  header .logo {
+    width: 64px; height: 64px; margin: 0 auto 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  header h1 { font-size: 24px; color: var(--gold-light); }
+  header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+
+  h2 {
+    font-size: 17px; color: var(--gold);
+    margin: 22px 0 10px; padding-bottom: 6px;
+    border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+  }
+
+  .item {
+    background: var(--card);
+    border: 1px solid rgba(217, 164, 65, 0.18);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .item .name { font-size: 15px; }
+  .item .price { font-size: 13px; color: var(--gold-light); margin-top: 2px; }
+
+  .counter { display: flex; align-items: center; gap: 10px; }
+  .counter button {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .counter button:active { background: var(--gold); color: var(--brown); }
+  .counter .qty { min-width: 20px; text-align: center; font-size: 16px; }
+
+  .table-box {
+    margin-top: 22px;
+    background: var(--brown2);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .table-box label { font-size: 14px; color: var(--gold-light); display: block; margin-bottom: 8px; }
+  .table-box input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(217, 164, 65, 0.4);
+    background: var(--brown);
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* الشريط الثابت تحت: الإجمالي وزر الطلب */
+  .order-bar {
+    position: fixed; bottom: 0; right: 0; left: 0;
+    background: var(--brown2);
+    border-top: 1px solid rgba(217, 164, 65, 0.35);
+    padding: 12px 16px;
+  }
+  .order-bar .inner { max-width: 480px; margin: 0 auto; }
+  .total { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 10px; }
+  .total b { color: var(--gold-light); }
+  .order-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    color: var(--brown);
+    cursor: pointer;
+  }
+  .order-btn:active { opacity: 0.85; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">☕</div>
+    <h1>قهوة النور</h1>
+    <p>اطلب من طاولتك، وطلبك يوصل للكاشير على واتساب</p>
+  </header>
+
+  <h2>مشروبات ساخنة</h2>
+  <div id="hot"></div>
+
+  <h2>مشروبات ساقعة</h2>
+  <div id="cold"></div>
+
+  <div class="table-box">
+    <label for="tableNum">رقم الطاولة</label>
+    <input id="tableNum" type="number" min="1" max="99" placeholder="مثال: 5">
+  </div>
+</div>
+
+<div class="order-bar">
+  <div class="inner">
+    <div class="total"><span>الإجمالي</span><b id="totalText">0 جنيه</b></div>
+    <button class="order-btn" onclick="sendOrder()">اطلب 🛎️</button>
+  </div>
+</div>
+
+<script>
+// رقم واتساب صاحب القهوة - غيّره هنا فقط
+var OWNER_PHONE = "201284163559";
+
+// المنيو: الاسم والسعر والقسم (hot ساخن / cold ساقع)
+var menu = [
+  { name: "شاي",            price: 15,  cat: "hot" },
+  { name: "شاي بلبن",       price: 20,  cat: "hot" },
+  { name: "قهوة تركي",      price: 25,  cat: "hot" },
+  { name: "نسكافيه",        price: 25,  cat: "hot" },
+  { name: "ينسون",           price: 15,  cat: "hot" },
+  { name: "نعناع",           price: 15,  cat: "hot" },
+  { name: "سحلب",            price: 35,  cat: "hot" },
+  { name: "كابتشينو",        price: 35,  cat: "hot" },
+  { name: "شاي مثلج",        price: 20,  cat: "cold" },
+  { name: "آيس كوفي",        price: 30,  cat: "cold" },
+  { name: "عصير برتقال",     price: 25,  cat: "cold" },
+  { name: "مياه معدنية",     price: 10,  cat: "cold" }
+];
+
+// الكمية المختارة لكل صنف
+var qty = {};
+menu.forEach(function(item, i) { qty[i] = 0; });
+
+// رسم المنيو على الصفحة
+menu.forEach(function(item, i) {
+  var div = document.createElement("div");
+  div.className = "item";
+  div.innerHTML =
+    '<div><div class="name">' + item.name + '</div>' +
+    '<div class="price">' + item.price + ' جنيه</div></div>' +
+    '<div class="counter">' +
+    '<button onclick="changeQty(' + i + ', -1)">−</button>' +
+    '<span class="qty" id="qty' + i + '">0</span>' +
+    '<button onclick="changeQty(' + i + ', 1)">+</button>' +
+    '</div>';
+  document.getElementById(item.cat).appendChild(div);
+});
+
+// زيادة أو نقصان الكمية
+function changeQty(i, diff) {
+  qty[i] = Math.max(0, qty[i] + diff);
+  document.getElementById("qty" + i).textContent = qty[i];
+  updateTotal();
+}
+
+// حساب الإجمالي
+function updateTotal() {
+  var total = 0;
+  menu.forEach(function(item, i) { total += item.price * qty[i]; });
+  document.getElementById("totalText").textContent = total + " جنيه";
+}
+
+// تجميع الطلب وفتح واتساب
+function sendOrder() {
+  var table = document.getElementById("tableNum").value.trim();
+  var lines = [];
+  var total = 0;
+
+  menu.forEach(function(item, i) {
+    if (qty[i] > 0) {
+      lines.push(item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " جنيه");
+      total += item.price * qty[i];
+    }
+  });
+
+  if (lines.length === 0) { alert("اختار حاجة من المنيو الأول 🙂"); return; }
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
+
+  var message = "طلب جديد من طاولة " + table + ":\n" +
+                lines.join("\n") +
+                "\n----------\nالإجمالي: " + total + " جنيه";
+
+  window.open("https://wa.me/" + OWNER_PHONE + "?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+</body>
+</html>
