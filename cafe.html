@@ -37,6 +37,15 @@ var CONFIG = {
   offerMessage: "عايز أعرف عروض النهاردة (طاولة {table})",  // الرسالة اللي تتبعت لما العميل يضغط على سطر العرض ({table} = رقم الطاولة)
   discountPercent: 0,             // خصم % على كل الطلب: اكتب 10 مثلا. 0 = من غير خصم
   payments: ["كاش", "كارت", "انستاباي"],  // طرق الدفع اللي العميل يختار منها (اكتب [] لو مش عايز السؤال ده)
+  orderModes: ["على الطاولة", "تيك أواي"],  // نوع الطلب: أول اختيار هو العادي (رسالته زي ما هي). سيب اختيار واحد بس لو مش عايز السؤال ده
+  tips: [5, 10, 20],                    // أزرار إكرامية (بالجنيه) بتظهر في شاشة المراجعة. اكتب [] لو مش عايزها
+  tagFilter: true,                      // أزرار فلترة بالتاجات اللي في المنيو (زي "بدون كافيين"). false يقفلها
+  pwaHint: true,                        // تلميح للعميل يضيف المنيو على شاشة موبايله (بيظهر مرة واحدة). false يقفله
+  combosTitle: "عروض الكومبو",           // عنوان قسم العروض (بيظهر أول المنيو لو فيه عروض)
+  // عروض الكومبو: صنف بسعر واحد أوفر (مثال: قهوة + عصير). نفس أسطر المنيو بالظبط. اكتب combos: [] لو مفيش عروض
+  combos: [
+    { name: "كومبو الصباح", price: 40, sugar: null, img: "", desc: "قهوة تركي + عصير برتقال بسعر أوفر", popular: true }
+  ],
 
   // ساعة سعيدة: خصم تلقائي في وقت معين كل يوم (سيب from فاضي = مفيش ساعة سعيدة)
   // percent = نسبة الخصم %. وبتتجمع مع discountPercent لو فيه
@@ -78,9 +87,10 @@ var CONFIG = {
   // ورجّعه true لما يتوفر تاني. لو مكتبتش السطر ده الصنف بيعتبر متاح.
   // sizes: "drink" = يضيف اختيار الحجم للصنف. tags: ["بدون كافيين"] = علامات صغيرة تحت الاسم (اختياري)
   // desc = وصف قصير للصنف (اختياري). popular: true = يظهر عليه "الأكثر طلباً" (اختياري)
+  // icon: "☕" = إيموجي جنب عنوان القسم (اختياري)
   // عشان تضيف صنف: انسخ سطر وغيّر الاسم والسعر. عشان تمسحه: امسح السطر.
   menu: [
-    { title: "مشروبات ساخنة", items: [
+    { title: "مشروبات ساخنة", icon: "☕", items: [
       { name: "شاي",         price: 15, sugar: "basic", img: "https://images.pexels.com/photos/32563246/pexels-photo-32563246.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true, desc: "كوباية شاي سخن على أصوله" },
       { name: "شاي بلبن",    price: 20, sugar: "basic", img: "https://images.pexels.com/photos/2697931/pexels-photo-2697931.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
       { name: "قهوة تركي",   price: 25, sugar: "turkish", img: "https://images.pexels.com/photos/40271399/pexels-photo-40271399.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true, desc: "قهوة تركي بالسكر اللي تحبه" },
@@ -90,7 +100,7 @@ var CONFIG = {
       { name: "سحلب",        price: 35, sugar: "basic", img: "https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, desc: "سحلب سخن بالقرفة" },
       { name: "كابتشينو",    price: 35, sugar: "basic", img: "https://images.pexels.com/photos/30351599/pexels-photo-30351599.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, desc: "إسبريسو مع لبن ورغوة", sizes: "drink" }
     ]},
-    { title: "مشروبات ساقعة", items: [
+    { title: "مشروبات ساقعة", icon: "🧊", items: [
       { name: "شاي مثلج",     price: 20, sugar: null, img: "", available: true },
       { name: "آيس كوفي",     price: 30, sugar: null, img: "https://images.pexels.com/photos/15428753/pexels-photo-15428753.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true, sizes: "drink" },
       { name: "عصير برتقال",  price: 25, sugar: null, img: "https://images.pexels.com/photos/6241589/pexels-photo-6241589.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, sizes: "drink" },
@@ -298,6 +308,9 @@ var CONFIG = {
     color: var(--btn-text);
     cursor: pointer;
   }
+  .tiprow { display: flex; gap: 8px; justify-content: center; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .tiprow button { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line40); background: transparent; color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer; }
+  .tiprow button.on { background: var(--gold); color: var(--btn-text); font-weight: bold; }
   .order-btn:active { opacity: 0.85; }
 </style>
 </head>
@@ -313,6 +326,7 @@ var CONFIG = {
     <div class="banner offer" id="happyBanner" style="display:none"></div>
     <div class="banner" id="statusBanner" style="display:none"></div>
     <div class="banner" id="waitBanner" style="display:none"></div>
+    <div class="banner" id="pwaBanner" style="display:none">📲 ضيف المنيو على شاشة موبايلك: من قائمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" <b style="cursor:pointer" onclick="hidePwa()">✖</b></div>
   </header>
 
   <input class="search" id="search" type="search" placeholder="🔍 دوّر على مشروب...">
@@ -330,6 +344,11 @@ var CONFIG = {
   <div class="table-box pay-box" id="payBox" style="display:none; margin-top:14px">
     <label for="payMethod">طريقة الدفع</label>
     <select id="payMethod" onchange="saveState()"></select>
+  </div>
+
+  <div class="table-box pay-box" id="modeBox" style="display:none; margin-top:14px">
+    <label for="orderMode">نوع الطلب</label>
+    <select id="orderMode" onchange="optChanged()"></select>
   </div>
 
   <div class="banner" id="loyaltyBox" style="display:none; margin-top:14px"></div>
@@ -379,6 +398,7 @@ var CONFIG = {
   <div class="sheet">
     <h3>راجع طلبك</h3>
     <div id="sheetItems"></div>
+    <div class="tiprow" id="tipRow" style="display:none"></div>
     <div class="ssum" id="sheetSummary"></div>
     <button class="order-btn" onclick="sendOrder()">ابعت الطلب على واتساب</button>
     <button class="link-btn" onclick="closeSheet()">كمّل اختيار</button>
@@ -494,6 +514,19 @@ if (CONFIG.payments && CONFIG.payments.length) {
   document.getElementById("payMethod").innerHTML = CONFIG.payments.map(function(p) { return "<option>" + p + "</option>"; }).join("");
 }
 
+// ===== نوع الطلب: أول اختيار في orderModes هو العادي ومش بيغير رسالة الطلب =====
+if (CONFIG.orderModes && CONFIG.orderModes.length > 1) {
+  document.getElementById("modeBox").style.display = "block";
+  document.getElementById("orderMode").innerHTML = CONFIG.orderModes.map(function(m) { return "<option>" + m + "</option>"; }).join("");
+}
+function currentMode() {
+  var el = document.getElementById("orderMode");
+  return el ? el.value : "";
+}
+function isDefaultMode() {
+  return !CONFIG.orderModes || CONFIG.orderModes.length < 2 || currentMode() === CONFIG.orderModes[0];
+}
+
 // ===== الفوتر =====
 (function() {
   var parts = [];
@@ -523,10 +556,15 @@ function thumbHtml(item) {
   return '<div class="thumb">' + emoji + '</div>';
 }
 
+// قسم عروض الكومبو بيتحط أول المنيو لو فيه عروض في الإعدادات
+if (CONFIG.combos && CONFIG.combos.length) {
+  CONFIG.menu.unshift({ title: CONFIG.combosTitle || "العروض", icon: "🎉", items: CONFIG.combos });
+}
+
 // رسم الأقسام والأصناف
 CONFIG.menu.forEach(function(section, si) {
   var h = document.createElement("h2");
-  h.textContent = section.title;
+  h.textContent = (section.icon ? section.icon + " " : "") + section.title;
   h.id = "sec" + si;
   var list = document.createElement("div");
   document.getElementById("sections").appendChild(h);
@@ -536,7 +574,7 @@ CONFIG.menu.forEach(function(section, si) {
 
   // زر القسم في الشريط الثابت
   var tab = document.createElement("button");
-  tab.textContent = section.title;
+  tab.textContent = (section.icon ? section.icon + " " : "") + section.title;
   tab.onclick = function() { h.scrollIntoView({ behavior: "smooth" }); };
   document.getElementById("tabs").appendChild(tab);
 
@@ -593,7 +631,8 @@ function applyFilter() {
   sections.forEach(function(sec) {
     var any = false;
     sec.els.forEach(function(x) {
-      var show = (q === "" || x.name.indexOf(q) !== -1) && (!favOnly || isFav(x.i));
+      var show = (q === "" || x.name.indexOf(q) !== -1) && (!favOnly || isFav(x.i)) &&
+                 (activeTag === "" || (items[x.i].tags || []).indexOf(activeTag) !== -1);
       x.el.style.display = show ? "flex" : "none";
       if (show) any = true;
     });
@@ -628,6 +667,33 @@ favTab.onclick = function() { favOnly = !favOnly; favTab.className = favOnly ? "
 document.getElementById("tabs").insertBefore(favTab, document.getElementById("tabs").firstChild);
 refreshFavs();
 
+// ===== فلترة بالتاجات (أزرار تحت شريط الأقسام، بتشتغل مع البحث والمفضلة) =====
+var activeTag = "";
+if (CONFIG.tagFilter) {
+  var allTags = [];
+  items.forEach(function(it) {
+    (it.tags || []).forEach(function(t) { if (allTags.indexOf(t) === -1) allTags.push(t); });
+  });
+  if (allTags.length) {
+    var tagRow = document.createElement("div");
+    tagRow.className = "tabs";
+    tagRow.style.position = "static";
+    allTags.forEach(function(t) {
+      var b = document.createElement("button");
+      b.textContent = t;
+      b.onclick = function() {
+        activeTag = (activeTag === t) ? "" : t;   // دوس تاني على نفس الزر يلغي الفلتر
+        var bs = tagRow.querySelectorAll("button");
+        for (var k = 0; k < bs.length; k++) bs[k].className = (bs[k].textContent === activeTag) ? "on" : "";
+        applyFilter();
+      };
+      tagRow.appendChild(b);
+    });
+    var tabsEl = document.getElementById("tabs");
+    tabsEl.parentNode.insertBefore(tagRow, tabsEl.nextSibling);
+  }
+}
+
 // ===== نافذة تفاصيل الصنف (بتفتح لما تدوس على الصورة أو الاسم) =====
 function openItem(i) {
   var it = items[i];
@@ -661,7 +727,8 @@ var HIST_KEY = "cafeHist:" + CONFIG.name;     // آخر 5 طلبات
 var LOY_KEY = "cafeLoyalty:" + CONFIG.name;   // عدد الأختام
 function snapshot() {
   var st = { q: {}, s: {}, z: {}, table: document.getElementById("tableNum").value,
-             notes: document.getElementById("notes").value, pay: document.getElementById("payMethod").value };
+             notes: document.getElementById("notes").value, pay: document.getElementById("payMethod").value,
+             mode: currentMode(), tip: tipVal };
   items.forEach(function(item, i) {
     st.q[i] = qty[i];
     if (item.sugar) st.s[i] = document.getElementById("sugar" + i).value;
@@ -692,6 +759,8 @@ function loadState() {
     document.getElementById("tableNum").value = st.table || "";
     document.getElementById("notes").value = st.notes || "";
     if (st.pay) document.getElementById("payMethod").value = st.pay;
+    if (st.mode && document.getElementById("orderMode")) document.getElementById("orderMode").value = st.mode;
+    if (st.tip) tipVal = parseInt(st.tip, 10) || 0;
   } catch (e) {}
 }
 document.getElementById("tableNum").addEventListener("input", saveState);
@@ -797,7 +866,16 @@ function calcTotals() {
   var pct = (CONFIG.discountPercent || 0) + (happyActive() ? CONFIG.happyHour.percent : 0);
   var discount = Math.round(sub * pct / 100);
   var service = Math.round((sub - discount) * (CONFIG.servicePercent || 0) / 100);
-  return { sub: sub, pct: pct, discount: discount, service: service, total: sub - discount + service };
+  return { sub: sub, pct: pct, discount: discount, service: service, total: sub - discount + service + tipVal };
+}
+
+// ===== الإكرامية: أزرار بتظهر في شاشة المراجعة (لو tips فيه أرقام) =====
+var tipVal = 0;   // 0 = من غير إكرامية، ورسالة الطلب بتفضل زي ما هي
+function setTip(n) {
+  tipVal = n;
+  saveState();
+  updateTotal();
+  if (document.getElementById("overlay").style.display === "flex") renderSheet();
 }
 function updateTotal() {
   var t = calcTotals();
@@ -841,13 +919,24 @@ function renderSheet() {
     }
   });
   document.getElementById("sheetItems").innerHTML = html;
+  var tr = document.getElementById("tipRow");
+  if (CONFIG.tips && CONFIG.tips.length) {
+    tr.style.display = "flex";
+    tr.innerHTML = '<span style="font-size:13px">إكرامية:</span>' +
+      '<button class="' + (tipVal === 0 ? "on" : "") + '" onclick="setTip(0)">بدون</button>' +
+      CONFIG.tips.map(function(n) {
+        return '<button class="' + (tipVal === n ? "on" : "") + '" onclick="setTip(' + n + ')">' + n + '</button>';
+      }).join("");
+  }
   var t = calcTotals();
   var sum = "طاولة: <b>" + document.getElementById("tableNum").value.trim() + "</b>";
   if (t.discount > 0 || t.service > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
   if (t.discount > 0) sum += "<br>خصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.service > 0) sum += "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
+  if (tipVal > 0) sum += "<br>إكرامية: " + tipVal + " " + CONFIG.currency;
   sum += "<br>الإجمالي: <b>" + t.total + " " + CONFIG.currency + "</b>";
   if (CONFIG.payments && CONFIG.payments.length) sum += "<br>الدفع: " + document.getElementById("payMethod").value;
+  if (!isDefaultMode()) sum += "<br>الاستلام: " + currentMode();
   var notes = document.getElementById("notes").value.trim();
   if (notes) sum += "<br>ملاحظات: " + notes.replace(/</g, "&lt;");
   if (CONFIG.waitTime) sum += "<br>⏱ وقت التحضير المتوقع: " + CONFIG.waitTime;
@@ -877,6 +966,7 @@ function clearCart() {
     if (box) box.style.display = "none";
   });
   closeSheet();
+  tipVal = 0;
   updateTotal();
   saveState();
   refreshAgainBtn();
@@ -899,9 +989,11 @@ function sendOrder() {
                 "\n----------";
   if (t.discount > 0) message += "\nخصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
+  if (tipVal > 0) message += "\nإكرامية: " + tipVal + " " + CONFIG.currency;
   message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
   // طريقة الدفع لو مفعّلة
   if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
+  if (!isDefaultMode()) message += "\nالاستلام: " + currentMode();
   if (reward) message += "\n🎁 العميل يستحق المكافأة: " + L.reward;
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
@@ -972,6 +1064,16 @@ function callWaiter() {
   if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
   var message = CONFIG.waiterText.replace("{table}", table);
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+// ===== تلميح "ضيف المنيو على شاشتك": بيظهر مرة واحدة بس =====
+var PWA_KEY = "cafePwa:" + CONFIG.name;
+function hidePwa() {
+  document.getElementById("pwaBanner").style.display = "none";
+  try { localStorage.setItem(PWA_KEY, "1"); } catch (e) {}
+}
+if (CONFIG.pwaHint) {
+  try { if (!localStorage.getItem(PWA_KEY)) document.getElementById("pwaBanner").style.display = "block"; } catch (e) {}
 }
 
 // نرجّع الطلب المحفوظ (لو فيه)، وبعدين رقم الطاولة من اللينك (?table=7) لو موجود
