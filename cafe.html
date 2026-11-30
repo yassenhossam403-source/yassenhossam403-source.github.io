@@ -47,6 +47,7 @@
     padding: 12px 14px;
     margin-bottom: 10px;
     display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap;
   }
   .item .name { font-size: 15px; }
   .item .price { font-size: 13px; color: var(--gold-light); margin-top: 2px; }
@@ -63,6 +64,21 @@
   }
   .counter button:active { background: var(--gold); color: var(--brown); }
   .counter .qty { min-width: 20px; text-align: center; font-size: 16px; }
+
+  /* اختيار السكر: بيظهر تحت المشروب الساخن لما الكمية تبقى أكتر من صفر */
+  .sugar { width: 100%; margin-top: 10px; display: none; align-items: center; gap: 8px; font-size: 13px; }
+  .sugar select {
+    flex: 1; padding: 9px; font-size: 15px;
+    border-radius: 10px; border: 1px solid rgba(217, 164, 65, 0.4);
+    background: var(--brown); color: var(--text);
+  }
+  .notes-box { margin-top: 14px; background: var(--brown2); border-radius: 14px; padding: 14px; }
+  .notes-box label { font-size: 14px; color: var(--gold-light); display: block; margin-bottom: 8px; }
+  .notes-box textarea {
+    width: 100%; padding: 12px; font-size: 16px; min-height: 70px; resize: vertical;
+    border-radius: 10px; border: 1px solid rgba(217, 164, 65, 0.4);
+    background: var(--brown); color: var(--text); font-family: inherit;
+  }
 
   .table-box {
     margin-top: 22px;
@@ -124,6 +140,11 @@
     <label for="tableNum">رقم الطاولة</label>
     <input id="tableNum" type="number" min="1" max="99" placeholder="مثال: 5">
   </div>
+
+  <div class="notes-box">
+    <label for="notes">ملاحظات (اختياري)</label>
+    <textarea id="notes" placeholder="مثال: من غير تلج، أو أي طلب خاص"></textarea>
+  </div>
 </div>
 
 <div class="order-bar">
@@ -153,6 +174,14 @@ var menu = [
   { name: "مياه معدنية",     price: 10,  cat: "cold" }
 ];
 
+// اختيارات السكر: الافتراضي مظبوط، وقهوة التركي ليها اختيارات زيادة
+var sugarDefault = "مظبوط";
+var sugarBasic = ["سادة", "مظبوط", "سكر زيادة"];
+var sugarTurkish = ["سادة", "ريحة", "وسط", "مظبوط", "سكر زيادة"];
+function sugarOptions(item) {
+  return item.name === "قهوة تركي" ? sugarTurkish : sugarBasic;
+}
+
 // الكمية المختارة لكل صنف
 var qty = {};
 menu.forEach(function(item, i) { qty[i] = 0; });
@@ -169,6 +198,14 @@ menu.forEach(function(item, i) {
     '<span class="qty" id="qty' + i + '">0</span>' +
     '<button onclick="changeQty(' + i + ', 1)">+</button>' +
     '</div>';
+  // المشروب الساخن بس: نضيف قايمة السكر (مخفية لحد ما يختار كمية)
+  if (item.cat === "hot") {
+    var opts = sugarOptions(item).map(function(o) {
+      return '<option' + (o === sugarDefault ? ' selected' : '') + '>' + o + '</option>';
+    }).join("");
+    div.innerHTML += '<div class="sugar" id="sugarBox' + i + '">' +
+      '<span>السكر:</span><select id="sugar' + i + '">' + opts + '</select></div>';
+  }
   document.getElementById(item.cat).appendChild(div);
 });
 
@@ -176,6 +213,8 @@ menu.forEach(function(item, i) {
 function changeQty(i, diff) {
   qty[i] = Math.max(0, qty[i] + diff);
   document.getElementById("qty" + i).textContent = qty[i];
+  var box = document.getElementById("sugarBox" + i);
+  if (box) box.style.display = qty[i] > 0 ? "flex" : "none";
   updateTotal();
 }
 
@@ -194,7 +233,10 @@ function sendOrder() {
 
   menu.forEach(function(item, i) {
     if (qty[i] > 0) {
-      lines.push(item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " جنيه");
+      var line = item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " جنيه";
+      // لو مشروب ساخن نضيف السكر اللي اختاره
+      if (item.cat === "hot") line += " (سكر: " + document.getElementById("sugar" + i).value + ")";
+      lines.push(line);
       total += item.price * qty[i];
     }
   });
@@ -202,9 +244,12 @@ function sendOrder() {
   if (lines.length === 0) { alert("اختار حاجة من المنيو الأول 🙂"); return; }
   if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
 
+  var notes = document.getElementById("notes").value.trim();
   var message = "طلب جديد من طاولة " + table + ":\n" +
                 lines.join("\n") +
                 "\n----------\nالإجمالي: " + total + " جنيه";
+  // الملاحظات لو موجودة
+  if (notes !== "") message += "\nملاحظات: " + notes;
 
   window.open("https://wa.me/" + OWNER_PHONE + "?text=" + encodeURIComponent(message), "_blank");
 }
