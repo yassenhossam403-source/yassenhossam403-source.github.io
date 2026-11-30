@@ -2,8 +2,50 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>
+/* =====================================================================
+   ⚙️ الإعدادات (CONFIG) - ده المكان الوحيد اللي بتغيره لأي كافيه جديد
+   ===================================================================== */
+var CONFIG = {
+  name:     "قهوة النور",                                   // اسم الكافيه
+  tagline:  "اطلب من طاولتك، وطلبك يوصل للكاشير على واتساب", // الجملة اللي تحت الاسم
+  logo:     "☕",                                            // إيموجي اللوجو
+  phone:    "201284163559",                                 // رقم واتساب صاحب الكافيه (بكود مصر 20 وبدون + أو صفر)
+  currency: "جنيه",                                         // العملة
+  tableLabel: "رقم الطاولة",                                // عنوان خانة الطاولة
+
+  // اختيارات السكر الجاهزة (تستخدمها في المنيو تحت)
+  sugarDefault: "مظبوط",                                    // الاختيار اللي بيكون مختار من الأول
+  sugarBasic:   ["سادة", "مظبوط", "سكر زيادة"],             // السكر العادي
+  sugarTurkish: ["سادة", "ريحة", "وسط", "مظبوط", "سكر زيادة"], // سكر القهوة التركي
+
+  // المنيو: كل قسم له عنوان وأصناف
+  // كل صنف: name = الاسم، price = السعر (رقم)، sugar = اختيارات السكر
+  // لو الصنف مفيهوش سكر (مشروب ساقع) سيب sugar: null
+  // عشان تضيف صنف: انسخ سطر وغيّر الاسم والسعر. عشان تمسحه: امسح السطر.
+  menu: [
+    { title: "مشروبات ساخنة", items: [
+      { name: "شاي",        price: 15, sugar: "basic" },
+      { name: "شاي بلبن",   price: 20, sugar: "basic" },
+      { name: "قهوة تركي",  price: 25, sugar: "turkish" },
+      { name: "نسكافيه",    price: 25, sugar: "basic" },
+      { name: "ينسون",      price: 15, sugar: "basic" },
+      { name: "نعناع",      price: 15, sugar: "basic" },
+      { name: "سحلب",       price: 35, sugar: "basic" },
+      { name: "كابتشينو",   price: 35, sugar: "basic" }
+    ]},
+    { title: "مشروبات ساقعة", items: [
+      { name: "شاي مثلج",    price: 20, sugar: null },
+      { name: "آيس كوفي",    price: 30, sugar: null },
+      { name: "عصير برتقال", price: 25, sugar: null },
+      { name: "مياه معدنية", price: 10, sugar: null }
+    ]}
+  ]
+};
+/* ============ آخر الإعدادات - من هنا لتحت مش محتاج تغيّر حاجة ============ */
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قهوة النور - اطلب من طاولتك</title>
+<title id="pageTitle">اطلب من طاولتك</title>
 <style>
   /* ألوان الصفحة: بني غامق ودهبي */
   :root {
@@ -125,19 +167,16 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">☕</div>
-    <h1>قهوة النور</h1>
-    <p>اطلب من طاولتك، وطلبك يوصل للكاشير على واتساب</p>
+    <div class="logo" id="logo"></div>
+    <h1 id="cafeName"></h1>
+    <p id="tagline"></p>
   </header>
 
-  <h2>مشروبات ساخنة</h2>
-  <div id="hot"></div>
-
-  <h2>مشروبات ساقعة</h2>
-  <div id="cold"></div>
+  <!-- الأقسام بتتعمل من الإعدادات -->
+  <div id="sections"></div>
 
   <div class="table-box">
-    <label for="tableNum">رقم الطاولة</label>
+    <label for="tableNum" id="tableLabel"></label>
     <input id="tableNum" type="number" min="1" max="99" placeholder="مثال: 5">
   </div>
 
@@ -149,64 +188,59 @@
 
 <div class="order-bar">
   <div class="inner">
-    <div class="total"><span>الإجمالي</span><b id="totalText">0 جنيه</b></div>
+    <div class="total"><span>الإجمالي</span><b id="totalText"></b></div>
     <button class="order-btn" onclick="sendOrder()">اطلب 🛎️</button>
   </div>
 </div>
 
 <script>
-// رقم واتساب صاحب القهوة - غيّره هنا فقط
-var OWNER_PHONE = "201284163559";
+// تعبئة الاسم والشعار والعنوان من الإعدادات
+document.getElementById("pageTitle").textContent = CONFIG.name + " - اطلب من طاولتك";
+document.getElementById("logo").textContent = CONFIG.logo;
+document.getElementById("cafeName").textContent = CONFIG.name;
+document.getElementById("tagline").textContent = CONFIG.tagline;
+document.getElementById("tableLabel").textContent = CONFIG.tableLabel;
+document.getElementById("totalText").textContent = "0 " + CONFIG.currency;
 
-// المنيو: الاسم والسعر والقسم (hot ساخن / cold ساقع)
-var menu = [
-  { name: "شاي",            price: 15,  cat: "hot" },
-  { name: "شاي بلبن",       price: 20,  cat: "hot" },
-  { name: "قهوة تركي",      price: 25,  cat: "hot" },
-  { name: "نسكافيه",        price: 25,  cat: "hot" },
-  { name: "ينسون",           price: 15,  cat: "hot" },
-  { name: "نعناع",           price: 15,  cat: "hot" },
-  { name: "سحلب",            price: 35,  cat: "hot" },
-  { name: "كابتشينو",        price: 35,  cat: "hot" },
-  { name: "شاي مثلج",        price: 20,  cat: "cold" },
-  { name: "آيس كوفي",        price: 30,  cat: "cold" },
-  { name: "عصير برتقال",     price: 25,  cat: "cold" },
-  { name: "مياه معدنية",     price: 10,  cat: "cold" }
-];
-
-// اختيارات السكر: الافتراضي مظبوط، وقهوة التركي ليها اختيارات زيادة
-var sugarDefault = "مظبوط";
-var sugarBasic = ["سادة", "مظبوط", "سكر زيادة"];
-var sugarTurkish = ["سادة", "ريحة", "وسط", "مظبوط", "سكر زيادة"];
-function sugarOptions(item) {
-  return item.name === "قهوة تركي" ? sugarTurkish : sugarBasic;
-}
-
-// الكمية المختارة لكل صنف
+// نفرد المنيو في قايمة واحدة، وكل صنف ياخد رقم (i)
+var items = [];
 var qty = {};
-menu.forEach(function(item, i) { qty[i] = 0; });
 
-// رسم المنيو على الصفحة
-menu.forEach(function(item, i) {
-  var div = document.createElement("div");
-  div.className = "item";
-  div.innerHTML =
-    '<div><div class="name">' + item.name + '</div>' +
-    '<div class="price">' + item.price + ' جنيه</div></div>' +
-    '<div class="counter">' +
-    '<button onclick="changeQty(' + i + ', -1)">−</button>' +
-    '<span class="qty" id="qty' + i + '">0</span>' +
-    '<button onclick="changeQty(' + i + ', 1)">+</button>' +
-    '</div>';
-  // المشروب الساخن بس: نضيف قايمة السكر (مخفية لحد ما يختار كمية)
-  if (item.cat === "hot") {
-    var opts = sugarOptions(item).map(function(o) {
-      return '<option' + (o === sugarDefault ? ' selected' : '') + '>' + o + '</option>';
-    }).join("");
-    div.innerHTML += '<div class="sugar" id="sugarBox' + i + '">' +
-      '<span>السكر:</span><select id="sugar' + i + '">' + opts + '</select></div>';
-  }
-  document.getElementById(item.cat).appendChild(div);
+// رسم الأقسام والأصناف
+CONFIG.menu.forEach(function(section) {
+  var h = document.createElement("h2");
+  h.textContent = section.title;
+  var list = document.createElement("div");
+  document.getElementById("sections").appendChild(h);
+  document.getElementById("sections").appendChild(list);
+
+  section.items.forEach(function(item) {
+    var i = items.length;
+    items.push(item);
+    qty[i] = 0;
+
+    var div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      '<div><div class="name">' + item.name + '</div>' +
+      '<div class="price">' + item.price + ' ' + CONFIG.currency + '</div></div>' +
+      '<div class="counter">' +
+      '<button onclick="changeQty(' + i + ', -1)">−</button>' +
+      '<span class="qty" id="qty' + i + '">0</span>' +
+      '<button onclick="changeQty(' + i + ', 1)">+</button>' +
+      '</div>';
+
+    // لو الصنف ليه سكر: نضيف القايمة (مخفية لحد ما يختار كمية)
+    if (item.sugar) {
+      var options = item.sugar === "turkish" ? CONFIG.sugarTurkish : CONFIG.sugarBasic;
+      var opts = options.map(function(o) {
+        return '<option' + (o === CONFIG.sugarDefault ? ' selected' : '') + '>' + o + '</option>';
+      }).join("");
+      div.innerHTML += '<div class="sugar" id="sugarBox' + i + '">' +
+        '<span>السكر:</span><select id="sugar' + i + '">' + opts + '</select></div>';
+    }
+    list.appendChild(div);
+  });
 });
 
 // زيادة أو نقصان الكمية
@@ -221,8 +255,8 @@ function changeQty(i, diff) {
 // حساب الإجمالي
 function updateTotal() {
   var total = 0;
-  menu.forEach(function(item, i) { total += item.price * qty[i]; });
-  document.getElementById("totalText").textContent = total + " جنيه";
+  items.forEach(function(item, i) { total += item.price * qty[i]; });
+  document.getElementById("totalText").textContent = total + " " + CONFIG.currency;
 }
 
 // تجميع الطلب وفتح واتساب
@@ -231,11 +265,11 @@ function sendOrder() {
   var lines = [];
   var total = 0;
 
-  menu.forEach(function(item, i) {
+  items.forEach(function(item, i) {
     if (qty[i] > 0) {
-      var line = item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " جنيه";
-      // لو مشروب ساخن نضيف السكر اللي اختاره
-      if (item.cat === "hot") line += " (سكر: " + document.getElementById("sugar" + i).value + ")";
+      var line = item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " " + CONFIG.currency;
+      // لو الصنف ليه سكر نضيف اللي اختاره
+      if (item.sugar) line += " (سكر: " + document.getElementById("sugar" + i).value + ")";
       lines.push(line);
       total += item.price * qty[i];
     }
@@ -247,11 +281,11 @@ function sendOrder() {
   var notes = document.getElementById("notes").value.trim();
   var message = "طلب جديد من طاولة " + table + ":\n" +
                 lines.join("\n") +
-                "\n----------\nالإجمالي: " + total + " جنيه";
+                "\n----------\nالإجمالي: " + total + " " + CONFIG.currency;
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
 
-  window.open("https://wa.me/" + OWNER_PHONE + "?text=" + encodeURIComponent(message), "_blank");
+  window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
 }
 </script>
 </body>
