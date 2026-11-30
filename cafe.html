@@ -14,6 +14,9 @@ var CONFIG = {
   phone:    "201284163559",                                 // رقم واتساب صاحب الكافيه (بكود مصر 20 وبدون + أو صفر)
   currency: "جنيه",                                         // العملة
   tableLabel: "رقم الطاولة",                                // عنوان خانة الطاولة
+  waiterBtn:  "نادي الويتر 🙋",                              // كلمة زر نداء الويتر
+  waiterText: "طاولة {table} بتنادي الويتر",                 // رسالة نداء الويتر ({table} بتتبدل برقم الطاولة)
+  confirmText: "تم تجهيز طلبك، اضغط إرسال في واتساب",        // الجملة اللي بتظهر بعد زر الطلب
 
   // اختيارات السكر الجاهزة (تستخدمها في المنيو تحت)
   sugarDefault: "مظبوط",                                    // الاختيار اللي بيكون مختار من الأول
@@ -138,6 +141,14 @@ var CONFIG = {
     background: var(--brown); color: var(--text); font-family: inherit;
   }
 
+  .waiter-btn {
+    width: 100%; margin-top: 14px; padding: 13px; font-size: 16px; font-weight: bold;
+    border-radius: 12px; cursor: pointer; background: transparent;
+    color: var(--gold-light); border: 1px solid var(--gold);
+  }
+  .waiter-btn:active { background: var(--gold); color: var(--brown); }
+  .confirm { display: none; text-align: center; font-size: 13px; color: var(--gold-light); margin-bottom: 8px; }
+
   .table-box {
     margin-top: 22px;
     background: var(--brown2);
@@ -200,10 +211,14 @@ var CONFIG = {
     <label for="notes">ملاحظات (اختياري)</label>
     <textarea id="notes" placeholder="مثال: من غير تلج، أو أي طلب خاص"></textarea>
   </div>
+
+  <!-- زر نداء الويتر -->
+  <button class="waiter-btn" id="waiterBtn" onclick="callWaiter()"></button>
 </div>
 
 <div class="order-bar">
   <div class="inner">
+    <div class="confirm" id="confirmMsg"></div>
     <div class="total"><span>الإجمالي</span><b id="totalText"></b></div>
     <button class="order-btn" onclick="sendOrder()">اطلب 🛎️</button>
   </div>
@@ -224,6 +239,8 @@ if (CONFIG.logoUrl) {
 document.getElementById("cafeName").textContent = CONFIG.name;
 document.getElementById("tagline").textContent = CONFIG.tagline;
 document.getElementById("tableLabel").textContent = CONFIG.tableLabel;
+document.getElementById("waiterBtn").textContent = CONFIG.waiterBtn;
+document.getElementById("confirmMsg").textContent = CONFIG.confirmText;
 document.getElementById("totalText").textContent = "0 " + CONFIG.currency;
 
 // نفرد المنيو في قايمة واحدة، وكل صنف ياخد رقم (i)
@@ -327,6 +344,16 @@ function sendOrder() {
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
 
+  window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+  // نظهر جملة التأكيد بعد الضغط
+  document.getElementById("confirmMsg").style.display = "block";
+}
+
+// نداء الويتر: لازم رقم الطاولة، وبنفتح واتساب برسالة قصيرة
+function callWaiter() {
+  var table = document.getElementById("tableNum").value.trim();
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
+  var message = CONFIG.waiterText.replace("{table}", table);
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
 }
 </script>
