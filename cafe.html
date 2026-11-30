@@ -15,6 +15,11 @@ var CONFIG = {
   currency: "جنيه",                                         // العملة
   tableLabel: "رقم الطاولة",                                // عنوان خانة الطاولة
   waiterBtn:  "نادي الويتر 🙋",                              // كلمة زر نداء الويتر
+  billBtn:    "اطلب الحساب 🧾",                              // كلمة زر طلب الحساب
+  billText:   "طاولة {table} عايزة الحساب",                  // رسالة طلب الحساب ({table} بتتبدل برقم الطاولة)
+  ratingEnabled: true,                                      // true = يظهر للعميل تقييم بالنجوم. false = يتخفى
+  ratingText: "تقييم طاولة {table}: {stars} ({n} من 5)",    // رسالة التقييم
+  sound: true,                                              // صوت خفيف لما العميل يضيف صنف (false يقفله)
   waiterText: "طاولة {table} بتنادي الويتر",                 // رسالة نداء الويتر ({table} بتتبدل برقم الطاولة)
   confirmText: "تم تجهيز طلبك، اضغط إرسال في واتساب",        // الجملة اللي بتظهر بعد زر الطلب
 
@@ -29,8 +34,15 @@ var CONFIG = {
   address:   "العنوان",  // عنوان الكافيه (سيبه "" لو مش عايز تظهره)
   footerNote: "نورتونا ❤️",       // جملة صغيرة آخر الصفحة
   offerText: "🎁 اسأل الويتر عن عروض النهاردة",  // سطر عرض يظهر فوق الصفحة (سيبه "" لو مفيش عرض)
+  offerMessage: "عايز أعرف عروض النهاردة (طاولة {table})",  // الرسالة اللي تتبعت لما العميل يضغط على سطر العرض ({table} = رقم الطاولة)
   discountPercent: 0,             // خصم % على كل الطلب: اكتب 10 مثلا. 0 = من غير خصم
   payments: ["كاش", "كارت", "انستاباي"],  // طرق الدفع اللي العميل يختار منها (اكتب [] لو مش عايز السؤال ده)
+
+  // ساعة سعيدة: خصم تلقائي في وقت معين كل يوم (سيب from فاضي = مفيش ساعة سعيدة)
+  // percent = نسبة الخصم %. وبتتجمع مع discountPercent لو فيه
+  happyHour: { from: "", to: "", percent: 20, text: "ساعة سعيدة: خصم {percent}% لحد {to}" },
+  // نظام الولاء (أختام في متصفح العميل): every = كل كام طلب يستحق العميل مكافأة. اكتب 0 لو مش عايزه
+  loyalty: { every: 5, reward: "مشروب مجاني" },
 
   // أحجام المشروب: لو عايز صنف يبقى ليه أحجام اكتب sizes: "drink" في سطره
   // add = الفرق في السعر عن السعر الأساسي (0 يعني نفس السعر)
@@ -200,9 +212,28 @@ var CONFIG = {
   .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line40); color: var(--gold-light); border-radius: 8px; padding: 0 6px; margin: 3px 0 0 4px; }
   .themebtn { position: absolute; top: 10px; left: 10px; background: var(--brown2); color: var(--gold-light); border: 1px solid var(--line40); border-radius: 50%; width: 38px; height: 38px; font-size: 18px; cursor: pointer; }
   header { position: relative; }
+  .banner.offer { cursor: pointer; }
+  .banner.offer:active { opacity: 0.8; }
   .banner.offer { background: var(--gold); color: var(--btn-text); font-weight: bold; }
   .again-btn { width: 100%; margin-top: 8px; padding: 11px; font-size: 14px; border-radius: 12px; cursor: pointer; background: transparent; color: var(--gold-light); border: 1px dashed var(--gold); font-family: inherit; display: none; }
   .pay-box select { width: 100%; padding: 12px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line40); background: var(--brown); color: var(--text); font-family: inherit; }
+  .hrow { padding: 10px 0; border-bottom: 1px solid var(--line18); font-size: 13px; line-height: 1.7; }
+  .hrow small { display: block; opacity: 0.7; }
+  .hrow button { margin-top: 4px; padding: 6px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--gold-light); border: 1px solid var(--gold); font-family: inherit; }
+  .btnrow { display: flex; gap: 8px; }
+  .btnrow .waiter-btn { flex: 1; }
+  .textbtn { position: absolute; top: 10px; left: 56px; background: var(--brown2); color: var(--gold-light); border: 1px solid var(--line40); border-radius: 50%; width: 38px; height: 38px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; }
+  .fav { cursor: pointer; font-size: 20px; color: var(--gold-light); margin-right: 6px; user-select: none; }
+  .info { cursor: pointer; }
+  .tabs button.on { background: var(--gold); color: var(--btn-text); }
+  .stars { text-align: center; font-size: 34px; letter-spacing: 6px; color: var(--gold); cursor: pointer; user-select: none; }
+  .modal { display: none; position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 18px; }
+  .mcard { width: 100%; max-width: 420px; background: var(--brown); border: 1px solid var(--line40); border-radius: 18px; overflow: hidden; text-align: center; }
+  .mcard img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+  .mcard .mbig { font-size: 90px; padding: 30px 0; }
+  .mcard .mbody { padding: 14px; }
+  .mcard h3 { color: var(--gold-light); margin-bottom: 6px; }
+  .mcard .mdesc { font-size: 14px; opacity: 0.85; margin-bottom: 8px; }
   .search { width: 100%; padding: 11px 14px; font-size: 15px; border-radius: 12px; margin-top: 6px; font-family: inherit;
     border: 1px solid var(--line40); background: var(--brown2); color: var(--text); }
   .banner { text-align: center; font-size: 13px; padding: 8px 10px; border-radius: 10px; margin: 6px 0; background: var(--brown2); color: var(--gold-light); }
@@ -273,11 +304,13 @@ var CONFIG = {
 <body>
 <div class="wrap">
   <header>
+    <button class="textbtn" onclick="toggleBig()" title="تكبير الخط">Aa</button>
     <button class="themebtn" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌓</button>
     <div class="logo" id="logo"></div>
     <h1 id="cafeName"></h1>
     <p id="tagline"></p>
-    <div class="banner offer" id="offerBanner" style="display:none"></div>
+    <div class="banner offer" id="offerBanner" style="display:none" role="button" onclick="askOffers()"></div>
+    <div class="banner offer" id="happyBanner" style="display:none"></div>
     <div class="banner" id="statusBanner" style="display:none"></div>
     <div class="banner" id="waitBanner" style="display:none"></div>
   </header>
@@ -299,15 +332,46 @@ var CONFIG = {
     <select id="payMethod" onchange="saveState()"></select>
   </div>
 
+  <div class="banner" id="loyaltyBox" style="display:none; margin-top:14px"></div>
+
+  <div class="table-box" id="histBox" style="display:none; margin-top:22px">
+    <label>طلباتي السابقة</label>
+    <div id="histList"></div>
+  </div>
+
   <div class="notes-box">
     <label for="notes">ملاحظات (اختياري)</label>
     <textarea id="notes" placeholder="مثال: من غير تلج، أو أي طلب خاص"></textarea>
   </div>
 
   <!-- زر نداء الويتر -->
-  <button class="waiter-btn" id="waiterBtn" onclick="callWaiter()"></button>
+  <div class="btnrow">
+    <button class="waiter-btn" id="waiterBtn" onclick="callWaiter()"></button>
+    <button class="waiter-btn" id="billBtn" onclick="askBill()"></button>
+  </div>
 
+  <div class="table-box" id="rateBox" style="display:none; margin-top:14px">
+    <label style="text-align:center">قيّم تجربتك</label>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <button class="again-btn" style="display:block" onclick="shareMenu()">🔗 شارك المنيو مع صحابك</button>
   <div class="footer" id="footer"></div>
+</div>
+
+<!-- نافذة تفاصيل الصنف -->
+<div class="modal" id="itemModal" onclick="if (event.target === this) closeItem()">
+  <div class="mcard">
+    <div id="mPic"></div>
+    <div class="mbody">
+      <h3 id="mName"></h3>
+      <div class="mdesc" id="mDesc"></div>
+      <div id="mTags"></div>
+      <div class="price" id="mPrice" style="color: var(--gold-light); margin: 6px 0 10px"></div>
+      <button class="order-btn" id="mAdd">ضيف للطلب</button>
+      <button class="link-btn" style="width:100%; margin-top:8px; padding:10px; border-radius:12px; background:transparent; color:var(--text); border:1px solid var(--line40); cursor:pointer; font-family:inherit" onclick="closeItem()">قفل</button>
+    </div>
+  </div>
 </div>
 
 <!-- شاشة مراجعة الطلب قبل الإرسال -->
@@ -379,6 +443,7 @@ document.getElementById("cafeName").textContent = CONFIG.name;
 document.getElementById("tagline").textContent = CONFIG.tagline;
 document.getElementById("tableLabel").textContent = CONFIG.tableLabel;
 document.getElementById("waiterBtn").textContent = CONFIG.waiterBtn;
+document.getElementById("billBtn").textContent = CONFIG.billBtn;
 document.getElementById("confirmMsg").textContent = CONFIG.confirmText;
 document.getElementById("totalText").textContent = "0 " + CONFIG.currency;
 
@@ -401,6 +466,21 @@ if (CONFIG.offerText) {
   var ob = document.getElementById("offerBanner");
   ob.style.display = "block";
   ob.textContent = CONFIG.offerText;
+}
+// الساعة السعيدة: لو الوقت الحالي جوّه الفترة بنفعّل الخصم
+function inWindow(from, to) {
+  var now = new Date(); var m = now.getHours() * 60 + now.getMinutes();
+  var o = toMin(from), c = toMin(to);
+  return o <= c ? (m >= o && m < c) : (m >= o || m < c);
+}
+function happyActive() {
+  var h = CONFIG.happyHour;
+  return !!(h && h.from && h.to && h.percent > 0 && inWindow(h.from, h.to));
+}
+if (happyActive()) {
+  var hb = document.getElementById("happyBanner");
+  hb.style.display = "block";
+  hb.textContent = "🔥 " + CONFIG.happyHour.text.replace("{percent}", CONFIG.happyHour.percent).replace("{to}", CONFIG.happyHour.to);
 }
 if (CONFIG.waitTime) {
   var wb = document.getElementById("waitBanner");
@@ -468,8 +548,9 @@ CONFIG.menu.forEach(function(section, si) {
     var div = document.createElement("div");
     div.className = "item" + (isAvailable(item) ? "" : " off");
     div.innerHTML =
-      '<div class="info">' + thumbHtml(item) +
+      '<div class="info" onclick="openItem(' + i + ')">' + thumbHtml(item) +
       '<div><div class="name">' + item.name +
+      ' <span class="fav" id="fav' + i + '" onclick="toggleFav(' + i + ', event)">♡</span>' +
       (item.popular ? ' <span class="badge">★ الأكثر طلباً</span>' : '') + '</div>' +
       (item.desc ? '<div class="desc">' + item.desc + '</div>' : '') +
       (item.tags ? '<div>' + item.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' : '') +
@@ -501,23 +582,68 @@ CONFIG.menu.forEach(function(section, si) {
       div.innerHTML += ob + '</div>';
     }
     list.appendChild(div);
-    sec.els.push({ el: div, name: item.name });
+    sec.els.push({ el: div, name: item.name, i: i });
   });
 });
 
 // ===== البحث =====
-document.getElementById("search").addEventListener("input", function() {
-  var q = this.value.trim();
+var favOnly = false;   // لو true بنعرض المفضلة بس
+function applyFilter() {
+  var q = document.getElementById("search").value.trim();
   sections.forEach(function(sec) {
     var any = false;
     sec.els.forEach(function(x) {
-      var show = q === "" || x.name.indexOf(q) !== -1;
+      var show = (q === "" || x.name.indexOf(q) !== -1) && (!favOnly || isFav(x.i));
       x.el.style.display = show ? "flex" : "none";
       if (show) any = true;
     });
     sec.h.style.display = any ? "block" : "none";
   });
-});
+}
+document.getElementById("search").addEventListener("input", applyFilter);
+
+// ===== المفضلة (قلب ♥ جنب اسم الصنف، بتتحفظ في المتصفح) =====
+var FAV_KEY = "cafeFav:" + CONFIG.name;
+var favs = [];
+try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) {}
+function isFav(i) { return favs.indexOf(items[i].name) !== -1; }
+function refreshFavs() {
+  items.forEach(function(it, i) { document.getElementById("fav" + i).textContent = isFav(i) ? "♥" : "♡"; });
+  favTab.style.display = favs.length ? "inline-block" : "none";
+  if (!favs.length && favOnly) { favOnly = false; favTab.className = ""; applyFilter(); }
+}
+function toggleFav(i, ev) {
+  ev.stopPropagation();
+  var n = items[i].name, k = favs.indexOf(n);
+  if (k === -1) favs.push(n); else favs.splice(k, 1);
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
+  refreshFavs();
+  if (favOnly) applyFilter();
+}
+// زر "المفضلة" في شريط الأقسام
+var favTab = document.createElement("button");
+favTab.textContent = "♥ المفضلة";
+favTab.style.display = "none";
+favTab.onclick = function() { favOnly = !favOnly; favTab.className = favOnly ? "on" : ""; applyFilter(); };
+document.getElementById("tabs").insertBefore(favTab, document.getElementById("tabs").firstChild);
+refreshFavs();
+
+// ===== نافذة تفاصيل الصنف (بتفتح لما تدوس على الصورة أو الاسم) =====
+function openItem(i) {
+  var it = items[i];
+  document.getElementById("mPic").innerHTML = it.img
+    ? '<img alt="' + it.name + '" src="' + it.img.replace("w=160&h=160", "w=700&h=700") + '">'
+    : '<div class="mbig">' + (it.emoji || (it.sugar ? "☕" : "🍹")) + '</div>';
+  document.getElementById("mName").textContent = it.name;
+  document.getElementById("mDesc").textContent = it.desc || "";
+  document.getElementById("mTags").innerHTML = (it.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join("");
+  document.getElementById("mPrice").textContent = isAvailable(it) ? (it.price + " " + CONFIG.currency) : "غير متاح";
+  var add = document.getElementById("mAdd");
+  add.style.display = isAvailable(it) ? "block" : "none";
+  add.onclick = function() { changeQty(i, 1); closeItem(); };
+  document.getElementById("itemModal").style.display = "flex";
+}
+function closeItem() { document.getElementById("itemModal").style.display = "none"; }
 
 // ===== سعر الصنف حسب الحجم =====
 function sizeAdd(i) {
@@ -531,7 +657,8 @@ function unitPrice(i) { return items[i].price + sizeAdd(i); }
 
 // ===== حفظ الطلب في المتصفح (عشان لو الصفحة اتعملها refresh الطلب مايضيعش) =====
 var STORE_KEY = "cafeCart:" + CONFIG.name;
-var LAST_KEY = "cafeLast:" + CONFIG.name;
+var HIST_KEY = "cafeHist:" + CONFIG.name;     // آخر 5 طلبات
+var LOY_KEY = "cafeLoyalty:" + CONFIG.name;   // عدد الأختام
 function snapshot() {
   var st = { q: {}, s: {}, z: {}, table: document.getElementById("tableNum").value,
              notes: document.getElementById("notes").value, pay: document.getElementById("payMethod").value };
@@ -577,22 +704,71 @@ function optChanged() {
   if (document.getElementById("overlay").style.display === "flex") renderSheet();
 }
 
-// "اطلب مرة تانية": بنرجّع آخر طلب اتبعت
-function orderAgain() {
-  try {
-    var st = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
-    if (!st) return;
-    applyOrder(st);
-    document.getElementById("confirmMsg").style.display = "none";
-    updateTotal();
-    saveState();
-  } catch (e) {}
+// ===== سجل الطلبات السابقة (في متصفح العميل) =====
+function getHist() {
+  try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { return []; }
 }
+function two(n) { return (n < 10 ? "0" : "") + n; }
+function renderHist() {
+  var hist = getHist();
+  document.getElementById("histBox").style.display = hist.length ? "block" : "none";
+  document.getElementById("histList").innerHTML = hist.map(function(h, k) {
+    var d = new Date(h.t);
+    return '<div class="hrow"><b>' + two(d.getDate()) + "/" + two(d.getMonth() + 1) + " " + two(d.getHours()) + ":" + two(d.getMinutes()) +
+      '</b> - طاولة ' + h.table + ' - ' + h.total + ' ' + CONFIG.currency +
+      '<small>' + h.lines.join(" | ") + '</small>' +
+      '<button onclick="orderFromHist(' + k + ')">اطلب تاني</button></div>';
+  }).join("");
+}
+// بنرجّع طلب قديم على الصفحة (k = ترتيبه، 0 = آخر طلب)
+function orderFromHist(k) {
+  var h = getHist()[k];
+  if (!h) return;
+  applyOrder(h.snap);
+  document.getElementById("confirmMsg").style.display = "none";
+  updateTotal();
+  saveState();
+  refreshAgainBtn();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function orderAgain() { orderFromHist(0); }
 function refreshAgainBtn() {
-  var has = false;
-  try { has = !!localStorage.getItem(LAST_KEY); } catch (e) {}
   var empty = items.every(function(it, i) { return qty[i] === 0; });
-  document.getElementById("againBtn").style.display = (has && empty) ? "block" : "none";
+  document.getElementById("againBtn").style.display = (getHist().length && empty) ? "block" : "none";
+}
+
+// ===== الولاء: ختم لكل طلب =====
+function getStamps() {
+  try { return parseInt(localStorage.getItem(LOY_KEY), 10) || 0; } catch (e) { return 0; }
+}
+function renderLoyalty() {
+  var L = CONFIG.loyalty;
+  var box = document.getElementById("loyaltyBox");
+  if (!L || !(L.every > 0)) { box.style.display = "none"; return; }
+  var n = getStamps(), stars = "";
+  for (var k = 0; k < L.every; k++) stars += k < n ? "★" : "☆";
+  box.style.display = "block";
+  box.textContent = stars + "  طلب " + n + " من " + L.every + " - المكافأة: " + L.reward;
+}
+
+// ===== مشاركة المنيو =====
+function shareMenu() {
+  var url = window.location.href.split("?")[0];
+  if (navigator.share) { navigator.share({ title: CONFIG.name, text: "منيو " + CONFIG.name, url: url }); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent("منيو " + CONFIG.name + ": " + url), "_blank");
+}
+
+// صوت خفيف عند الإضافة (لو CONFIG.sound = true)
+var audioCtx = null;
+function beep() {
+  if (!CONFIG.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = 880; g.gain.value = 0.04;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.06);
+  } catch (e) { /* لو الصوت مش متاح نتجاهل */ }
 }
 
 // زيادة أو نقصان الكمية
@@ -604,6 +780,7 @@ function changeQty(i, diff) {
   // حركة صغيرة واهتزاز خفيف (لو الموبايل بيدعمه)
   q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop");
   if (diff > 0 && navigator.vibrate) navigator.vibrate(15);
+  if (diff > 0) beep();
   var box = document.getElementById("sugarBox" + i);
   if (box) box.style.display = qty[i] > 0 ? "flex" : "none";
   document.getElementById("confirmMsg").style.display = "none";
@@ -617,9 +794,10 @@ function changeQty(i, diff) {
 function calcTotals() {
   var sub = 0;
   items.forEach(function(item, i) { if (isAvailable(item)) sub += unitPrice(i) * qty[i]; });
-  var discount = Math.round(sub * (CONFIG.discountPercent || 0) / 100);
+  var pct = (CONFIG.discountPercent || 0) + (happyActive() ? CONFIG.happyHour.percent : 0);
+  var discount = Math.round(sub * pct / 100);
   var service = Math.round((sub - discount) * (CONFIG.servicePercent || 0) / 100);
-  return { sub: sub, discount: discount, service: service, total: sub - discount + service };
+  return { sub: sub, pct: pct, discount: discount, service: service, total: sub - discount + service };
 }
 function updateTotal() {
   var t = calcTotals();
@@ -666,7 +844,7 @@ function renderSheet() {
   var t = calcTotals();
   var sum = "طاولة: <b>" + document.getElementById("tableNum").value.trim() + "</b>";
   if (t.discount > 0 || t.service > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
-  if (t.discount > 0) sum += "<br>خصم " + CONFIG.discountPercent + "%: -" + t.discount + " " + CONFIG.currency;
+  if (t.discount > 0) sum += "<br>خصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.service > 0) sum += "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   sum += "<br>الإجمالي: <b>" + t.total + " " + CONFIG.currency + "</b>";
   if (CONFIG.payments && CONFIG.payments.length) sum += "<br>الدفع: " + document.getElementById("payMethod").value;
@@ -713,25 +891,80 @@ function sendOrder() {
 
   var t = calcTotals();
   var notes = document.getElementById("notes").value.trim();
+  // الولاء: لو ده الطلب اللي يستحق المكافأة بنكتب سطر للكاشير
+  var L = CONFIG.loyalty, reward = false, stamps = getStamps();
+  if (L && L.every > 0) { stamps++; if (stamps >= L.every) { reward = true; stamps = 0; } }
   var message = "طلب جديد من طاولة " + table + ":\n" +
                 lines.join("\n") +
                 "\n----------";
-  if (t.discount > 0) message += "\nخصم " + CONFIG.discountPercent + "%: -" + t.discount + " " + CONFIG.currency;
+  if (t.discount > 0) message += "\nخصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
   // طريقة الدفع لو مفعّلة
   if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
+  if (reward) message += "\n🎁 العميل يستحق المكافأة: " + L.reward;
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
 
-  // نحفظ الطلب كـ "آخر طلب" عشان زرار اطلب مرة تانية
-  try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshot())); } catch (e) {}
+  // نحفظ الطلب في السجل (آخر 5) وعداد الأختام
+  try {
+    var hist = getHist();
+    hist.unshift({ t: Date.now(), table: table, total: t.total, lines: lines, snap: snapshot() });
+    localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 5)));
+    localStorage.setItem(LOY_KEY, String(stamps));
+  } catch (e) {}
+  renderHist();
+  renderLoyalty();
 
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
   closeSheet();
   // نظهر جملة التأكيد بعد الإرسال
   document.getElementById("confirmMsg").style.display = "block";
 }
+
+// الضغط على سطر العرض: بيفتح واتساب برسالة سؤال عن العروض (لازم رقم الطاولة)
+function askOffers() {
+  var table = document.getElementById("tableNum").value.trim();
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); document.getElementById("tableNum").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  var message = CONFIG.offerMessage.replace("{table}", table);
+  window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+// طلب الحساب: نفس فكرة نداء الويتر
+function askBill() {
+  var table = document.getElementById("tableNum").value.trim();
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
+  var message = CONFIG.billText.replace("{table}", table);
+  window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+// ===== التقييم بالنجوم: العميل يدوس على نجمة وتتبعت رسالة واتساب =====
+if (CONFIG.ratingEnabled) {
+  document.getElementById("rateBox").style.display = "block";
+  var st = "";
+  for (var r = 1; r <= 5; r++) st += '<span onclick="rate(' + r + ')">☆</span>';
+  document.getElementById("stars").innerHTML = st;
+}
+function rate(n) {
+  var table = document.getElementById("tableNum").value.trim();
+  if (table === "") { alert("اكتب رقم الطاولة الأول 🙂"); return; }
+  var spans = document.querySelectorAll("#stars span");
+  for (var k = 0; k < spans.length; k++) spans[k].textContent = k < n ? "★" : "☆";
+  var stars = "";
+  for (var j = 1; j <= 5; j++) stars += j <= n ? "★" : "☆";
+  var message = CONFIG.ratingText.replace("{table}", table).replace("{stars}", stars).replace("{n}", n);
+  window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+}
+
+// ===== تكبير الخط (للي نظره ضعيف) - بيتحفظ =====
+var BIG_KEY = "cafeBig:" + CONFIG.name;
+function setBig(on) { document.body.style.zoom = on ? "1.18" : "1"; }
+function toggleBig() {
+  var on = document.body.style.zoom !== "1.18";
+  setBig(on);
+  try { localStorage.setItem(BIG_KEY, on ? "1" : "0"); } catch (e) {}
+}
+try { if (localStorage.getItem(BIG_KEY) === "1") setBig(true); } catch (e) {}
 
 // نداء الويتر: لازم رقم الطاولة، وبنفتح واتساب برسالة قصيرة
 function callWaiter() {
@@ -750,6 +983,8 @@ if (urlTable && /^\d{1,3}$/.test(urlTable)) {
 }
 updateTotal();
 refreshAgainBtn();
+renderHist();
+renderLoyalty();
 </script>
 </body>
 </html>
