@@ -9,7 +9,8 @@
 var CONFIG = {
   name:     "قهوة النور",                                   // اسم الكافيه
   tagline:  "اطلب من طاولتك، وطلبك يوصل للكاشير على واتساب", // الجملة اللي تحت الاسم
-  logo:     "☕",                                            // إيموجي اللوجو
+  logo:     "☕",                                            // إيموجي اللوجو (بيظهر لو logoUrl فاضي)
+  logoUrl:  "",                                             // لينك صورة اللوجو: حط لينك مباشر للصورة (بينتهي بـ .png أو .jpg) وسيبه "" لو عايز الإيموجي
   phone:    "201284163559",                                 // رقم واتساب صاحب الكافيه (بكود مصر 20 وبدون + أو صفر)
   currency: "جنيه",                                         // العملة
   tableLabel: "رقم الطاولة",                                // عنوان خانة الطاولة
@@ -22,23 +23,25 @@ var CONFIG = {
   // المنيو: كل قسم له عنوان وأصناف
   // كل صنف: name = الاسم، price = السعر (رقم)، sugar = اختيارات السكر
   // لو الصنف مفيهوش سكر (مشروب ساقع) سيب sugar: null
+  // img = لينك صورة الصنف (اختياري): الصق لينك مباشر للصورة (بينتهي بـ .jpg أو .png)
+  // لو سيبت img: "" هيظهر إيموجي صغير مكان الصورة. كمان تقدر تضيف emoji: "🍵" للصنف لو عايز إيموجي مخصوص
   // عشان تضيف صنف: انسخ سطر وغيّر الاسم والسعر. عشان تمسحه: امسح السطر.
   menu: [
     { title: "مشروبات ساخنة", items: [
-      { name: "شاي",        price: 15, sugar: "basic" },
-      { name: "شاي بلبن",   price: 20, sugar: "basic" },
-      { name: "قهوة تركي",  price: 25, sugar: "turkish" },
-      { name: "نسكافيه",    price: 25, sugar: "basic" },
-      { name: "ينسون",      price: 15, sugar: "basic" },
-      { name: "نعناع",      price: 15, sugar: "basic" },
-      { name: "سحلب",       price: 35, sugar: "basic" },
-      { name: "كابتشينو",   price: 35, sugar: "basic" }
+      { name: "شاي",         price: 15, sugar: "basic", img: "https://images.pexels.com/photos/32563246/pexels-photo-32563246.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "شاي بلبن",    price: 20, sugar: "basic", img: "https://images.pexels.com/photos/2697931/pexels-photo-2697931.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "قهوة تركي",   price: 25, sugar: "turkish", img: "https://images.pexels.com/photos/40271399/pexels-photo-40271399.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "نسكافيه",     price: 25, sugar: "basic", img: "https://images.pexels.com/photos/1002649/pexels-photo-1002649.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "ينسون",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/38958415/pexels-photo-38958415.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "نعناع",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "سحلب",        price: 35, sugar: "basic", img: "https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "كابتشينو",    price: 35, sugar: "basic", img: "https://images.pexels.com/photos/30351599/pexels-photo-30351599.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" }
     ]},
     { title: "مشروبات ساقعة", items: [
-      { name: "شاي مثلج",    price: 20, sugar: null },
-      { name: "آيس كوفي",    price: 30, sugar: null },
-      { name: "عصير برتقال", price: 25, sugar: null },
-      { name: "مياه معدنية", price: 10, sugar: null }
+      { name: "شاي مثلج",     price: 20, sugar: null, img: "" },
+      { name: "آيس كوفي",     price: 30, sugar: null, img: "https://images.pexels.com/photos/15428753/pexels-photo-15428753.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "عصير برتقال",  price: 25, sugar: null, img: "https://images.pexels.com/photos/6241589/pexels-photo-6241589.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+      { name: "مياه معدنية",  price: 10, sugar: null, img: "https://images.pexels.com/photos/35020123/pexels-photo-35020123.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" }
     ]}
   ]
 };
@@ -73,6 +76,8 @@ var CONFIG = {
     display: flex; align-items: center; justify-content: center;
     font-size: 32px;
   }
+  header .logo img { width: 100%; height: 100%; object-fit: cover; }
+  header .logo { overflow: hidden; }
   header h1 { font-size: 24px; color: var(--gold-light); }
   header p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
 
@@ -90,6 +95,11 @@ var CONFIG = {
     margin-bottom: 10px;
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap;
+  }
+  .item .info { display: flex; align-items: center; gap: 10px; }
+  .item .thumb {
+    width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; object-fit: cover;
+    background: var(--brown); display: flex; align-items: center; justify-content: center; font-size: 26px;
   }
   .item .name { font-size: 15px; }
   .item .price { font-size: 13px; color: var(--gold-light); margin-top: 2px; }
@@ -196,7 +206,15 @@ var CONFIG = {
 <script>
 // تعبئة الاسم والشعار والعنوان من الإعدادات
 document.getElementById("pageTitle").textContent = CONFIG.name + " - اطلب من طاولتك";
-document.getElementById("logo").textContent = CONFIG.logo;
+// لو فيه لينك صورة نعرضها، وإلا نعرض الإيموجي
+if (CONFIG.logoUrl) {
+  var img = document.createElement("img");
+  img.src = CONFIG.logoUrl;
+  img.alt = CONFIG.name;
+  document.getElementById("logo").appendChild(img);
+} else {
+  document.getElementById("logo").textContent = CONFIG.logo;
+}
 document.getElementById("cafeName").textContent = CONFIG.name;
 document.getElementById("tagline").textContent = CONFIG.tagline;
 document.getElementById("tableLabel").textContent = CONFIG.tableLabel;
@@ -205,6 +223,15 @@ document.getElementById("totalText").textContent = "0 " + CONFIG.currency;
 // نفرد المنيو في قايمة واحدة، وكل صنف ياخد رقم (i)
 var items = [];
 var qty = {};
+
+// صورة الصنف: لو فيه img نعرضها (تتحمل بالراحة)، وإلا إيموجي صغير (☕ للساخن و 🥤 للساقع)
+function thumbHtml(item) {
+  if (item.img) {
+    return '<img class="thumb" loading="lazy" src="' + item.img + '" alt="' + item.name + '">';
+  }
+  var emoji = item.emoji || (item.sugar ? "☕" : "🍹");
+  return '<div class="thumb">' + emoji + '</div>';
+}
 
 // رسم الأقسام والأصناف
 CONFIG.menu.forEach(function(section) {
@@ -222,8 +249,9 @@ CONFIG.menu.forEach(function(section) {
     var div = document.createElement("div");
     div.className = "item";
     div.innerHTML =
+      '<div class="info">' + thumbHtml(item) +
       '<div><div class="name">' + item.name + '</div>' +
-      '<div class="price">' + item.price + ' ' + CONFIG.currency + '</div></div>' +
+      '<div class="price">' + item.price + ' ' + CONFIG.currency + '</div></div></div>' +
       '<div class="counter">' +
       '<button onclick="changeQty(' + i + ', -1)">−</button>' +
       '<span class="qty" id="qty' + i + '">0</span>' +
