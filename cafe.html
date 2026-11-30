@@ -24,9 +24,19 @@ var CONFIG = {
   hoursOpen:  "",                 // ساعة فتح الكافيه مثلا "10:00" (سيب الاتنين فاضيين = مفتوح دايما)
   hoursClose: "",                 // ساعة القفل مثلا "02:00" (بعد نص الليل عادي)
   closedText: "الكافيه مقفول دلوقتي، بنفتح الساعة {open}",  // رسالة وقت القفل
-  instagram: "@yassinhossam110",        // حساب الانستجرام (سيبه "" لو مفيش)
+  instagram: "@yassen_hossam_111",        // حساب الانستجرام (سيبه "" لو مفيش)
+  tiktok:    "@yassinhossam110",   // حساب التيك توك (سيبه "" لو مفيش)
   address:   "العنوان",  // عنوان الكافيه (سيبه "" لو مش عايز تظهره)
   footerNote: "نورتونا ❤️",       // جملة صغيرة آخر الصفحة
+  offerText: "🎁 اسأل الويتر عن عروض النهاردة",  // سطر عرض يظهر فوق الصفحة (سيبه "" لو مفيش عرض)
+  discountPercent: 0,             // خصم % على كل الطلب: اكتب 10 مثلا. 0 = من غير خصم
+  payments: ["كاش", "كارت", "انستاباي"],  // طرق الدفع اللي العميل يختار منها (اكتب [] لو مش عايز السؤال ده)
+
+  // أحجام المشروب: لو عايز صنف يبقى ليه أحجام اكتب sizes: "drink" في سطره
+  // add = الفرق في السعر عن السعر الأساسي (0 يعني نفس السعر)
+  sizeOptions: {
+    drink: [ { name: "صغير", add: 0 }, { name: "وسط", add: 5 }, { name: "كبير", add: 10 } ]
+  },
 
   // ===== الشكل (الألوان) =====
   // theme = اسم الشكل الجاهز: "gold" دهبي (الحالي) / "green" أخضر / "blue" أزرق / "light" فاتح / "custom" ألوانك انت
@@ -54,6 +64,7 @@ var CONFIG = {
   // لو سيبت img: "" هيظهر إيموجي صغير مكان الصورة. كمان تقدر تضيف emoji: "🍵" للصنف لو عايز إيموجي مخصوص
   // available = الصنف متاح ولا لأ: اكتب false لو الصنف خلص (هيظهر رمادي "غير متاح" ومينفعش يتطلب)
   // ورجّعه true لما يتوفر تاني. لو مكتبتش السطر ده الصنف بيعتبر متاح.
+  // sizes: "drink" = يضيف اختيار الحجم للصنف. tags: ["بدون كافيين"] = علامات صغيرة تحت الاسم (اختياري)
   // desc = وصف قصير للصنف (اختياري). popular: true = يظهر عليه "الأكثر طلباً" (اختياري)
   // عشان تضيف صنف: انسخ سطر وغيّر الاسم والسعر. عشان تمسحه: امسح السطر.
   menu: [
@@ -62,15 +73,15 @@ var CONFIG = {
       { name: "شاي بلبن",    price: 20, sugar: "basic", img: "https://images.pexels.com/photos/2697931/pexels-photo-2697931.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
       { name: "قهوة تركي",   price: 25, sugar: "turkish", img: "https://images.pexels.com/photos/40271399/pexels-photo-40271399.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true, desc: "قهوة تركي بالسكر اللي تحبه" },
       { name: "نسكافيه",     price: 25, sugar: "basic", img: "https://images.pexels.com/photos/1002649/pexels-photo-1002649.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
-      { name: "ينسون",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/38958415/pexels-photo-38958415.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
-      { name: "نعناع",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
+      { name: "ينسون",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/38958415/pexels-photo-38958415.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, tags: ["بدون كافيين"] },
+      { name: "نعناع",       price: 15, sugar: "basic", img: "https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, tags: ["بدون كافيين"] },
       { name: "سحلب",        price: 35, sugar: "basic", img: "https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, desc: "سحلب سخن بالقرفة" },
-      { name: "كابتشينو",    price: 35, sugar: "basic", img: "https://images.pexels.com/photos/30351599/pexels-photo-30351599.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, desc: "إسبريسو مع لبن ورغوة" }
+      { name: "كابتشينو",    price: 35, sugar: "basic", img: "https://images.pexels.com/photos/30351599/pexels-photo-30351599.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, desc: "إسبريسو مع لبن ورغوة", sizes: "drink" }
     ]},
     { title: "مشروبات ساقعة", items: [
       { name: "شاي مثلج",     price: 20, sugar: null, img: "", available: true },
-      { name: "آيس كوفي",     price: 30, sugar: null, img: "https://images.pexels.com/photos/15428753/pexels-photo-15428753.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true },
-      { name: "عصير برتقال",  price: 25, sugar: null, img: "https://images.pexels.com/photos/6241589/pexels-photo-6241589.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true },
+      { name: "آيس كوفي",     price: 30, sugar: null, img: "https://images.pexels.com/photos/15428753/pexels-photo-15428753.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, popular: true, sizes: "drink" },
+      { name: "عصير برتقال",  price: 25, sugar: null, img: "https://images.pexels.com/photos/6241589/pexels-photo-6241589.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true, sizes: "drink" },
       { name: "مياه معدنية",  price: 10, sugar: null, img: "https://images.pexels.com/photos/35020123/pexels-photo-35020123.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop", available: true }
     ]}
   ]
@@ -156,7 +167,7 @@ var CONFIG = {
   .counter .qty { min-width: 20px; text-align: center; font-size: 16px; }
 
   /* اختيار السكر: بيظهر تحت المشروب الساخن لما الكمية تبقى أكتر من صفر */
-  .sugar { width: 100%; margin-top: 10px; display: none; align-items: center; gap: 8px; font-size: 13px; }
+  .sugar { width: 100%; margin-top: 10px; display: none; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
   .sugar select {
     flex: 1; padding: 9px; font-size: 15px;
     border-radius: 10px; border: 1px solid var(--line40);
@@ -186,6 +197,12 @@ var CONFIG = {
   }
   .tabs button:active { background: var(--gold); color: var(--btn-text); }
   h2 { scroll-margin-top: 56px; }
+  .tag { display: inline-block; font-size: 11px; border: 1px solid var(--line40); color: var(--gold-light); border-radius: 8px; padding: 0 6px; margin: 3px 0 0 4px; }
+  .themebtn { position: absolute; top: 10px; left: 10px; background: var(--brown2); color: var(--gold-light); border: 1px solid var(--line40); border-radius: 50%; width: 38px; height: 38px; font-size: 18px; cursor: pointer; }
+  header { position: relative; }
+  .banner.offer { background: var(--gold); color: var(--btn-text); font-weight: bold; }
+  .again-btn { width: 100%; margin-top: 8px; padding: 11px; font-size: 14px; border-radius: 12px; cursor: pointer; background: transparent; color: var(--gold-light); border: 1px dashed var(--gold); font-family: inherit; display: none; }
+  .pay-box select { width: 100%; padding: 12px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line40); background: var(--brown); color: var(--text); font-family: inherit; }
   .search { width: 100%; padding: 11px 14px; font-size: 15px; border-radius: 12px; margin-top: 6px; font-family: inherit;
     border: 1px solid var(--line40); background: var(--brown2); color: var(--text); }
   .banner { text-align: center; font-size: 13px; padding: 8px 10px; border-radius: 10px; margin: 6px 0; background: var(--brown2); color: var(--gold-light); }
@@ -256,9 +273,11 @@ var CONFIG = {
 <body>
 <div class="wrap">
   <header>
+    <button class="themebtn" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌓</button>
     <div class="logo" id="logo"></div>
     <h1 id="cafeName"></h1>
     <p id="tagline"></p>
+    <div class="banner offer" id="offerBanner" style="display:none"></div>
     <div class="banner" id="statusBanner" style="display:none"></div>
     <div class="banner" id="waitBanner" style="display:none"></div>
   </header>
@@ -272,6 +291,12 @@ var CONFIG = {
   <div class="table-box">
     <label for="tableNum" id="tableLabel"></label>
     <input id="tableNum" type="number" min="1" max="99" placeholder="مثال: 5">
+    <button class="again-btn" id="againBtn" onclick="orderAgain()">🔁 اطلب مرة تانية (آخر طلب ليك)</button>
+  </div>
+
+  <div class="table-box pay-box" id="payBox" style="display:none; margin-top:14px">
+    <label for="payMethod">طريقة الدفع</label>
+    <select id="payMethod" onchange="saveState()"></select>
   </div>
 
   <div class="notes-box">
@@ -311,8 +336,11 @@ function hexToRgba(hex, a) {
   var n = parseInt(hex.slice(1), 16);
   return "rgba(" + (n >> 16) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + a + ")";
 }
-(function applyTheme() {
-  var t = CONFIG.themes[CONFIG.theme] || CONFIG.themes.gold;
+// بنطبق ألوان الشكل (name = اسم الشكل). العميل كمان يقدر يبدّل فاتح/غامق بزرار 🌓
+var currentTheme = CONFIG.theme;
+function applyTheme(name) {
+  var t = CONFIG.themes[name] || CONFIG.themes.gold;
+  currentTheme = CONFIG.themes[name] ? name : "gold";
   var st = document.documentElement.style;
   st.setProperty("--brown", t.bg);
   st.setProperty("--card", t.card);
@@ -324,7 +352,17 @@ function hexToRgba(hex, a) {
   st.setProperty("--line35", hexToRgba(t.accent, 0.35));
   st.setProperty("--line18", hexToRgba(t.accent, 0.18));
   st.setProperty("--line40", hexToRgba(t.accent, 0.4));
-})();
+}
+var THEME_KEY = "cafeTheme:" + CONFIG.name;
+function toggleTheme() {
+  var next = currentTheme === "light" ? (CONFIG.theme === "light" ? "gold" : CONFIG.theme) : "light";
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+}
+var savedTheme = null;
+try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+applyTheme(savedTheme || CONFIG.theme);
+
 
 // تعبئة الاسم والشعار والعنوان من الإعدادات
 document.getElementById("pageTitle").textContent = CONFIG.name + " - اطلب من طاولتك";
@@ -359,10 +397,21 @@ if (CONFIG.hoursOpen && CONFIG.hoursClose) {
   if (isOpenNow()) { sb.textContent = "مفتوح لحد الساعة " + CONFIG.hoursClose; }
   else { sb.className = "banner closed"; sb.textContent = CONFIG.closedText.replace("{open}", CONFIG.hoursOpen); }
 }
+if (CONFIG.offerText) {
+  var ob = document.getElementById("offerBanner");
+  ob.style.display = "block";
+  ob.textContent = CONFIG.offerText;
+}
 if (CONFIG.waitTime) {
   var wb = document.getElementById("waitBanner");
   wb.style.display = "block";
   wb.textContent = "⏱ وقت التحضير المتوقع: " + CONFIG.waitTime;
+}
+
+// ===== طريقة الدفع =====
+if (CONFIG.payments && CONFIG.payments.length) {
+  document.getElementById("payBox").style.display = "block";
+  document.getElementById("payMethod").innerHTML = CONFIG.payments.map(function(p) { return "<option>" + p + "</option>"; }).join("");
 }
 
 // ===== الفوتر =====
@@ -370,6 +419,7 @@ if (CONFIG.waitTime) {
   var parts = [];
   if (CONFIG.address) parts.push("📍 " + CONFIG.address);
   if (CONFIG.instagram) parts.push("📷 <span dir=\"ltr\">" + CONFIG.instagram + "</span>");
+  if (CONFIG.tiktok) parts.push("🎵 <span dir=\"ltr\">" + CONFIG.tiktok + "</span>");
   if (CONFIG.footerNote) parts.push(CONFIG.footerNote);
   document.getElementById("footer").innerHTML = parts.join("<br>");
 })();
@@ -422,6 +472,7 @@ CONFIG.menu.forEach(function(section, si) {
       '<div><div class="name">' + item.name +
       (item.popular ? ' <span class="badge">★ الأكثر طلباً</span>' : '') + '</div>' +
       (item.desc ? '<div class="desc">' + item.desc + '</div>' : '') +
+      (item.tags ? '<div>' + item.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' : '') +
       (isAvailable(item)
         ? '<div class="price">' + item.price + ' ' + CONFIG.currency + '</div>'
         : '<div class="soldout">غير متاح</div>') + '</div></div>' +
@@ -431,14 +482,23 @@ CONFIG.menu.forEach(function(section, si) {
       '<button onclick="changeQty(' + i + ', 1)"' + (isAvailable(item) ? '' : ' disabled') + '>+</button>' +
       '</div>';
 
-    // لو الصنف ليه سكر: نضيف القايمة (مخفية لحد ما يختار كمية)
-    if (item.sugar) {
-      var options = item.sugar === "turkish" ? CONFIG.sugarTurkish : CONFIG.sugarBasic;
-      var opts = options.map(function(o) {
-        return '<option' + (o === CONFIG.sugarDefault ? ' selected' : '') + '>' + o + '</option>';
-      }).join("");
-      div.innerHTML += '<div class="sugar" id="sugarBox' + i + '">' +
-        '<span>السكر:</span><select id="sugar' + i + '" onchange="saveState()">' + opts + '</select></div>';
+    // لو الصنف ليه سكر أو أحجام: نضيف القوايم (مخفية لحد ما يختار كمية)
+    if (item.sugar || item.sizes) {
+      var ob = '<div class="sugar" id="sugarBox' + i + '">';
+      if (item.sugar) {
+        var options = item.sugar === "turkish" ? CONFIG.sugarTurkish : CONFIG.sugarBasic;
+        var opts = options.map(function(o) {
+          return '<option' + (o === CONFIG.sugarDefault ? ' selected' : '') + '>' + o + '</option>';
+        }).join("");
+        ob += '<span>السكر:</span><select id="sugar' + i + '" onchange="optChanged()">' + opts + '</select>';
+      }
+      if (item.sizes) {
+        var sopts = CONFIG.sizeOptions[item.sizes].map(function(z) {
+          return '<option' + (z.add === 0 ? ' selected' : '') + '>' + z.name + '</option>';
+        }).join("");
+        ob += '<span>الحجم:</span><select id="size' + i + '" onchange="optChanged()">' + sopts + '</select>';
+      }
+      div.innerHTML += ob + '</div>';
     }
     list.appendChild(div);
     sec.els.push({ el: div, name: item.name });
@@ -459,35 +519,81 @@ document.getElementById("search").addEventListener("input", function() {
   });
 });
 
+// ===== سعر الصنف حسب الحجم =====
+function sizeAdd(i) {
+  var item = items[i];
+  if (!item.sizes) return 0;
+  var name = document.getElementById("size" + i).value;
+  var found = CONFIG.sizeOptions[item.sizes].filter(function(z) { return z.name === name; })[0];
+  return found ? found.add : 0;
+}
+function unitPrice(i) { return items[i].price + sizeAdd(i); }
+
 // ===== حفظ الطلب في المتصفح (عشان لو الصفحة اتعملها refresh الطلب مايضيعش) =====
 var STORE_KEY = "cafeCart:" + CONFIG.name;
+var LAST_KEY = "cafeLast:" + CONFIG.name;
+function snapshot() {
+  var st = { q: {}, s: {}, z: {}, table: document.getElementById("tableNum").value,
+             notes: document.getElementById("notes").value, pay: document.getElementById("payMethod").value };
+  items.forEach(function(item, i) {
+    st.q[i] = qty[i];
+    if (item.sugar) st.s[i] = document.getElementById("sugar" + i).value;
+    if (item.sizes) st.z[i] = document.getElementById("size" + i).value;
+  });
+  return st;
+}
 function saveState() {
-  try {
-    var st = { q: qty, s: {}, table: document.getElementById("tableNum").value, notes: document.getElementById("notes").value };
-    items.forEach(function(item, i) { if (item.sugar) st.s[i] = document.getElementById("sugar" + i).value; });
-    localStorage.setItem(STORE_KEY, JSON.stringify(st));
-  } catch (e) { /* لو المتصفح مش بيسمح بالحفظ نتجاهل */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(snapshot())); } catch (e) { /* لو المتصفح مش بيسمح بالحفظ نتجاهل */ }
+}
+// بنرجّع طلب محفوظ على الصفحة (بيستخدمه الـ refresh و "اطلب مرة تانية")
+function applyOrder(st) {
+  items.forEach(function(item, i) {
+    var n = parseInt(st.q && st.q[i], 10) || 0;
+    qty[i] = (n > 0 && isAvailable(item)) ? n : 0;
+    document.getElementById("qty" + i).textContent = qty[i];
+    var box = document.getElementById("sugarBox" + i);
+    if (box) box.style.display = qty[i] > 0 ? "flex" : "none";
+    if (item.sugar && st.s && st.s[i]) document.getElementById("sugar" + i).value = st.s[i];
+    if (item.sizes && st.z && st.z[i]) document.getElementById("size" + i).value = st.z[i];
+  });
 }
 function loadState() {
   try {
     var st = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (!st) return;
-    items.forEach(function(item, i) {
-      var n = parseInt(st.q && st.q[i], 10) || 0;
-      if (n > 0 && isAvailable(item)) {
-        qty[i] = n;
-        document.getElementById("qty" + i).textContent = n;
-        var box = document.getElementById("sugarBox" + i);
-        if (box) box.style.display = "flex";
-        if (item.sugar && st.s && st.s[i]) document.getElementById("sugar" + i).value = st.s[i];
-      }
-    });
+    applyOrder(st);
     document.getElementById("tableNum").value = st.table || "";
     document.getElementById("notes").value = st.notes || "";
+    if (st.pay) document.getElementById("payMethod").value = st.pay;
   } catch (e) {}
 }
 document.getElementById("tableNum").addEventListener("input", saveState);
 document.getElementById("notes").addEventListener("input", saveState);
+
+// لما العميل يغيّر السكر أو الحجم
+function optChanged() {
+  updateTotal();
+  saveState();
+  if (document.getElementById("overlay").style.display === "flex") renderSheet();
+}
+
+// "اطلب مرة تانية": بنرجّع آخر طلب اتبعت
+function orderAgain() {
+  try {
+    var st = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    if (!st) return;
+    applyOrder(st);
+    document.getElementById("confirmMsg").style.display = "none";
+    updateTotal();
+    saveState();
+  } catch (e) {}
+}
+function refreshAgainBtn() {
+  var has = false;
+  try { has = !!localStorage.getItem(LAST_KEY); } catch (e) {}
+  var empty = items.every(function(it, i) { return qty[i] === 0; });
+  document.getElementById("againBtn").style.display = (has && empty) ? "block" : "none";
+}
 
 // زيادة أو نقصان الكمية
 function changeQty(i, diff) {
@@ -503,15 +609,17 @@ function changeQty(i, diff) {
   document.getElementById("confirmMsg").style.display = "none";
   updateTotal();
   saveState();
+  refreshAgainBtn();
   if (document.getElementById("overlay").style.display === "flex") renderSheet();
 }
 
-// حساب الإجمالي: المجموع + الخدمة
+// حساب الإجمالي: المجموع - الخصم + الخدمة
 function calcTotals() {
   var sub = 0;
-  items.forEach(function(item, i) { if (isAvailable(item)) sub += item.price * qty[i]; });
-  var service = Math.round(sub * (CONFIG.servicePercent || 0) / 100);
-  return { sub: sub, service: service, total: sub + service };
+  items.forEach(function(item, i) { if (isAvailable(item)) sub += unitPrice(i) * qty[i]; });
+  var discount = Math.round(sub * (CONFIG.discountPercent || 0) / 100);
+  var service = Math.round((sub - discount) * (CONFIG.servicePercent || 0) / 100);
+  return { sub: sub, discount: discount, service: service, total: sub - discount + service };
 }
 function updateTotal() {
   var t = calcTotals();
@@ -519,13 +627,22 @@ function updateTotal() {
     (t.service > 0 ? " (شامل الخدمة)" : "");
 }
 
+// تفاصيل الصنف (سكر / حجم) كنص
+function detailsOf(i) {
+  var d = [];
+  if (items[i].sugar) d.push("سكر: " + document.getElementById("sugar" + i).value);
+  if (items[i].sizes) d.push("حجم: " + document.getElementById("size" + i).value);
+  return d.join("، ");
+}
+
 // سطور الطلب (نفس الشكل اللي الكاشير متعود عليه)
 function orderLines() {
   var lines = [];
   items.forEach(function(item, i) {
     if (qty[i] > 0 && isAvailable(item)) {
-      var line = item.name + " x" + qty[i] + " = " + (item.price * qty[i]) + " " + CONFIG.currency;
-      if (item.sugar) line += " (سكر: " + document.getElementById("sugar" + i).value + ")";
+      var line = item.name + " x" + qty[i] + " = " + (unitPrice(i) * qty[i]) + " " + CONFIG.currency;
+      var d = detailsOf(i);
+      if (d) line += " (" + d + ")";
       lines.push(line);
     }
   });
@@ -537,19 +654,22 @@ function renderSheet() {
   var html = "";
   items.forEach(function(item, i) {
     if (qty[i] > 0 && isAvailable(item)) {
-      html += '<div class="srow"><div class="sn">' + item.name +
-        (item.sugar ? '<small>سكر: ' + document.getElementById("sugar" + i).value + '</small>' : '') + '</div>' +
+      var d = detailsOf(i);
+      html += '<div class="srow"><div class="sn">' + item.name + (d ? '<small>' + d + '</small>' : '') + '</div>' +
         '<div class="counter"><button onclick="changeQty(' + i + ', -1)">−</button>' +
         '<span class="qty">' + qty[i] + '</span>' +
         '<button onclick="changeQty(' + i + ', 1)">+</button></div>' +
-        '<div class="sp">' + (item.price * qty[i]) + ' ' + CONFIG.currency + '</div></div>';
+        '<div class="sp">' + (unitPrice(i) * qty[i]) + ' ' + CONFIG.currency + '</div></div>';
     }
   });
   document.getElementById("sheetItems").innerHTML = html;
   var t = calcTotals();
   var sum = "طاولة: <b>" + document.getElementById("tableNum").value.trim() + "</b>";
-  if (t.service > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency + "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
+  if (t.discount > 0 || t.service > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
+  if (t.discount > 0) sum += "<br>خصم " + CONFIG.discountPercent + "%: -" + t.discount + " " + CONFIG.currency;
+  if (t.service > 0) sum += "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   sum += "<br>الإجمالي: <b>" + t.total + " " + CONFIG.currency + "</b>";
+  if (CONFIG.payments && CONFIG.payments.length) sum += "<br>الدفع: " + document.getElementById("payMethod").value;
   var notes = document.getElementById("notes").value.trim();
   if (notes) sum += "<br>ملاحظات: " + notes.replace(/</g, "&lt;");
   if (CONFIG.waitTime) sum += "<br>⏱ وقت التحضير المتوقع: " + CONFIG.waitTime;
@@ -581,6 +701,7 @@ function clearCart() {
   closeSheet();
   updateTotal();
   saveState();
+  refreshAgainBtn();
 }
 
 // تجميع الطلب وفتح واتساب (بيتنادى من شاشة المراجعة)
@@ -595,10 +716,16 @@ function sendOrder() {
   var message = "طلب جديد من طاولة " + table + ":\n" +
                 lines.join("\n") +
                 "\n----------";
+  if (t.discount > 0) message += "\nخصم " + CONFIG.discountPercent + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
+  // طريقة الدفع لو مفعّلة
+  if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
+
+  // نحفظ الطلب كـ "آخر طلب" عشان زرار اطلب مرة تانية
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(snapshot())); } catch (e) {}
 
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
   closeSheet();
@@ -614,9 +741,15 @@ function callWaiter() {
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
 }
 
-// نرجّع الطلب المحفوظ (لو فيه) ونحسب الإجمالي
+// نرجّع الطلب المحفوظ (لو فيه)، وبعدين رقم الطاولة من اللينك (?table=7) لو موجود
 loadState();
+var urlTable = new URLSearchParams(window.location.search).get("table");
+if (urlTable && /^\d{1,3}$/.test(urlTable)) {
+  document.getElementById("tableNum").value = urlTable;
+  saveState();
+}
 updateTotal();
+refreshAgainBtn();
 </script>
 </body>
 </html>
