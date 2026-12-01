@@ -2818,5 +2818,6 @@ function boot(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
 })();
 </script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js')['catch'](function(){})}catch(e){}})}</script>
 </body>
 </html>
