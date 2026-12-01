@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر - ديون المحل</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3efe6;color:#222;font-size:18px}
+header{background:#1b5e20;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}header h1{margin:0;font-size:24px}
+header a{color:#fff;font-size:15px;text-decoration:underline}
+.tot{background:#fff;margin:12px;padding:12px;border-radius:12px;text-align:center;box-shadow:0 1px 4px #0002}
+.tot b{display:block;font-size:30px;color:#b71c1c}
+.two{display:flex;gap:8px;margin:0 12px}.two .tot{flex:1;margin:0 0 8px;font-size:14px}.two .tot b{font-size:20px}
+.wrap{padding:0 12px 90px}
+input,select,textarea{width:100%;padding:12px;font-size:1em;border:2px solid #bbb;border-radius:10px;margin:5px 0;font-family:inherit}
+button{font-family:inherit;font-size:1em;padding:12px 16px;border:0;border-radius:10px;background:#1b5e20;color:#fff;margin:4px 0}
+button.s{background:#555}button.r{background:#b71c1c}button.w{background:#25a244}button.o{background:#e65100}
+.c{background:#fff;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px #0002}
+.c .n{font-weight:bold}.c small{display:block;font-weight:normal;color:#777;font-size:13px}.c .a{font-size:20px;font-weight:bold}
+.debt{color:#b71c1c}.ok{color:#1b5e20}.late{border-right:6px solid #e65100}
+.box{background:#fff;border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.h{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0;font-size:16px}
+.fab{position:fixed;bottom:14px;left:14px;right:14px}.fab button{width:100%;font-size:20px;padding:15px}
+.note{font-size:14px;color:#555}.hide{display:none}.warn{background:#fff3cd;border:1px solid #e0b400;padding:10px;margin:10px 12px;border-radius:10px;font-size:15px}
+#lock{position:fixed;inset:0;background:#1b5e20;color:#fff;padding:30px;text-align:center;z-index:9}
+@media print{body>*{display:none!important}body>#pr{display:block!important;color:#000;background:#fff}}
+.bd{display:inline-block;background:#fde7d3;border-radius:6px;padding:1px 6px;font-size:12px;margin-right:4px;color:#8a3b00}
+</style></head><body>
+<div id="lock" class="hide"><h1>📒 دفتر</h1><p>اكتب الرقم السري</p><input id="pin" type="password" inputmode="numeric" style="text-align:center;font-size:26px"><button onclick="unlock()" style="background:#fff;color:#1b5e20">دخول</button></div>
+<header><h1 id="ht">📒 دفتر</h1><span><a href="#" onclick="show('rep');return false">تقارير</a> &nbsp; <a href="#" onclick="show('set');return false">إعدادات</a></span></header>
+<div id="pr" class="hide"></div>
+<div id="home">
+ <div id="bkw" class="warn hide"></div>
+ <div class="tot">إجمالي الديون عند الناس<b id="total">0</b></div>
+ <div class="two"><div class="tot">دين النهارده<b id="td">0</b></div><div class="tot">سداد النهارده<b id="tp" class="ok">0</b></div></div>
+ <div class="wrap">
+  <input id="q" placeholder="ابحث بالاسم أو الرقم" oninput="renderList()">
+  <div class="row"><select id="so" onchange="renderList()"><option value="b">الأكبر دين</option><option value="o">الأقدم دين</option><option value="n">بالاسم</option></select>
+  <select id="fl" onchange="renderList()"><option value="a">كل الزبائن</option><option value="d">عليهم دين</option><option value="l">متأخرين</option><option value="p">وعدهم وصل</option><option value="z">الأرشيف</option></select></div>
+  <div id="list"></div>
+ </div>
+ <div class="fab"><button onclick="show('add')">+ زبون جديد</button></div>
+</div>
+<div id="add" class="hide wrap"><h2>زبون جديد</h2>
+ <input id="an" placeholder="الاسم"><input id="ap" type="tel" placeholder="رقم الموبايل (اختياري)">
+ <input id="af" inputmode="decimal" placeholder="أول دين (اختياري)">
+ <button onclick="addCust()">حفظ</button> <button class="s" onclick="show('home')">رجوع</button>
+ <div class="box"><b>إضافة كذا زبون مرة واحدة</b><p class="note">اكتب كل زبون في سطر: الاسم، المبلغ، الموبايل (الموبايل اختياري). مثال: أحمد، ٣٥٠، 01012345678. بيتسجل المبلغ كـ "رصيد افتتاحي". لو سطر واحد غلط ما بيتضافش أي حاجة.</p>
+ <textarea id="bi" rows="5" placeholder="أحمد، 350، 01012345678"></textarea><button onclick="bulkAdd()">إضافة الكل</button></div></div>
+<div id="det" class="hide wrap"><button class="s" onclick="show('home')">← رجوع</button>
+ <h2 id="dn"></h2><div class="tot">الباقي عليه<b id="db"></b></div>
+ <div id="dinfo" class="note" style="margin:0 12px"></div>
+ <div class="box"><input id="am" inputmode="decimal" placeholder="المبلغ">
+  <input id="nt" placeholder="ملاحظة (اختياري) مثال: حذاء">
+  <input id="dd" type="date"><div class="note">تاريخ الحركة (سيبه فاضي = النهارده)</div>
+  <div class="row"><button class="r" onclick="addTx(1)">+ دين</button><button onclick="addTx(-1)">سداد</button></div>
+  <button class="o" onclick="payAll()">سداد الباقي كله</button>
+  <button class="o" onclick="payDisc()">سداد مع خصم</button>
+  <button class="s" onclick="undo()">↩ تراجع عن آخر حركة</button></div>
+ <button class="w" onclick="remind()">تذكير بالواتساب</button>
+ <button class="w" onclick="sendStmt()">إرسال كشف الحساب بالواتساب</button>
+ <button class="s" onclick="callC()">📞 اتصال</button>
+ <button class="s" id="stb" onclick="starC()">⭐ تثبيت</button>
+ <button class="s" onclick="editC()">تعديل الاسم/الرقم</button>
+ <div class="box"><b>بيانات الزبون</b><textarea id="cn" rows="2" placeholder="ملاحظة عن الزبون"></textarea>
+  <input id="cp" type="date"><div class="note">ميعاد وعد بالدفع (اختياري)</div>
+  <input id="cl" inputmode="decimal" placeholder="حد الدين الأقصى (اختياري)">
+  <button onclick="saveInfo()">حفظ بيانات الزبون</button></div>
+ <div class="box" id="hist"></div>
+ <button class="s" onclick="stmt()">نسخ كشف الحساب</button>
+ <button class="s" onclick="printStmt()">طباعة كشف الحساب</button>
+ <button class="s" id="arb" onclick="archC()">أرشفة الزبون</button>
+ <button class="r" onclick="delCust()">مسح الزبون</button></div>
+<div id="rep" class="hide wrap"><button class="s" onclick="show('home')">← رجوع</button><h2>تقارير</h2>
+ <div class="box" id="stats"></div>
+ <div class="box"><b>حركة الشهور</b><div id="mon"></div></div>
+ <div class="box"><b>آخر العمليات</b><div id="act"></div></div>
+ <div class="box"><b>تحصيل النهارده</b><div id="coll"></div><button class="s" onclick="dayText()">نسخ ملخص اليوم</button></div>
+ <div class="box"><b>أعمار الديون (الأقدم يتسدد الأول)</b><div id="aging"></div></div>
+ <div class="box"><b>تذكير المتأخرين</b><div id="bulk"></div></div>
+ <div class="box"><button onclick="summary()">نسخ ملخص الدفتر (للواتساب)</button><button class="s" onclick="check()">فحص سلامة الدفتر</button></div>
+ <div class="box"><b>المحذوفات</b><div id="trash"></div></div>
+ <div class="box"><b>نسخ تلقائية على الجهاز</b><p class="note">بتتاخد مرة كل يوم عند الفتح (آخر ٣). بتحميك من غلطة جوه الدفتر، لكنها في نفس المتصفح فلو اتمسح راحت معاه. النسخة الحقيقية هي الملف أو النص اللي بتبعته لنفسك.</p><div id="snaps"></div></div></div>
+<div id="set" class="hide wrap"><button class="s" onclick="show('home')">← رجوع</button><h2>إعدادات ونسخ احتياطي</h2>
+ <div class="box"><b>نسخة احتياطية</b>
+  <p class="note">بياناتك محفوظة في المتصفح على الجهاز ده بس. لو مسحت بيانات المتصفح أو الموبايل ضاع أو اتغير، البيانات بتضيع. خد نسخة كل يوم وابعتها لنفسك على واتساب.</p>
+  <button onclick="exportData()">حفظ نسخة (ملف)</button>
+  <button class="w" onclick="shareData()">إرسال النسخة (مشاركة/واتساب)</button>
+  <button class="s" onclick="copyData()">نسخ النسخة كنص (الصقها في واتساب لنفسك)</button>
+  <button class="s" onclick="document.getElementById('imp').click()">استرجاع من ملف</button>
+  <textarea id="pt" rows="3" placeholder="أو الصق نص النسخة هنا"></textarea><button class="s" onclick="importText()">استرجاع من النص</button>
+  <input type="file" id="imp" class="hide" onchange="importData(this)">
+  <div id="bk" class="note"></div></div>
+ <div class="box"><b>مهم عن الأوفلاين والحفظ</b><p class="note">الملف مفيهوش إنترنت ولا بيبعت حاجة. لكن لو اتفتح كملف من الموبايل، المتصفح ممكن يمسح بياناته أو ما يفتحش نفس الدفتر كل مرة. لو اتفتح من رابط، أول مرة تحتاج نت. جرب بأرقام وهمية الأول، ومتبدأش بحسابات حقيقية قبل ما تتأكد إن النسخة بترجع.</p></div>
+ <div class="box"><b>تقرير</b><br><button onclick="csv()">تحميل كل الحسابات (CSV يفتح في إكسل)</button></div>
+ <div class="box"><b>رقم سري للدخول</b><p class="note">يمنع اللي ماسك الموبايل من الفتح. ده قفل بسيط مش تشفير، النسخة الاحتياطية مش مقفولة.</p>
+  <input id="np" type="password" inputmode="numeric" placeholder="رقم سري جديد (فاضي = بدون)"><button onclick="setPin()">حفظ الرقم</button></div>
+ <div class="box"><b>اسم المحل</b><input id="sh" placeholder="اسم المحل (يظهر في الكشف)"><button onclick="setShop()">حفظ</button></div>
+ <div class="box"><b>نص رسالة التذكير</b><p class="note">اكتب {name} مكان اسم الزبون و{amount} مكان المبلغ.</p><textarea id="tp2" rows="3"></textarea><button onclick="setTpl()">حفظ</button></div>
+ <div class="box"><b>حجم الخط</b><div class="row"><button class="s" onclick="setFs(-1)">أصغر</button><button class="s" onclick="setFs(1)">أكبر</button></div></div>
+ <div class="box"><b>التأخير</b><input id="ld" type="number" inputmode="numeric" placeholder="عدد الأيام (مثلا 30)"><button onclick="setLate()">حفظ</button></div></div>
+<script>
+var KEY='daftar_v1',D,cur=null,DTPL='أهلا {name}، باقي عليك {amount} جنيه. شكرا ليك.';
+function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}
+ if(!D||!D.c)D={c:[],last:0};load2()}
+var snap=null;
+function save(){var j=JSON.stringify(D);try{localStorage.setItem(KEY,j);if(localStorage.getItem(KEY)!==j)throw 1;snap=j;return true}catch(e){
+ if(snap){D=JSON.parse(snap);load2()}cur=cur?find(cur.id):null;
+ alert('تعذر الحفظ! آخر عملية اتلغت ومش محفوظة. خد نسخة احتياطية فورا ولا تعتمد على الدفتر ده.');if(cur)renderDet();else{renderList()}return false}}
+function digits(s){return String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/٫/g,'.').replace(/،/g,'.').replace(/,/g,'.')}
+function ar(p){var n=Math.round(p)/100,s=(Math.abs(n)%1?n.toFixed(2):String(n));return s.replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function bal(c){var s=0;for(var i=0;i<c.t.length;i++)s+=c.t[i].v;return s}
+function days(c){var o=oldest(c);return o?Math.floor((Date.now()-o)/864e5):0}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dt(t){return new Date(t).toLocaleDateString('ar-EG')}
+function show(p){['home','add','det','set','rep'].forEach(function(x){document.getElementById(x).className=(x==p?'':'hide')+(x!='home'&&x==p?' wrap':'')});
+ if(p=='home')renderList();if(p=='set'){renderList();document.getElementById('sh').value=D.shop||'';document.getElementById('tp2').value=D.tpl}if(p=='rep')renderRep();window.scrollTo(0,0)}
+function sameDay(t){return new Date(t).toDateString()==new Date().toDateString()}
+function ymd(t){var d=new Date(t),m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+function pday(v){return v?new Date(v+'T12:00:00').getTime():0}
+function ad(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function parseAmt(raw){raw=digits(raw).trim();if(!/^\d+(\.\d{1,2})?$/.test(raw)||parseFloat(raw)<=0)return 0;return Math.round(parseFloat(raw)*100)}
+function $(id){return document.getElementById(id)}
+function oldest(c){var t=c.t.slice().sort(function(a,b){return a.d-b.d}),b=0,o=0,i;for(i=0;i<t.length;i++)b+=t[i].v;
+ if(b<=0)return 0;var run=0;for(i=t.length-1;i>=0;i--){if(t[i].v>0){run+=t[i].v;o=t[i].d;if(run>=b)break}}return o}
+function promiseDue(c){return !!(c.pd&&bal(c)>0&&ymd(c.pd)<=ymd(Date.now()))}
+function renderList(){var q=digits($('q').value.trim()),so=$('so').value,fl=$('fl').value,h='',tot=0,td=0,tp=0,i,j;
+ var a=D.c.slice();
+ for(i=0;i<a.length;i++){tot+=bal(a[i]);for(j=0;j<a[i].t.length;j++){var x=a[i].t[j];if(sameDay(x.d)){if(x.v>0)td+=x.v;else tp-=x.v}}}
+ a.sort(function(x,y){if(so=='n')return x.n<y.n?-1:1;if(so=='o'){var ox=oldest(x)||9e15,oy=oldest(y)||9e15;return ox-oy}return bal(y)-bal(x)});
+ a=a.filter(function(c){return c.star}).concat(a.filter(function(c){return !c.star}));
+ for(i=0;i<a.length;i++){var c=a[i],b=bal(c),dd=days(c);
+  if(fl=='z'){if(!c.arch)continue}else if(c.arch)continue;
+  if(fl=='d'&&b<=0)continue;if(fl=='l'&&!(b>0&&dd>=D.late))continue;if(fl=='p'&&!promiseDue(c))continue;
+  if(q){var hit=c.n.indexOf(q)>=0||(c.p||'').indexOf(q)>=0||(c.nt||'').indexOf(q)>=0;for(j=0;j<c.t.length&&!hit;j++)if((c.t[j].m||'').indexOf(q)>=0)hit=true;if(!hit)continue}
+  var sub='';if(b>0)sub='من '+ar(dd*100)+' يوم';if(b>0&&c.pd)sub+=' <span class="bd">وعد '+dt(c.pd)+(promiseDue(c)?' ⚠':'')+'</span>';
+  h+='<div class="c'+(b>0&&dd>=D.late?' late':'')+'" onclick="openC('+c.id+')"><span class="n">'+(c.star?'⭐ ':'')+esc(c.n)+(sub?'<small>'+sub+'</small>':'')+'</span><span class="a '+(b>0?'debt':'ok')+'">'+ar(b)+'</span></div>'}
+ if(!h)h='<p class="note">'+(D.c.length?'مفيش نتيجة':'لسه مفيش زبائن. دوس "+ زبون جديد".')+'</p>';
+ $('list').innerHTML=h;$('total').textContent=ar(tot);
+ $('td').textContent=ar(td);$('tp').textContent=ar(tp);
+ $('ht').textContent=D.shop?'📒 '+D.shop:'📒 دفتر';
+ $('bk').textContent=D.last?'آخر نسخة: '+dt(D.last):'لسه ما اتاخدتش نسخة';
+ var w=$('bkw'),ds=D.last?(Date.now()-D.last)/864e5:(Date.now()-D.created)/864e5;
+ if(D.c.length&&ds>=3){w.className='warn';w.innerHTML='⚠ '+(D.last?'آخر نسخة احتياطية من '+ar(Math.floor(ds)*100)+' يوم':'لسه ما خدتش نسخة احتياطية')+'. <a href="#" onclick="show(\'set\');return false">خد نسخة دلوقتي</a>'}else w.className='warn hide'}
+function openC(id){cur=find(id);if(!cur){show('home');return}$('dn').textContent=cur.n;show('det');renderDet()}
+function renderDet(){var b=bal(cur),e=$('db');e.textContent=ar(b);e.className=b>0?'debt':'ok';$('dn').textContent=cur.n;
+ var h='',t=cur.t;for(var i=t.length-1;i>=0;i--){h+='<div class="h"><span>'+dt(t[i].d)+' '+(t[i].v>0?'دين':'سداد')+(t[i].m?' - '+esc(t[i].m):'')+(t[i].e?' <span class="bd">معدّلة</span>':'')+'</span><span class="'+(t[i].v>0?'debt':'ok')+'">'+ar(Math.abs(t[i].v))+' <a href="#" onclick="editTx('+i+');return false">✎</a> <a href="#" onclick="delTx('+i+');return false">✖</a></span></div>'}
+ $('hist').innerHTML=h||'<span class="note">مفيش حركات</span>';
+ var inf=[];if(cur.nt)inf.push('ملاحظة: '+esc(cur.nt));if(cur.pd)inf.push('وعد بالدفع: '+dt(cur.pd)+(promiseDue(cur)?' (وصل ⚠)':''));if(cur.lim)inf.push('حد الدين: '+ar(cur.lim));var lp=lastPay(cur);if(lp)inf.push('آخر سداد: '+dt(lp.d)+' '+ar(-lp.v));if(cur.rm)inf.push('آخر تذكير اتفتح: '+dt(cur.rm));if(cur.arch)inf.push('مؤرشف');
+ $('dinfo').innerHTML=inf.join('<br>');$('cn').value=cur.nt||'';$('cp').value=cur.pd?ymd(cur.pd):'';$('cl').value=cur.lim?String(cur.lim/100):'';
+ $('stb').textContent=cur.star?'⭐ إلغاء التثبيت':'⭐ تثبيت';$('arb').textContent=cur.arch?'إلغاء الأرشفة':'أرشفة الزبون'}
+function addTx(s){var v=parseAmt($('am').value);if(!v){alert('اكتب مبلغ صحيح (أرقام بس)');return}
+ var dv=$('dd').value,d=Date.now();if(dv){d=pday(dv);if(isNaN(d)||d>Date.now()+864e5){alert('التاريخ غلط أو في المستقبل');return}}
+ if(s>0&&cur.lim>0&&bal(cur)+v>cur.lim&&!confirm('ده هيعدي حد الدين ('+ar(cur.lim)+'). تكمل؟'))return;
+ if(s<0&&v>bal(cur)&&!confirm('السداد أكبر من الدين. الباقي هيبقى بالسالب (زبون ليه فلوس). تكمل؟'))return;
+ cur.t.push({d:d,v:s*v,m:$('nt').value.trim()});save();
+ $('am').value='';$('nt').value='';$('dd').value='';renderDet()}
+function payAll(){var b=bal(cur);if(b<=0){alert('مفيش باقي عليه');return}
+ if(confirm('تسجل سداد '+ar(b)+' (الباقي كله)؟')){cur.t.push({d:Date.now(),v:-b,m:'سداد كامل'});save();renderDet()}}
+function editTx(i){var x=cur.t[i];if(!x)return;var a=prompt('المبلغ',String(Math.abs(x.v)/100));if(a===null)return;var v=parseAmt(a);if(!v){alert('مبلغ غلط. ما اتغيرش حاجة');return}
+ var m=prompt('الملاحظة',x.m||'');if(m===null)return;
+ x.v=(x.v>0?1:-1)*v;x.m=m.trim();x.e=Date.now();save();renderDet()}
+function saveInfo(){var lv=$('cl').value.trim(),l=0;if(lv){l=parseAmt(lv);if(!l){alert('حد الدين غلط');return}}
+ var pv=$('cp').value,pd=pday(pv);if(pv&&isNaN(pd)){alert('التاريخ غلط');return}
+ cur.nt=$('cn').value.trim();if(pd)cur.pd=pd;else delete cur.pd;if(l)cur.lim=l;else delete cur.lim;save();renderDet()}
+function archC(){if(!cur.arch){if(bal(cur)!==0){alert('الأرشفة للزبون اللي حسابه صفر بس');return}cur.arch=true;save();show('home')}else{delete cur.arch;save();renderDet()}}
+function delCust(){if(confirm('مسح '+cur.n+' وكل حركاته؟')&&confirm('متأكد؟ مفيش رجوع (خد نسخة قبلها)')){D.trash=D.trash||[];D.trash.push({c:cur,t:Date.now()});while(D.trash.length>50)D.trash.shift();D.c=D.c.filter(function(c){return c!==cur});save();show('home')}}
+function remindC(c){var b=bal(c);if(b<=0){alert('مفيش دين عليه');return}
+ if(c.rm&&Date.now()-c.rm<3*864e5&&!confirm('اتفتح تذكير ليه من '+dt(c.rm)+'. تفتحه تاني؟'))return;
+ var p=(c.p||'').replace(/\D/g,'');if(!p){alert('ضيف رقم الموبايل من تعديل الاسم/الرقم');return}
+ if(p.indexOf('00')==0)p=p.slice(2);else if(p.charAt(0)=='0')p='20'+p.slice(1);
+ var m=D.tpl.replace(/\{name\}/g,function(){return c.n}).replace(/\{amount\}/g,function(){return ar(b)});
+ c.rm=Date.now();if(!save())return;
+ window.open('https://wa.me/'+p+'?text='+encodeURIComponent(m),'_blank')}
+function remind(){remindC(cur)}
+function stmtText(c){var s=(D.shop?D.shop+'\n':'')+'كشف حساب '+c.n+'\n',i;for(i=0;i<c.t.length;i++)s+=dt(c.t[i].d)+' '+(c.t[i].v>0?'دين ':'سداد ')+ar(Math.abs(c.t[i].v))+(c.t[i].m?' ('+c.t[i].m+')':'')+'\n';return s+'الباقي: '+ar(bal(c))+' جنيه'}
+function clip(s,ok){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){alert(ok)},function(){prompt('انسخ:',s)})}else prompt('انسخ:',s)}
+function stmt(){clip(stmtText(cur),'اتنسخ. الصقه في واتساب')}
+function printStmt(){var p=$('pr');p.innerHTML='<pre style="font-family:inherit;font-size:18px;white-space:pre-wrap;direction:rtl">'+esc(stmtText(cur))+'</pre>';p.className='';try{window.print()}catch(e){}p.className='hide'}
+function summary(){var a=D.c.filter(function(c){return !c.arch&&bal(c)>0}).sort(function(x,y){return bal(y)-bal(x)}),s=(D.shop?D.shop+'\n':'')+'ملخص الدفتر '+dt(Date.now())+'\n',t=0;
+ for(var i=0;i<a.length;i++){t+=bal(a[i]);s+=a[i].n+': '+ar(bal(a[i]))+'\n'}clip(s+'الإجمالي: '+ar(t)+' جنيه','اتنسخ')}
+function check(){var p=[],ids={},tot=0,i,j,n=0;for(i=0;i<D.c.length;i++){var c=D.c[i];if(ids[c.id])p.push('رقم مكرر لزبون '+c.n);ids[c.id]=1;
+ for(j=0;j<c.t.length;j++){var x=c.t[j];n++;if(typeof x.v!=='number'||!isFinite(x.v)||Math.round(x.v)!==x.v||x.v===0)p.push(c.n+': مبلغ غير سليم في حركة '+(j+1));if(typeof x.d!=='number'||!isFinite(x.d))p.push(c.n+': تاريخ غير سليم في حركة '+(j+1));tot+=x.v||0}
+ if(c.arch&&bal(c)!==0)p.push(c.n+': مؤرشف وعليه رصيد')}
+ var s=0;for(i=0;i<D.c.length;i++)s+=bal(D.c[i]);if(s!==tot)p.push('الإجمالي مش متطابق');
+ alert(p.length?'فيه مشاكل:\n'+p.join('\n'):'الدفتر سليم: '+D.c.length+' زبون، '+n+' حركة، الإجمالي '+ar(tot));return p}
+function renderRep(){var a=D.c.filter(function(c){return !c.arch}),nd=0,nl=0,big=null,sum=0,i,j;
+ for(i=0;i<a.length;i++){var b=bal(a[i]);if(b>0){nd++;sum+=b;if(!big||b>bal(big))big=a[i];if(days(a[i])>=D.late)nl++}}
+ $('stats').innerHTML='<b>إحصائيات</b><br>الزبائن: '+ar(a.length*100)+'<br>عليهم دين: '+ar(nd*100)+'<br>متأخرين: '+ar(nl*100)+'<br>أكبر دين: '+(big?esc(big.n)+' '+ar(bal(big)):'-')+'<br>متوسط الدين: '+(nd?ar(Math.round(sum/nd)):'-');
+ var m={},k,ks=[];for(i=0;i<D.c.length;i++)for(j=0;j<D.c[i].t.length;j++){var x=D.c[i].t[j];k=ymd(x.d).slice(0,7);if(!m[k])m[k]={p:0,n:0};if(x.v>0)m[k].p+=x.v;else m[k].n-=x.v}
+ for(k in m)ks.push(k);ks.sort().reverse();var h='';for(i=0;i<ks.length&&i<12;i++)h+='<div class="h"><span>'+ad(ks[i])+'</span><span>دين '+ar(m[ks[i]].p)+' | سداد '+ar(m[ks[i]].n)+'</span></div>';
+ $('mon').innerHTML=h||'<span class="note">مفيش حركات</span>';
+ var all=[];for(i=0;i<D.c.length;i++)for(j=0;j<D.c[i].t.length;j++)all.push({n:D.c[i].n,x:D.c[i].t[j]});all.sort(function(u,v){return v.x.d-u.x.d});h='';
+ for(i=0;i<all.length&&i<20;i++)h+='<div class="h"><span>'+dt(all[i].x.d)+' '+esc(all[i].n)+'</span><span class="'+(all[i].x.v>0?'debt':'ok')+'">'+(all[i].x.v>0?'دين ':'سداد ')+ar(Math.abs(all[i].x.v))+'</span></div>';
+ $('act').innerHTML=h||'<span class="note">مفيش حركات</span>';
+ renderColl();renderAging();
+ h='';for(i=0;i<a.length;i++)if(bal(a[i])>0&&days(a[i])>=D.late)h+='<div class="h"><span>'+esc(a[i].n)+' '+ar(bal(a[i]))+'</span><button class="w" onclick="remindC(find('+a[i].id+'))">تذكير</button></div>';
+ $('bulk').innerHTML=h||'<span class="note">مفيش متأخرين</span>';
+ h='';var tr=D.trash||[];for(i=tr.length-1;i>=0;i--)h+='<div class="h"><span>'+esc(tr[i].c.n)+' ('+ar(bal(tr[i].c))+') '+dt(tr[i].t)+'</span><button class="s" onclick="restoreTrash('+i+')">استرجاع</button></div>';
+ $('trash').innerHTML=h||'<span class="note">فاضي</span>';
+ h='';var sn=getSnaps();for(i=sn.length-1;i>=0;i--)h+='<div class="h"><span>'+dt(sn[i].t)+' '+new Date(sn[i].t).toLocaleTimeString('ar-EG')+'</span><button class="s" onclick="restoreSnap('+i+')">استرجاع</button></div>';
+ $('snaps').innerHTML=h||'<span class="note">لسه مفيش</span>'}
+function restoreTrash(i){var e=(D.trash||[])[i];if(!e)return;if(find(e.c.id)){alert('فيه زبون بنفس الرقم، مستحيل');return}if(!confirm('استرجاع '+e.c.n+'؟'))return;D.trash.splice(i,1);D.c.push(e.c);save();renderRep()}
+function getSnaps(){try{return JSON.parse(localStorage.getItem('daftar_snaps')||'[]')}catch(e){return[]}}
+function autoSnap(){try{var s=getSnaps();if(D.c.length&&(!s.length||Date.now()-s[s.length-1].t>72e6)){s.push({t:Date.now(),j:JSON.stringify(D)});while(s.length>3)s.shift();localStorage.setItem('daftar_snaps',JSON.stringify(s))}}catch(e){}}
+function restoreSnap(i){var s=getSnaps()[i];if(!s)return;if(!confirm('يستبدل الدفتر الحالي بنسخة '+dt(s.t)+'. تكمل؟'))return;var old=D;try{D=JSON.parse(s.j);load2()}catch(e){D=old;alert('النسخة بايظة');return}try{localStorage.setItem('daftar_prev',JSON.stringify(old))}catch(e){}if(save()){alert('تم');renderRep()}else D=old}
+function lastPay(c){var r=null;for(var i=0;i<c.t.length;i++)if(c.t[i].v<0&&(!r||c.t[i].d>r.d))r=c.t[i];return r}
+function phoneDigits(c){return (c.p||'').replace(/[^\d+]/g,'')}
+function waNum(c){var p=(c.p||'').replace(/\D/g,'');if(!p)return '';if(p.indexOf('00')==0)p=p.slice(2);else if(p.charAt(0)=='0')p='20'+p.slice(1);return p}
+function callC(){var p=phoneDigits(cur);if(!p){alert('ضيف رقم الموبايل من تعديل الاسم/الرقم');return}window.open('tel:'+p,'_self')}
+function sendStmt(){var p=waNum(cur);if(!p){alert('ضيف رقم الموبايل من تعديل الاسم/الرقم');return}window.open('https://wa.me/'+p+'?text='+encodeURIComponent(stmtText(cur)),'_blank')}
+function starC(){if(cur.star)delete cur.star;else cur.star=true;save();renderDet()}
+function payDisc(){var b=bal(cur);if(b<=0){alert('مفيش باقي عليه');return}
+ var a=prompt('الزبون دفع كام؟ (الباقي '+ar(b)+')','');if(a===null)return;var v=parseAmt(a);
+ if(!v||v>=b){alert('اكتب مبلغ أقل من الباقي. لو هيدفع الكل استخدم "سداد الباقي كله"');return}
+ if(!confirm('تسجل سداد '+ar(v)+' وخصم '+ar(b-v)+' (الباقي يبقى صفر)؟'))return;
+ var n=Date.now();cur.t.push({d:n,v:-v,m:'سداد'});cur.t.push({d:n,v:-(b-v),m:'خصم'});save();renderDet()}
+function todayPays(){var r=[],i,j;for(i=0;i<D.c.length;i++)for(j=0;j<D.c[i].t.length;j++){var x=D.c[i].t[j];if(x.v<0&&sameDay(x.d))r.push({n:D.c[i].n,v:-x.v,m:x.m||''})}return r}
+function renderColl(){var r=todayPays(),h='',t=0,i;for(i=0;i<r.length;i++){t+=r[i].v;h+='<div class="h"><span>'+esc(r[i].n)+(r[i].m?' ('+esc(r[i].m)+')':'')+'</span><span class="ok">'+ar(r[i].v)+'</span></div>'}
+ $('coll').innerHTML=(h||'<span class="note">مفيش سداد النهارده</span>')+(r.length?'<div class="h"><b>الإجمالي</b><b>'+ar(t)+'</b></div>':'')}
+function dayText(){var r=todayPays(),td=0,tp=0,i,j;for(i=0;i<D.c.length;i++)for(j=0;j<D.c[i].t.length;j++){var x=D.c[i].t[j];if(sameDay(x.d)){if(x.v>0)td+=x.v;else tp-=x.v}}
+ var s=(D.shop?D.shop+'\n':'')+'ملخص '+dt(Date.now())+'\nدين اتسجل: '+ar(td)+'\nسداد: '+ar(tp)+'\n';for(i=0;i<r.length;i++)s+=r[i].n+': '+ar(r[i].v)+(r[i].m?' ('+r[i].m+')':'')+'\n';clip(s,'اتنسخ')}
+function agingB(){var B=[0,0,0,0],i,j,now=Date.now();for(i=0;i<D.c.length;i++){var t=D.c[i].t.slice().sort(function(a,b){return a.d-b.d}),lots=[],cr=0;
+ for(j=0;j<t.length;j++){var v=t[j].v;if(v>0){var u=Math.min(cr,v);cr-=u;if(v-u>0)lots.push({d:t[j].d,v:v-u})}else{var p=-v;while(p>0&&lots.length){var k=Math.min(p,lots[0].v);lots[0].v-=k;p-=k;if(!lots[0].v)lots.shift()}cr+=p}}
+ for(j=0;j<lots.length;j++){var a=Math.floor((now-lots[j].d)/864e5);B[a<=30?0:a<=60?1:a<=90?2:3]+=lots[j].v}}return B}
+function renderAging(){var B=agingB(),n=['٠-٣٠ يوم','٣١-٦٠ يوم','٦١-٩٠ يوم','أكتر من ٩٠ يوم'],h='',t=0,i;for(i=0;i<4;i++){t+=B[i];h+='<div class="h"><span>'+n[i]+'</span><span class="'+(i>1&&B[i]?'debt':'')+'">'+ar(B[i])+'</span></div>'}
+ $('aging').innerHTML=h+'<div class="h"><b>الإجمالي</b><b>'+ar(t)+'</b></div>'}
+function applyFs(){document.body.style.fontSize=(18+2*(D.fs||0))+'px'}
+function setFs(d){D.fs=Math.max(0,Math.min(3,(D.fs||0)+d));applyFs();save()}
+function setShop(){D.shop=$('sh').value.trim();save();renderList();alert('تم')}
+function setTpl(){var t=$('tp2').value.trim();if(!t){t=DTPL}D.tpl=t;save();alert('تم')}
+function find(id){for(var i=0;i<D.c.length;i++)if(D.c[i].id==id)return D.c[i]}
+function addCust(){var n=document.getElementById('an').value.trim();if(!n){alert('اكتب الاسم');return}
+ var fv=$('af').value.trim(),fa=0;if(fv){fa=parseAmt(fv);if(!fa){alert('أول دين غلط. اكتب أرقام بس أو سيبه فاضي');return}}
+ for(var i=0;i<D.c.length;i++)if(D.c[i].n==n&&!confirm('فيه زبون بنفس الاسم. تضيف برضه؟'))return;
+ var id=newId();D.c.push({id:id,n:n,p:digits(document.getElementById('ap').value.trim()),t:fa?[{d:Date.now(),v:fa,m:'أول دين'}]:[]});save();
+ document.getElementById('an').value='';document.getElementById('ap').value='';$('af').value='';openC(id)}
+function newId(){var m=0,i;for(i=0;i<D.c.length;i++)if(D.c[i].id>m)m=D.c[i].id;for(i=0;i<(D.trash||[]).length;i++)if(D.trash[i].c.id>m)m=D.trash[i].c.id;return Math.max(Date.now(),m+1)}
+function bulkAdd(){var L=$('bi').value.split(/\r?\n/),out=[],err=[],i,base=newId(),dup=0;
+ for(i=0;i<L.length;i++){var ln=L[i].trim();if(!ln)continue;var p=ln.split(/[,،;\t]/),n=(p[0]||'').trim(),a=digits(p[1]||'').trim(),ph=digits(p[2]||'').trim(),v=0;
+  if(!n){err.push('سطر '+(i+1)+': مفيش اسم');continue}
+  if(a!==''&&a!=='0'){v=parseAmt(a);if(!v){err.push('سطر '+(i+1)+': المبلغ غلط');continue}}
+  if(ph&&!/^\+?\d{6,15}$/.test(ph)){err.push('سطر '+(i+1)+': الموبايل غلط');continue}
+  for(var k=0;k<D.c.length;k++)if(D.c[k].n==n){dup++;break}
+  out.push({id:base+out.length,n:n,p:ph,t:v?[{d:base,v:v,m:'رصيد افتتاحي'}]:[]})}
+ if(err.length){alert('ما اتضافش حاجة:\n'+err.join('\n'));return}
+ if(!out.length){alert('مفيش أسطر');return}
+ var tot=0;for(i=0;i<out.length;i++)tot+=bal(out[i]);
+ if(!confirm('هتضيف '+ar(out.length*100)+' زبون، إجمالي '+ar(tot)+(dup?' ('+ar(dup*100)+' بأسماء موجودة)':'')+'. تكمل؟'))return;
+ for(i=0;i<out.length;i++)D.c.push(out[i]);if(save()){$('bi').value='';alert('تمت إضافة '+out.length);show('home')}}
+function delTx(i){if(confirm('مسح الحركة دي؟')){cur.t.splice(i,1);save();renderDet()}}
+function undo(){if(!cur.t.length){alert('مفيش حاجة');return}var x=cur.t[cur.t.length-1];if(confirm('تلغي آخر حركة ('+(x.v>0?'دين ':'سداد ')+ar(Math.abs(x.v))+')؟')){cur.t.pop();save();renderDet()}}
+function editC(){var n=prompt('الاسم',cur.n);if(n===null)return;n=n.trim();if(!n)return;var p=prompt('الموبايل',cur.p||'');if(p===null)return;cur.n=n;cur.p=digits(p.trim());save();document.getElementById('dn').textContent=n}
+function dl(name,mime,text){var a=document.createElement('a');try{a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}))}catch(e){a.href='data:'+mime+';charset=utf-8,'+encodeURIComponent(text)}a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a)}
+function exportData(){D.last=Date.now();save();dl('daftar-backup-'+new Date().toISOString().slice(0,10)+'.json','application/json',JSON.stringify(D));renderList()}
+function shareData(){D.last=Date.now();save();var s=JSON.stringify(D),n='daftar-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ try{var f=new File([s],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'نسخة دفتر'});renderList();return}}catch(e){}
+ exportData();alert('المشاركة مش مدعومة هنا. اتحفظ الملف، ابعته لنفسك يدوي.')}
+function copyData(){D.last=Date.now();save();var s=JSON.stringify(D);renderList();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){alert('اتنسخت. الصقها في واتساب لنفسك')},function(){prompt('انسخ النص كله:',s)})}else prompt('انسخ النص كله:',s)}
+function importText(){doImport(document.getElementById('pt').value,function(){document.getElementById('pt').value=''})}
+function importData(f){if(!f.files[0])return;var r=new FileReader();r.onerror=function(){alert('تعذر قراءة الملف')};r.onload=function(){doImport(r.result,function(){f.value=''})};r.readAsText(f.files[0])}
+function doImport(txt,done){try{var x=JSON.parse(txt);
+ if(!x||!x.c||typeof x.c.length!='number')throw 1;for(var i=0;i<x.c.length;i++){if(!x.c[i].n||!x.c[i].t)throw 1;for(var j=0;j<x.c[i].t.length;j++){var q=x.c[i].t[j];if(typeof q.v!='number'||!isFinite(q.v)||typeof q.d!='number')throw 1}if(x.c[i].lim!==undefined&&typeof x.c[i].lim!='number')throw 1;if(x.c[i].pd!==undefined&&typeof x.c[i].pd!='number')throw 1}if(x.trash!==undefined&&typeof x.trash.length!='number')throw 1;
+ if(confirm('هيستبدل الدفتر الحالي ('+D.c.length+' زبون) بالنسخة ('+x.c.length+' زبون). تكمل؟')){try{localStorage.setItem('daftar_prev',JSON.stringify(D))}catch(e){}var old=D;D=x;load2();if(save()){renderList();alert('تم الاسترجاع')}else{D=old}}}catch(e){alert('الملف مش نسخة دفتر صحيحة. الدفتر الحالي ما اتغيرش.')}done()}
+function load2(){D.ver=3;D.late=D.late||30;D.created=D.created||Date.now();if(!D.trash||typeof D.trash.length!='number')D.trash=[];D.tpl=D.tpl||DTPL;D.fs=D.fs||0;D.shop=D.shop||''}
+function csv(){var s='\ufeffالاسم,الموبايل,الباقي,أقدم دين (يوم)\n',i;for(i=0;i<D.c.length;i++){var c=D.c[i];s+='"'+c.n.replace(/"/g,'""')+'","'+(c.p||'')+'",'+(bal(c)/100)+','+days(c)+'\n'}dl('daftar-accounts.csv','text/csv',s)}
+function setLate(){var n=parseInt(digits(document.getElementById('ld').value),10);if(n>0){D.late=n;save();alert('تم')}}
+function setPin(){var p=digits(document.getElementById('np').value);if(p&&!/^\d{4,8}$/.test(p)){alert('٤ لـ ٨ أرقام');return}try{if(p)localStorage.setItem('daftar_pin',p);else localStorage.removeItem('daftar_pin')}catch(e){}document.getElementById('np').value='';alert(p?'تم. هيتطلب الرقم عند الفتح':'اتشال الرقم')}
+function unlock(){if(digits(document.getElementById('pin').value)==localStorage.getItem('daftar_pin')){document.getElementById('lock').className='hide'}else alert('رقم غلط')}
+load();applyFs();autoSnap();snap=JSON.stringify(D);if(localStorage.getItem('daftar_pin'))document.getElementById('lock').className='';
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+renderList();
+</script></body></html>
