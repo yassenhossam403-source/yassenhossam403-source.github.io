@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مخزن">
+<meta name="apple-mobile-web-app-title" content="مخزن الحاج عبد المحسن">
 <meta name="theme-color" content="#1e2a5a">
-<title>مخزن - ألومنيتال</title>
+<title>مخزن الحاج عبد المحسن عبد الفتاح عمر</title>
 <link id="fav" rel="icon" href="data:,">
 <link id="ati" rel="apple-touch-icon" href="">
 <style>
@@ -16,7 +16,7 @@ body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#eef0f7;color:#1b
 :root{--p:#2f3e9e;--p2:#1e2a5a;--a:#ff8a1f;--ok:#1e9e5a;--bad:#d93a3a;--warn:#e0a000;--card:#fff;--bd:#dfe2f0;--mut:#6b7299}
 body.dark{background:#10142a;color:#e6e9f7;--card:#1a2042;--bd:#2c3566;--mut:#98a0cf}
 header{background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:20}
-header h1{font-size:18px;margin:0}
+header h1{font-size:15px;margin:0;line-height:1.35}
 header .sub{font-size:12px;opacity:.8}
 .hb{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:8px 11px;font-size:16px;cursor:pointer}
 main{padding:12px;max-width:820px;margin:0 auto}
@@ -59,7 +59,7 @@ body.dark nav button.on{color:#aab4ff}
 .credit{text-align:center;color:var(--mut);font-size:12px;padding:16px 0 4px}
 #splash{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,#1e2a5a,#2f3e9e);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
 #splash img{width:110px;height:110px;border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-#splash h1{margin:16px 0 4px;font-size:34px}
+#splash h1{margin:16px 20px 4px;font-size:26px;text-align:center;line-height:1.4}
 #splash p{margin:0;opacity:.85}
 #splash small{position:absolute;bottom:40px;opacity:.9;font-size:14px}
 #lock{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--p2);z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff}
@@ -83,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px
 </style>
 </head>
 <body>
-<div id="splash"><img id="sicon" alt=""><h1>مخزن</h1><p>برنامج محل الألومنيتال</p><small>صنع بواسطة ياسين حسام</small></div>
+<div id="splash"><img id="sicon" alt=""><h1 id="sname">مخزن الحاج عبد المحسن عبد الفتاح عمر</h1><p>برنامج محل الألومنيتال</p><small>صنع بواسطة ياسين حسام</small></div>
 <div id="lock"><h2>🔒 مخزن</h2><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><button class="btn o" onclick="unlock()">دخول</button><p id="lockmsg"></p></div>
 <header><div style="flex:1"><h1 id="shopname">مخزن</h1><div class="sub" id="today"></div></div><button class="hb" onclick="go('more')">☰</button><button class="hb" onclick="toggleDark()">🌓</button><button class="hb" onclick="lockNow()">🔒</button></header>
 <div id="alerts"></div><main id="view"></main>
@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 4px
 <script>
 var KEY="mkhzn_v2";
 var D={items:[],moves:[],inv:[],wo:[],pays:[],exps:[],sups:[],custs:[],cats:["قطاعات","زجاج","إكسسوار","سيلكون ومستلزمات","سلك","عام"],seq:1,
-set:{shop:"مخزن الألومنيتال",phone:"",cur:"ج",pin:"",dark:0,low:5,expd:30,tax:0,foot:"شكراً لتعاملكم",cash0:0,lastBackup:0,n_pur:0,n_pret:0,n_sal:0,n_sret:0,n_wo:0,ppm:{},myphone:"",sound:1,notif:0},alerts:[]};
+set:{shop:"مخزن الحاج عبد المحسن عبد الفتاح عمر",phone:"",cur:"ج",pin:"",dark:0,low:5,expd:30,tax:0,foot:"شكراً لتعاملكم",cash0:0,lastBackup:0,n_pur:0,n_pret:0,n_sal:0,n_sret:0,n_wo:0,ppm:{},myphone:"",sound:1,notif:0},alerts:[]};
 var tab="home",flt={q:"",cat:"",st:"",sort:"name"},B=null,cur={sup:0,cust:0},undoMove=null;
 var PF={pur:{per:"month",day:""},sal:{per:"today",day:""}},cmode="list",salMode="inv",W=null,sq2="",cq="",sqq="",mf="",rper="month",takeVals={},closeDay="";
 function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s),k;for(k in o)if(k!=="set")D[k]=o[k];for(k in o.set)D.set[k]=o.set[k]}}catch(e){}}
@@ -136,7 +136,7 @@ function tabs(){var on=tab;if(tab==="inv")on=(B.kind==="pur"||B.kind==="pret")?"
 var T=[["home","🏠","الرئيسية"],["items","📦","المخزن"],["pur","🧾","المشتريات"],["sal","🛒","المبيعات"],["sups","🚚","الموردين"],["custs","👥","العملاء"]];
 $("nav").innerHTML=T.map(function(t){return'<button class="'+(on===t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+"</b>"+t[2]+"</button>"}).join("")}
 function go(t){tab=t;closeModal();render();window.scrollTo(0,0)}
-function render(){tabs();$("shopname").textContent=D.set.shop||"مخزن";$("today").textContent=dname(now());
+function render(){tabs();document.title=D.set.shop||"مخزن";$("shopname").textContent=D.set.shop||"مخزن";$("today").textContent=dname(now());
 var f={home:rHome,items:rItems,pur:rInvList,sal:rInvList,sups:rSups,custs:rCusts,sup:rSupDet,cust:rCustDet,inv:rInv,more:rMore,rep:rReports,stmt:rStmt,take:rTake,cats:rCats,exps:rExps,close:rClose,set:rSettings,low:rLow,debts:rDebts,wo:rWoForm,alerts:rAlerts}[tab];
 $("view").innerHTML=f(tab)+'<div class="credit">⚡ صنع بواسطة ياسين حسام</div>'}
 function toggleDark(){D.set.dark=D.set.dark?0:1;save();applyDark()}
@@ -395,7 +395,7 @@ function delCat(i){if(D.cats.length<2){toast("لازم تصنيف واحد عل�
 function waNum(p){p=String(p).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/\D/g,"");if(p.indexOf("00")===0)p=p.slice(2);else if(p.charAt(0)==="0")p="20"+p.slice(1);return p}
 /* settings */
 function rSettings(){var s=D.set;return back()+'<h3>الإعدادات</h3><div class="card"><label>اسم المحل</label><input id="st_s" value="'+esc(s.shop)+'"><label>تليفون المحل (يظهر في الفواتير)</label><input id="st_ph" value="'+esc(s.phone)+'"><div class="row"><div><label>العملة</label><input id="st_c" value="'+esc(s.cur)+'"></div><div><label>حد التنبيه العام</label><input id="st_l" inputmode="numeric" value="'+s.low+'"></div><div><label>ضريبة % افتراضية</label><input id="st_t" inputmode="decimal" value="'+s.tax+'"></div></div><label>التنبيه قبل انتهاء الصلاحية (يوم)</label><input id="st_e" inputmode="numeric" value="'+s.expd+'"><label>رسالة آخر الفاتورة</label><input id="st_f" value="'+esc(s.foot)+'"><label>رقم واتساب بتاعك (لإرسال تنبيهات النقص)</label><input id="st_me" inputmode="tel" value="'+esc(s.myphone)+'"><label><input type="checkbox" id="st_snd" style="width:auto;margin:0 6px 0 0"'+(s.sound?" checked":"")+'> صوت واهتزاز عند نقص صنف</label><button class="btn l w" style="margin:8px 0" onclick="askNotif()">'+(s.notif?"✅ إشعارات المتصفح مفعلة":"🔔 تفعيل إشعارات المتصفح (والبرنامج مفتوح)")+'</button><div class="mt" style="margin-bottom:10px">الأوفلاين: '+swState()+'</div><label>رقم سري للقفل (فاضي = بدون قفل). ده قفل للشاشة مش تشفير.</label><input id="st_p" type="password" inputmode="numeric" maxlength="8" value="'+esc(s.pin)+'"><button class="btn g w" onclick="saveSet()">حفظ الإعدادات</button></div><div class="card"><button class="btn r w" onclick="wipe()">مسح كل البيانات</button></div>'}
-function saveSet(){var s=D.set;s.shop=val("st_s")||"مخزن";s.phone=val("st_ph");s.cur=val("st_c")||"ج";s.low=num(val("st_l"));s.tax=num(val("st_t"));s.expd=num(val("st_e"))||30;s.foot=val("st_f");s.pin=val("st_p");s.myphone=trim(val("st_me"));s.sound=$("st_snd").checked?1:0;save();toast("تم الحفظ");render()}
+function saveSet(){var s=D.set;s.shop=val("st_s")||"مخزن الحاج عبد المحسن عبد الفتاح عمر";s.phone=val("st_ph");s.cur=val("st_c")||"ج";s.low=num(val("st_l"));s.tax=num(val("st_t"));s.expd=num(val("st_e"))||30;s.foot=val("st_f");s.pin=val("st_p");s.myphone=trim(val("st_me"));s.sound=$("st_snd").checked?1:0;save();toast("تم الحفظ");render()}
 function wipe(){if(!confirm("هيتمسح كل شيء. متأكد؟"))return;if(!confirm("آخر تأكيد: مسح نهائي؟"))return;D.items=[];D.moves=[];D.inv=[];D.wo=[];D.pays=[];D.exps=[];D.sups=[];D.custs=[];D.cats=["عام"];undoMove=null;save();go("home")}
 function lockNow(){if(!D.set.pin){toast("حدد رقم سري من الإعدادات الأول");return}$("pin").value="";$("lockmsg").textContent="";$("lock").style.display="flex"}
 function unlock(){if(val("pin")===D.set.pin){$("lock").style.display="none";if(lowList().length)openAlert()}else $("lockmsg").textContent="رقم غلط"}
@@ -415,7 +415,7 @@ function importCsv(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onl
 /* extra route */
 var _render=render;render=function(){if(tab==="mv"){tabs();$("view").innerHTML=rMoves()+'<div class="credit">⚡ صنع بواسطة ياسين حسام</div>';$("shopname").textContent=D.set.shop||"مخزن";$("today").textContent=dname(now());return}_render()};
 /* init */
-load();applyDark();initIcon();render();
+load();applyDark();initIcon();render();try{$("sname").textContent=D.set.shop||"مخزن"}catch(e){}
 if(D.set.pin){$("lock").style.display="flex"}
 setTimeout(function(){var s=$("splash");s.style.opacity=0;setTimeout(function(){s.style.display="none";if(!(D.set.pin&&$("lock").style.display==="flex")&&lowList().length)openAlert()},500)},2000);
 try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("mkhzn-sw.js")["catch"](function(){})}catch(e){}
