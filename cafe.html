@@ -36,6 +36,7 @@ var CONFIG = {
 
   // ===== إعدادات إضافية (كلها اختيارية) =====
   waitTime: "10-15 دقيقة",        // وقت التحضير المتوقع. سيبها "" لو مش عايز تظهره
+  waitPerItem: 15,                  // كل صنف في الطلب بيضيف 15 دقيقة تجهيز: صنف واحد = حوالي 15 دقيقة، صنفين = 30، تلاتة = 45 وهكذا (التقدير بيتحسب تلقائي وبيعلو مع العدد). 0 = تقدير ثابت زي الأول (النص اللي فوق بس)
   servicePercent: 0,              // نسبة الخدمة %: اكتب 10 مثلا عشان تتضاف على الطلب. 0 = من غير خدمة
   hoursOpen:  "",                 // ساعة فتح الكافيه مثلا "10:00" (سيب الاتنين فاضيين = مفتوح دايما)
   hoursClose: "",                 // ساعة القفل مثلا "02:00" (بعد نص الليل عادي)
@@ -313,6 +314,8 @@ var CONFIG = {
   .hrow { padding: 10px 0; border-bottom: 1px solid var(--line18); font-size: 13px; line-height: 1.7; }
   .hrow small { display: block; opacity: 0.7; }
   .hrow button { margin-top: 4px; padding: 6px 12px; font-size: 13px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--gold-light); border: 1px solid var(--gold); font-family: inherit; }
+  .hrow .hdel { margin-right: 6px; border-color: var(--line40); color: var(--text); opacity: 0.85; }
+  #histClear { margin-bottom: 8px; padding: 6px 12px; font-size: 12px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--line40); font-family: inherit; opacity: 0.85; }
   .btnrow { display: flex; gap: 8px; }
   .btnrow .waiter-btn { flex: 1; }
   .textbtn { position: absolute; top: 10px; left: 56px; background: var(--brown2); color: var(--gold-light); border: 1px solid var(--line40); border-radius: 50%; width: 38px; height: 38px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; }
@@ -467,6 +470,7 @@ var CONFIG = {
 
   <div class="table-box" id="histBox" style="display:none; margin-top:22px">
     <label>طلباتي السابقة</label>
+    <button id="histClear" onclick="clearHist()">🗑 مسح الكل</button>
     <div id="histList"></div>
   </div>
 
@@ -628,9 +632,31 @@ function prepMinutes() {
   var base = 0;
   var m = String(CONFIG.waitTime || "").match(/(\d+)\s*-\s*(\d+)/) || String(CONFIG.waitTime || "").match(/(\d+)/);
   if (m) base = parseInt(m[2] || m[1], 10);
-  var mx = 0;
-  items.forEach(function(item, i) { if (qty[i] > 0 && item.prepTime > 0) mx = Math.max(mx, item.prepTime); });
-  return Math.max(base, mx);
+  var mx = 0, per = base;
+  // qty و items ممكن لسه ما اتبنوش لو السطر بيتحسب في أول تحميل الصفحة
+  if (typeof items !== "undefined" && typeof qty !== "undefined") {
+    items.forEach(function(item, i) { if (qty[i] > 0 && item.prepTime > 0) mx = Math.max(mx, item.prepTime); });
+    per = Math.max(base, mx);
+    // كل صنف زيادة في الطلب بيضيف waitPerItem دقيقة: N صنف = حوالي N × waitPerItem
+    if (CONFIG.waitPerItem > 0) {
+      var n = 0;
+      items.forEach(function(item, i) { n += (qty[i] || 0); });
+      if (n > 0) per = Math.max(per, CONFIG.waitPerItem) + (n - 1) * CONFIG.waitPerItem;
+    }
+  }
+  return per;
+}
+// نص التقدير بالعربي: دقايق لو أقل من ساعة، ساعات ودقايق لو أكتر
+function fmtMins(mins) {
+  if (mins < 60) return mins + " دقيقة";
+  var h = Math.floor(mins / 60), mm = mins % 60;
+  var ht = (h === 1) ? "ساعة" : (h === 2) ? "ساعتين" : h + " ساعات";
+  return mm ? ht + " و " + mm + " دقيقة" : ht;
+}
+// نص وقت التحضير: محسوب من عدد الأصناف لو waitPerItem شغال، وإلا النص الثابت اللي فوق
+function waitText() {
+  if (CONFIG.waitPerItem > 0) return "حوالي " + fmtMins(prepMinutes());
+  return CONFIG.waitTime;
 }
 function readyAt() {
   var mins = prepMinutes();
@@ -691,7 +717,7 @@ if (happyActive()) {
 if (CONFIG.waitTime) {
   var wb = document.getElementById("waitBanner");
   wb.style.display = "block";
-  wb.textContent = "⏱ وقت التحضير المتوقع: " + CONFIG.waitTime;
+  wb.textContent = "⏱ وقت التحضير المتوقع: " + waitText();
 }
 
 // ===== طريقة الدفع =====
@@ -1120,7 +1146,8 @@ function renderHist() {
     return '<div class="hrow"><b>' + two(d.getDate()) + "/" + two(d.getMonth() + 1) + " " + two(d.getHours()) + ":" + two(d.getMinutes()) +
       '</b> - طاولة ' + h.table + ' - ' + h.total + ' ' + CONFIG.currency +
       '<small>' + h.lines.join(" | ") + '</small>' +
-      '<button onclick="orderFromHist(' + k + ')">اطلب تاني</button></div>';
+      '<button onclick="orderFromHist(' + k + ')">' + T("againRow") + '</button>' +
+      '<button class="hdel" onclick="delHist(' + k + ')">' + T("delOne") + '</button></div>';
   }).join("");
 }
 // بنرجّع طلب قديم على الصفحة (k = ترتيبه، 0 = آخر طلب)
@@ -1135,6 +1162,21 @@ function orderFromHist(k) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function orderAgain() { orderFromHist(0); }
+// مسح طلب واحد من السجل (k = ترتيبه، 0 = آخر طلب). بيمسح من متصفح العميل بس
+function delHist(k) {
+  var hist = getHist();
+  hist.splice(k, 1);
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch (e) {}
+  renderHist();
+  refreshAgainBtn();
+}
+// مسح السجل كله بعد تأكيد. برضه من متصفح العميل بس - مش بيأثر على حاجة عند الكافيه
+function clearHist() {
+  if (!confirm("متأكد إنك عايز تمسح سجل الطلبات كله؟")) return;
+  try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+  renderHist();
+  refreshAgainBtn();
+}
 function refreshAgainBtn() {
   var empty = items.every(function(it, i) { return qty[i] === 0; });
   document.getElementById("againBtn").style.display = (getHist().length && empty) ? "block" : "none";
@@ -1300,6 +1342,10 @@ function updateTotal() {
     pv.textContent = "🛒 " + ptxt;
     pv.style.display = "block";
   } else pv.style.display = "none";
+  placeTopBtn();
+  // لو التقدير بيتحسب من العدد: حدّث سطر وقت التحضير اللي فوق مع كل تغيير في السلة
+  var wbn = document.getElementById("waitBanner");
+  if (wbn && CONFIG.waitTime && CONFIG.waitPerItem > 0) wbn.textContent = "⏱ وقت التحضير المتوقع: " + waitText();
 }
 
 // تفاصيل الصنف (سكر / حجم) كنص
@@ -1396,7 +1442,7 @@ function renderSheet() {
   if (isDeliveryMode()) { var ad2 = document.getElementById("addressIn").value.trim(); if (ad2) sum += "<br>العنوان: " + ad2.replace(/</g, "&lt;"); }
   var notes = document.getElementById("notes").value.trim();
   if (notes) sum += "<br>ملاحظات: " + notes.replace(/</g, "&lt;");
-  if (CONFIG.waitTime) sum += "<br>⏱ وقت التحضير المتوقع: " + CONFIG.waitTime + (readyAt() ? " (حوالي الساعة " + readyAt() + ")" : "");
+  if (CONFIG.waitTime) sum += "<br>⏱ وقت التحضير المتوقع: " + waitText() + (readyAt() ? " (حوالي الساعة " + readyAt() + ")" : "");
   document.getElementById("sheetSummary").innerHTML = sum;
   if (orderLines().length === 0) closeSheet();
 }
@@ -1618,12 +1664,14 @@ var LANGS = {
         notes: "ملاحظات (اختياري)", notesPh: "مثال: من غير تلج، أو أي طلب خاص", review: "راجع طلبك",
         send: "ابعت الطلب على واتساب", cont: "كمّل اختيار", clear: "امسح الطلب كله", total: "الإجمالي",
         hist: "طلباتي السابقة", rate: "قيّم تجربتك", share: "🔗 شارك المنيو مع صحابك",
-        again: "🔁 اطلب مرة تانية (آخر طلب ليك)", fav: "♥ المفضلة", tip: "إكرامية:", noTip: "بدون", copy: "📋 انسخ الطلب" },
+        again: "🔁 اطلب مرة تانية (آخر طلب ليك)", fav: "♥ المفضلة", tip: "إكرامية:", noTip: "بدون", copy: "📋 انسخ الطلب",
+        againRow: "اطلب تاني", delOne: "مسح", clearHist: "🗑 مسح الكل" },
   en: { btn: "ع", search: "🔍 Search drinks...", table: "Table number", pay: "Payment", mode: "Order type",
         notes: "Notes (optional)", notesPh: "e.g. no ice, or any special request", review: "Review your order",
         send: "Send order on WhatsApp", cont: "Keep browsing", clear: "Clear order", total: "Total",
         hist: "My past orders", rate: "Rate your visit", share: "🔗 Share the menu",
-        again: "🔁 Order again (your last order)", fav: "♥ Favorites", tip: "Tip:", noTip: "None", copy: "📋 Copy order" }
+        again: "🔁 Order again (your last order)", fav: "♥ Favorites", tip: "Tip:", noTip: "None", copy: "📋 Copy order",
+        againRow: "Reorder", delOne: "Delete", clearHist: "🗑 Clear all" }
 };
 var lang = "ar";
 function T(k) { return LANGS[lang][k]; }
@@ -1644,12 +1692,14 @@ function setLang(l) {
   if (lbs[2]) lbs[2].textContent = T("copy");
   var ts = document.querySelector(".total span"); if (ts) ts.textContent = T("total");
   var hl = document.querySelector("#histBox label"); if (hl) hl.textContent = T("hist");
+  var hc = document.getElementById("histClear"); if (hc) hc.textContent = T("clearHist");
   var rl = document.querySelector("#rateBox label"); if (rl) rl.textContent = T("rate");
   var sh = document.querySelector('button[onclick="shareMenu()"]'); if (sh) sh.textContent = T("share");
   document.getElementById("againBtn").textContent = T("again");
   if (typeof favTab !== "undefined") favTab.textContent = T("fav");
   try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   if (document.getElementById("overlay").style.display === "flex") renderSheet();
+  renderHist();
 }
 function toggleLang() { setLang(lang === "ar" ? "en" : "ar"); }
 if (CONFIG.langToggle) {
@@ -1825,10 +1875,19 @@ if (CONFIG.welcomeText) {
 }
 
 // زر الرجوع لفوق: يظهر لما العميل ينزل تحت شوية
+// مكانه بيتحسب من ارتفاع شريط الطلب الفعلي عشان يفضل فوقه وميغطّيش الإجمالي مهما الشريط علي
+function placeTopBtn() {
+  var tb = document.getElementById("topBtn");
+  var bar = document.querySelector(".order-bar");
+  if (tb && bar) tb.style.bottom = (bar.offsetHeight + 14) + "px";
+}
 if (CONFIG.backToTopBtn) {
   window.addEventListener("scroll", function() {
     document.getElementById("topBtn").style.display = (window.scrollY > 400) ? "block" : "none";
+    placeTopBtn();
   });
+  window.addEventListener("resize", placeTopBtn);
+  placeTopBtn();
 }
 
 // فتح صنف مباشرة من اللينك (?item=اسم الصنف) - حلو للـ QR بتاع عرض معين
