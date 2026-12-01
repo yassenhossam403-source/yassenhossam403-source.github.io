@@ -12,7 +12,7 @@
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "kalimati-icon.jpg",
+      "src": "kalimati-icon.jpg.jpeg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
