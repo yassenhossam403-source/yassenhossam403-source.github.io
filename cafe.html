@@ -80,6 +80,24 @@ var CONFIG = {
   quickRequests: [],                    // أزرار طلبات سريعة جنب زر الويتر. مثال: [ { label: "🪑 كرسي زيادة", text: "طاولة {table} عايزة كرسي زيادة" } ]
   autoNight: false,                     // true = لو الشكل "light" والساعة بعد 7 بالليل يفتح غامق تلقائيًا (إلا لو العميل اختار شكل بنفسه)
   orderStatus: true,                    // true = بعد الإرسال يظهر للعميل كارت "طلبك اتبعت وهيجهز حوالي الساعة كذا" بيتحدث لوحده
+  maxQtyPerItem: 0,                     // أقصى عدد من نفس الصنف في الطلب الواحد. مثال: 5. 0 = من غير حد
+  largeQtyConfirm: 0,                   // لو العميل وصل للعدد ده من نفس الصنف نسأله "متأكد؟" الأول. مثال: 10. 0 = من غير سؤال
+  deliveryFee: 0,                       // رسوم التوصيل بالجنيه: بتتحسب على الإجمالي وبتتكتب في الرسالة (في وضع التوصيل بس). 0 = من غير رسوم
+  deliveryMinOrder: 0,                  // أقل إجمالي لطلب التوصيل تحديدًا (لو أكبر من minOrder العام بيغلبه في التوصيل). 0 = نفس minOrder العام
+  pickupTimeChips: [],                  // أزرار وقت الاستلام في وضع التيك أواي. مثال: ["بعد 15 دقيقة", "بعد نص ساعة", "بعد ساعة"]
+  zoneOptions: [],                      // أماكن الجلوس اللي العميل يختار منها وبتتبعت في الرسالة. مثال: ["داخل", "بره", "الدور العلوي"]
+  guestsCount: false,                   // true = خانة "عدد الأفراد" جنب رقم الطاولة، وبتتبعت في الرسالة
+  offersByDay: {},                      // عرض مختلف لكل يوم. مثال: { "6": "عرض الجمعة: ..." } (0=الحد ... 6=الجمعة) - بيغلب offerText في يومه
+  closingSoonMin: 0,                    // لو الباقي على القفل أقل من كذا دقيقة يظهر تنبيه "بنقفل قريب". مثال: 60. 0 = من غير تنبيه
+  welcomeText: "",                      // رسالة ترحيب تظهر في أول زيارة بس على كل موبايل (مثلًا: "أهلًا بيك في قهوة النور ☕"). سيبها "" تتخفى
+  tickerText: "",                       // شريط إعلان متحرك فوق المنيو. مثال: "جربنا سحلب الشتا الجديد 🔥". سيبه "" يتخفى
+  searchEmptyText: "",                  // الجملة اللي تظهر لما البحث ميطلعش نتيجة. سيبها "" تظهر الجملة العادية
+  autoClearCart: false,                 // true = بعد ما واتساب يتفتح بالطلب، السلة تتفضى لوحدها (من غير سؤال)
+  showAllergens: true,                  // true = مكونات الحساسية (allergens في سطر الصنف) تظهر في تفاصيل الصنف
+  similarItems: true,                   // true = "أصناف شبهها" من نفس القسم بتظهر في تفاصيل الصنف
+  backToTopBtn: true,                   // true = زر صغير ↑ يرجّع العميل لفوق المنيو لما ينزل تحت
+  shareItemBtn: true,                   // true = زر "شارك الصنف" يظهر في تفاصيل الصنف (واتساب)
+  itemDeepLink: true,                   // true = لينك زي ?item=قهوة تركي يفتح تفاصيل الصنف على طول (حلو لـ QR بتاع عرض معين)
   hideSoldOut: false,                   // true = الصنف الخالص يتخفى من المنيو خالص. false = يظهر رمادي "غير متاح"
   // بانر موسمي بيظهر لو تاريخ النهاردة جوه المدة (شهر-يوم "MM-DD"). بيشتغل حتى لو المدة بتاعدي رأس السنة. اكتب [] لو مفيش
   seasonal: [ { from: "12-25", to: "01-05", text: "🎄 عروض آخر السنة شغالة! اسأل الويتر" } ],
@@ -132,6 +150,9 @@ var CONFIG = {
   // إضافات اختيارية لأي صنف: oldPrice: 30 (سعر قديم مشطوب) - calories: 120 (السعرات) - spice: true (اختيار شطة)
   // isNew: true (شارة "جديد") - left: 3 (شارة "باقي 3 بس") - ولو كتبت desc في سطر القسم نفسه بتظهر تحت عنوانه
   // prepTime: 20 = الصنف ده بياخد وقت تجهيز أطول (بالدقايق). موعد التجهيز في المراجعة بيتحسب من أطول صنف في الطلب
+  // allergens: ["لبن", "مكسرات"] = مكونات قد تسبب حساسية بتظهر في تفاصيل الصنف (مثال للشكل بس - اكتب بس اللي انت متأكد منه، وعدم الكتابة مش معناه إن الصنف خالي من الحساسية)
+  // hot: true = شارة "حار 🌶" جنب الاسم
+  // hours: "8-12" = الصنف متاح في الساعات دي بس (مثال: فطار من 8 لـ 12). بره المواعيد بيظهر رمادي مكتوب عليه "متاح من 8 لـ 12"
   // icon: "☕" = إيموجي جنب عنوان القسم (اختياري)
   // عشان تضيف صنف: انسخ سطر وغيّر الاسم والسعر. عشان تمسحه: امسح السطر.
   menu: [
@@ -217,6 +238,17 @@ var CONFIG = {
     width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; object-fit: cover;
     background: var(--brown); display: flex; align-items: center; justify-content: center; font-size: 26px;
   }
+  /* شارة "حار" */
+  .badge.hotb { background: #8c2f1b; color: #fff; }
+  /* شريط الإعلان المتحرك */
+  .ticker { overflow: hidden; white-space: nowrap; background: var(--gold, #c9a227); color: #241611; font-weight: bold; font-size: 13px; padding: 6px 0; }
+  .ticker span { display: inline-block; padding-left: 100%; animation: tickmove 18s linear infinite; }
+  @keyframes tickmove { from { transform: translateX(0); } to { transform: translateX(100%); } }
+  /* زر الرجوع لفوق */
+  #topBtn { position: fixed; bottom: 96px; left: 14px; z-index: 60; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--gold, #c9a227); color: #241611; font-size: 20px; font-weight: bold; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  /* أصناف شبهها في تفاصيل الصنف */
+  .simrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .simrow button { font-size: 12px; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--line, #555); background: transparent; color: var(--text, #eee); cursor: pointer; }
   /* الصنف الخالص: رمادي وغير قابل للضغط */
   .item.off { opacity: 0.45; filter: grayscale(1); }
   .item.off .counter button { cursor: not-allowed; }
@@ -399,7 +431,9 @@ var CONFIG = {
     <div class="banner" id="seasonBanner" style="display:none"></div>
     <div class="banner" id="pwaBanner" style="display:none">📲 ضيف المنيو على شاشة موبايلك: من قائمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" <b style="cursor:pointer" onclick="hidePwa()">✖</b></div>
     <div class="banner" id="offBanner" style="display:none">📡 النت فاصل عندك - الطلب مش هيتبعت غير لما النت يرجع</div>
+    <div class="banner" id="closeBanner" style="display:none"></div>
   </header>
+  <div class="ticker" id="tickerBar" style="display:none"><span id="tickerTxt"></span></div>
 
   <input class="search" id="search" type="search" placeholder="🔍 دوّر على مشروب...">
   <div class="tabs" id="tabs"></div>
@@ -424,6 +458,8 @@ var CONFIG = {
     <label for="orderMode">نوع الطلب</label>
     <select id="orderMode" onchange="optChanged()"></select>
     <input id="addressIn" placeholder="العنوان بالتفصيل (للتوصيل)" style="display:none; margin-top:8px">
+    <select id="zoneSel" style="display:none; margin-top:8px"></select>
+    <input id="guestsIn" type="number" min="1" max="50" placeholder="عدد الأفراد (اختياري)" style="display:none; margin-top:8px">
   </div>
 
   <div class="banner" id="loyaltyBox" style="display:none; margin-top:14px"></div>
@@ -457,6 +493,17 @@ var CONFIG = {
   <div class="footer" id="footer"></div>
 </div>
 
+<!-- نافذة الترحيب (أول زيارة بس على كل موبايل) -->
+<div class="modal" id="welcomeModal" onclick="if (event.target === this) closeWelcome()">
+  <div class="mcard">
+    <div class="mbody" style="text-align:center">
+      <h3>أهلًا بيك 👋</h3>
+      <p id="welcomeTxt" style="font-size:14px; line-height:1.9"></p>
+      <button class="order-btn" onclick="closeWelcome()">تمام 👌</button>
+    </div>
+  </div>
+</div>
+
 <!-- نافذة تفاصيل الصنف -->
 <div class="modal" id="itemModal" onclick="if (event.target === this) closeItem()">
   <div class="mcard">
@@ -467,7 +514,10 @@ var CONFIG = {
       <div id="mTags"></div>
       <div class="price" id="mPrice" style="color: var(--gold-light); margin: 6px 0 10px"></div>
       <div id="mKcal" style="font-size:12px; opacity:0.8; margin-bottom:6px"></div>
+      <div id="mAller" style="font-size:12px; opacity:0.9; margin-bottom:6px"></div>
+      <div id="mSim" style="margin-bottom:8px"></div>
       <button class="order-btn" id="mAdd">ضيف للطلب</button>
+      <button class="link-btn" id="mShare" style="width:100%; margin-top:8px; padding:10px; border-radius:12px" onclick="shareItem()">📤 شارك الصنف</button>
       <button class="link-btn" style="width:100%; margin-top:8px; padding:10px; border-radius:12px; background:transparent; color:var(--text); border:1px solid var(--line40); cursor:pointer; font-family:inherit" onclick="closeItem()">قفل</button>
     </div>
   </div>
@@ -492,6 +542,7 @@ var CONFIG = {
       <button id="sp3" onclick="setSplit(3)">3</button>
       <button id="sp4" onclick="setSplit(4)">4</button>
     </div>
+    <div class="tiprow" id="pickupRow" style="display:none"></div>
     <div class="ssum" id="sheetSummary"></div>
     <button class="order-btn" id="sendBtn" onclick="sendOrder()">ابعت الطلب على واتساب</button>
     <button class="link-btn" onclick="closeSheet()">كمّل اختيار</button>
@@ -501,6 +552,7 @@ var CONFIG = {
   </div>
 </div>
 
+<button id="topBtn" style="display:none" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
 <div class="order-bar">
   <div class="inner">
     <div class="confirm" id="confirmMsg"></div>
@@ -614,10 +666,12 @@ if (CONFIG.busyText) {
   bb.style.display = "block";
   bb.textContent = "🔥 " + CONFIG.busyText;
 }
-if (CONFIG.offerText) {
+// عرض اليوم: offersByDay بتغلب offerText لو مكتوب ليوم النهاردة (0=الحد ... 6=الجمعة)
+var offerNow = (CONFIG.offersByDay && CONFIG.offersByDay[String(new Date().getDay())]) || CONFIG.offerText;
+if (offerNow) {
   var ob = document.getElementById("offerBanner");
   ob.style.display = "block";
-  ob.textContent = CONFIG.offerText;
+  ob.textContent = offerNow;
 }
 // الساعة السعيدة: لو الوقت الحالي جوّه الفترة بنفعّل الخصم
 function inWindow(from, to) {
@@ -663,11 +717,31 @@ function isDeliveryMode() {
   var dm = CONFIG.deliveryModes || [];
   return dm.indexOf(currentMode()) !== -1;
 }
+// الحد الأدنى الحالي للطلب: deliveryMinOrder بيغلب minOrder العام في وضع التوصيل لو أكبر
+function minOrderNow() {
+  var m = CONFIG.minOrder || 0;
+  if (isDeliveryMode() && (CONFIG.deliveryMinOrder || 0) > m) m = CONFIG.deliveryMinOrder;
+  return m;
+}
+// الاختيار الحالي تيك أواي؟ (مش الوضع الأساسي ومش توصيل: بتظهر أزرار وقت الاستلام)
+function isPickupMode() {
+  return !isDefaultMode() && !isDeliveryMode();
+}
 function refreshAddress() {
   var a = document.getElementById("addressIn");
   if (a) a.style.display = isDeliveryMode() ? "block" : "none";
 }
 refreshAddress();
+// أماكن الجلوس (zoneOptions): اختيار بيتبعت في الرسالة
+(function() {
+  var zs = document.getElementById("zoneSel");
+  var opts = CONFIG.zoneOptions || [];
+  if (!opts.length) return;
+  zs.innerHTML = '<option value="">مكان الجلوس (اختياري)</option>' + opts.map(function(o) { return '<option>' + o + '</option>'; }).join("");
+  zs.style.display = "block";
+})();
+// عدد الأفراد (guestsCount): خانة بتتبعت في الرسالة
+if (CONFIG.guestsCount) document.getElementById("guestsIn").style.display = "block";
 
 // ===== الفوتر =====
 (function() {
@@ -694,9 +768,27 @@ var items = [];
 var qty = {};
 var sections = [];  // كل قسم: العنوان والقايمة بتاعته (للبحث)
 
-// الصنف متاح؟ (لو مكتوب available: false يبقى خالص، غير كده متاح)
+// الصنف متاح دلوقتي؟ (available: false يبقى خالص، و hours: "8-12" تخليه متاح في الساعات دي بس)
 function isAvailable(item) {
-  return item.available !== false;
+  if (item.available === false) return false;
+  if (item.hours) {
+    var hm = String(item.hours).match(/(\d{1,2})\s*-\s*(\d{1,2})/);
+    if (hm) {
+      var nowH = new Date(); var nowM2 = nowH.getHours() * 60 + nowH.getMinutes();
+      var oH = parseInt(hm[1], 10) * 60, cH = parseInt(hm[2], 10) * 60;
+      var inside = oH <= cH ? (nowM2 >= oH && nowM2 < cH) : (nowM2 >= oH || nowM2 < cH); // بيشتغل حتى لو المدة بعد نص الليل
+      if (!inside) return false;
+    }
+  }
+  return true;
+}
+// الجملة اللي بتظهر على الصنف الغير متاح: "غير متاح" أو "متاح من 8 لـ 12"
+function unavailText(item) {
+  if (item.available !== false && item.hours) {
+    var hm = String(item.hours).match(/(\d{1,2})\s*-\s*(\d{1,2})/);
+    if (hm) return "متاح من " + parseInt(hm[1], 10) + " لـ " + parseInt(hm[2], 10);
+  }
+  return "غير متاح";
 }
 
 // صورة الصنف: لو فيه img نعرضها (تتحمل بالراحة)، وإلا إيموجي صغير (☕ للساخن و 🥤 للساقع)
@@ -765,6 +857,7 @@ CONFIG.menu.forEach(function(section, si) {
   section.items.forEach(function(item) {
     var i = items.length;
     items.push(item);
+    item._sec = section.title;
     qty[i] = 0;
     if (!isAvailable(item) && CONFIG.hideSoldOut) return; // الصنف الخالص يتخفى لو hideSoldOut = true
 
@@ -775,14 +868,15 @@ CONFIG.menu.forEach(function(section, si) {
       '<div><div class="name">' + item.name +
       ' <span class="fav" id="fav' + i + '" onclick="toggleFav(' + i + ', event)">♡</span>' +
       (item.popular ? ' <span class="badge">★ الأكثر طلباً</span>' : '') +
-      (item.isNew ? ' <span class="badge newb">جديد</span>' : '') + '</div>' +
+      (item.isNew ? ' <span class="badge newb">جديد</span>' : '') +
+      (item.hot ? ' <span class="badge hotb">🌶 حار</span>' : '') + '</div>' +
       (item.desc ? '<div class="desc">' + item.desc + '</div>' : '') +
       (item.tags ? '<div>' + item.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('') + '</div>' : '') +
       (isAvailable(item)
         ? '<div class="price">' + priceHtml(item) +
           (item.left > 0 ? ' <span class="leftb">باقي ' + item.left + ' بس!</span>' : '') +
           (orderedCount(item.name) >= 2 ? ' <span class="againb">🔁 طلبته ' + orderedCount(item.name) + ' مرات</span>' : '') + '</div>'
-        : '<div class="soldout">غير متاح</div>') + '</div></div>' +
+        : '<div class="soldout">' + unavailText(item) + '</div>') + '</div></div>' +
       '<div class="counter">' +
       '<button onclick="changeQty(' + i + ', -1)">−</button>' +
       '<span class="qty" id="qty' + i + '">0</span>' +
@@ -843,7 +937,7 @@ function applyFilter() {
   if (anyAtAll) { es.style.display = "none"; return; }
   es.textContent = favOnly ? "لسه مضفتش مفضلة ♡ دوس على القلب جنب أي صنف يعجبك"
                 : activeTag ? "مفيش أصناف بالعلامة دي حاليا"
-                : "مفيش نتائج لـ \"" + q + "\"، جرّب كلمة تانية";
+                : (CONFIG.searchEmptyText || "مفيش نتائج لـ \"" + q + "\"، جرّب كلمة تانية");
   es.style.display = "block";
 }
 document.getElementById("search").addEventListener("input", applyFilter);
@@ -909,8 +1003,26 @@ function openItem(i) {
     : '<div class="mbig">' + (it.emoji || (it.sugar ? "☕" : "🍹")) + '</div>';
   document.getElementById("mName").textContent = it.name;
   document.getElementById("mDesc").textContent = it.desc || "";
-  document.getElementById("mTags").innerHTML = (it.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join("");
-  document.getElementById("mPrice").innerHTML = isAvailable(it) ? priceHtml(it) : "غير متاح";
+  document.getElementById("mTags").innerHTML = (it.tags || []).map(function(t) { return '<span class="tag">' + t + '</span>'; }).join("") + (it.hot ? ' <span class="badge hotb">🌶 حار</span>' : '');
+  // مكونات الحساسية (لو مكتوبة في سطر الصنف)
+  document.getElementById("mAller").innerHTML = (CONFIG.showAllergens && it.allergens && it.allergens.length)
+    ? "⚠️ مكونات قد تسبب حساسية: " + it.allergens.join("، ") +
+      '<br><small style="opacity:0.75">القايمة دي مكتوبة من الكافيه - عدم وجود مكوّن فيها مش ضمان إن الصنف خالي منه. لو عندك حساسية اسأل الكافيه عن المكونات قبل ما تطلب</small>' : "";
+  // أصناف شبهها من نفس القسم
+  var simBox = document.getElementById("mSim");
+  if (CONFIG.similarItems) {
+    var sims = [];
+    items.forEach(function(x, xi) { if (xi !== i && x._sec === it._sec && isAvailable(x)) sims.push({ x: x, xi: xi }); });
+    simBox.innerHTML = sims.length
+      ? '<div style="font-size:12px; opacity:0.8">أصناف شبهها:</div><div class="simrow">' + sims.slice(0, 4).map(function(sm) {
+          return '<button onclick="openItem(' + sm.xi + ')">' + sm.x.name + '</button>';
+        }).join("") + '</div>'
+      : "";
+  } else simBox.innerHTML = "";
+  // زر مشاركة الصنف
+  document.getElementById("mShare").style.display = CONFIG.shareItemBtn ? "block" : "none";
+  window.__curItem = i;
+  document.getElementById("mPrice").innerHTML = isAvailable(it) ? priceHtml(it) : unavailText(it);
   document.getElementById("mKcal").textContent = (CONFIG.showCalories && it.calories) ? "🔥 " + it.calories + " سعرة حرارية" : "";
   var add = document.getElementById("mAdd");
   add.style.display = isAvailable(it) ? "block" : "none";
@@ -1065,6 +1177,16 @@ function renderOrderStatus() {
   box.style.display = "block";
 }
 
+// ===== مشاركة صنف واحد: نص فيه الاسم والسعر ولينك يفتح تفاصيله على طول =====
+function shareItem() {
+  var it = items[window.__curItem];
+  if (!it) return;
+  var url = window.location.href.split("?")[0] + "?item=" + encodeURIComponent(it.name);
+  var txt = "جرب " + it.name + " من منيو " + CONFIG.name + " (" + it.price + " " + CONFIG.currency + "): " + url;
+  if (navigator.share) { navigator.share({ title: it.name, text: txt }); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+}
+
 // ===== مشاركة المنيو =====
 function shareMenu() {
   var url = window.location.href.split("?")[0];
@@ -1088,6 +1210,14 @@ function beep() {
 // زيادة أو نقصان الكمية
 function changeQty(i, diff) {
   if (!isAvailable(items[i])) return; // الصنف الخالص مينفعش يتضاف
+  // حد أقصى لنفس الصنف في الطلب الواحد (لو maxQtyPerItem مكتوب)
+  if (diff > 0 && (CONFIG.maxQtyPerItem || 0) > 0 && qty[i] + diff > CONFIG.maxQtyPerItem) {
+    alert("أقصى عدد من نفس الصنف في الطلب الواحد: " + CONFIG.maxQtyPerItem); return;
+  }
+  // تأكيد الكمية الكبيرة (لو largeQtyConfirm مكتوب)
+  if (diff > 0 && (CONFIG.largeQtyConfirm || 0) > 0 && qty[i] + diff === CONFIG.largeQtyConfirm) {
+    if (!confirm("كمية كبيرة (" + CONFIG.largeQtyConfirm + ") من " + items[i].name + " - متأكد؟")) return;
+  }
   qty[i] = Math.max(0, qty[i] + diff);
   var q = document.getElementById("qty" + i);
   q.textContent = qty[i];
@@ -1139,7 +1269,9 @@ function calcTotals() {
   var promoCut = promo ? Math.round((sub - discount) * promo.percent / 100) : 0;
   var service = Math.round((sub - discount - promoCut) * (CONFIG.servicePercent || 0) / 100);
   var vat = Math.round((sub - discount - promoCut + service) * (CONFIG.vatPercent || 0) / 100);
-  return { sub: sub, pct: pct, discount: discount, promo: promo, promoCut: promoCut, service: service, vat: vat, total: sub - discount - promoCut + service + vat + tipVal };
+  // رسوم التوصيل: في وضع التوصيل بس (مش بتتحسب في الحد الأدنى للطلب)
+  var dfee = (isDeliveryMode() && (CONFIG.deliveryFee || 0) > 0) ? CONFIG.deliveryFee : 0;
+  return { sub: sub, pct: pct, discount: discount, promo: promo, promoCut: promoCut, service: service, vat: vat, dfee: dfee, total: sub - discount - promoCut + service + vat + dfee + tipVal };
 }
 
 // ===== الإكرامية: أزرار بتظهر في شاشة المراجعة (لو tips فيه أرقام) =====
@@ -1241,13 +1373,15 @@ function renderSheet() {
   } else pr.style.display = "none";
   // أزرار تقسيم الحساب
   for (var sn = 1; sn <= 4; sn++) document.getElementById("sp" + sn).className = (splitN === sn ? "on" : "");
+  refreshPickupRow();
   var t = calcTotals();
   var sum = "طاولة: <b>" + document.getElementById("tableNum").value.trim() + "</b>";
-  if (t.discount > 0 || t.service > 0 || t.promoCut > 0 || t.vat > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
+  if (t.discount > 0 || t.service > 0 || t.promoCut > 0 || t.vat > 0 || t.dfee > 0) sum += "<br>المجموع: " + t.sub + " " + CONFIG.currency;
   if (t.discount > 0) sum += "<br>خصم " + t.pct + "%: -" + t.discount + " " + CONFIG.currency;
   if (t.promoCut > 0) sum += "<br>خصم كود " + t.promo.code + ": -" + t.promoCut + " " + CONFIG.currency;
   if (t.service > 0) sum += "<br>خدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   if (t.vat > 0) sum += "<br>ضريبة " + CONFIG.vatPercent + "%: " + t.vat + " " + CONFIG.currency;
+  if (t.dfee > 0) sum += "<br>توصيل: " + t.dfee + " " + CONFIG.currency;
   if (tipVal > 0) sum += "<br>إكرامية: " + tipVal + " " + CONFIG.currency;
   sum += "<br>الإجمالي: <b>" + t.total + " " + CONFIG.currency + "</b>";
   // مجموع السعرات (لو showCalories شغال والأصناف مكتوب فيها calories)
@@ -1266,12 +1400,32 @@ function renderSheet() {
   document.getElementById("sheetSummary").innerHTML = sum;
   if (orderLines().length === 0) closeSheet();
 }
+// أزرار وقت الاستلام التقريبي (تيك أواي بس): العميل يختار امتى ييجي ياخد الطلب
+var pickupSel = "";
+function refreshPickupRow() {
+  var pr = document.getElementById("pickupRow");
+  var chips = CONFIG.pickupTimeChips || [];
+  if (!chips.length || !isPickupMode()) { pr.style.display = "none"; return; }
+  pr.style.display = "flex";
+  if (chips.indexOf(pickupSel) === -1) pickupSel = "";
+  pr.innerHTML = '<span style="font-size:13px">هتيجي تستلم امتى؟</span>' + chips.map(function(c) {
+    return '<button class="' + (pickupSel === c ? "on" : "") + '" onclick="setPickup(this)">' + c + '</button>';
+  }).join("");
+}
+function setPickup(btn) {
+  var pr = document.getElementById("pickupRow");
+  var prev = pickupSel;
+  for (var k = 0; k < pr.children.length; k++) pr.children[k].className = "";
+  pickupSel = (prev === btn.textContent) ? "" : btn.textContent; // دوس تاني يلغي الاختيار
+  if (pickupSel) btn.className = "on";
+}
+
 function openSheet() {
   if (!isOpenNow()) { alert(CONFIG.closedText.replace("{open}", CONFIG.hoursOpen)); return; }
   if (orderLines().length === 0) { alert("اختار حاجة من المنيو الأول 🙂"); return; }
-  if ((CONFIG.minOrder || 0) > 0) {
+  if (minOrderNow() > 0) {
     var mo = calcTotals();
-    if ((mo.total - tipVal) < CONFIG.minOrder) { alert("أقل طلب " + CONFIG.minOrder + " " + CONFIG.currency + " 🙂"); return; }
+    if ((mo.total - tipVal - (mo.dfee || 0)) < minOrderNow()) { alert("أقل طلب " + minOrderNow() + " " + CONFIG.currency + " 🙂"); return; }
   }
   if (document.getElementById("tableNum").value.trim() === "") {
     alert("اكتب رقم الطاولة الأول 🙂");
@@ -1313,12 +1467,17 @@ function buildOrderMessage(table, lines, t, notes, reward, orderNo) {
   if (t.promoCut > 0) message += "\nخصم كود " + t.promo.code + ": -" + t.promoCut + " " + CONFIG.currency;
   if (t.service > 0) message += "\nخدمة " + CONFIG.servicePercent + "%: " + t.service + " " + CONFIG.currency;
   if (t.vat > 0) message += "\nضريبة " + CONFIG.vatPercent + "%: " + t.vat + " " + CONFIG.currency;
+  if (t.dfee > 0) message += "\nتوصيل: " + t.dfee + " " + CONFIG.currency;
   if (tipVal > 0) message += "\nإكرامية: " + tipVal + " " + CONFIG.currency;
   message += "\nالإجمالي: " + t.total + " " + CONFIG.currency;
   // طريقة الدفع لو مفعّلة
   if (CONFIG.payments && CONFIG.payments.length) message += "\nالدفع: " + document.getElementById("payMethod").value;
   if (!isDefaultMode()) message += "\nالاستلام: " + currentMode();
   if (isDeliveryMode()) { var ad = document.getElementById("addressIn").value.trim(); if (ad) message += "\nالعنوان: " + ad; }
+  // مكان الجلوس وعدد الأفراد ووقت الاستلام (لو مفعّلين من CONFIG)
+  if (CONFIG.zoneOptions && CONFIG.zoneOptions.length) { var zo = document.getElementById("zoneSel").value; if (zo) message += "\nالمكان: " + zo; }
+  if (CONFIG.guestsCount) { var gs = document.getElementById("guestsIn").value.trim(); if (gs) message += "\nعدد الأفراد: " + gs; }
+  if (pickupSel) message += "\nالعميل جاي يستلم: " + pickupSel + " (تقدير مش تأكيد)";
   if (reward) message += "\n🎁 العميل يستحق المكافأة: " + CONFIG.loyalty.reward;
   // الملاحظات لو موجودة
   if (notes !== "") message += "\nملاحظات: " + notes;
@@ -1390,6 +1549,18 @@ function sendOrder() {
   renderLoyalty();
 
   window.open("https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(message), "_blank");
+  // تفضية السلة لوحدها بعد فتح واتساب (لو autoClearCart = true) - من غير سؤال تأكيد
+  if (CONFIG.autoClearCart) {
+    items.forEach(function(item, i) {
+      qty[i] = 0;
+      var qe = document.getElementById("qty" + i);
+      if (qe) qe.textContent = 0;
+      var bx = document.getElementById("sugarBox" + i);
+      if (bx) bx.style.display = "none";
+    });
+    tipVal = 0; pickupSel = "";
+    updateTotal(); saveState(); refreshAgainBtn();
+  }
   // نسجّل وقت الإرسال عشان كارت حالة الطلب
   try { localStorage.setItem(LAST_KEY, JSON.stringify({ t: Date.now(), mins: prepMinutes() })); } catch (e) {}
   renderOrderStatus();
@@ -1620,6 +1791,55 @@ renderHist();
 renderLoyalty();
 renderOrderStatus();
 if (CONFIG.orderStatus) setInterval(renderOrderStatus, 60000);
+
+// شريط الإعلان المتحرك
+if (CONFIG.tickerText) {
+  document.getElementById("tickerTxt").textContent = CONFIG.tickerText;
+  document.getElementById("tickerBar").style.display = "block";
+}
+
+// تنبيه قرب القفل (لو closingSoonMin مكتوب والكافيه لسه مفتوح)
+if ((CONFIG.closingSoonMin || 0) > 0 && CONFIG.hoursClose && isOpenNow()) {
+  var nowD = new Date();
+  var leftMin = toMin(CONFIG.hoursClose) - (nowD.getHours() * 60 + nowD.getMinutes());
+  if (leftMin < 0) leftMin += 1440;
+  if (leftMin > 0 && leftMin <= CONFIG.closingSoonMin) {
+    var cb = document.getElementById("closeBanner");
+    cb.textContent = "⏳ بنقفل بعد حوالي " + leftMin + " دقيقة - اطلب دلوقتي";
+    cb.style.display = "block";
+  }
+}
+
+// رسالة الترحيب: أول زيارة بس على كل موبايل
+function closeWelcome() {
+  document.getElementById("welcomeModal").style.display = "none";
+  try { localStorage.setItem("cafeWelcomed:" + CONFIG.name, "1"); } catch (e) {}
+}
+if (CONFIG.welcomeText) {
+  var welcomed = false;
+  try { welcomed = localStorage.getItem("cafeWelcomed:" + CONFIG.name) === "1"; } catch (e) {}
+  if (!welcomed) {
+    document.getElementById("welcomeTxt").textContent = CONFIG.welcomeText;
+    document.getElementById("welcomeModal").style.display = "flex";
+  }
+}
+
+// زر الرجوع لفوق: يظهر لما العميل ينزل تحت شوية
+if (CONFIG.backToTopBtn) {
+  window.addEventListener("scroll", function() {
+    document.getElementById("topBtn").style.display = (window.scrollY > 400) ? "block" : "none";
+  });
+}
+
+// فتح صنف مباشرة من اللينك (?item=اسم الصنف) - حلو للـ QR بتاع عرض معين
+if (CONFIG.itemDeepLink) {
+  var urlItem = new URLSearchParams(window.location.search).get("item");
+  if (urlItem) {
+    var di = -1;
+    items.forEach(function(x, xi) { if (x.name === urlItem) di = xi; });
+    if (di >= 0) openItem(di);
+  }
+}
 </script>
 </body>
 </html>
