@@ -1,5 +1,5 @@
 ﻿/* Noor service worker. Bump VERSION on every new build of noor.html. */
-var VERSION = 'noor-v1';
+var VERSION = 'noor-v2';
 var CORE = ['./noor.html', './noor-icon.jpg'];
 
 self.addEventListener('install', function (e) {
