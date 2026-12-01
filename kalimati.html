@@ -1,0 +1,1061 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كلماتي">
+<title>كلماتي - تعلم الإنجليزي</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#1b2433;--sub:#667085;--pri:#2563eb;--pri2:#1d4ed8;--ok:#16a34a;--bad:#dc2626;--line:#e3e8f0;--soft:#e8efff;--warn:#f59e0b}
+body.dark{--bg:#0f1624;--card:#182236;--tx:#eef2f8;--sub:#9aa7bd;--pri:#5b8dff;--pri2:#7aa2ff;--ok:#34d399;--bad:#f87171;--line:#26334b;--soft:#1f2e4d;--warn:#fbbf24}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px}
+body.f1{font-size:14px}body.f3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:600px;margin:0 auto;padding:12px 12px 92px;min-height:100vh}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.c{text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+h1{font-size:1.5em;margin:0 0 6px}h2{font-size:1.15em;margin:4px 0 10px}h3{font-size:1em;margin:0 0 6px}
+.sub{color:var(--sub);font-size:.88em}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-weight:700;width:100%;margin-top:8px}
+.btn.sec{background:var(--soft);color:var(--pri)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.btn.sm{width:auto;padding:8px 12px;margin:0;font-size:.9em}
+.btn:active{transform:scale(.98)}
+.chip{display:inline-block;background:var(--soft);color:var(--pri);border-radius:20px;padding:6px 12px;margin:0 0 6px 6px;border:0;font-size:.9em}
+.chip.on{background:var(--pri);color:#fff}
+.ib{background:var(--soft);border:0;border-radius:50%;width:42px;height:42px;font-size:1.2em;margin-right:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.nav button{flex:1;background:none;border:0;padding:9px 2px 8px;color:var(--sub);font-size:.72em}
+.nav button b{display:block;font-size:1.7em;font-weight:400;line-height:1.1}
+.nav button.on{color:var(--pri);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.theme{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:right;display:block;width:100%}
+.theme b{display:block;margin-bottom:6px}
+.fc{perspective:900px;margin:10px 0}
+.face{background:var(--card);border:2px solid var(--line);border-radius:22px;min-height:250px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:transform .25s}
+.face.flip{background:var(--soft);border-color:var(--pri)}
+.big{font-size:2.1em;font-weight:800;direction:ltr;word-break:break-word}
+.bigar{font-size:1.9em;font-weight:800}
+.ex{margin-top:14px;font-size:1em}.ex .en{direction:ltr;font-weight:600}
+.opt{display:block;width:100%;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px;font-size:1.05em;font-weight:600}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.en{direction:ltr;unicode-bidi:embed}
+input,select,textarea{font:inherit;width:100%;padding:11px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--tx);margin-bottom:8px}
+input.en,textarea.en{text-align:left}
+.lw{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line)}
+.lw:last-child{border:0}.lw .t{flex:1;min-width:0}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#111c;color:#fff;padding:10px 16px;border-radius:20px;z-index:20;max-width:90%;text-align:center;font-size:.92em}
+.modal{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:#0009;z-index:15;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{width:100%;max-width:460px;max-height:88vh;overflow:auto;margin:0}
+.badge{display:flex;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);margin-bottom:8px;background:var(--card)}
+.badge.off{opacity:.45;filter:grayscale(1)}.badge .e{font-size:1.8em;margin-left:12px}
+.splash{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(160deg,#1d4ed8,#7c3aed);color:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s}
+.splash h1{font-size:3em;margin:0}.splash p{margin:8px 0;opacity:.95}
+.stat{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:1.5em;color:var(--pri)}
+.timer{font-weight:800;font-size:1.3em;color:var(--warn)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="splash" class="splash"><div style="font-size:4em">📚</div><h1>كلماتي</h1><p>تعلّم الإنجليزي كلمة كلمة</p><p style="margin-top:18px;font-size:1.1em">من صُنع: ياسين حسام</p></div>
+<div id="app"></div>
+<div id="nav" class="nav"></div>
+<div id="layer"></div>
+<script>
+const THEMES=[
+["family","👨‍👩‍👧 العيلة",`mother|أم|My mother cooks every day.|أمي بتطبخ كل يوم.
+father|أب|My father works in a bank.|أبويا بيشتغل في بنك.
+brother|أخ|I have one brother.|عندي أخ واحد.
+sister|أخت|My sister is a student.|أختي طالبة.
+son|ابن|Their son is five years old.|ابنهم عنده خمس سنين.
+daughter|ابنة (بنت)|She has a daughter.|عندها بنت.
+grandfather|جد|My grandfather lives in a village.|جدي عايش في قرية.
+grandmother|جدة|My grandmother makes tea.|جدتي بتعمل شاي.
+uncle|عم / خال|My uncle has a car.|عمي عنده عربية.
+aunt|عمة / خالة|My aunt visits us on Friday.|عمتي بتزورنا يوم الجمعة.
+cousin|ابن العم / ابن الخال|My cousin is my best friend.|ابن عمي هو أحسن صاحب ليا.
+husband|زوج|Her husband is a doctor.|جوزها دكتور.
+wife|زوجة|His wife is a teacher.|مراته مدرسة.
+parents|الأب والأم (الوالدين)|I love my parents.|أنا بحب والديا.
+child|طفل|The child is sleeping.|الطفل نايم.
+baby|رضيع (بيبي)|The baby is crying.|الرضيع بيعيط.
+family|عائلة (أسرة)|My family is big.|عيلتي كبيرة.
+friend|صديق (صاحب)|He is my friend.|هو صاحبي.
+neighbor|جار|Our neighbor is kind.|جارنا إنسان طيب.
+man|راجل|The man is tall.|الراجل طويل.
+woman|ست (امرأة)|The woman is at home.|الست في البيت.
+boy|ولد|The boy plays football.|الولد بيلعب كورة.
+girl|بنت|The girl reads a book.|البنت بتقرأ كتاب.`],
+["school","📚 المدرسة",`book|كتاب|I read a book every week.|أنا بقرأ كتاب كل أسبوع.
+pen|قلم حبر|I need a pen.|محتاج قلم.
+pencil|قلم رصاص|Use a pencil for drawing.|استخدم قلم رصاص للرسم.
+notebook|كراسة|Write it in your notebook.|اكتبها في الكراسة.
+teacher|مدرس (معلم)|The teacher explains the lesson.|المدرس بيشرح الدرس.
+student|طالب|Every student has a bag.|كل طالب معاه شنطة.
+lesson|درس|Today's lesson is easy.|درس النهارده سهل.
+exam|امتحان|The exam is tomorrow.|الامتحان بكرة.
+homework|واجب|I finished my homework.|خلصت الواجب بتاعي.
+question|سؤال|I have a question.|عندي سؤال.
+answer|إجابة (جواب)|Do you know the answer?|تعرف الإجابة؟
+school|مدرسة|The school opens at eight.|المدرسة بتفتح الساعة تمانية.
+classroom|فصل|The classroom is clean.|الفصل نضيف.
+library|مكتبة|She studies in the library.|هي بتذاكر في المكتبة.
+subject|مادة|English is my hardest subject.|الإنجليزي أصعب مادة عندي.
+word|كلمة|I learned a new word.|اتعلمت كلمة جديدة.
+sentence|جملة|Read this sentence.|اقرأ الجملة دي.
+letter|حرف / خطاب|The word has five letters.|الكلمة فيها خمس حروف.
+page|صفحة|Open page ten.|افتح صفحة عشرة.
+mistake|غلطة|Everyone makes mistakes.|كل الناس بتغلط.
+grade|درجة (نتيجة)|He got a good grade.|جاب درجة كويسة.
+university|جامعة|My cousin goes to university.|ابن عمي بيروح الجامعة.
+learn|يتعلم|I want to learn English.|عايز أتعلم إنجليزي.
+study|يذاكر|I study at night.|أنا بذاكر بالليل.
+read|يقرأ|I read before sleeping.|بقرأ قبل ما أنام.
+write|يكتب|Please write your name.|من فضلك اكتب اسمك.
+understand|يفهم|I don't understand this word.|مش فاهم الكلمة دي.
+remember|يفتكر (يتذكر)|I can't remember his name.|مش قادر أفتكر اسمه.
+forget|ينسى|Don't forget your book.|متنساش كتابك.
+practice|يتمرن (تمرين)|You must practice every day.|لازم تتمرن كل يوم.`],
+["food","🍞 الأكل والشرب",`bread|عيش|I buy bread every morning.|بشتري عيش كل صباح.
+water|مياه (ميه)|Drink more water.|اشرب ميه أكتر.
+milk|لبن|The baby drinks milk.|الرضيع بيشرب لبن.
+rice|رز|We eat rice with chicken.|بناكل رز مع الفراخ.
+meat|لحمة|He doesn't eat meat.|هو مبياكلش لحمة.
+chicken|فراخ|The chicken is delicious.|الفراخ لذيذة.
+fish|سمك|We eat fish on Friday.|بناكل سمك يوم الجمعة.
+egg|بيضة|I have an egg for breakfast.|باكل بيضة في الفطار.
+cheese|جبنة|I like cheese sandwiches.|بحب ساندوتشات الجبنة.
+sugar|سكر|Do you want sugar in your tea?|عايز سكر في الشاي؟
+salt|ملح|Add a little salt.|حط شوية ملح.
+tea|شاي|I drink tea at night.|بشرب شاي بالليل.
+coffee|قهوة|My father likes coffee.|أبويا بيحب القهوة.
+juice|عصير|A glass of orange juice, please.|كوباية عصير برتقال لو سمحت.
+apple|تفاحة|The apple is red.|التفاحة حمرا.
+banana|موزة|Monkeys like bananas.|القرود بتحب الموز.
+orange|برتقالة|I eat an orange every day.|باكل برتقالة كل يوم.
+tomato|طماطم|Put a tomato in the salad.|حط طماطم في السلطة.
+potato|بطاطس|I like fried potatoes.|بحب البطاطس المحمرة.
+onion|بصل|Onions make me cry.|البصل بيخليني أعيط.
+vegetable|خضار|Eat your vegetables.|كل الخضار بتاعك.
+fruit|فاكهة|Fruit is good for you.|الفاكهة مفيدة ليك.
+breakfast|فطار|Breakfast is ready.|الفطار جاهز.
+lunch|غدا|We have lunch at two.|بنتغدى الساعة اتنين.
+dinner|عشا|What's for dinner?|إيه العشا؟
+hungry|جعان|I am very hungry.|أنا جعان جدا.
+thirsty|عطشان|She is thirsty.|هي عطشانة.
+delicious|لذيذ|This food is delicious.|الأكل ده لذيذ.
+cook|يطبخ|She likes to cook.|هي بتحب تطبخ.
+eat|ياكل|We eat together.|بناكل مع بعض.
+drink|يشرب|I drink a lot of water.|بشرب ميه كتير.`],
+["body","🧍 الجسم والصحة",`head|راس|My head hurts.|راسي بتوجعني.
+eye|عين|She has blue eyes.|عينيها زرقا.
+ear|ودن|The ear is small.|الودن صغيرة.
+nose|مناخير (أنف)|He has a long nose.|عنده مناخير طويلة.
+mouth|بق (فم)|Open your mouth.|افتح بقك.
+hand|إيد|Wash your hands.|اغسل إيديك.
+arm|دراع|He broke his arm.|كسر دراعه.
+leg|رجل (ساق)|My leg hurts.|رجلي بتوجعني.
+foot|قدم|My foot is cold.|قدمي بردانة.
+finger|صباع|I cut my finger.|جرحت صباعي.
+hair|شعر|She has long hair.|عندها شعر طويل.
+face|وش (وجه)|Wash your face.|اغسل وشك.
+heart|قلب|He has a kind heart.|عنده قلب طيب.
+tooth|ضرس (سنّة)|I have a pain in my tooth.|عندي وجع في سناني.
+back|ضهر|My back hurts.|ضهري بيوجعني.
+stomach|بطن (معدة)|My stomach hurts.|بطني بتوجعني.
+doctor|دكتور (طبيب)|Go to the doctor.|روح للدكتور.
+nurse|ممرضة|The nurse is kind.|الممرضة طيبة.
+medicine|دوا|Take the medicine.|خد الدوا.
+sick|عيان (مريض)|He is sick today.|هو عيان النهارده.
+pain|ألم (وجع)|I feel pain.|حاسس بألم.
+healthy|صحي (بصحة كويسة)|Fruit is healthy.|الفاكهة صحية.
+fever|حمى (سخونية)|The child has a fever.|الطفل عنده سخونية.
+cough|كحة|I have a bad cough.|عندي كحة وحشة.
+hospital|مستشفى|He is in the hospital.|هو في المستشفى.`],
+["home","🏠 البيت",`house|بيت|We have a big house.|عندنا بيت كبير.
+room|أوضة|My room is small.|أوضتي صغيرة.
+door|باب|Close the door.|اقفل الباب.
+window|شباك|Open the window.|افتح الشباك.
+kitchen|مطبخ|Mom is in the kitchen.|ماما في المطبخ.
+bathroom|حمام|Where is the bathroom?|الحمام فين؟
+bed|سرير|The bed is comfortable.|السرير مريح.
+chair|كرسي|Sit on the chair.|اقعد على الكرسي.
+table|ترابيزة|The book is on the table.|الكتاب على الترابيزة.
+key|مفتاح|I lost my key.|ضيعت مفتاحي.
+floor|أرضية (دور)|The floor is wet.|الأرضية مبلولة.
+wall|حيطة|There is a picture on the wall.|في صورة على الحيطة.
+roof|سطح (سقف)|We sit on the roof.|بنقعد على السطح.
+stairs|سلم|Take the stairs.|اطلع من السلم.
+garden|جنينة|The garden is green.|الجنينة خضرا.
+lamp|لمبة (أباجورة)|Turn on the lamp.|شغل اللمبة.
+clock|ساعة حيطة|The clock is on the wall.|الساعة على الحيطة.
+television|تليفزيون|We watch television at night.|بنتفرج على التليفزيون بالليل.
+phone|تليفون|My phone is new.|تليفوني جديد.
+bag|شنطة|My bag is heavy.|شنطتي تقيلة.
+box|علبة (صندوق)|Put it in the box.|حطها في العلبة.
+street|شارع|Our street is quiet.|شارعنا هادي.
+address|عنوان|What's your address?|إيه عنوانك؟
+home|البيت (الوطن)|I'm going home.|رايح البيت.`],
+["colors","🎨 الألوان والأرقام",`red|أحمر|The car is red.|العربية حمرا.
+blue|أزرق|The sky is blue.|السما زرقا.
+green|أخضر|The grass is green.|الحشيش أخضر.
+yellow|أصفر|The sun is yellow.|الشمس صفرا.
+black|أسود|He has a black bag.|معاه شنطة سودا.
+white|أبيض|The wall is white.|الحيطة بيضا.
+brown|بني|The table is brown.|الترابيزة بني.
+gray|رمادي|The cloud is gray.|السحابة رمادي.
+pink|وردي|She likes pink flowers.|بتحب الورد الوردي.
+purple|بنفسجي|Purple is her favorite color.|البنفسجي لونها المفضل.
+color|لون|What's your favorite color?|إيه لونك المفضل؟
+one|واحد|I have one pen.|عندي قلم واحد.
+two|اتنين|Two plus two is four.|اتنين زائد اتنين يساوي أربعة.
+three|تلاتة|I have three books.|عندي تلات كتب.
+four|أربعة|There are four chairs.|في أربع كراسي.
+five|خمسة|Give me five minutes.|اديني خمس دقايق.
+ten|عشرة|Count to ten.|عد لحد عشرة.
+twenty|عشرين|He is twenty years old.|عنده عشرين سنة.
+hundred|مئة (مية)|One hundred pounds.|مية جنيه.
+thousand|ألف|A thousand people came.|ألف شخص جم.
+first|الأول|He was first in the class.|كان الأول في الفصل.
+last|الأخير|This is the last page.|دي آخر صفحة.
+half|نص (نصف)|Half of the cake is gone.|نص الكيكة خلص.
+number|رقم|What's your phone number?|إيه رقم تليفونك؟`],
+["time","⏰ الوقت",`today|النهارده|Today is Tuesday.|النهارده الثلاثاء.
+tomorrow|بكرة|See you tomorrow.|أشوفك بكرة.
+yesterday|امبارح|I studied yesterday.|ذاكرت امبارح.
+morning|صباح|Good morning.|صباح الخير.
+afternoon|بعد الضهر|I rest in the afternoon.|برتاح بعد الضهر.
+evening|مساء (آخر النهار)|We walk in the evening.|بنمشي آخر النهار.
+night|ليل|It is dark at night.|الدنيا ضلمة بالليل.
+day|يوم|It was a long day.|كان يوم طويل.
+week|أسبوع|There are seven days in a week.|في الأسبوع سبع أيام.
+month|شهر|This month is cold.|الشهر ده برد.
+year|سنة|I'm in the last year of school.|أنا في آخر سنة في المدرسة.
+hour|ساعة (مدة)|The class is one hour.|الحصة ساعة.
+minute|دقيقة|Wait one minute.|استنى دقيقة.
+time|وقت|I have no time.|معنديش وقت.
+now|دلوقتي|Do it now.|اعمله دلوقتي.
+early|بدري|I wake up early.|بصحى بدري.
+late|متأخر|Don't be late.|متتأخرش.
+always|دايما|He is always happy.|هو دايما مبسوط.
+usually|عادةً|I usually sleep at ten.|عادةً بنام الساعة عشرة.
+sometimes|أحيانا|Sometimes I walk to school.|أحيانا بمشي للمدرسة.
+never|أبدا|I never eat fish.|مبكلش سمك أبدا.
+soon|قريبا|He will come soon.|هييجي قريب.
+before|قبل|Wash your hands before eating.|اغسل إيديك قبل الأكل.
+after|بعد|Call me after school.|كلمني بعد المدرسة.
+weekend|إجازة نهاية الأسبوع|We rest on the weekend.|بنرتاح في الإجازة.`],
+["adjectives","✨ صفات",`big|كبير|This is a big city.|دي مدينة كبيرة.
+small|صغير|I have a small room.|عندي أوضة صغيرة.
+new|جديد|I have a new phone.|معايا تليفون جديد.
+old|قديم (كبير في السن)|This is an old book.|ده كتاب قديم.
+hot|سخن (حر)|The tea is hot.|الشاي سخن.
+cold|برد (بارد)|The water is cold.|الميه ساقعة.
+fast|سريع|The train is fast.|القطر سريع.
+slow|بطيء|The bus is slow.|الأتوبيس بطيء.
+easy|سهل|The test was easy.|الاختبار كان سهل.
+difficult|صعب|English is not difficult.|الإنجليزي مش صعب.
+happy|مبسوط (سعيد)|I'm happy today.|أنا مبسوط النهارده.
+sad|زعلان (حزين)|She looks sad.|شكلها زعلانة.
+tired|تعبان|I'm tired after work.|أنا تعبان بعد الشغل.
+angry|متعصب (غضبان)|He is angry.|هو متعصب.
+beautiful|جميل|What a beautiful day!|يا له من يوم جميل!
+ugly|قبيح (وحش)|The weather is ugly today.|الجو وحش النهارده.
+strong|قوي|He is very strong.|هو قوي جدا.
+weak|ضعيف|The coffee is weak.|القهوة ضعيفة.
+rich|غني|The man is rich.|الراجل غني.
+poor|فقير|They are poor.|هم فقراء.
+clean|نضيف|My room is clean.|أوضتي نضيفة.
+dirty|وسخ|The shoes are dirty.|الجزمة وسخة.
+heavy|تقيل|The box is heavy.|العلبة تقيلة.
+light|خفيف|The bag is light.|الشنطة خفيفة.
+expensive|غالي|This car is expensive.|العربية دي غالية.
+cheap|رخيص|The bread is cheap.|العيش رخيص.
+empty|فاضي|The bottle is empty.|الازازة فاضية.
+full|مليان|The glass is full.|الكوباية مليانة.
+true|صحيح (حقيقي)|That is true.|ده صحيح.
+false|غلط (كذب)|The answer is false.|الإجابة غلط.
+good|كويس (جيد)|This is a good book.|ده كتاب كويس.
+bad|سيئ (وحش)|The weather is bad.|الجو وحش.
+tall|طويل|My brother is tall.|أخويا طويل.
+short|قصير|The road is short.|الطريق قصير.
+young|صغير في السن (شاب)|He is a young man.|هو شاب صغير.
+busy|مشغول|I'm busy now.|أنا مشغول دلوقتي.
+important|مهم|This lesson is important.|الدرس ده مهم.
+different|مختلف|They are different.|هم مختلفين.
+same|نفس (زي بعض)|We have the same bag.|معانا نفس الشنطة.
+free|مجاني (فاضي)|I'm free on Friday.|أنا فاضي يوم الجمعة.
+ready|جاهز|Are you ready?|إنت جاهز؟`],
+["verbs","🏃 أفعال",`go|يروح|I go to school by bus.|بروح المدرسة بالأتوبيس.
+come|ييجي|Come here.|تعالى هنا.
+see|يشوف|I can see the sea.|أقدر أشوف البحر.
+hear|يسمع|I can't hear you.|مش سامعك.
+speak|يتكلم|Do you speak English?|بتتكلم إنجليزي؟
+say|يقول|What did he say?|هو قال إيه؟
+give|يدي (يعطي)|Give me the book.|اديني الكتاب.
+take|ياخد|Take your bag.|خد شنطتك.
+buy|يشتري|I want to buy a shirt.|عايز أشتري قميص.
+sell|يبيع|He sells shoes.|هو بيبيع جزم.
+open|يفتح|Open the door.|افتح الباب.
+close|يقفل|Close your book.|اقفل كتابك.
+run|يجري|The boy runs fast.|الولد بيجري بسرعة.
+walk|يمشي|I walk every day.|بمشي كل يوم.
+sleep|ينام|I sleep at ten.|بنام الساعة عشرة.
+wake up|يصحى|I wake up at six.|بصحى الساعة ستة.
+work|يشتغل|He works in a shop.|هو بيشتغل في محل.
+play|يلعب|They play football.|هم بيلعبوا كورة.
+help|يساعد|Can you help me?|ممكن تساعدني؟
+want|عايز (يريد)|I want some water.|عايز شوية ميه.
+need|يحتاج|I need a pen.|محتاج قلم.
+like|يحب (يعجبه)|I like music.|بحب الموسيقى.
+love|يحب جدا (يعشق)|I love my family.|بحب عيلتي.
+think|يفكر (يظن)|I think it's good.|أظن إنه كويس.
+know|يعرف|I know the answer.|أعرف الإجابة.
+ask|يسأل|Ask the teacher.|اسأل المدرس.
+wait|يستنى|Wait for me.|استناني.
+try|يحاول|Try again.|حاول تاني.
+start|يبدأ|The class starts at eight.|الحصة بتبدأ الساعة تمانية.
+finish|يخلص (ينهي)|I finish work at five.|بخلص شغل الساعة خمسة.
+sit|يقعد|Please sit down.|اقعد من فضلك.
+stand|يقف|Stand up.|قف.
+wash|يغسل|Wash your hands.|اغسل إيديك.
+build|يبني|They build a house.|هم بيبنوا بيت.
+break|يكسر|Don't break the window.|متكسرش الشباك.
+send|يبعت|I send a message.|ببعت رسالة.
+call|يتصل (يكلم)|I will call you.|هكلمك.
+find|يلاقي|I can't find my key.|مش لاقي مفتاحي.
+bring|يجيب|Bring your book.|هات كتابك.
+carry|يشيل|He carries the bag.|هو شايل الشنطة.
+turn on|يشغل|Turn on the light.|شغل النور.
+turn off|يطفي|Turn off the TV.|اطفي التليفزيون.
+cry|يعيط (يبكي)|The baby cries.|الرضيع بيعيط.
+laugh|يضحك|We laugh together.|بنضحك مع بعض.
+smile|يبتسم|Please smile.|ابتسم من فضلك.
+win|يكسب (يفوز)|Our team will win.|فريقنا هيكسب.
+lose|يخسر (يضيّع)|I don't want to lose.|مش عايز أخسر.
+draw|يرسم|She draws very well.|هي بترسم كويس جدا.
+drive|يسوق|My father drives a taxi.|أبويا بيسوق تاكسي.
+pay|يدفع|I'll pay now.|هدفع دلوقتي.`],
+["places","🏙️ أماكن وسفر",`city|مدينة|Cairo is a big city.|القاهرة مدينة كبيرة.
+village|قرية|My grandfather lives in a village.|جدي عايش في قرية.
+country|بلد (دولة)|Egypt is a country.|مصر دولة.
+shop|محل|The shop is closed.|المحل مقفول.
+market|سوق|We buy fruit at the market.|بنشتري الفاكهة من السوق.
+mosque|جامع (مسجد)|The mosque is near.|الجامع قريب.
+bus|أتوبيس|The bus is late.|الأتوبيس متأخر.
+car|عربية|He has a red car.|عنده عربية حمرا.
+train|قطر|The train leaves at nine.|القطر بيمشي الساعة تسعة.
+plane|طيارة|The plane is fast.|الطيارة سريعة.
+airport|مطار|We are at the airport.|إحنا في المطار.
+road|طريق|The road is long.|الطريق طويل.
+bridge|كوبري|We cross the bridge.|بنعدي الكوبري.
+river|نهر|The Nile is a river.|النيل نهر.
+sea|بحر|I love the sea.|بحب البحر.
+mountain|جبل|The mountain is high.|الجبل عالي.
+beach|شاطئ|We go to the beach.|بنروح الشاطئ.
+money|فلوس|I have no money.|معنديش فلوس.
+ticket|تذكرة|I bought a ticket.|اشتريت تذكرة.
+map|خريطة|Look at the map.|بص على الخريطة.
+hotel|فندق|The hotel is clean.|الفندق نضيف.
+bank|بنك|The bank is closed.|البنك مقفول.
+pharmacy|صيدلية|The pharmacy is near.|الصيدلية قريبة.
+restaurant|مطعم|We eat in a restaurant.|بنأكل في مطعم.
+trip|رحلة|We went on a trip.|روحنا رحلة.
+left|شمال (يسار)|Turn left.|لف شمال.
+right|يمين|Turn right.|لف يمين.
+near|قريب|My school is near.|مدرستي قريبة.
+far|بعيد|The airport is far.|المطار بعيد.`],
+["work","💻 الشغل والتكنولوجيا",`computer|كمبيوتر|I use a computer.|بستخدم كمبيوتر.
+internet|إنترنت|The internet is slow.|الإنترنت بطيء.
+website|موقع إلكتروني|I made a website.|عملت موقع.
+program|برنامج|He wrote a program.|هو كتب برنامج.
+app|تطبيق|This app is free.|التطبيق ده مجاني.
+screen|شاشة|The screen is big.|الشاشة كبيرة.
+keyboard|كيبورد|The keyboard is old.|الكيبورد قديم.
+message|رسالة|I got a message.|جالي رسالة.
+video|فيديو|We made a video.|عملنا فيديو.
+photo|صورة|Take a photo.|خد صورة.
+password|كلمة السر|Don't tell your password.|متقولش كلمة السر بتاعتك.
+job|شغل (وظيفة)|He has a good job.|عنده شغل كويس.
+salary|مرتب|The salary is good.|المرتب كويس.
+boss|مدير (رئيس)|My boss is kind.|مديري طيب.
+company|شركة|He works for a company.|بيشتغل في شركة.
+idea|فكرة|I have an idea.|عندي فكرة.
+project|مشروع|This is my project.|ده مشروعي.
+problem|مشكلة|We have a problem.|عندنا مشكلة.
+solution|حل|I found a solution.|لقيت حل.
+skill|مهارة|Reading is a skill.|القراءة مهارة.
+goal|هدف|My goal is to learn.|هدفي إني أتعلم.
+dream|حلم|I have a dream.|عندي حلم.
+success|نجاح|Success needs hard work.|النجاح محتاج شغل كتير.
+experience|خبرة|He has a lot of experience.|عنده خبرة كتير.
+customer|زبون|The customer is happy.|الزبون مبسوط.
+price|سعر|What's the price?|إيه السعر؟
+design|تصميم (يصمم)|I like this design.|عجبني التصميم ده.
+advertisement|إعلان|I made an advertisement.|عملت إعلان.
+business|بيزنس (تجارة)|He has a small business.|عنده تجارة صغيرة.
+team|فريق|Our team is strong.|فريقنا قوي.`],
+["nature","🌤️ الطبيعة والحيوانات",`sun|شمس|The sun is hot.|الشمس حارة.
+moon|قمر|The moon is bright.|القمر منور.
+star|نجمة|I see a star.|شايف نجمة.
+sky|سما|The sky is blue.|السما زرقا.
+rain|مطر|It is going to rain.|هتمطر.
+wind|هوا (رياح)|The wind is strong.|الهوا قوي.
+cloud|سحابة|There is a big cloud.|في سحابة كبيرة.
+weather|جو (طقس)|The weather is nice.|الجو حلو.
+tree|شجرة|The tree is tall.|الشجرة طويلة.
+flower|وردة|She has a flower.|معاها وردة.
+grass|حشيش (عشب)|The grass is green.|الحشيش أخضر.
+animal|حيوان|A cat is an animal.|القطة حيوان.
+bird|عصفور (طائر)|The bird can fly.|العصفور بيطير.
+dog|كلب|The dog is loud.|الكلب صوته عالي.
+cat|قطة|My cat is white.|قطتي بيضا.
+horse|حصان|The horse runs fast.|الحصان بيجري بسرعة.
+cow|بقرة|The cow gives milk.|البقرة بتدي لبن.
+sheep|خروف|The sheep is in the field.|الخروف في الغيط.
+lion|أسد|The lion is strong.|الأسد قوي.
+snake|ثعبان (تعبان)|I am afraid of snakes.|بخاف من التعابين.
+summer|صيف|Summer is hot in Egypt.|الصيف حر في مصر.
+winter|شتا|Winter is cold.|الشتا برد.
+spring|ربيع|Flowers grow in spring.|الورد بيطلع في الربيع.
+fire|نار|Fire is dangerous.|النار خطر.
+earth|أرض (الأرض)|The Earth is round.|الأرض كروية.`],
+["phrases","💬 جمل مفيدة",`Thank you|شكرا|Thank you for your help.|شكرا على مساعدتك.
+Please|من فضلك|Please sit down.|اقعد من فضلك.
+Sorry|آسف|Sorry, I'm late.|آسف، أنا متأخر.
+Excuse me|لو سمحت (عن إذنك)|Excuse me, where is the bank?|لو سمحت، البنك فين؟
+Welcome|أهلا وسهلا|Welcome to our home.|أهلا بيك في بيتنا.
+Good morning|صباح الخير|Good morning, teacher.|صباح الخير يا مدرس.
+Good night|تصبح على خير|Good night, Mom.|تصبحي على خير يا ماما.
+How are you?|عامل إيه؟|Hi, how are you?|أهلا، عامل إيه؟
+I'm fine|أنا كويس|I'm fine, thank you.|أنا كويس، شكرا.
+What is your name?|اسمك إيه؟|Hello, what is your name?|أهلا، اسمك إيه؟
+My name is...|اسمي...|My name is Ali.|اسمي علي.
+I don't understand|مش فاهم|Sorry, I don't understand.|آسف، مش فاهم.
+Can you help me?|ممكن تساعدني؟|Excuse me, can you help me?|لو سمحت، ممكن تساعدني؟
+How much is this?|بكام ده؟|How much is this shirt?|القميص ده بكام؟
+Where is...?|فين...؟|Where is the bathroom?|الحمام فين؟
+I don't know|معرفش|I don't know the answer.|معرفش الإجابة.
+Of course|طبعا|Of course, I can help.|طبعا، أقدر أساعد.
+See you later|أشوفك بعدين|Bye, see you later.|سلام، أشوفك بعدين.
+Nice to meet you|فرصة سعيدة|Nice to meet you.|فرصة سعيدة.
+I love you|بحبك|I love you, Mom.|بحبك يا ماما.
+Congratulations|مبروك|Congratulations on your success!|مبروك على نجاحك!
+Good luck|بالتوفيق|Good luck in the exam.|بالتوفيق في الامتحان.
+Be careful|خد بالك|Be careful on the road.|خد بالك في الطريق.
+I'm hungry|أنا جعان|I'm hungry, let's eat.|أنا جعان، يلا ناكل.
+Never mind|مش مهم (ولا يهمك)|Never mind, it's fine.|مش مهم، عادي.`]
+];
+/* ===== كلماتي - app ===== */
+var KEY='kalimati_v1';
+var DAY=86400000;
+var INTERVALS=[0,1,2,4,8]; // days per box
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dayDiff(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/DAY)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- words ---------- */
+var CUSTOM_THEME={id:'custom',name:'✏️ كلماتي أنا'};
+var WORDS=[],BYID={},THEMES_L=[];
+function buildWords(){
+  WORDS=[];BYID={};THEMES_L=[];var seen={};
+  THEMES.forEach(function(t){
+    THEMES_L.push({id:t[0],name:t[1]});
+    t[2].split('\n').forEach(function(line){
+      var p=line.split('|');if(p.length<4)return;
+      var id=p[0].trim().toLowerCase();if(seen[id])return;seen[id]=1;
+      var w={id:id,en:p[0].trim(),ar:p[1].trim(),ex:p[2].trim(),exar:p[3].trim(),theme:t[0],custom:false};
+      WORDS.push(w);BYID[id]=w;
+    });
+  });
+  THEMES_L.push(CUSTOM_THEME);
+  S.custom.forEach(function(c){
+    var id='c:'+c.en.toLowerCase();if(BYID[id])return;
+    var w={id:id,en:c.en,ar:c.ar,ex:c.ex||'',exar:c.exar||'',theme:'custom',custom:true};
+    WORDS.push(w);BYID[id]=w;
+  });
+}
+
+/* ---------- state ---------- */
+var S;
+function defState(){return{v:1,words:{},custom:[],set:{dark:null,font:2,sound:true,vib:true,auto:false,slow:false,goal:20,qlen:10},st:{xp:0,streak:0,best:0,last:'',days:{},quizzes:0,perfect:0,correct:0,wrong:0},ach:{}}}
+function load(){
+  try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):defState()}catch(e){S=defState()}
+  var d=defState();
+  ['words','custom','set','st','ach'].forEach(function(k){if(!S[k]||typeof S[k]!=='object')S[k]=d[k]});
+  for(var k in d.set)if(S.set[k]===undefined)S.set[k]=d.set[k];
+  for(var k2 in d.st)if(S.st[k2]===undefined)S.st[k2]=d.st[k2];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function ws(id){return S.words[id]||(S.words[id]={box:0,c:0,w:0,fav:0,due:0,seen:0})}
+function isLearned(id){var r=S.words[id];return !!(r&&r.box>=1)}
+function isMastered(id){var r=S.words[id];return !!(r&&r.box>=4)}
+function isDue(id){var r=S.words[id];return !!(r&&r.seen&&r.due<=Date.now())}
+function isMissed(id){var r=S.words[id];return !!(r&&r.w>0&&r.box<2)}
+function isFav(id){var r=S.words[id];return !!(r&&r.fav)}
+
+/* ---------- sources ---------- */
+function srcWords(s){
+  if(s==='all')return WORDS.slice();
+  if(s==='fav')return WORDS.filter(function(w){return isFav(w.id)});
+  if(s==='unknown')return WORDS.filter(function(w){return !isLearned(w.id)});
+  if(s==='due')return WORDS.filter(function(w){return isDue(w.id)});
+  if(s==='missed')return WORDS.filter(function(w){return isMissed(w.id)});
+  if(s.indexOf('theme:')===0){var t=s.slice(6);return WORDS.filter(function(w){return w.theme===t})}
+  return [];
+}
+function srcName(s){
+  var m={all:'كل الكلمات',fav:'⭐ المفضلة',unknown:'🆕 كلمات لسه متعلمتهاش',due:'🔁 مراجعة النهارده',missed:'❌ الكلمات اللي غلطت فيها'};
+  if(m[s])return m[s];
+  var id=s.slice(6);for(var i=0;i<THEMES_L.length;i++)if(THEMES_L[i].id===id)return THEMES_L[i].name;return s;
+}
+
+/* ---------- sound / vibration / speech ---------- */
+var actx=null;
+function beep(ok){
+  if(!S.set.sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+    o.type='sine';var t=actx.currentTime;
+    if(ok===true){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}
+    else if(ok===false){o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(170,t+.12)}
+    else o.frequency.setValueAtTime(520,t);
+    g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+    o.start(t);o.stop(t+.3);
+  }catch(e){}
+}
+function vib(ms){if(S.set.vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
+var VOICES=[];
+function loadVoices(){try{VOICES=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){VOICES=[]}}
+if(window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+function enVoice(){
+  var en=VOICES.filter(function(v){return /^en[-_]/i.test(v.lang)||/^en$/i.test(v.lang)});
+  var pick=en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en[0];
+  return pick||null;
+}
+function voiceStatus(){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return{ok:false,msg:'المتصفح ده مش بيدعم النطق.'};
+  loadVoices();
+  var v=enVoice();
+  if(v)return{ok:true,msg:'النطق شغال - الصوت: '+v.name+' ('+v.lang+')'};
+  if(!VOICES.length)return{ok:null,msg:'مش قادر أتأكد من وجود صوت إنجليزي لسه. جرب تدوس 🔊، ولو مفيش صوت يبقى جهازك مفيهوش صوت إنجليزي.'};
+  return{ok:false,msg:'جهازك مفيهوش صوت إنجليزي. ضيف واحد من إعدادات الجهاز (اللغة / الصوت) وهيشتغل.'};
+}
+var warned=false;
+function speak(text,slowOverride){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast('المتصفح ده مش بيدعم النطق');return}
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang='en-US';
+    var v=enVoice();if(v){u.voice=v;u.lang=v.lang}
+    u.rate=(slowOverride||S.set.slow)?0.6:0.95;
+    u.onerror=function(e){if(!warned){warned=true;toast('معرفتش أنطق الكلمة. غالبا مفيش صوت إنجليزي على جهازك.')}};
+    speechSynthesis.speak(u);
+    if(!v&&!warned&&VOICES.length){warned=true;toast('مفيش صوت إنجليزي على جهازك، ممكن النطق ميطلعش.')}
+  }catch(e){toast('حصلت مشكلة في النطق')}
+}
+var toastT=null;
+function toast(m){
+  var el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';document.body.appendChild(el)}
+  el.textContent=m;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){el.style.display='none'},2600);
+}
+
+/* ---------- progress / gamification ---------- */
+var ACH=[
+ {id:'first',e:'🎯',n:'أول إجابة',d:'جاوب على أول سؤال',f:function(){return S.st.correct+S.st.wrong>=1}},
+ {id:'c10',e:'👍',n:'10 إجابات صح',d:'جاوب 10 إجابات صح',f:function(){return S.st.correct>=10}},
+ {id:'c100',e:'💯',n:'100 إجابة صح',d:'جاوب 100 إجابة صح',f:function(){return S.st.correct>=100}},
+ {id:'c500',e:'🏆',n:'500 إجابة صح',d:'جاوب 500 إجابة صح',f:function(){return S.st.correct>=500}},
+ {id:'l30',e:'🌱',n:'30 كلمة اتعلمتها',d:'وصّل 30 كلمة لمستوى متعلّم',f:function(){return countLearned()>=30}},
+ {id:'l100',e:'🌳',n:'100 كلمة اتعلمتها',d:'وصّل 100 كلمة لمستوى متعلّم',f:function(){return countLearned()>=100}},
+ {id:'m5',e:'🧠',n:'5 كلمات متقنة',d:'اتقن 5 كلمات (المستوى الأخير)',f:function(){return countMastered()>=5}},
+ {id:'s3',e:'🔥',n:'3 أيام ورا بعض',d:'ذاكر 3 أيام متتالية',f:function(){return S.st.best>=3}},
+ {id:'s7',e:'⚡',n:'أسبوع كامل',d:'ذاكر 7 أيام متتالية',f:function(){return S.st.best>=7}},
+ {id:'perf',e:'⭐',n:'اختبار كامل',d:'خلّص اختبار 10 أسئلة أو أكتر من غير غلطة',f:function(){return S.st.perfect>=1}},
+ {id:'add',e:'✏️',n:'كلمتي أنا',d:'ضيف كلمة من عندك',f:function(){return S.custom.length>=1}},
+ {id:'goal',e:'📅',n:'الهدف اليومي',d:'حقق هدفك اليومي',f:function(){return (S.st.days[today()]||0)>=S.set.goal}},
+ {id:'fav5',e:'💛',n:'5 مفضلات',d:'حط 5 كلمات في المفضلة',f:function(){return WORDS.filter(function(w){return isFav(w.id)}).length>=5}},
+ {id:'xp1000',e:'🚀',n:'1000 نقطة',d:'اجمع 1000 نقطة خبرة',f:function(){return S.st.xp>=1000}}
+];
+function countLearned(){return WORDS.filter(function(w){return isLearned(w.id)}).length}
+function countMastered(){return WORDS.filter(function(w){return isMastered(w.id)}).length}
+function level(){return Math.floor(S.st.xp/100)+1}
+function checkAch(){
+  ACH.forEach(function(a){
+    if(!S.ach[a.id]&&a.f()){S.ach[a.id]=today();toast('🏅 إنجاز جديد: '+a.n);beep(true)}
+  });
+}
+function touchStreak(){
+  var t=today(),st=S.st;
+  if(st.last!==t){
+    if(st.last&&dayDiff(st.last,t)===1)st.streak++;else st.streak=1;
+    st.last=t;if(st.streak>st.best)st.best=st.streak;
+  }
+}
+function streakNow(){ // shown streak (resets if missed a day)
+  var st=S.st;if(!st.last)return 0;var d=dayDiff(st.last,today());return d<=1?st.streak:0;
+}
+function rec(id,ok,hinted){
+  var r=ws(id);var t=today();
+  r.seen=1;
+  if(ok){r.c++;r.box=Math.min(4,r.box+1);r.due=Date.now()+INTERVALS[r.box]*DAY;S.st.correct++;S.st.xp+=hinted?3:10}
+  else{r.w++;r.box=0;r.due=Date.now();S.st.wrong++;S.st.xp+=1}
+  S.st.days[t]=(S.st.days[t]||0)+1;
+  touchStreak();
+  var keys=Object.keys(S.st.days).sort();while(keys.length>120){delete S.st.days[keys.shift()]}
+  var wasGoal=(S.st.days[t]===S.set.goal);
+  if(wasGoal){toast('🎉 حققت هدف النهارده!')}
+  checkAch();save();
+}
+
+/* ---------- UI state ---------- */
+var UI={tab:'home',sub:'',mode:'',q:'',theme:'',cards:null,quiz:null,res:null,filter:'all'};
+function setTab(t,sub){UI.tab=t;UI.sub=sub||'';UI.cards=null;UI.quiz=null;UI.res=null;render();window.scrollTo(0,0)}
+
+function applyTheme(){
+  var dark=S.set.dark;if(dark===null)dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  document.body.className=(dark?'dark ':'')+'f'+S.set.font;
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#182236':'#2563eb');
+}
+
+function ring(p,label){
+  p=Math.max(0,Math.min(1,p));var r=34,c=2*Math.PI*r;
+  return '<svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="42" cy="42" r="'+r+'" fill="none" stroke="var(--pri)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(c*p)+' '+c+'" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">'+label+'</text></svg>';
+}
+function bar(p){return '<div class="bar"><i style="width:'+Math.round(Math.max(0,Math.min(1,p))*100)+'%"></i></div>'}
+function wotd(){
+  var d=today(),h=0;for(var i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%100003;
+  var pool=WORDS.filter(function(w){return !w.custom&&w.theme!=='phrases'});return pool[h%pool.length];
+}
+
+/* ---------- render ---------- */
+function nav(){
+  var items=[['home','🏠','الرئيسية'],['lib','🔎','الكلمات'],['cards','🃏','بطاقات'],['quiz','📝','اختبار'],['more','☰','المزيد']];
+  var hide=UI.cards||UI.quiz||UI.res;
+  var el=$('#nav');el.style.display=hide?'none':'flex';
+  el.innerHTML=items.map(function(i){return '<button data-act="tab" data-v="'+i[0]+'" class="'+(UI.tab===i[0]?'on':'')+'"><b>'+i[1]+'</b>'+i[2]+'</button>'}).join('');
+}
+function render(){
+  applyTheme();
+  var h='';
+  if(UI.res)h=vRes();else if(UI.quiz)h=vQuiz();else if(UI.cards)h=vCards();
+  else if(UI.tab==='home')h=vHome();else if(UI.tab==='lib')h=vLib();
+  else if(UI.tab==='cards'||UI.tab==='quiz')h=vPicker();else h=vMore();
+  $('#app').innerHTML=h;nav();
+  if(UI.quiz&&UI.quiz.focus){var i=$('#ti');if(i)try{i.focus()}catch(e){}}
+}
+
+function vHome(){
+  var done=S.st.days[today()]||0,g=S.set.goal,lr=countLearned(),due=srcWords('due').length,w=wotd();
+  var h='<div class="row sp"><div><h1>أهلا 👋</h1><div class="sub">المستوى '+level()+' · '+S.st.xp+' نقطة</div></div><div class="c"><div style="font-size:1.8em">🔥</div><b>'+streakNow()+'</b> <span class="sub">يوم</span></div></div>';
+  h+='<div class="card row sp" style="margin-top:10px"><div><h3>هدف النهارده</h3><div class="sub">'+done+' من '+g+' إجابة</div><div class="sub">'+lr+' كلمة متعلمة من '+WORDS.length+'</div></div>'+ring(done/g,Math.min(100,Math.round(done/g*100))+'%')+'</div>';
+  h+='<div class="card"><div class="sub">كلمة اليوم</div><div class="row sp"><div><div class="big" style="font-size:1.7em">'+esc(w.en)+'</div><div class="bigar" style="font-size:1.3em">'+esc(w.ar)+'</div></div><button class="ib" data-act="say" data-v="'+esc(w.id)+'">🔊</button></div><div class="ex sub"><span class="en">'+esc(w.ex)+'</span><br>'+esc(w.exar)+'</div></div>';
+  if(due>0)h+='<div class="card" style="border-color:var(--warn)"><b>🔁 عندك '+due+' كلمة محتاجة مراجعة</b><button class="btn" data-act="startsrc" data-m="quiz-mixed" data-v="due">ابدأ المراجعة</button></div>';
+  h+='<h2>الأقسام</h2><div class="grid2">';
+  THEMES_L.forEach(function(t){
+    var l=srcWords('theme:'+t.id);if(t.id==='custom'&&!l.length)return;
+    var k=l.filter(function(x){return isLearned(x.id)}).length;
+    h+='<button class="theme" data-act="theme" data-v="'+t.id+'"><b>'+t.name+'</b>'+bar(l.length?k/l.length:0)+'<div class="sub" style="margin-top:4px">'+k+' / '+l.length+'</div></button>';
+  });
+  return h+'</div>';
+}
+
+function wordRow(w){
+  var r=S.words[w.id]||{};
+  return '<div class="lw"><div class="t" data-act="detail" data-v="'+esc(w.id)+'"><div class="en" style="font-weight:800">'+esc(w.en)+(isMastered(w.id)?' 🏅':(isLearned(w.id)?' ✅':''))+'</div><div>'+esc(w.ar)+'</div></div><button class="ib" data-act="fav" data-v="'+esc(w.id)+'">'+(r.fav?'⭐':'☆')+'</button><button class="ib" data-act="say" data-v="'+esc(w.id)+'">🔊</button></div>';
+}
+function normAr(s){return String(s).replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function vLib(){
+  var q=UI.q.trim().toLowerCase(),qa=normAr(UI.q.trim());
+  var list=UI.theme?srcWords('theme:'+UI.theme):WORDS.slice();
+  if(UI.filter==='fav')list=list.filter(function(w){return isFav(w.id)});
+  if(UI.filter==='unknown')list=list.filter(function(w){return !isLearned(w.id)});
+  if(UI.filter==='learned')list=list.filter(function(w){return isLearned(w.id)});
+  if(q)list=list.filter(function(w){return w.en.toLowerCase().indexOf(q)>-1||normAr(w.ar).indexOf(qa)>-1||w.ex.toLowerCase().indexOf(q)>-1});
+  var h='<h1>الكلمات</h1><input id="q" placeholder="ابحث بالإنجليزي أو بالعربي..." value="'+esc(UI.q)+'" data-in="q">';
+  h+='<div><button class="chip '+(UI.theme===''?'on':'')+'" data-act="lt" data-v="">الكل</button>'+THEMES_L.map(function(t){return '<button class="chip '+(UI.theme===t.id?'on':'')+'" data-act="lt" data-v="'+t.id+'">'+t.name+'</button>'}).join('')+'</div>';
+  h+='<div>'+[['all','الكل'],['unknown','لسه متعلمتهاش'],['learned','اتعلمتها'],['fav','⭐ المفضلة']].map(function(f){return '<button class="chip '+(UI.filter===f[0]?'on':'')+'" data-act="lf" data-v="'+f[0]+'">'+f[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="sub" style="margin:4px 0">'+list.length+' كلمة</div><div class="card" style="padding:4px 12px">';
+  var shown=list.slice(0,150);
+  h+=shown.map(wordRow).join('')||'<div class="c sub" style="padding:20px">مفيش نتائج</div>';
+  if(list.length>shown.length)h+='<div class="c sub" style="padding:10px">اكتب في البحث عشان تضيّق النتائج (بنعرض أول 150)</div>';
+  return h+'</div>';
+}
+
+var MODES={
+ 'cards':['🃏','بطاقات تعليمية','اقلب البطاقة وشوف المعنى والمثال'],
+ 'quiz-ea':['🇬🇧','إنجليزي ← عربي','شوف الكلمة واختار معناها'],
+ 'quiz-ae':['🇪🇬','عربي ← إنجليزي','شوف المعنى واختار الكلمة'],
+ 'quiz-type':['⌨️','اكتب الكلمة','شوف المعنى واكتب الكلمة بالإنجليزي'],
+ 'quiz-listen':['🎧','اسمع واختار','اسمع الكلمة واختار معناها'],
+ 'quiz-mixed':['🎲','اختبار مشكل','كل أنواع الأسئلة مع بعض'],
+ 'quiz-timed':['⏱️','تحدي 60 ثانية','جاوب على أكتر عدد في دقيقة']
+};
+function vPicker(){
+  var h='';
+  if(UI.tab==='quiz'&&!UI.mode){
+    h='<h1>اختبر نفسك</h1><div class="sub" style="margin-bottom:10px">اختار نوع الاختبار</div>';
+    ['quiz-ea','quiz-ae','quiz-type','quiz-listen','quiz-mixed','quiz-timed'].forEach(function(m){
+      h+='<button class="theme" style="margin-bottom:10px" data-act="mode" data-v="'+m+'"><b>'+MODES[m][0]+' '+MODES[m][1]+'</b><span class="sub">'+MODES[m][2]+'</span></button>';
+    });
+    return h;
+  }
+  if(UI.tab==='cards')UI.mode='cards';
+  var m=UI.mode;
+  h='<div class="row sp"><h1>'+MODES[m][0]+' '+MODES[m][1]+'</h1>'+(UI.tab==='quiz'?'<button class="btn sm sec" data-act="mode" data-v="">رجوع</button>':'')+'</div><div class="sub" style="margin-bottom:10px">اختار الكلمات اللي عايز تتدرب عليها</div>';
+  var srcs=['all','unknown','due','missed','fav'];THEMES_L.forEach(function(t){srcs.push('theme:'+t.id)});
+  h+='<div class="grid2">';
+  srcs.forEach(function(s){
+    var n=srcWords(s).length;if(s==='theme:custom'&&!n)return;
+    var min=(m==='quiz-ea'||m==='quiz-ae'||m==='quiz-listen'||m==='quiz-mixed'||m==='quiz-timed')?4:1;
+    var dis=n<min;
+    h+='<button class="theme" style="'+(dis?'opacity:.45':'')+'" '+(dis?'data-act="noop"':'data-act="startsrc" data-m="'+m+'" data-v="'+s+'"')+'><b>'+srcName(s)+'</b><span class="sub">'+n+' كلمة'+(dis&&n>0?' (محتاج '+min+' على الأقل)':'')+'</span></button>';
+  });
+  return h+'</div>';
+}
+
+/* ---------- flashcards ---------- */
+function startCards(src){
+  var l=srcWords(src);if(!l.length){toast('مفيش كلمات هنا');return}
+  UI.cards={src:src,list:l,i:0,flip:false,rev:false,known:0,again:0};render();window.scrollTo(0,0);
+  if(S.set.auto)speakCur();
+}
+function curCard(){var c=UI.cards;return c.list[c.i]}
+function speakCur(){var w=curCard();if(w)speak(w.en)}
+function vCards(){
+  var c=UI.cards,w=curCard(),r=S.words[w.id]||{};
+  var frontEn=!c.rev;
+  var h='<div class="row sp"><button class="btn sm sec" data-act="exit">✕ خروج</button><div class="sub">'+(c.i+1)+' / '+c.list.length+'</div><div><button class="ib" data-act="cshuf" title="خلط">🔀</button><button class="ib" data-act="crev" title="اعكس">🔄</button></div></div>';
+  h+='<div style="margin-top:8px">'+bar((c.i+1)/c.list.length)+'</div>';
+  h+='<div class="fc" data-act="cflip" id="fcard"><div class="face '+(c.flip?'flip':'')+'">';
+  if(!c.flip){
+    h+=frontEn?'<div class="big">'+esc(w.en)+'</div>':'<div class="bigar">'+esc(w.ar)+'</div>';
+    h+='<div class="sub" style="margin-top:14px">دوس على البطاقة عشان تقلبها</div>';
+  }else{
+    h+=frontEn?'<div class="bigar">'+esc(w.ar)+'</div><div class="ex">'+(w.ex?'<div class="en">'+esc(w.ex)+'</div><div class="sub">'+esc(w.exar)+'</div>':'')+'</div>':'<div class="big">'+esc(w.en)+'</div><div class="ex">'+(w.ex?'<div class="en">'+esc(w.ex)+'</div><div class="sub">'+esc(w.exar)+'</div>':'')+'</div>';
+  }
+  h+='</div></div>';
+  h+='<div class="row c" style="justify-content:center"><button class="ib" data-act="csay">🔊</button><button class="ib" data-act="csaye" title="نطق الجملة">💬</button><button class="ib" data-act="cfav">'+(r.fav?'⭐':'☆')+'</button></div>';
+  h+='<div class="grid2" style="margin-top:6px"><button class="btn bad" data-act="cno">🔁 لسه</button><button class="btn ok" data-act="cyes">✅ عرفتها</button></div>';
+  h+='<div class="row sp" style="margin-top:10px"><button class="btn sm sec" data-act="cprev">▶ السابقة</button><button class="btn sm sec" data-act="cnext">التالية ◀</button></div>';
+  return h;
+}
+function cardNext(){
+  var c=UI.cards;
+  if(c.i>=c.list.length-1){
+    var k=c.known,a=c.again;UI.cards=null;
+    UI.res={title:'خلصت البطاقات 🎉',lines:['عرفت '+k+' كلمة','محتاج تراجع '+a+' كلمة'],missed:[],mode:'cards',src:c.src};render();window.scrollTo(0,0);return;
+  }
+  c.i++;c.flip=false;render();if(S.set.auto)speakCur();
+}
+
+/* ---------- quiz ---------- */
+function mainAr(s){return normAr(String(s).split('(')[0].trim())}
+function pickOpts(w,field,n){
+  var pool=shuffle(WORDS.filter(function(x){return x.id!==w.id}));
+  var same=pool.filter(function(x){return x.theme===w.theme}),other=pool.filter(function(x){return x.theme!==w.theme});
+  var cand=same.slice(0,10).concat(other),out=[w],used={};used[field==='ar'?mainAr(w.ar):w.en.toLowerCase()]=1;
+  for(var i=0;i<cand.length&&out.length<n;i++){
+    var x=cand[i],k=field==='ar'?mainAr(x.ar):x.en.toLowerCase();
+    if(used[k])continue;
+    if(field==='ar'){ // avoid options sharing an Arabic alternative
+      var clash=out.some(function(o){return mainAr(o.ar)===mainAr(x.ar)});if(clash)continue;
+    }
+    used[k]=1;out.push(x);
+  }
+  return shuffle(out);
+}
+function mkQ(w,type){
+  if(type==='mixed'){type=['ea','ae','type','listen'][Math.floor(Math.random()*4)]}
+  if(type==='type'&&/[?.,!'\-]|\s{1}/.test(w.en)&&w.en.length>18)type='ae';
+  return {id:w.id,type:type,opts:(type==='type'?null:pickOpts(w,(type==='ae'?'en':'ar'),4)),done:false,pick:null,ok:null};
+}
+function startQuiz(mode,src){
+  var l=srcWords(src);
+  var min=(mode==='quiz-type')?1:4;
+  if(l.length<min){toast('الكلمات قليلة');return}
+  var type=mode.replace('quiz-','');
+  var timed=type==='timed';
+  var pool=shuffle(l);
+  var n=timed?pool.length:Math.min(S.set.qlen,pool.length);
+  var qs=timed?pool.map(function(w){return mkQ(w,Math.random()<.5?'ea':'ae')}):pool.slice(0,n).map(function(w){return mkQ(w,type)});
+  UI.quiz={mode:mode,src:src,qs:qs,i:0,score:0,missed:[],timed:timed,left:60,hint:false,hinted:false,focus:false,t:null,streak:0};
+  if(timed){UI.quiz.t=setInterval(tick,1000)}
+  setQFocus();render();window.scrollTo(0,0);qAuto();
+}
+function setQFocus(){var q=UI.quiz;q.focus=q.qs[q.i]&&q.qs[q.i].type==='type'}
+function qAuto(){var q=UI.quiz;if(!q)return;var x=q.qs[q.i];if(x&&x.type==='listen')speak(BYID[x.id].en)}
+function tick(){
+  var q=UI.quiz;if(!q||!q.timed){return}
+  q.left--;var el=document.getElementById('tm');if(el)el.textContent=q.left;
+  if(q.left<=0)finishQuiz();
+}
+function vQuiz(){
+  var q=UI.quiz,x=q.qs[q.i],w=BYID[x.id];
+  var h='<div class="row sp"><button class="btn sm sec" data-act="exit">✕ خروج</button>'+(q.timed?'<div class="timer">⏱ <span id="tm">'+q.left+'</span></div><div class="sub">النتيجة: '+q.score+'</div>':'<div class="sub">'+(q.i+1)+' / '+q.qs.length+'</div><div class="sub">✅ '+q.score+'</div>')+'</div>';
+  if(!q.timed)h+='<div style="margin-top:8px">'+bar((q.i)/q.qs.length)+'</div>';
+  h+='<div class="card c" style="margin-top:12px;min-height:130px;display:flex;flex-direction:column;justify-content:center">';
+  if(x.type==='ea')h+='<div class="sub">إيه معنى الكلمة دي؟</div><div class="big">'+esc(w.en)+'</div><div><button class="ib" data-act="qsay">🔊</button></div>';
+  else if(x.type==='ae')h+='<div class="sub">إزاي تقول بالإنجليزي؟</div><div class="bigar">'+esc(w.ar)+'</div>';
+  else if(x.type==='listen')h+='<div class="sub">اسمع واختار المعنى الصح</div><div><button class="ib" style="width:72px;height:72px;font-size:2em" data-act="qsay">🔊</button><button class="ib" data-act="qslow" title="بطيء">🐢</button></div>';
+  else h+='<div class="sub">اكتب الكلمة بالإنجليزي</div><div class="bigar">'+esc(w.ar)+'</div>'+(q.hint?'<div class="en sub" style="margin-top:6px;letter-spacing:2px">'+esc(w.en.charAt(0))+' '+w.en.slice(1).replace(/[A-Za-z]/g,'_')+'</div>':'');
+  h+='</div>';
+  if(x.type==='type'){
+    h+='<input id="ti" class="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="اكتب هنا..." '+(x.done?'disabled':'')+' value="'+esc(x.typed||'')+'">';
+    if(!x.done)h+='<div class="grid2"><button class="btn sec" data-act="qhint">💡 تلميح</button><button class="btn" data-act="qcheck">تأكيد</button></div>';
+    else h+='<div class="card c" style="border-color:'+(x.ok?'var(--ok)':'var(--bad)')+'"><b>'+(x.ok?'✅ صح!':'❌ الإجابة الصح:')+'</b><div class="big" style="font-size:1.5em">'+esc(w.en)+'</div></div>';
+  }else{
+    x.opts.forEach(function(o,i){
+      var txt=(x.type==='ae')?o.en:o.ar,cls='opt'+(x.type==='ae'?' en':'');
+      if(x.done){if(o.id===x.id)cls+=' ok';else if(o.id===x.pick)cls+=' bad'}
+      h+='<button class="'+cls+'" data-act="qpick" data-v="'+i+'">'+esc(txt)+'</button>';
+    });
+  }
+  if(x.done&&!q.timed){
+    if(w.ex)h+='<div class="card sub"><div class="en">'+esc(w.ex)+'</div>'+esc(w.exar)+'</div>';
+    h+='<button class="btn" data-act="qnext">'+(q.i>=q.qs.length-1?'شوف النتيجة':'التالي ◀')+'</button>';
+  }
+  return h;
+}
+function normEn(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()}
+function answerQ(ok,pickId,typed){
+  var q=UI.quiz,x=q.qs[q.i];if(x.done)return;
+  x.done=true;x.ok=ok;x.pick=pickId;if(typed!==undefined)x.typed=typed;
+  var hinted=(x.type==='type'&&q.hinted);
+  rec(x.id,ok,hinted);beep(ok);vib(ok?20:[40,40,40]);
+  if(ok){q.score++;q.streak++}else{q.missed.push(x.id);q.streak=0}
+  q.hint=false;q.hinted=false;
+  if(q.timed){setTimeout(function(){if(UI.quiz===q){nextQ()}},ok?350:900)}
+  render();
+}
+function nextQ(){
+  var q=UI.quiz;
+  if(q.i>=q.qs.length-1){finishQuiz();return}
+  q.i++;setQFocus();render();window.scrollTo(0,0);qAuto();
+}
+function finishQuiz(){
+  var q=UI.quiz;if(!q)return;if(q.t)clearInterval(q.t);
+  var answered=q.qs.filter(function(x){return x.done}).length;
+  S.st.quizzes++;
+  if(!q.timed&&answered>=10&&q.score===answered&&answered===q.qs.length)S.st.perfect++;
+  checkAch();save();
+  var pct=answered?Math.round(q.score/answered*100):0;
+  var lines=['النتيجة: '+q.score+' من '+answered+' ('+pct+'%)'];
+  if(q.timed)lines.unshift('جاوبت '+answered+' سؤال في دقيقة');
+  UI.res={title:pct>=80?'ممتاز! 🌟':(pct>=50?'كويس 👍':'كمل وهتتحسن 💪'),lines:lines,missed:q.missed.filter(function(v,i,a){return a.indexOf(v)===i}),mode:q.mode,src:q.src};
+  UI.quiz=null;render();window.scrollTo(0,0);
+}
+function vRes(){
+  var r=UI.res;
+  var h='<div class="card c"><div style="font-size:3em">'+(r.title.indexOf('🎉')>-1||r.title.indexOf('🌟')>-1?'🎉':'📊')+'</div><h1>'+r.title+'</h1>'+r.lines.map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'<div class="sub" style="margin-top:6px">النقط: '+S.st.xp+' · المستوى '+level()+'</div></div>';
+  if(r.missed&&r.missed.length){
+    h+='<h2>❌ الكلمات اللي غلطت فيها</h2><div class="card" style="padding:4px 12px">'+r.missed.map(function(id){return wordRow(BYID[id])}).join('')+'</div>';
+  }
+  h+='<button class="btn" data-act="again">🔁 ابدأ تاني</button><button class="btn sec" data-act="exit">رجوع</button>';
+  return h;
+}
+
+/* ---------- more / settings / stats / add ---------- */
+function vMore(){
+  var s=UI.sub;
+  if(s==='rev')return vRev();if(s==='stats')return vStats();if(s==='ach')return vAch();if(s==='add')return vAdd();if(s==='set')return vSet();if(s==='about')return vAbout();
+  var due=srcWords('due').length,mis=srcWords('missed').length,fav=srcWords('fav').length;
+  var h='<h1>المزيد</h1>';
+  var items=[['rev','🔁','المراجعة المتباعدة',due+' كلمة مستحقة · '+mis+' غلطت فيها'],['stats','📊','إحصائياتي','تقدمك وأيامك'],['ach','🏅','الإنجازات',Object.keys(S.ach).length+' من '+ACH.length],['add','✏️','ضيف كلمة من عندك',S.custom.length+' كلمة'],['set','⚙️','الإعدادات','الشكل والصوت والنسخ الاحتياطي'],['about','ℹ️','عن التطبيق','']];
+  items.forEach(function(i){h+='<button class="theme" style="margin-bottom:10px" data-act="msub" data-v="'+i[0]+'"><b>'+i[1]+' '+i[2]+'</b><span class="sub">'+i[3]+'</span></button>'});
+  return h;
+}
+function back(){return '<button class="btn sm sec" data-act="msub" data-v="">▶ رجوع</button>'}
+function vStats(){
+  var st=S.st,tot=st.correct+st.wrong,acc=tot?Math.round(st.correct/tot*100):0;
+  var h='<div class="row sp"><h1>📊 إحصائياتي</h1>'+back()+'</div><div class="grid2">';
+  [['كلمات متعلمة',countLearned()],['كلمات متقنة',countMastered()],['نسبة الصح',acc+'%'],['إجمالي الإجابات',tot],['أطول سلسلة أيام',st.best],['سلسلة الأيام',streakNow()],['اختبارات',st.quizzes],['نقاط الخبرة',st.xp]].forEach(function(a){h+='<div class="stat"><b>'+a[1]+'</b><span class="sub">'+a[0]+'</span></div>'});
+  h+='</div><h2 style="margin-top:14px">آخر 7 أيام</h2><div class="card"><div class="row" style="align-items:flex-end;height:110px;justify-content:space-around">';
+  var max=1,days=[];for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*DAY),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);var n=S.st.days[k]||0;days.push([k,n]);if(n>max)max=n}
+  days.forEach(function(d){h+='<div class="c" style="width:12%"><div class="sub" style="font-size:.7em">'+d[1]+'</div><div style="height:'+Math.max(4,Math.round(d[1]/max*70))+'px;background:var(--pri);border-radius:5px"></div><div class="sub" style="font-size:.7em">'+d[0].slice(8)+'</div></div>'});
+  h+='</div></div><h2>مستويات الكلمات</h2><div class="card">';
+  var names=['جديدة','بتتعلم','قربت','كويس','متقنة'],cnt=[0,0,0,0,0];WORDS.forEach(function(w){var r=S.words[w.id];cnt[r&&r.seen?r.box:0]++});
+  names.forEach(function(n,i){h+='<div class="row sp" style="margin-bottom:6px"><span style="width:70px">'+n+'</span><div style="flex:1;margin:0 8px">'+bar(cnt[i]/WORDS.length)+'</div><b>'+cnt[i]+'</b></div>'});
+  return h+'</div>';
+}
+function vAch(){
+  var h='<div class="row sp"><h1>🏅 الإنجازات</h1>'+back()+'</div>';
+  ACH.forEach(function(a){var on=!!S.ach[a.id];h+='<div class="badge '+(on?'':'off')+'"><div class="e">'+a.e+'</div><div><b>'+a.n+'</b><div class="sub">'+a.d+(on?' · '+S.ach[a.id]:'')+'</div></div></div>'});
+  return h;
+}
+function vAdd(){
+  var h='<div class="row sp"><h1>✏️ ضيف كلمة</h1>'+back()+'</div><div class="card"><div class="sub">الكلمة بالإنجليزي</div><input id="a_en" class="en" autocapitalize="none" placeholder="example"><div class="sub">معناها بالعربي</div><input id="a_ar" placeholder="مثال"><div class="sub">جملة بالإنجليزي (اختياري)</div><input id="a_ex" class="en" placeholder="This is an example."><div class="sub">ترجمة الجملة (اختياري)</div><input id="a_exar" placeholder="دي مثال."><button class="btn" data-act="addw">حفظ الكلمة</button></div>';
+  if(S.custom.length){
+    h+='<h2>كلماتك ('+S.custom.length+')</h2><div class="card" style="padding:4px 12px">';
+    S.custom.forEach(function(c,i){h+='<div class="lw"><div class="t"><div class="en" style="font-weight:800">'+esc(c.en)+'</div><div>'+esc(c.ar)+'</div></div><button class="ib" data-act="edit" data-v="'+i+'">✏️</button><button class="ib" data-act="del" data-v="'+i+'">🗑️</button></div>'});
+    h+='</div>';
+  }
+  return h;
+}
+function vSet(){
+  var s=S.set,vs=voiceStatus();
+  function tog(k,l){return '<div class="row sp" style="padding:8px 0"><span>'+l+'</span><button class="btn sm '+(s[k]?'':'sec')+'" data-act="tog" data-v="'+k+'">'+(s[k]?'شغال':'مقفول')+'</button></div>'}
+  var dk=(s.dark===null)?'تلقائي':(s.dark?'ليلي':'نهاري');
+  var h='<div class="row sp"><h1>⚙️ الإعدادات</h1>'+back()+'</div><div class="card">';
+  h+='<div class="row sp" style="padding:8px 0"><span>الشكل</span><button class="btn sm sec" data-act="dark">'+dk+'</button></div>';
+  h+='<div class="row sp" style="padding:8px 0"><span>حجم الخط</span><div><button class="chip '+(s.font===1?'on':'')+'" data-act="font" data-v="1">صغير</button><button class="chip '+(s.font===2?'on':'')+'" data-act="font" data-v="2">وسط</button><button class="chip '+(s.font===3?'on':'')+'" data-act="font" data-v="3">كبير</button></div></div>';
+  h+=tog('sound','أصوات صح/غلط')+tog('vib','اهتزاز')+tog('auto','نطق الكلمة تلقائي في البطاقات')+tog('slow','نطق بطيء');
+  h+='<div class="row sp" style="padding:8px 0"><span>هدف اليوم</span><div>'+[10,20,30,50].map(function(g){return '<button class="chip '+(s.goal===g?'on':'')+'" data-act="goal" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div>';
+  h+='<div class="row sp" style="padding:8px 0"><span>عدد أسئلة الاختبار</span><div>'+[10,20,30].map(function(g){return '<button class="chip '+(s.qlen===g?'on':'')+'" data-act="qlen" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div></div>';
+  h+='<div class="card"><h3>🔊 النطق</h3><div class="sub">'+esc(vs.msg)+'</div><button class="btn sec" data-act="testvoice">جرّب النطق</button></div>';
+  h+='<div class="card"><h3>💾 نسخة احتياطية</h3><div class="sub">كل تقدمك محفوظ على الجهاز ده بس. خد نسخة عشان لو مسحت بيانات المتصفح.</div><button class="btn" data-act="export">نسخ النسخة الاحتياطية</button><button class="btn sec" data-act="download">تنزيل كملف</button><div class="sub" style="margin-top:10px">للاستعادة: الصق النص هنا أو اختار الملف</div><textarea id="imp" class="en" rows="3" placeholder="الصق النسخة الاحتياطية هنا"></textarea><button class="btn sec" data-act="import">استعادة من النص</button><input type="file" id="impf" accept=".json,.txt,application/json,text/plain" style="margin-top:8px"></div>';
+  h+='<button class="btn bad" data-act="reset">🗑️ مسح كل التقدم</button>';
+  return h;
+}
+function vAbout(){
+  return '<div class="row sp"><h1>ℹ️ عن التطبيق</h1>'+back()+'</div><div class="card c"><div style="font-size:3em">📚</div><h2>كلماتي</h2><p>تطبيق لتعلم كلمات الإنجليزي مع المعنى بالعربي، بطاقات واختبارات ومراجعة متباعدة.</p><p><b>من صُنع: ياسين حسام</b></p><p class="sub">'+WORDS.filter(function(w){return !w.custom}).length+' كلمة جاهزة في '+(THEMES.length)+' أقسام. بيشتغل بدون إنترنت، وتقدمك بيتحفظ على جهازك. النطق بيعتمد على الأصوات اللي في جهازك.</p></div>';
+}
+
+function vRev(){
+  var due=srcWords('due').length,mis=srcWords('missed').length;
+  var h='<div class="row sp"><h1>🔁 المراجعة</h1>'+back()+'</div><div class="sub" style="margin-bottom:10px">الكلمة اللي بتجاوب عليها صح بتتراجع بعد يوم، بعدها يومين، 4 أيام، 8 أيام. والغلط بيرجّعها للبداية.</div>';
+  h+='<div class="card"><h3>🔁 مستحقة النهارده: '+due+'</h3>'+(due>=4?'<button class="btn" data-act="revq" data-v="due">اختبار على المستحقة</button>':'')+(due>0?'<button class="btn sec" data-act="revc" data-v="due">بطاقات</button>':'<div class="sub">مفيش حاجة مستحقة دلوقتي، كمل تعلم كلمات جديدة 👌</div>')+'</div>';
+  h+='<div class="card"><h3>❌ الكلمات اللي غلطت فيها: '+mis+'</h3>'+(mis>=4?'<button class="btn" data-act="revq" data-v="missed">اختبار على الغلطات</button>':'')+(mis>0?'<button class="btn sec" data-act="revc" data-v="missed">بطاقات</button><div class="card" style="padding:4px 12px;margin-top:10px">'+srcWords('missed').slice(0,30).map(wordRow).join('')+'</div>':'<div class="sub">مفيش غلطات 👏</div>')+'</div>';
+  return h;
+}
+/* ---------- modal ---------- */
+function showDetail(id){
+  var w=BYID[id];if(!w)return;var r=S.words[id]||{};
+  var lv=['جديدة','بتتعلم','قربت','كويس','متقنة 🏅'][r.seen?r.box:0];
+  $('#layer').innerHTML='<div class="modal" data-act="mclose"><div class="card" data-act="noop"><div class="row sp"><div class="big" style="font-size:1.8em">'+esc(w.en)+'</div><button class="ib" data-act="say" data-v="'+esc(id)+'">🔊</button></div><div class="bigar" style="font-size:1.4em">'+esc(w.ar)+'</div>'+(w.ex?'<div class="ex"><div class="en">'+esc(w.ex)+'</div><div class="sub">'+esc(w.exar)+'</div><button class="btn sm sec" style="margin-top:8px" data-act="saye" data-v="'+esc(id)+'">🔊 نطق الجملة</button></div>':'')+'<div class="sub" style="margin-top:12px">المستوى: '+lv+' · صح '+(r.c||0)+' · غلط '+(r.w||0)+'</div><div class="grid2"><button class="btn sec" data-act="fav" data-v="'+esc(id)+'" data-keep="1">'+(r.fav?'⭐ في المفضلة':'☆ ضيف للمفضلة')+'</button><button class="btn" data-act="mclose">تمام</button></div></div></div>';
+}
+function closeModal(){$('#layer').innerHTML=''}
+
+/* ---------- backup ---------- */
+function backupText(){return JSON.stringify({app:'kalimati',v:1,at:new Date().toISOString(),data:S})}
+function doImport(txt){
+  var o;try{o=JSON.parse(txt)}catch(e){toast('النص ده مش نسخة صحيحة');return}
+  var d=o&&o.app==='kalimati'?o.data:null;
+  if(!d||typeof d.words!=='object'||!d.set||!d.st){toast('النسخة دي مش بتاعة كلماتي');return}
+  if(!confirm('هتستبدل تقدمك الحالي بالنسخة دي. متأكد؟'))return;
+  S=d;load0();save();buildWords();applyTheme();toast('تمت الاستعادة ✅');render();
+}
+function load0(){var dd=defState();['words','custom','set','st','ach'].forEach(function(k){if(!S[k]||typeof S[k]!=='object')S[k]=dd[k]});for(var k in dd.set)if(S.set[k]===undefined)S.set[k]=dd.set[k];for(var k2 in dd.st)if(S.st[k2]===undefined)S.st[k2]=dd.st[k2];if(!Array.isArray(S.custom))S.custom=[];S.custom=S.custom.filter(function(c){return c&&typeof c.en==='string'&&typeof c.ar==='string'})}
+function copyText(t){
+  function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('اتنسخت ✅ - الصقها في مكان آمن (مثلا واتساب لنفسك)')}catch(e){toast('معرفتش أنسخ')}document.body.removeChild(ta)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('اتنسخت ✅ - الصقها في مكان آمن (مثلا واتساب لنفسك)')},fb);else fb();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target;while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-act')))el=el.parentNode;
+  if(!el||el===document)return;
+  var a=el.getAttribute('data-act'),v=el.getAttribute('data-v'),m=el.getAttribute('data-m');
+  if(a==='noop'){e.stopPropagation();return}
+  act(a,v,m,el,e);
+});
+function act(a,v,m,el,e){
+  var c=UI.cards,q=UI.quiz;
+  switch(a){
+  case 'tab':UI.mode='';setTab(v);break;
+  case 'theme':UI.tab='lib';UI.theme=v;UI.q='';UI.filter='all';render();window.scrollTo(0,0);break;
+  case 'lt':UI.theme=v;render();break;
+  case 'lf':UI.filter=v;render();break;
+  case 'mode':UI.mode=v;render();break;
+  case 'startsrc':if(m==='cards')startCards(v);else startQuiz(m,v);break;
+  case 'say':speak(BYID[v].en);break;
+  case 'saye':speak(BYID[v].ex);break;
+  case 'fav':var r=ws(v);r.fav=r.fav?0:1;save();checkAch();if(el.getAttribute('data-keep'))showDetail(v);render();break;
+  case 'detail':showDetail(v);break;
+  case 'mclose':closeModal();break;
+  case 'exit':if(q&&q.t)clearInterval(q.t);UI.cards=null;UI.quiz=null;UI.res=null;render();window.scrollTo(0,0);break;
+  case 'again':var r2=UI.res;UI.res=null;if(r2.mode==='cards')startCards(r2.src);else startQuiz(r2.mode,r2.src);break;
+  case 'msub':UI.sub=v;render();window.scrollTo(0,0);break;
+  case 'revq':startQuiz('quiz-mixed',v);break;
+  case 'revc':startCards(v);break;
+  /* cards */
+  case 'cflip':c.flip=!c.flip;render();if(c.flip&&S.set.auto&&c.rev)speakCur();break;
+  case 'csay':speakCur();break;
+  case 'csaye':var cw=curCard();if(cw.ex)speak(cw.ex);break;
+  case 'cfav':var rr=ws(curCard().id);rr.fav=rr.fav?0:1;save();checkAch();render();break;
+  case 'crev':c.rev=!c.rev;c.flip=false;render();break;
+  case 'cshuf':c.list=shuffle(c.list);c.i=0;c.flip=false;render();toast('اتخلطت 🔀');break;
+  case 'cprev':if(c.i>0){c.i--;c.flip=false;render();if(S.set.auto)speakCur()}break;
+  case 'cnext':cardNext();break;
+  case 'cyes':rec(curCard().id,true);c.known++;beep(true);cardNext();break;
+  case 'cno':rec(curCard().id,false);c.again++;beep(false);cardNext();break;
+  /* quiz */
+  case 'qsay':speak(BYID[q.qs[q.i].id].en);break;
+  case 'qslow':speak(BYID[q.qs[q.i].id].en,true);break;
+  case 'qpick':var x=q.qs[q.i];if(x.done)return;var o=x.opts[+v];answerQ(o.id===x.id,o.id);break;
+  case 'qhint':q.hint=true;q.hinted=true;var ti=$('#ti');q.qs[q.i].typed=ti?ti.value:'';render();break;
+  case 'qcheck':checkTyped();break;
+  case 'qnext':nextQ();break;
+  /* settings */
+  case 'tog':S.set[v]=!S.set[v];save();render();break;
+  case 'dark':S.set.dark=(S.set.dark===null)?true:(S.set.dark?false:null);save();render();break;
+  case 'font':S.set.font=+v;save();render();break;
+  case 'goal':S.set.goal=+v;save();render();break;
+  case 'qlen':S.set.qlen=+v;save();render();break;
+  case 'testvoice':speak('Hello! Welcome to Kalimati.');break;
+  case 'export':copyText(backupText());break;
+  case 'download':
+    try{var b=new Blob([backupText()],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download='kalimati-backup-'+today()+'.json';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u)},3000)}catch(err){toast('التنزيل مش شغال هنا، استخدم النسخ')}break;
+  case 'import':doImport($('#imp').value);break;
+  case 'reset':if(confirm('هتمسح كل التقدم (الكلمات اللي أضفتها هتفضل). متأكد؟')){var keep=S.custom,set=S.set;S=defState();S.custom=keep;S.set=set;save();buildWords();toast('تم المسح');render()}break;
+  /* add */
+  case 'addw':addWord();break;
+  case 'edit':editWord(+v);break;
+  case 'del':if(confirm('تمسح الكلمة دي؟')){var cc=S.custom.splice(+v,1)[0];delete S.words['c:'+cc.en.toLowerCase()];save();buildWords();render()}break;
+  }
+}
+function checkTyped(){
+  var q=UI.quiz,x=q.qs[q.i];if(x.done)return;var ti=$('#ti'),val=ti?ti.value:'';
+  if(!val.trim()){toast('اكتب الكلمة الأول');return}
+  var w=BYID[x.id],nv=normEn(val),ok=nv===normEn(w.en);
+  if(!ok)ok=WORDS.some(function(o){return mainAr(o.ar)===mainAr(w.ar)&&normEn(o.en)===nv});
+  answerQ(ok,null,val);
+}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&UI.quiz){var x=UI.quiz.qs[UI.quiz.i];if(x.type==='type'){e.preventDefault();if(!x.done)checkTyped();else if(!UI.quiz.timed)nextQ()}}});
+document.addEventListener('input',function(e){
+  var t=e.target;if(t.id==='q'){UI.q=t.value;var pos=t.selectionStart;render();var n=$('#q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}}
+});
+document.addEventListener('change',function(e){
+  var t=e.target;if(t.id==='impf'&&t.files&&t.files[0]){var f=new FileReader();f.onload=function(){doImport(String(f.result))};f.readAsText(t.files[0])}
+});
+function addWord(){
+  var en=$('#a_en').value.trim(),ar=$('#a_ar').value.trim(),ex=$('#a_ex').value.trim(),exar=$('#a_exar').value.trim();
+  if(!en||!ar){toast('لازم تكتب الكلمة ومعناها');return}
+  if(!/^[A-Za-z][A-Za-z '\-.?!,]*$/.test(en)){toast('الكلمة لازم تكون بحروف إنجليزي');return}
+  if(en.length>60||ar.length>80||ex.length>200||exar.length>200){toast('النص طويل شوية');return}
+  var id=en.toLowerCase();
+  if(BYID[id]||BYID['c:'+id]){toast('الكلمة دي موجودة قبل كده');return}
+  S.custom.push({en:en,ar:ar,ex:ex,exar:exar});save();buildWords();checkAch();toast('اتضافت ✅');render();
+}
+function editWord(i){
+  var c=S.custom[i];if(!c)return;
+  var en=prompt('الكلمة بالإنجليزي',c.en);if(en===null)return;var ar=prompt('المعنى بالعربي',c.ar);if(ar===null)return;
+  en=en.trim();ar=ar.trim();if(!en||!ar||!/^[A-Za-z][A-Za-z '\-.?!,]*$/.test(en)){toast('بيانات غير صحيحة');return}
+  var nid=en.toLowerCase(),oid=c.en.toLowerCase();
+  if(nid!==oid&&(BYID[nid]||BYID['c:'+nid])){toast('الكلمة دي موجودة قبل كده');return}
+  if(nid!==oid&&S.words['c:'+oid]){S.words['c:'+nid]=S.words['c:'+oid];delete S.words['c:'+oid]}
+  c.en=en;c.ar=ar;save();buildWords();render();
+}
+
+/* ---------- boot ---------- */
+function boot(){
+  load();load0();buildWords();applyTheme();render();
+  setTimeout(function(){var sp=$('#splash');sp.style.opacity='0';setTimeout(function(){sp.style.display='none'},500)},1400);
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+}
+boot();
+
+</script>
+</body>
+</html>
