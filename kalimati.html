@@ -489,7 +489,7 @@ function buildWords(){
 
 /* ---------- state ---------- */
 var S;
-function defState(){return{v:1,words:{},custom:[],set:{dark:null,font:2,sound:true,vib:true,auto:false,slow:false,goal:20,qlen:10},st:{xp:0,streak:0,best:0,last:'',days:{},quizzes:0,perfect:0,correct:0,wrong:0},ach:{}}}
+function defState(){return{v:1,words:{},custom:[],set:{dark:null,font:2,sound:true,vib:true,auto:false,slow:false,goal:20,qlen:10,voice:''},st:{xp:0,streak:0,best:0,last:'',days:{},quizzes:0,perfect:0,correct:0,wrong:0},ach:{}}}
 function load(){
   try{var r=localStorage.getItem(KEY);S=r?JSON.parse(r):defState()}catch(e){S=defState()}
   var d=defState();
@@ -539,31 +539,54 @@ function beep(ok){
 function vib(ms){if(S.set.vib&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 var VOICES=[];
 function loadVoices(){try{VOICES=window.speechSynthesis?speechSynthesis.getVoices():[]}catch(e){VOICES=[]}}
-if(window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+if(window.speechSynthesis){loadVoices();try{speechSynthesis.onvoiceschanged=function(){loadVoices();if(UI&&UI.tab==='more'&&UI.sub==='set'&&!document.activeElement.id)render()}}catch(e){}}
+var BADV=/(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|wobble|zarvox|fred|superstar|jester|grandma|grandpa|flo\b|eddy|reed|rocko|sandy|shelley|eloquence|robot|compact)/i;
+function voiceScore(v){
+  var n=(v.name||'')+' '+(v.voiceURI||''),l=(v.lang||'').replace('_','-'),sc=0;
+  if(!/^en(-|$)/i.test(l))return -1;
+  if(BADV.test(n))return -1;
+  if(/premium/i.test(n))sc+=100;
+  if(/enhanced/i.test(n))sc+=80;
+  if(/natural|neural/i.test(n))sc+=90;
+  if(/\b(ava|zoe|evan|nathan|allison|samantha|susan|nicky|tom|aaron|jenny|aria|guy|emma|sonia)\b/i.test(n))sc+=30;
+  if(/google/i.test(n))sc+=25;
+  if(/en-US/i.test(l))sc+=20;else if(/en-GB|en-AU|en-CA|en-IE/i.test(l))sc+=8;
+  return sc;
+}
+function goodVoices(){return VOICES.map(function(v){return {v:v,s:voiceScore(v)}}).filter(function(x){return x.s>=0}).sort(function(a,b){return b.s-a.s}).map(function(x){return x.v})}
 function enVoice(){
-  var en=VOICES.filter(function(v){return /^en[-_]/i.test(v.lang)||/^en$/i.test(v.lang)});
-  var pick=en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en[0];
-  return pick||null;
+  var list=goodVoices();
+  if(S.set.voice){for(var i=0;i<list.length;i++)if(list[i].voiceURI===S.set.voice||list[i].name===S.set.voice)return list[i]}
+  return list[0]||null;
 }
 function voiceStatus(){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return{ok:false,msg:'المتصفح ده مش بيدعم النطق.'};
   loadVoices();
   var v=enVoice();
-  if(v)return{ok:true,msg:'النطق شغال - الصوت: '+v.name+' ('+v.lang+')'};
+  if(v)return{ok:true,msg:'النطق شغال - الصوت: '+v.name+' ('+v.lang+')'+(/premium|enhanced|natural|neural/i.test(v.name)?' ✅ صوت عالي الجودة':' (صوت عادي - ممكن تنزل صوت أحسن من إعدادات الجهاز)')};
   if(!VOICES.length)return{ok:null,msg:'مش قادر أتأكد من وجود صوت إنجليزي لسه. جرب تدوس 🔊، ولو مفيش صوت يبقى جهازك مفيهوش صوت إنجليزي.'};
   return{ok:false,msg:'جهازك مفيهوش صوت إنجليزي. ضيف واحد من إعدادات الجهاز (اللغة / الصوت) وهيشتغل.'};
 }
-var warned=false;
+var warned=false,lastSpeak=0,speakTimer=null;
+function cleanSpeech(t){return String(t).replace(/\([^)]*\)/g,' ').replace(/\.\.\./g,' ').replace(/\s+/g,' ').trim()}
 function speak(text,slowOverride){
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast('المتصفح ده مش بيدعم النطق');return}
+  var now=Date.now();if(now-lastSpeak<350)return; // ignore double taps, so a word never plays twice
+  lastSpeak=now;
+  var txt=cleanSpeech(text);if(!txt)return;
   try{
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);u.lang='en-US';
-    var v=enVoice();if(v){u.voice=v;u.lang=v.lang}
-    u.rate=(slowOverride||S.set.slow)?0.6:0.95;
-    u.onerror=function(e){if(!warned){warned=true;toast('معرفتش أنطق الكلمة. غالبا مفيش صوت إنجليزي على جهازك.')}};
-    speechSynthesis.speak(u);
-    if(!v&&!warned&&VOICES.length){warned=true;toast('مفيش صوت إنجليزي على جهازك، ممكن النطق ميطلعش.')}
+    clearTimeout(speakTimer);
+    speechSynthesis.cancel(); // drop anything still queued: only this one word will play
+    speakTimer=setTimeout(function(){
+      try{
+        var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';
+        var v=enVoice();if(v){u.voice=v;u.lang=v.lang}
+        u.rate=(slowOverride||S.set.slow)?0.6:0.88;u.pitch=1;u.volume=1;
+        u.onerror=function(e){if(e&&(e.error==='canceled'||e.error==='interrupted'))return;if(!warned){warned=true;toast('معرفتش أنطق الكلمة. غالبا مفيش صوت إنجليزي على جهازك.')}};
+        speechSynthesis.speak(u);
+        if(!v&&!warned&&VOICES.length){warned=true;toast('مفيش صوت إنجليزي على جهازك، ممكن النطق ميطلعش.')}
+      }catch(er){}
+    },90);
   }catch(e){toast('حصلت مشكلة في النطق')}
 }
 var toastT=null;
@@ -914,7 +937,10 @@ function vSet(){
   h+=tog('sound','أصوات صح/غلط')+tog('vib','اهتزاز')+tog('auto','نطق الكلمة تلقائي في البطاقات')+tog('slow','نطق بطيء');
   h+='<div class="row sp" style="padding:8px 0"><span>هدف اليوم</span><div>'+[10,20,30,50].map(function(g){return '<button class="chip '+(s.goal===g?'on':'')+'" data-act="goal" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div>';
   h+='<div class="row sp" style="padding:8px 0"><span>عدد أسئلة الاختبار</span><div>'+[10,20,30].map(function(g){return '<button class="chip '+(s.qlen===g?'on':'')+'" data-act="qlen" data-v="'+g+'">'+g+'</button>'}).join('')+'</div></div></div>';
-  h+='<div class="card"><h3>🔊 النطق</h3><div class="sub">'+esc(vs.msg)+'</div><button class="btn sec" data-act="testvoice">جرّب النطق</button></div>';
+  var gv=goodVoices();
+  h+='<div class="card"><h3>🔊 النطق</h3><div class="sub">'+esc(vs.msg)+'</div>';
+  if(gv.length>1){h+='<div class="sub" style="margin-top:8px">اختار الصوت اللي يعجبك:</div><select id="voicesel" class="en"><option value="">تلقائي (أحسن صوت)</option>'+gv.map(function(v){return '<option value="'+esc(v.voiceURI||v.name)+'"'+((S.set.voice&&(S.set.voice===v.voiceURI||S.set.voice===v.name))?' selected':'')+'>'+esc(v.name+' ('+v.lang+')')+'</option>'}).join('')+'</select>'}
+  h+='<button class="btn sec" data-act="testvoice">جرّب النطق</button><div class="sub" style="margin-top:10px">الصوت بييجي من تليفونك نفسه. على الأيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English ← نزّل صوت مكتوب جنبه Enhanced أو Premium (زي Ava أو Zoe) وارجع هنا واختاره.</div></div>';
   h+='<div class="card"><h3>💾 نسخة احتياطية</h3><div class="sub">كل تقدمك محفوظ على الجهاز ده بس. خد نسخة عشان لو مسحت بيانات المتصفح.</div><button class="btn" data-act="export">نسخ النسخة الاحتياطية</button><button class="btn sec" data-act="download">تنزيل كملف</button><div class="sub" style="margin-top:10px">للاستعادة: الصق النص هنا أو اختار الملف</div><textarea id="imp" class="en" rows="3" placeholder="الصق النسخة الاحتياطية هنا"></textarea><button class="btn sec" data-act="import">استعادة من النص</button><input type="file" id="impf" accept=".json,.txt,application/json,text/plain" style="margin-top:8px"></div>';
   h+='<button class="btn bad" data-act="reset">🗑️ مسح كل التقدم</button>';
   return h;
@@ -1004,7 +1030,7 @@ function act(a,v,m,el,e){
   case 'font':S.set.font=+v;save();render();break;
   case 'goal':S.set.goal=+v;save();render();break;
   case 'qlen':S.set.qlen=+v;save();render();break;
-  case 'testvoice':speak('Hello! Welcome to Kalimati.');break;
+  case 'testvoice':speak('Hello, how are you today?');break;
   case 'export':copyText(backupText());break;
   case 'download':
     try{var b=new Blob([backupText()],{type:'application/json'});var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download='kalimati-backup-'+today()+'.json';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u)},3000)}catch(err){toast('التنزيل مش شغال هنا، استخدم النسخ')}break;
@@ -1028,7 +1054,7 @@ document.addEventListener('input',function(e){
   var t=e.target;if(t.id==='q'){UI.q=t.value;var pos=t.selectionStart;render();var n=$('#q');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(er){}}}
 });
 document.addEventListener('change',function(e){
-  var t=e.target;if(t.id==='impf'&&t.files&&t.files[0]){var f=new FileReader();f.onload=function(){doImport(String(f.result))};f.readAsText(t.files[0])}
+  var t=e.target;if(t.id==='voicesel'){S.set.voice=t.value;save();setTimeout(function(){speak('Hello, how are you today?')},50);return}if(t.id==='impf'&&t.files&&t.files[0]){var f=new FileReader();f.onload=function(){doImport(String(f.result))};f.readAsText(t.files[0])}
 });
 function addWord(){
   var en=$('#a_en').value.trim(),ar=$('#a_ar').value.trim(),ex=$('#a_ex').value.trim(),exar=$('#a_exar').value.trim();
