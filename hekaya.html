@@ -1,0 +1,758 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حكاية بطلها طفلك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حكاية">
+<meta name="theme-color" content="#1b1f4b">
+<link id="fav" rel="icon" href="data:,">
+<link id="touch" rel="apple-touch-icon" href="">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#fff}
+body{min-height:100%;background:#1b1f4b;background:-webkit-linear-gradient(#1b1f4b,#3a2a6b);background:linear-gradient(#1b1f4b,#3a2a6b);background-attachment:fixed}
+body.night{background:#0a0b1f;background:linear-gradient(#07081a,#15103a)}
+body.night .scene{-webkit-filter:brightness(.7);filter:brightness(.7)}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;background:#1b1f4b;z-index:99;text-align:center;padding-top:22%}
+#splash canvas{width:140px;height:140px;border-radius:32px;box-shadow:0 0 40px rgba(255,211,92,.5)}
+#splash h1{font-size:30px;margin:18px 0 6px;color:#ffd35c}
+#splash p{font-size:17px;color:#d9d3ff;margin:4px}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 90px}
+h2{color:#ffd35c;font-size:23px;text-align:center;margin:8px 0}
+h3{color:#ffd35c;font-size:18px;margin:6px 0}
+.card{background:rgba(255,255,255,.1);border-radius:18px;padding:14px;margin-bottom:14px}
+.hello{text-align:center;color:#ffe9a8;font-size:17px;margin:4px 0 8px}
+label{display:block;font-size:16px;margin:10px 0 6px;color:#ffe9a8}
+input[type=text],textarea{width:100%;font-size:21px;padding:11px;border-radius:12px;border:0;background:#fff;color:#222;font-family:inherit;text-align:center}
+textarea{font-size:13px;height:90px;direction:ltr;text-align:left}
+.opts{overflow:hidden}
+.opt{float:right;width:48%;margin:1%;padding:10px 4px;text-align:center;border-radius:14px;background:rgba(255,255,255,.14);font-size:16px;border:2px solid transparent;cursor:pointer}
+.opt.on{background:#ffd35c;color:#2a1f5c;border-color:#fff;font-weight:bold}
+.opt.w3{width:31.3%}.opt.w4{width:23%;font-size:14px}.opt.w6{width:14.6%;padding:8px 0}
+.opt b{display:block;font-size:28px;font-weight:normal}
+.opt.w6 b{font-size:24px}
+.sw{display:inline-block;width:100%;height:24px;border-radius:12px}
+.btn{display:block;width:100%;border:0;border-radius:16px;font-size:20px;font-weight:bold;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer;background:#ffd35c;color:#2a1f5c}
+.btn.sec{background:rgba(255,255,255,.18);color:#fff;font-size:17px;font-weight:normal}
+.btn.wa{background:#25d366;color:#fff}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:15px;margin:3px}
+#err{color:#ff9d9d;text-align:center;min-height:20px}
+.chips{margin-top:6px}.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 12px;margin:3px;font-size:15px;cursor:pointer}
+.daycard{background:#ffd35c;color:#2a1f5c;border-radius:16px;padding:10px;text-align:center;margin-bottom:12px;cursor:pointer;font-size:16px}
+.daycard b{font-size:20px}
+#reader{display:none}
+.scene{position:relative;height:225px;border-radius:20px;overflow:hidden;margin-bottom:10px;border:3px solid rgba(255,255,255,.35)}
+.scene span{position:absolute;line-height:1;-webkit-animation:fl 3s ease-in-out infinite;animation:fl 3s ease-in-out infinite}
+.scene span.d1{-webkit-animation-delay:-1s;animation-delay:-1s}
+.scene span.d2{-webkit-animation-delay:-2s;animation-delay:-2s}
+.scene span.cf{-webkit-animation:fall 4s linear infinite;animation:fall 4s linear infinite;top:-10%}
+@-webkit-keyframes fl{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@-webkit-keyframes fall{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(260px)}}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(260px)}}
+@-webkit-keyframes pg{from{opacity:0}to{opacity:1}}@keyframes pg{from{opacity:0}to{opacity:1}}
+.anim{-webkit-animation:pg .5s;animation:pg .5s}
+.txt{background:rgba(255,255,255,.12);border-radius:18px;padding:16px;font-size:24px;line-height:1.8;min-height:160px;border-right:6px solid #ffd35c}
+.f0 .txt{font-size:20px}.f2 .txt{font-size:30px}.f3 .txt{font-size:36px}
+.ct{color:#ffd35c;font-size:20px;text-align:center}.cn{font-size:44px;font-weight:bold;text-align:center;color:#fff;margin:4px 0}
+.ctt{text-align:center;font-size:24px;color:#ffe9a8}.cs{text-align:center;font-size:15px;color:#cfc8ff;margin-top:8px}
+.prog{height:8px;background:rgba(255,255,255,.18);border-radius:4px;margin:10px 0 4px;overflow:hidden}
+.prog div{height:100%;background:#ffd35c;width:0;-webkit-transition:width .4s;transition:width .4s}
+.dots{text-align:center;margin:6px 0;font-size:17px;color:#cfc8ff;letter-spacing:2px}
+.dots span{cursor:pointer;padding:0 1px}
+.pn{text-align:center;font-size:14px;color:#cfc8ff}
+.nav{overflow:hidden;margin-top:8px}
+.nav .btn{width:48%;margin-top:0}
+#nx{float:left}#pv{float:right}
+.tools{text-align:center;margin-top:6px}
+.top{overflow:hidden;margin-bottom:8px}
+.top .btn{width:auto;display:inline-block;padding:8px 14px;font-size:15px;margin:0}
+.msg{background:#ffd35c;color:#2a1f5c;border-radius:16px;padding:14px;font-size:21px;line-height:1.8;text-align:center;font-weight:bold}
+.extra{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:17px;line-height:1.7}
+.stars{text-align:center;font-size:36px;margin:8px 0;cursor:pointer;color:#ffd35c}
+.foot{text-align:center;color:#bdb6f0;font-size:14px;margin-top:22px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#120f33;border-top:1px solid rgba(255,255,255,.2);z-index:20;text-align:center;overflow:hidden}
+#bar div{float:right;width:25%;padding:9px 0 7px;font-size:12px;color:#bdb6f0;cursor:pointer}
+#bar div b{display:block;font-size:22px;font-weight:normal}
+#bar div.on{color:#ffd35c}
+.row{overflow:hidden;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row .l{float:right;width:62%}.row .r{float:left;text-align:left}
+.row small{color:#cfc8ff;display:block;font-size:13px}
+.bdg{display:inline-block;width:31%;text-align:center;margin:1%;vertical-align:top;font-size:12px;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 2px;min-height:92px}
+.bdg b{display:block;font-size:30px;font-weight:normal}
+.bdg.lock{opacity:.35}
+.st{display:inline-block;width:31%;text-align:center;margin:1%;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 2px;font-size:12px}
+.st b{display:block;font-size:22px;color:#ffd35c}
+#modal,#sleepov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(5,5,25,.94);z-index:60;overflow:auto;text-align:center;padding:16px}
+#sleepov{background:#000;z-index:80;padding-top:35%;font-size:26px;color:#ffd35c}
+#modal img{max-width:100%;border-radius:12px}
+#toast{display:none;position:fixed;top:14px;left:10%;right:10%;background:#ffd35c;color:#2a1f5c;border-radius:14px;padding:12px;text-align:center;z-index:90;font-size:17px;font-weight:bold}
+#printbox{display:none}
+@media print{body *{display:none!important}#printbox,#printbox *{display:block!important;color:#000!important;background:#fff!important}#printbox{direction:rtl;font-size:20px;line-height:2;padding:20px}}
+</style>
+<style id="accent"></style>
+</head>
+<body>
+<div id="splash"><canvas id="ic" width="256" height="256"></canvas><h1>حكاية بطلها طفلك</h1><p>صنع بواسطة ياسين حسام</p></div>
+
+<div id="home"><div class="wrap">
+ <div id="tab-new">
+  <h2>📖 حكاية بطلها طفلك</h2>
+  <div class="hello" id="hello"></div>
+  <div id="resume"></div>
+  <div id="dayc"></div>
+  <div class="card">
+   <label>اسم الطفل أو الطفلة</label>
+   <input type="text" id="nm" maxlength="20" placeholder="اكتب الاسم هنا">
+   <div class="chips" id="recent"></div>
+   <label>ولد ولا بنت؟</label><div class="opts" id="g"></div>
+   <label>السن</label><div class="opts" id="a"></div>
+   <label>اختار الحكاية</label><div class="opts" id="t"></div>
+   <label>اللون المفضل</label><div class="opts" id="c"></div>
+   <label>حيوانه الأليف المفضل (يظهر معه في الحكاية)</label><div class="opts" id="p"></div>
+   <label>الحكاية من (اختياري: ماما، بابا، جدو...)</label>
+   <input type="text" id="par" maxlength="20" placeholder="مثال: ماما">
+   <div id="err"></div>
+   <button class="btn" data-act="go">✨ ابدأ الحكاية</button>
+   <button class="btn sec" data-act="rnd">🎲 اختار لي حكاية</button>
+   <button class="btn sec" data-act="mylink">🔗 انسخ رابط جاهز بالاسم</button>
+  </div>
+ </div>
+ <div id="tab-lib" style="display:none"></div>
+ <div id="tab-ach" style="display:none"></div>
+ <div id="tab-set" style="display:none"></div>
+ <div class="foot">صنع بواسطة ياسين حسام</div>
+</div>
+<div id="bar"><div data-act="tab" data-v="new" class="on"><b>📖</b>حكاية جديدة</div><div data-act="tab" data-v="lib"><b>📚</b>مكتبتي</div><div data-act="tab" data-v="ach"><b>🏅</b>إنجازاتي</div><div data-act="tab" data-v="set"><b>⚙️</b>الإعدادات</div></div>
+</div>
+
+<div id="reader"><div class="wrap">
+ <div class="top"><button class="btn sec" style="float:right" data-act="home">🏠 خروج</button><button class="btn sec" style="float:left" data-act="font">🔠 الخط</button><button class="btn sec" style="float:left;margin-left:6px" data-act="night">🌙</button></div>
+ <div class="scene" id="scene"></div>
+ <div class="txt" id="txt"></div>
+ <div class="prog"><div id="pr"></div></div>
+ <div class="dots" id="dots"></div>
+ <div class="pn" id="pn"></div>
+ <div class="nav"><button class="btn" id="pv" data-act="prev">▶ السابق</button><button class="btn" id="nx" data-act="next">التالي ◀</button></div>
+ <div class="tools"><button class="btn sec sm" data-act="speak">🔊 اقرأ لي</button><button class="btn sec sm" data-act="auto" id="autob">▶️ تشغيل تلقائي</button><button class="btn sec sm" data-act="sleep">😴 مؤقت النوم</button></div>
+ <div id="endbox" style="display:none">
+  <div class="stars" id="stars"></div>
+  <div id="qbox"></div>
+  <button class="btn wa" data-act="wa">📲 ابعت الحكاية على واتساب</button>
+  <button class="btn sec" data-act="nshare" id="nshare">📤 مشاركة</button>
+  <button class="btn sec" data-act="cp" id="cpb">📋 انسخ نص الحكاية</button>
+  <button class="btn sec" data-act="txt">⬇️ نزّل الحكاية ملف نصي</button>
+  <button class="btn sec" data-act="print">🖨️ اطبع الحكاية</button>
+  <button class="btn" data-act="cert">🏆 شهادة البطل (صورة)</button>
+  <button class="btn sec" data-act="fav" id="favb">🤍 ضيفها للمفضلة</button>
+  <button class="btn sec" data-act="replay">🔁 اقرأها تاني من الأول</button>
+  <button class="btn sec" data-act="home">📖 حكاية تانية</button>
+ </div>
+ <div class="foot">صنع بواسطة ياسين حسام</div>
+</div></div>
+
+<div id="modal"></div>
+<div id="sleepov" data-act="wake"></div>
+<div id="toast"></div>
+<div id="printbox"></div>
+
+<script>
+/* ===== الحكايات =====
+ {N} = اسم الطفل ، [للولد|للبنت] = صيغة حسب النوع
+ كل صفحة: s = المشهد ، t = النص ، x = جملة زيادة للأكبر سناً
+ المشهد: [ ايموجي , يمين% , فوق% , الحجم ]  و "ME" = الطفل */
+var STORIES = [
+{id:"space",icon:"🚀",name:"رحلة إلى الفضاء",
+ bg:"linear-gradient(#0b0b3b,#3b1f7a)",
+ pages:[
+ {s:[["🌙",10,8,60],["⭐",60,10,30],["⭐",85,30,24],["🏠",40,55,90],["ME",12,58,70]],
+  t:"في ليلة هادية، كان[|ت] {N} [يجلس|تجلس] عند الشباك [وينظر|وتنظر] إلى النجوم. قال[|ت] {N}: «يا ريتني أزور القمر!»",
+  x:"كانت النجوم تلمع كأنها تناديه[|ا] بالاسم."},
+ {s:[["🚀",40,18,100],["☁️",10,60,50],["☁️",75,65,50],["ME",18,40,60]],
+  t:"وفجأة ظهر صاروخ صغير أمام البيت! فتح الباب وقال: «أنا صاروخ الأحلام، اركب[|ي] يا {N}!» فركب[|ت] {N} [وهو|وهي] سعيد[|ة].",
+  x:"ربط[|ت] {N} حزام الأمان وعدّ[|ت]: ٣، ٢، ١... انطلق!"},
+ {s:[["🌍",15,55,90],["🚀",55,15,90],["✨",30,15,36],["✨",80,60,30]],
+  t:"طار الصاروخ بسرعة فوق السحاب. نظر[|ت] {N} من الشباك [فرأى|فرأت] الأرض صغيرة وجميلة مثل الكرة الزرقاء.",
+  x:"قال الصاروخ: «من فوق، كل الناس يبدون قريبين من بعض».",},
+ {s:[["🌕",35,40,110],["👽",10,15,70],["ME",65,50,60],["⭐",85,10,30]],
+  t:"هبط الصاروخ على القمر. هناك قابل[|ت] {N} صديقاً فضائياً لطيفاً اسمه «نونو». قال نونو: «أنا حزين، ضاعت نجمتي الصغيرة!»",
+  x:"كان نونو يبكي، ودموعه تلمع مثل الغبار الفضي."},
+ {s:[["🔭",12,40,80],["🪐",60,12,80],["⭐",45,65,50],["ME",80,55,55]],
+  t:"قال[|ت] {N}: «لا تخف يا نونو، سأساعدك!» وبحث[|ت] [هو|هي] بين الكواكب بشجاعة، حتى لمع شيء صغير خلف كوكب كبير.",
+  x:"مرّ[|ت] {N} بجانب زحل ولوّح[|ت] لحلقاته الجميلة."},
+ {s:[["🌟",40,20,100],["👽",15,55,70],["ME",70,55,60],["💛",50,70,34]],
+  t:"إنها نجمة نونو! [أمسكها|أمسكتها] {N} بلطف [وأعادها|وأعادتها] له. ضحك نونو وصاح: «شكراً يا {N}، أنت أشجع [ولد|بنت] في الكون!»",
+  x:"أعطى نونو {N} نجمة صغيرة هدية، لتضيء له كل ليلة."},
+ {s:[["🏠",40,50,90],["🌙",12,10,60],["😴",70,20,60],["ME",15,58,60]],
+  t:"أعاد الصاروخ {N} إلى البيت. تثاءب[|ت] {N} ودخل[|ت] إلى السرير ونام[|ت] [وهو يبتسم|وهي تبتسم]، والنجمة الصغيرة تلمع بجانب الشباك.",
+  x:""}
+ ]},
+{id:"sea",icon:"🐠",name:"كنز البحر",
+ bg:"linear-gradient(#37b6e9,#0a4a8a)",
+ pages:[
+ {s:[["☀️",10,8,60],["🏖️",40,55,90],["🌊",70,60,60],["ME",15,52,65]],
+  t:"في يوم مشمس ذهب[|ت] {N} إلى البحر مع ماما وبابا. جلس[|ت] {N} على الرمل ووجد[|ت] صدفة ملونة جميلة.",
+  x:"كانت الصدفة تلمع تحت الشمس مثل اللؤلؤ."},
+ {s:[["🐚",40,35,90],["🌊",10,65,60],["🌊",75,65,60],["ME",70,15,55]],
+  t:"وضع[|ت] {N} الصدفة على أذنه[|ا] فسمع[|ت] صوتاً يهمس: «ساعد[|ي]ني يا {N}، أنا في قاع البحر!»",
+  x:"فتح[|ت] {N} عينيه[|ا] من الدهشة."},
+ {s:[["🐠",15,35,80],["🫧",50,15,40],["🫧",75,40,36],["ME",60,55,60],["🌿",85,70,40]],
+  t:"فجأة صار[|ت] {N} [صغيراً|صغيرة] ونزل[|ت] تحت الماء من غير خوف! ظهرت سمكة صفراء وقالت: «أنا سمسم، ضاع كنزنا!»",
+  x:"تنفس[|ت] {N} تحت الماء بسهولة، كأنه[|ا] سمكة."},
+ {s:[["🐢",20,50,80],["🐠",65,20,60],["ME",45,55,60],["🫧",85,60,36]],
+  t:"قابلا السلحفاة العجوز. قالت: «الكنز عند الصخرة الكبيرة، لكن الطريق فيه أخطبوط ينام عند الباب».",
+  x:"قالت السلحفاة: «ازحف[|ي] بهدوء حتى لا توقظه».",},
+ {s:[["🐙",40,25,100],["🪨",10,60,70],["ME",70,55,55],["🫧",85,15,34]],
+  t:"[مشى|مشت] {N} على أطراف أصابعه[|ا] بلا صوت. الأخطبوط ينام ويشخر: «خررر!» ومرّ[|ت] {N} بسلام من تحت ذراعه.",
+  x:"كتم[|ت] {N} ضحكته[|ا] حتى لا يستيقظ الأخطبوط."},
+ {s:[["💎",40,35,90],["🐠",12,20,60],["🐢",75,20,60],["ME",50,62,55],["✨",25,65,34]],
+  t:"وهناك وجد[|ت] {N} صندوق الكنز! [فتحه|فتحته]، وكان ملياناً باللؤلؤ والنجوم. صفقت الأسماك كلها: «[يعيش|تعيش] {N}، [بطل|بطلة] البحر!»",
+  x:"وزّع[|ت] {N} اللؤلؤ على كل أصدقاء البحر."},
+ {s:[["🏖️",40,55,90],["🌅",15,12,70],["🐚",70,60,50],["ME",15,56,60]],
+  t:"عاد[|ت] {N} إلى الشاطئ مع غروب الشمس، وفي يده[|ا] الصدفة الملونة. ابتسم[|ت] وقال[|ت]: «أنا أحب البحر وأصدقائي فيه».",
+  x:""}
+ ]},
+{id:"animals",icon:"🦁",name:"غابة الأصدقاء",
+ bg:"linear-gradient(#8fe3a0,#2d8a4e)",
+ pages:[
+ {s:[["🌳",8,35,100],["🌳",78,35,100],["☀️",42,6,56],["ME",42,55,70]],
+  t:"كان[|ت] {N} [يلعب|تلعب] في حديقة كبيرة، [فرأى|فرأت] ممراً صغيراً بين الأشجار. قال[|ت] [هو|هي]: «هيا نكتشف الغابة!»",
+  x:"كانت الأوراق تتحرك كأنها تقول: تعال[|ي]!"},
+ {s:[["🐰",20,50,70],["🥕",60,60,40],["ME",65,35,60],["🌳",85,5,70]],
+  t:"قابل[|ت] {N} أرنباً صغيراً يبكي. قال: «أنا جائع ولا أجد الجزر!» فأعطى {N} الأرنب حبة جزر كانت معه[|ا].",
+  x:"ابتسم الأرنب وقال: «أنت طيب[|ة] يا {N}».",},
+ {s:[["🐵",15,20,70],["🍌",45,60,44],["ME",65,45,60],["🌴",80,10,80]],
+  t:"ثم سمع[|ت] {N} صوتاً عالياً: «أوه أوه!» كان قرداً عالقاً فوق الشجرة. قال[|ت] {N}: «انتظر، سأجد حلاً!»",
+  x:"فكّر[|ت] {N} قليلاً ثم ابتسم[|ت]."},
+ {s:[["🐘",20,40,100],["🐵",55,12,60],["ME",72,55,55]],
+  t:"[نادى|نادت] {N} الفيل الكبير. رفع الفيل خرطومه ونزّل القرد بلطف. ضحك الجميع وقالوا: «شكراً يا {N}!»",
+  x:"قال الفيل: «التعاون يجعل الصعب سهلاً»."},
+ {s:[["🦁",40,25,100],["🌙",10,10,50],["ME",70,58,55],["🌳",85,30,60]],
+  t:"وفي آخر الغابة سمع[|ت] {N} زئيراً! أسد كبير جالس وحده. خاف[|ت] {N} قليلاً، لكن {N} تقدم[|ت] وسأل[|ت]: «لماذا أنت حزين؟»",
+  x:"كان الأسد ينظر إلى الأرض بخجل."},
+ {s:[["🦁",40,25,100],["❤️",20,20,40],["🐰",15,60,50],["🐵",75,60,50],["ME",50,62,50]],
+  t:"قال الأسد: «ليس عندي أصدقاء، الكل يخاف مني.» فقال[|ت] {N}: «أنا صديقك!» وجاء الأرنب والقرد والفيل: «ونحن أيضاً!»",
+  x:"زأر الأسد زئيراً صغيراً... وكان ذلك ضحكته."},
+ {s:[["🌅",40,8,70],["🏠",40,55,80],["🦁",10,55,60],["ME",72,55,60]],
+  t:"عاد[|ت] {N} إلى البيت مع المساء، [سعيداً|سعيدة] بأصدقاء جدد. فالطيبة تجعل الجميع يحبونك، ومن يساعد غيره ينام مرتاح القلب.",
+  x:""}
+ ]},
+{id:"football",icon:"⚽",name:"بطل الملعب",
+ bg:"linear-gradient(#7fd8ff,#3fae4f 60%,#2d8a4e)",
+ pages:[
+ {s:[["☀️",8,6,56],["🥅",70,45,90],["⚽",40,55,50],["ME",15,52,70]],
+  t:"كان[|ت] {N} [يحب|تحب] كرة القدم جداً. وفي يوم الجمعة ذهب[|ت] إلى الملعب [ليلعب|لتلعب] مع أصدقاء الحي.",
+  x:"كان[|ت] [يحمل|تحمل] كرته[|ا] المفضلة تحت ذراعه[|ا]."},
+ {s:[["👦",12,45,60],["👧",30,50,60],["⚽",52,60,44],["ME",72,48,66]],
+  t:"قسموا الفريقين، وبدأت المباراة. [جرى|جرت] {N} بسرعة، ومرّر[|ت] الكرة لصديقه[|ا] وصاح[|ت]: «أحسنت!»",
+  x:"كان صوت التشجيع يملأ الملعب."},
+ {s:[["😢",30,25,70],["⚽",60,60,44],["ME",70,40,60]],
+  t:"لكن صديقاً صغيراً وقع على الأرض وبكى. توقف[|ت] {N} عن اللعب، وذهب[|ت] إليه وسأل[|ت]: «هل أنت بخير؟»",
+  x:"ساعد[|ت] {N} صديقه[|ا] على الوقوف ونفض[|ت] التراب عن ملابسه."},
+ {s:[["🤝",35,30,90],["⚽",15,62,44],["ME",72,50,60],["⭐",80,10,30]],
+  t:"قال الصديق: «أنا بخير، شكراً لك!» وعاد للعب. فالبطل الحقيقي ليس من يسجل فقط، بل من يهتم بأصحابه.",
+  x:""},
+ {s:[["⏱️",42,8,60],["🥅",70,45,90],["⚽",42,58,50],["ME",15,52,70]],
+  t:"بقيت دقيقة واحدة والنتيجة تعادل! وصلت الكرة إلى {N}. دقّ قلبه[|ا] بسرعة: بوم بوم بوم!",
+  x:"همس[|ت] {N} لنفسه[|ا]: «أستطيع، أنا قادر[|ة]»."},
+ {s:[["🥅",65,35,100],["⚽",40,45,50],["💥",30,30,40],["ME",12,50,70]],
+  t:"ركض[|ت] {N}، وسدّد[|ت] الكرة بكل قوته[|ا]... ودخلت في المرمى! جوووووول! قفز الجميع فرحاً وحملوا {N} على أكتافهم.",
+  x:"هتف الأطفال: «{N}! {N}! {N}!»"},
+ {s:[["🏆",40,25,100],["🌅",10,8,50],["ME",70,55,65],["⭐",20,60,30]],
+  t:"أعطوه[|ا] كأس البطولة، لكن {N} قال[|ت]: «الكأس لنا كلنا، فنحن فريق واحد!» وعاد[|ت] إلى البيت [متعباً|متعبة] و[سعيداً|سعيدة]، [ونام|ونامت] كالأبطال.",
+  x:""}
+ ]},
+{id:"magic",icon:"🧚",name:"الحديقة السحرية",
+ bg:"linear-gradient(#ffc6e8,#8a6be0)",
+ pages:[
+ {s:[["🌸",12,50,70],["🌷",80,55,60],["🏡",40,40,90],["ME",12,30,60]],
+  t:"في حديقة بيت [جدته|جدتها]، وجد[|ت] {N} بذرة صغيرة غريبة تلمع. قال[|ت] {N}: «سأزرعك وأعتني بك!»",
+  x:"حفر[|ت] {N} حفرة صغيرة بيديه[|ا] الصغيرتين."},
+ {s:[["💧",35,15,50],["🌱",42,55,80],["☀️",75,8,56],["ME",12,50,65]],
+  t:"[سقى|سقت] {N} البذرة كل يوم، و[غنّى|غنّت] لها أغنية جميلة. وفي الصباح التالي نبتت شجرة صغيرة تنادي: «صباح الخير يا {N}!»",
+  x:"كانت الشجرة تتحرك وتضحك مثل صديقة صغيرة."},
+ {s:[["🌳",40,25,120],["🧚",12,20,60],["✨",80,25,36],["ME",72,58,55]],
+  t:"كبرت الشجرة بسرعة وخرجت منها جنية صغيرة وقالت: «أنا ليلى جنية الحديقة. لأنك طيب[|ة]، سأعطيك ثلاث أمنيات!»",
+  x:"طارت الجنية حول {N} ونثرت الغبار الذهبي."},
+ {s:[["🦋",15,25,60],["🌈",45,10,90],["🦋",75,40,50],["ME",45,58,60]],
+  t:"الأمنية الأولى: «أريد أن يمتلئ الجو بالفراشات!» وفجأة صارت الحديقة مليئة بفراشات ملونة تحتفل مع {N}.",
+  x:""},
+ {s:[["🍎",20,25,50],["🍐",50,18,50],["🍊",78,28,50],["🌳",40,40,100],["ME",15,60,55]],
+  t:"الأمنية الثانية: «أريد فاكهة لكل أطفال الحي!» فامتلأت الشجرة بالتفاح والبرتقال، وجاء كل الأولاد وأكلوا وضحكوا.",
+  x:"قال[|ت] {N}: «كل شيء أطيب عندما نتقاسمه»."},
+ {s:[["🧚",40,15,80],["❤️",15,35,44],["❤️",78,40,44],["ME",42,58,60]],
+  t:"سألتها الجنية: «وما أمنيتك الثالثة؟» فكّر[|ت] {N} وقال[|ت]: «أن يكون الجميع سعداء مثلي الآن.» ابتسمت الجنية: «هذه أجمل أمنية سمعتها!»",
+  x:""},
+ {s:[["🌙",10,8,56],["🛏️",40,55,90],["💤",70,25,50],["ME",18,52,55]],
+  t:"أصبحت الحديقة تضيء مثل النجوم. عاد[|ت] {N} إلى السرير، وقد تعلّم[|ت] أن القلب الطيب أجمل سحر في الدنيا. تصبح[|ين] على خير!",
+  x:""}
+ ]},
+{id:"dino",icon:"🦖",name:"صديقي الديناصور",
+ bg:"linear-gradient(#ffe29a,#7fc66b)",
+ pages:[
+ {s:[["☀️",8,6,56],["🥚",42,52,80],["🌳",80,30,80],["ME",15,50,65]],
+  t:"في الحديقة الخلفية، وجد[|ت] {N} بيضة كبيرة مرقطة. قال[|ت] {N}: «ما هذه البيضة العجيبة؟»",
+  x:"كانت البيضة دافئة وتتحرك قليلاً."},
+ {s:[["🦕",38,25,100],["💥",70,20,40],["🥚",15,65,40],["ME",70,55,60]],
+  t:"طق طق طق! انكسرت البيضة وخرج منها ديناصور صغير أخضر وقال: «أنا دينو! من أنت؟» ضحك[|ت] {N} وقال[|ت]: «أنا {N}، وسأكون صديقك!»",
+  x:"هز دينو ذيله من الفرحة."},
+ {s:[["🏠",12,35,90],["🦕",50,40,90],["🪑",80,65,40],["ME",72,20,45]],
+  t:"أخذ[|ت] {N} دينو إلى البيت. لكن دينو كان كبيراً، فكسر الكرسي بذيله! ضحك[|ت] {N} وقال[|ت]: «لا بأس، سنلعب في الحديقة».",
+  x:""},
+ {s:[["🌳",65,25,100],["🦕",40,40,80],["ME",12,55,65],["🍃",85,65,36]],
+  t:"لعبا الغميضة. اختبأ دينو خلف شجرة صغيرة، لكن ذيله الطويل ظهر! [فوجده|فوجدته] {N} بسهولة، وضحكا كثيراً.",
+  x:"قال دينو: «المرة القادمة سأختبئ جيداً!»"},
+ {s:[["🌙",10,8,50],["🦖",20,40,90],["❤️",45,25,34],["🦕",65,45,80]],
+  t:"في المساء سمع دينو صوتاً بعيداً: «روووار!» كانت أمه تبحث عنه. حزن دينو لأنه سيفارق صديقه، لكن {N} قال[|ت]: «اذهب إلى أمك، وسنلتقي في قلوبنا دائماً».",
+  x:"مسح[|ت] {N} دمعة صغيرة بسرعة."},
+ {s:[["🦖",15,40,90],["🦕",50,45,80],["🌅",70,8,56],["ME",75,58,55]],
+  t:"احتضن دينو أمه ثم قال: «شكراً يا {N}، أنت أطيب قلب في العالم!» ورجع[|ت] {N} إلى البيت [وهو يبتسم|وهي تبتسم]، [ونام|ونامت] وفي قلبه[|ا] صديق ديناصور.",
+  x:""}
+ ]},
+{id:"castle",icon:"🏰",name:"الفارس والتنين",
+ bg:"linear-gradient(#a9c8ff,#6b55c9)",
+ pages:[
+ {s:[["🏰",40,30,110],["☁️",8,10,50],["ME",12,58,65],["🚩",85,25,40]],
+  t:"في مملكة بعيدة، عاش[|ت] {N} [فارساً صغيراً شجاعاً|فارسة صغيرة شجاعة]. وفي يوم رنّت أجراس القلعة: «التنين أخذ مصباح المملكة!»",
+  x:"أظلمت المملكة وخاف الأطفال."},
+ {s:[["👑",40,12,70],["🏰",10,45,80],["🛡️",70,55,56],["ME",45,58,60]],
+  t:"قال الملك: «من يعيد المصباح؟» رفع[|ت] {N} يده[|ا] وقال[|ت]: «أنا!» [فأعطاه|فأعطاها] الملك درعاً لامعاً.",
+  x:"صفق الناس وهتفوا باسم {N}."},
+ {s:[["🐴",20,50,80],["⛰️",60,25,100],["🌲",85,55,50],["ME",35,28,55]],
+  t:"ركب[|ت] {N} حصانه[|ا] الأبيض وسار[|ت] في الغابة، ثم صعد[|ت] جبلاً عالياً [ولم يتراجع|ولم تتراجع] أبداً.",
+  x:"كانت الرياح قوية، لكن قلبه[|ا] كان أقوى."},
+ {s:[["🐉",45,20,110],["🔥",20,40,40],["ME",72,58,55],["🪨",10,65,50]],
+  t:"عند الكهف وجد[|ت] {N} التنين. كان ضخماً ونفسه نار! لكن {N} [لم يهرب|لم تهرب]، وقال[|ت] بهدوء: «لماذا أخذت المصباح؟»",
+  x:"ارتجفت الأرض قليلاً، لكن صوته[|ا] بقي هادئاً."},
+ {s:[["🐉",20,30,90],["💧",45,20,36],["💡",70,50,56],["ME",55,60,55]],
+  t:"قال التنين: «كنت وحيداً وأشعر بالبرد، والمصباح دافئ.» فكّر[|ت] {N} وقال[|ت]: «تعال واسكن قرب القلعة، وسنبني لك مدفأة كبيرة!»",
+  x:""},
+ {s:[["🏰",40,25,100],["🐉",12,50,70],["💡",75,15,44],["ME",72,58,60]],
+  t:"فرح التنين وأعاد المصباح، وعاد[|ت] {N} وسط التصفيق. وفي الليل نام[|ت] {N} مرتاح[|ة] البال، والتنين صديقه[|ا] يحرس القلعة من بعيد.",
+  x:""}
+ ]}
+];
+var META={
+ space:{mor:"عندما نساعد غيرنا نصبح أبطالاً.",voc:"المجرة: مجموعة ضخمة جداً من النجوم والكواكب.",q:["ماذا كنت ستفعل لو قابلت نونو؟","لماذا ساعد[|ت] {N} نونو؟"]},
+ sea:{mor:"الشجاعة والهدوء يحلان المشاكل الكبيرة.",voc:"الكنز: أشياء ثمينة مخبأة في مكان سري.",q:["من قابل[|ت] {N} في قاع البحر؟","ماذا فعل[|ت] {N} باللؤلؤ في النهاية؟"]},
+ animals:{mor:"الطيبة تجمع الأصدقاء.",voc:"التعاون: أن نعمل معاً لنفعل شيئاً صعباً.",q:["كيف ساعد[|ت] {N} أصدقاءه[|ا]؟","لماذا كان الأسد حزيناً؟"]},
+ football:{mor:"البطل الحقيقي يهتم بأصحابه ويلعب بروح الفريق.",voc:"الفريق: مجموعة تعمل وتلعب معاً.",q:["لماذا توقف[|ت] {N} عن اللعب؟","ماذا قال[|ت] {N} عن الكأس؟"]},
+ magic:{mor:"القلب الطيب أجمل سحر في الدنيا.",voc:"أمنية: شيء جميل نتمنى حدوثه.",q:["ما الأمنيات التي طلبها[|ها] {N}؟","ماذا كنت ستتمنى أنت؟"]},
+ dino:{mor:"الصداقة الحقيقية تعني أن نريد الخير لصديقنا.",voc:"الديناصور: حيوان ضخم عاش قبل ملايين السنين.",q:["لماذا ترك[|ت] {N} دينو يذهب؟","ماذا كنت ستلعب مع دينو؟"]},
+ castle:{mor:"الهدوء واللطف أقوى من القوة.",voc:"فارس: شخص شجاع يحمي الناس.",q:["كيف تصرف[|ت] {N} مع التنين؟","لماذا أخذ التنين المصباح؟"]}
+};
+var ENDINGS={
+ m:"يا {N}، أنت بطل حقيقي! قلبك طيب وشجاعتك كبيرة، وأهلك يحبونك جداً. نَم هانئاً وأحلامك سعيدة 🌙",
+ f:"يا {N}، أنتِ بطلة حقيقية! قلبك طيب وشجاعتك كبيرة، وأهلك يحبونك جداً. نامي هانئة وأحلامك سعيدة 🌙"};
+var COLORS=[["#ffd35c","ذهبي"],["#ff8fb8","وردي"],["#6ee0a8","أخضر"],["#7cc4ff","أزرق"],["#c9a0ff","بنفسجي"],["#ff9f6b","برتقالي"]];
+var PETS=["","🐶","🐱","🐰","🦄","🐻","🐥","🐼"];
+var PETPOS=[[48,66],[50,12],[85,62],[5,62],[52,70],[90,10],[4,10]];
+var BADGES=[
+ ["b1","📖","أول حكاية",function(s){return s.read>=1;}],
+ ["b3","📚","٣ حكايات",function(s){return s.read>=3;}],
+ ["b10","🏆","١٠ حكايات",function(s){return s.read>=10;}],
+ ["bt","🌈","جرّبت ٥ مواضيع",function(s){var n=0,k;for(k in s.themes){n++;}return n>=5;}],
+ ["bs","📲","شاركت حكاية",function(s){return s.shares>=1;}],
+ ["bv","🔊","سمعت حكاية",function(s){return s.voice>=1;}],
+ ["bc","🎖️","أخذت شهادة بطل",function(s){return s.cert>=1;}],
+ ["bd","🔥","٣ أيام متتالية",function(s){return streak(s)>=3;}]];
+
+function $(i){return document.getElementById(i);}
+function ar(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(d);});}
+var KEY="hk2";
+var D={set:{font:1,night:false,sound:true,voice:false,rate:1,speed:1,sleep:0},lib:[],stats:{read:0,pages:0,shares:0,voice:0,cert:0,themes:{},days:[]},recent:[],last:{n:"",g:"m",a:"s",t:0,c:0,p:0,par:""},resume:null,badges:{},ios:false};
+function load(){try{var j=localStorage.getItem(KEY);if(j){var o=JSON.parse(j),k,k2;for(k in o){if(typeof o[k]==="object"&&o[k]&&!(o[k] instanceof Array)){for(k2 in o[k]){D[k][k2]=o[k][k2];}}else{D[k]=o[k];}}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+var F={n:"",g:"m",a:"s",t:0,c:0,p:0,par:""};
+var story=null,seq=[],pos=0,done=false,curEntry=null,autoT=null,autoOn=false,sleepT=null;
+
+/* ----- مساعدات ----- */
+function fillTxt(s){
+  s=s.replace(/\{N\}/g,F.n);
+  s=s.replace(/\[([^|\]]*)\|([^\]]*)\]/g,function(a,m,f){return F.g==="m"?m:f;});
+  return s;
+}
+function pageText(p){var t=fillTxt(p.t);if(F.a!=="s"&&p.x){t+=" "+fillTxt(p.x);}return t;}
+function me(){return F.g==="m"?"👦":"👧";}
+function toast(t){var e=$("toast");e.innerHTML=t;e.style.display="block";setTimeout(function(){e.style.display="none";},2600);}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function streak(s){
+  var n=0,d=new Date(),i,k;
+  for(i=0;i<60;i++){
+    k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+    if((" "+s.days.join(" ")+" ").indexOf(" "+k+" ")>=0){n++;}else if(i>0){break;}
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+var AC=null;
+function tone(f,d,t){
+  if(!D.set.sound)return;
+  try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();}
+  var o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(t||0);
+  o.type="sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);
+  g.gain.setValueAtTime(0.07,s);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.start(s);o.stop(s+d+0.05);}catch(e){}
+}
+function speak(t){
+  stopSpeak();
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast("القراءة بالصوت مش متاحة في المتصفح ده");return false;}
+  try{var u=new SpeechSynthesisUtterance(t.replace(/<[^>]*>/g," "));u.lang="ar-SA";u.rate=[0.65,0.85,1.05][D.set.rate];window.speechSynthesis.speak(u);}catch(e){return false;}
+  D.stats.voice++;return true;
+}
+function stopSpeak(){try{if(window.speechSynthesis){window.speechSynthesis.cancel();}}catch(e){}}
+function applyAccent(){
+  var c=COLORS[F.c][0];
+  try{$("accent").innerHTML=".btn{background:"+c+"}.btn.sec,.btn.wa{background:rgba(255,255,255,.18)}.btn.wa{background:#25d366}.opt.on{background:"+c+"}h2,h3,.ct,.stars,.dots .on{color:"+c+"}.txt{border-right-color:"+c+"}.prog div{background:"+c+"}.msg,.daycard{background:"+c+"}#bar div.on{color:"+c+"}";}catch(e){}
+}
+function applySettings(){
+  document.body.className=D.set.night?"night":"";
+  $("reader").className="f"+D.set.font;
+}
+
+/* ----- الأيقونة ----- */
+function drawIcon(c){
+  var x=c.getContext("2d");if(!x)return;
+  var g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,"#14183f");g.addColorStop(0.6,"#3b2a86");g.addColorStop(1,"#6a3cb8");
+  x.fillStyle=g;x.fillRect(0,0,256,256);
+  var i,st=[[30,40,2],[60,100,1.5],[220,30,2],[200,95,1.5],[110,25,1.5],[40,150,1.5],[235,150,2],[150,60,1.5]];
+  x.fillStyle="#fff";for(i=0;i<st.length;i++){x.beginPath();x.arc(st[i][0],st[i][1],st[i][2],0,6.3);x.fill();}
+  /* هلال */
+  x.fillStyle="#ffd35c";x.beginPath();x.arc(190,62,34,0,6.3);x.fill();
+  x.fillStyle=g;x.beginPath();x.arc(204,52,30,0,6.3);x.fill();
+  /* توهج */
+  var r=x.createRadialGradient(128,112,4,128,112,70);r.addColorStop(0,"rgba(255,230,140,.95)");r.addColorStop(1,"rgba(255,211,92,0)");
+  x.fillStyle=r;x.beginPath();x.arc(128,112,70,0,6.3);x.fill();
+  /* نجمة */
+  x.fillStyle="#fff2b0";x.strokeStyle="#ffd35c";x.lineWidth=3;x.beginPath();
+  for(i=0;i<10;i++){var a=-1.5708+i*0.62832,rr=(i%2===0)?34:15;x.lineTo(128+rr*Math.cos(a),108+rr*Math.sin(a));}
+  x.closePath();x.fill();x.stroke();
+  /* كتاب مفتوح */
+  x.fillStyle="#7a3fd0";x.beginPath();x.moveTo(30,176);x.quadraticCurveTo(128,150,226,176);x.lineTo(226,226);x.quadraticCurveTo(128,205,30,226);x.closePath();x.fill();
+  x.fillStyle="#fff8e4";x.strokeStyle="#ffd35c";x.lineWidth=3;
+  x.beginPath();x.moveTo(128,168);x.quadraticCurveTo(80,148,38,166);x.lineTo(38,216);x.quadraticCurveTo(80,200,128,220);x.closePath();x.fill();x.stroke();
+  x.beginPath();x.moveTo(128,168);x.quadraticCurveTo(176,148,218,166);x.lineTo(218,216);x.quadraticCurveTo(176,200,128,220);x.closePath();x.fill();x.stroke();
+  x.strokeStyle="#c9b88a";x.lineWidth=2;
+  for(i=0;i<3;i++){x.beginPath();x.moveTo(52,178+i*10);x.quadraticCurveTo(80,170+i*10,112,184+i*10);x.stroke();x.beginPath();x.moveTo(144,184+i*10);x.quadraticCurveTo(176,170+i*10,204,178+i*10);x.stroke();}
+  x.fillStyle="#ffd35c";x.fillRect(125,168,6,52);
+}
+
+/* ----- بناء النماذج ----- */
+function optsHtml(grp,arr,sel,cls){
+  var h="",i;
+  for(i=0;i<arr.length;i++){h+='<div class="opt '+(cls||"")+(i===sel?" on":"")+'" data-act="opt" data-g="'+grp+'" data-i="'+i+'">'+arr[i]+'</div>';}
+  return h;
+}
+function buildForm(){
+  var i,a=[];
+  $("g").innerHTML=optsHtml("g",['<b>👦</b>ولد','<b>👧</b>بنت'],F.g==="m"?0:1);
+  $("a").innerHTML=optsHtml("a",["٣ - ٥ سنين","٦ - ٨ سنين","٩ سنين +"],F.a==="s"?0:(F.a==="m"?1:2),"w3");
+  for(i=0;i<STORIES.length;i++){a.push('<b>'+STORIES[i].icon+'</b>'+STORIES[i].name);}
+  $("t").innerHTML=optsHtml("t",a,F.t);
+  a=[];for(i=0;i<COLORS.length;i++){a.push('<span class="sw" style="background:'+COLORS[i][0]+'"></span>');}
+  $("c").innerHTML=optsHtml("c",a,F.c,"w6");
+  a=[];for(i=0;i<PETS.length;i++){a.push(PETS[i]?"<b>"+PETS[i]+"</b>":"<b>🚫</b>");}
+  $("p").innerHTML=optsHtml("p",a,F.p,"w4");
+  var r="";for(i=0;i<D.recent.length;i++){r+='<span class="chip" data-act="chip" data-i="'+i+'">'+D.recent[i]+'</span>';}
+  $("recent").innerHTML=r;
+  var h=new Date().getHours();
+  $("hello").innerHTML=(h<5?"سهرانين؟ 🌙":(h<12?"صباح الخير ☀️":(h<18?"نهارك سعيد 🌤️":"مساء الخير 🌙")))+" — اعمل حكاية قبل النوم";
+  var d=Math.floor(new Date().getTime()/86400000)%STORIES.length;
+  $("dayc").innerHTML='<div class="daycard" data-act="day" data-i="'+d+'">⭐ حكاية اليوم: <b>'+STORIES[d].icon+' '+STORIES[d].name+'</b><br>اضغط لاختيارها</div>';
+  var rs="";
+  if(D.resume){rs='<div class="daycard" data-act="resume">▶️ كمّل حكاية <b>'+D.resume.n+'</b> من حيث وقفت</div>';}
+  $("resume").innerHTML=rs;
+}
+function syncInputs(){$("nm").value=F.n;$("par").value=F.par;}
+
+/* ----- القراءة ----- */
+function buildSeq(){seq=[{k:"c"}];for(var i=0;i<story.pages.length;i++){seq.push({k:"p",p:story.pages[i]});}seq.push({k:"e"});}
+function scene(items,extra){
+  var h="",i,e;
+  for(i=0;i<items.length;i++){
+    e=items[i][0]==="ME"?me():items[i][0];
+    h+='<span class="d'+(i%3)+'" style="right:'+items[i][1]+'%;top:'+items[i][2]+'%;font-size:'+items[i][3]+'px">'+e+'</span>';
+  }
+  return h+(extra||"");
+}
+function petSpan(){
+  if(!F.p)return "";
+  var q=PETPOS[pos%PETPOS.length];
+  return '<span class="d1" style="right:'+q[0]+'%;top:'+q[1]+'%;font-size:44px">'+PETS[F.p]+'</span>';
+}
+function wordsCount(){var n=0,i;for(i=0;i<story.pages.length;i++){n+=pageText(story.pages[i]).split(" ").length;}return n;}
+function startStory(){
+  var n=F.n.replace(/^\s+|\s+$/g,"");
+  if(!n){$("err").innerHTML="اكتب اسم الطفل الأول 🙂";return;}
+  F.n=n;F.par=$("par").value.replace(/^\s+|\s+$/g,"");
+  var i,f=false;for(i=0;i<D.recent.length;i++){if(D.recent[i]===n){f=true;}}
+  if(!f){D.recent.unshift(n);if(D.recent.length>6){D.recent.pop();}}
+  for(i in F){D.last[i]=F[i];}save();
+  story=STORIES[F.t];buildSeq();pos=0;done=false;curEntry=null;
+  $("home").style.display="none";$("reader").style.display="block";
+  $("bar").style.display="none";
+  showPage();
+}
+function showPage(){
+  var it=seq[pos],last=seq.length-1,sc=$("scene"),tx=$("txt");
+  sc.style.background=story.bg;
+  $("endbox").style.display="none";
+  if(it.k==="c"){
+    sc.innerHTML=scene([[story.icon,38,25,100],["ME",12,58,64],["⭐",80,12,32],["✨",70,60,30],["🌙",8,8,44]],petSpan());
+    var mins=Math.max(1,Math.round(wordsCount()/90));
+    tx.innerHTML='<div class="ct">📖 حكاية</div><div class="cn">'+F.n+'</div><div class="ctt">'+story.name+'</div>'+
+     '<div class="cs">'+(F.par?"إهداء من "+F.par+" إلى "+F.n+" 💛<br>":"")+'⏱️ مدة القراءة حوالي '+(mins===1?'دقيقة':(mins===2?'دقيقتين':ar(mins)+' دقائق'))+'</div>';
+  }else if(it.k==="p"){
+    sc.innerHTML=scene(it.p.s,petSpan());
+    tx.innerHTML=pageText(it.p);
+  }else{
+    var cf="",i,em=["🎉","⭐","✨","💛","🎈"];
+    for(i=0;i<14;i++){cf+='<span class="cf" style="right:'+(i*7)+'%;font-size:'+(22+(i%3)*8)+'px;-webkit-animation-delay:-'+(i%5)+'s;animation-delay:-'+(i%5)+'s">'+em[i%5]+'</span>';}
+    sc.innerHTML=scene([["🌟",40,22,90],["ME",12,56,64]],cf+petSpan());
+    var m=fillTxt(ENDINGS[F.g]);
+    var h='<div class="msg">'+m+(F.par?"<br>"+F.par+" بتحبك جداً 💛":"")+'</div>';
+    h+='<div class="extra">💡 <b>العبرة:</b> '+META[story.id].mor+'</div>';
+    if(F.a!=="s"){h+='<div class="extra">🔤 <b>كلمة جديدة:</b> '+META[story.id].voc+'</div>';}
+    tx.innerHTML=h;
+    var q=META[story.id].q;
+    $("qbox").innerHTML='<div class="extra">💬 <b>اسأل طفلك:</b><br>• '+fillTxt(q[0])+'<br>• '+fillTxt(q[1])+'</div>';
+    $("endbox").style.display="block";
+    $("nshare").style.display=navigator.share?"block":"none";
+    if(!done){finish();}
+    drawStars();favLabel();
+  }
+  tx.className="txt";sc.className="scene";
+  void tx.offsetWidth;tx.className="txt anim";sc.className="scene anim";
+  var d="",j;for(j=0;j<=last;j++){d+='<span data-act="goto" data-i="'+j+'"'+(j===pos?' class="on"':'')+'>'+(j===pos?"●":"○")+'</span> ';}
+  $("dots").innerHTML=d;
+  $("pr").style.width=Math.round(pos/last*100)+"%";
+  $("pn").innerHTML=ar(pos+1)+" / "+ar(last+1);
+  $("pv").style.visibility=pos===0?"hidden":"visible";
+  $("nx").style.visibility=pos>=last?"hidden":"visible";
+  window.scrollTo(0,0);
+  if(pos>0&&pos<last){tone(520,0.12);}
+  D.resume=(pos<last)?{n:F.n,g:F.g,a:F.a,t:F.t,c:F.c,p:F.p,par:F.par,pos:pos}:null;save();
+  if(D.set.voice&&it.k==="p"){speak(pageText(it.p));}
+  if(autoOn){scheduleAuto();}
+}
+function go(d){var n=pos+d;if(n<0||n>=seq.length)return;pos=n;showPage();}
+function finish(){
+  done=true;
+  D.stats.read++;D.stats.pages+=story.pages.length;
+  D.stats.themes[story.id]=(D.stats.themes[story.id]||0)+1;
+  var t=today();if((" "+D.stats.days.join(" ")+" ").indexOf(" "+t+" ")<0){D.stats.days.push(t);if(D.stats.days.length>90){D.stats.days.shift();}}
+  curEntry={id:new Date().getTime(),n:F.n,g:F.g,a:F.a,t:F.t,c:F.c,p:F.p,par:F.par,fav:false,rate:0,date:t};
+  D.lib.unshift(curEntry);if(D.lib.length>60){D.lib.pop();}
+  D.resume=null;
+  stopAuto();
+  var o=[659,784,988,1319],i;for(i=0;i<o.length;i++){tone(o[i],0.4,i*0.18);}
+  checkBadges();save();
+}
+function checkBadges(){
+  var i;for(i=0;i<BADGES.length;i++){
+    if(!D.badges[BADGES[i][0]]&&BADGES[i][3](D.stats)){D.badges[BADGES[i][0]]=1;toast("🏅 إنجاز جديد: "+BADGES[i][2]);}
+  }
+}
+function drawStars(){
+  var h="",i,r=curEntry?curEntry.rate:0;
+  for(i=1;i<=5;i++){h+='<span data-act="rate" data-i="'+i+'">'+(i<=r?"★":"☆")+'</span> ';}
+  $("stars").innerHTML=h;
+}
+function favLabel(){$("favb").innerHTML=(curEntry&&curEntry.fav)?"❤️ في المفضلة":"🤍 ضيفها للمفضلة";}
+function fullText(){
+  var t="📖 "+story.name+" — بطلها "+F.n+"\n\n",i;
+  for(i=0;i<story.pages.length;i++){t+=pageText(story.pages[i])+"\n\n";}
+  t+=fillTxt(ENDINGS[F.g])+"\n\n— صنع بواسطة ياسين حسام";
+  return t;
+}
+function copyText(t){
+  var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.top="0";ta.style.height="20px";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{ta.setSelectionRange(0,99999);}catch(e){}
+  var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);return ok;
+}
+function exitReader(){
+  stopAuto();stopSpeak();
+  $("reader").style.display="none";$("home").style.display="block";$("bar").style.display="block";
+  buildForm();renderLib();renderAch();renderSet();window.scrollTo(0,0);
+}
+/* تشغيل تلقائي */
+function scheduleAuto(){
+  clearTimeout(autoT);
+  var it=seq[pos];if(pos>=seq.length-1){stopAuto();return;}
+  var len=it.k==="p"?pageText(it.p).length:60;
+  var ms=(3000+len*(D.set.voice?110:70))/[1.4,1,0.7][D.set.speed];
+  autoT=setTimeout(function(){go(1);},ms);
+}
+function stopAuto(){autoOn=false;clearTimeout(autoT);$("autob").innerHTML="▶️ تشغيل تلقائي";}
+/* مؤقت النوم */
+function sleepSet(){
+  clearTimeout(sleepT);
+  if(D.set.sleep>0){sleepT=setTimeout(function(){
+    stopAuto();stopSpeak();
+    $("sleepov").innerHTML="🌙<br>تصبح على خير"+(F.n?" يا "+F.n:"")+"<br>💤<br><small>اضغط لإكمال الحكاية</small>";
+    $("sleepov").style.display="block";},D.set.sleep*60000);}
+}
+/* شهادة */
+function certificate(){
+  var c=document.createElement("canvas");c.width=900;c.height=1200;var x=c.getContext("2d"),i;
+  var g=x.createLinearGradient(0,0,0,1200);g.addColorStop(0,"#14183f");g.addColorStop(1,"#4b2a94");
+  x.fillStyle=g;x.fillRect(0,0,900,1200);
+  x.strokeStyle="#ffd35c";x.lineWidth=10;x.strokeRect(30,30,840,1140);x.lineWidth=2;x.strokeRect(55,55,790,1090);
+  x.fillStyle="#fff";for(i=0;i<40;i++){x.beginPath();x.arc((i*137)%860+20,(i*251)%1100+40,1+(i%3),0,6.3);x.fill();}
+  x.textAlign="center";try{x.direction="rtl";}catch(e){}
+  x.font="150px Arial";x.fillStyle="#ffd35c";x.fillText("🏆",450,260);
+  x.font="bold 100px Tahoma, Arial";x.fillText("شهادة بطل",450,420);
+  x.font="38px Tahoma, Arial";x.fillStyle="#d9d3ff";x.fillText("تُمنح هذه الشهادة إلى",450,520);
+  x.font="bold 120px Tahoma, Arial";x.fillStyle="#fff";x.fillText(F.n,450,670);
+  x.font="38px Tahoma, Arial";x.fillStyle="#d9d3ff";
+  x.fillText(F.g==="m"?"لأنه أنهى حكاية":"لأنها أنهت حكاية",450,770);
+  x.font="bold 52px Tahoma, Arial";x.fillStyle="#ffd35c";x.fillText("«"+story.name+"»",450,850);
+  x.font="38px Tahoma, Arial";x.fillStyle="#d9d3ff";x.fillText(F.g==="m"?"وكان بطلاً شجاعاً وطيب القلب":"وكانت بطلة شجاعة وطيبة القلب",450,930);
+  x.font="30px Tahoma, Arial";x.fillText(ar(new Date().getDate())+" / "+ar(new Date().getMonth()+1)+" / "+ar(new Date().getFullYear()),450,1010);
+  x.font="28px Tahoma, Arial";x.fillStyle="#ffd35c";x.fillText("صنع بواسطة ياسين حسام",450,1100);
+  var u=c.toDataURL("image/png");
+  D.stats.cert++;checkBadges();save();
+  var m=$("modal");
+  m.innerHTML='<h3>🏆 شهادة '+F.n+'</h3><p>على الآيفون: اضغط على الصورة مطولاً واختار «حفظ». على الكمبيوتر: اضغط الزرار.</p><img src="'+u+'" alt="شهادة"><br><a class="btn" style="text-decoration:none" download="certificate.png" href="'+u+'">⬇️ نزّل الصورة</a><button class="btn sec" data-act="close">إغلاق</button>';
+  m.style.display="block";
+}
+function downloadTxt(){
+  var t=fullText();
+  try{var b=new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hekaya-"+F.n+".txt";document.body.appendChild(a);a.click();document.body.removeChild(a);}
+  catch(e){window.open("data:text/plain;charset=utf-8,"+encodeURIComponent(t));}
+}
+
+/* ----- المكتبة والإنجازات والإعدادات ----- */
+var favOnly=false;
+function renderLib(){
+  var h='<h2>📚 مكتبتي</h2><div class="card">',i,n=0,e;
+  h+='<button class="btn sec" data-act="favf">'+(favOnly?"عرض كل الحكايات":"❤️ عرض المفضلة فقط")+'</button>';
+  for(i=0;i<D.lib.length;i++){
+    e=D.lib[i];if(favOnly&&!e.fav)continue;n++;
+    var st=STORIES[e.t];if(!st)continue;
+    h+='<div class="row"><div class="l"><b>'+st.icon+' '+st.name+'</b><small>بطلها '+e.n+' • '+e.date+(e.rate?' • '+ar(e.rate)+'★':'')+'</small></div><div class="r"><button class="btn sm sec" data-act="lfav" data-i="'+i+'">'+(e.fav?"❤️":"🤍")+'</button><button class="btn sm" data-act="lopen" data-i="'+i+'">▶</button><button class="btn sm sec" data-act="ldel" data-i="'+i+'">🗑️</button></div></div>';
+  }
+  if(!n){h+='<p style="text-align:center;color:#cfc8ff">لسه مفيش حكايات هنا. أول حكاية تخلصها هتتحفظ تلقائياً 📖</p>';}
+  $("tab-lib").innerHTML=h+'</div>';
+}
+function renderAch(){
+  var s=D.stats,i,h='<h2>🏅 إنجازاتي</h2><div class="card">';
+  var best="-",bn=0,k;for(k in s.themes){if(s.themes[k]>bn){bn=s.themes[k];for(i=0;i<STORIES.length;i++){if(STORIES[i].id===k){best=STORIES[i].icon;}}}}
+  h+='<div class="st"><b>'+ar(s.read)+'</b>حكاية</div><div class="st"><b>'+ar(s.pages)+'</b>صفحة</div><div class="st"><b>'+ar(streak(s))+'</b>أيام متتالية</div><div class="st"><b>'+best+'</b>الأكثر قراءة</div><div class="st"><b>'+ar(s.days.length)+'</b>أيام قراءة</div><div class="st"><b>'+ar(s.cert)+'</b>شهادات</div></div><div class="card"><h3>الأوسمة</h3>';
+  for(i=0;i<BADGES.length;i++){var on=D.badges[BADGES[i][0]];h+='<div class="bdg'+(on?"":" lock")+'"><b>'+BADGES[i][1]+'</b>'+BADGES[i][2]+'</div>';}
+  $("tab-ach").innerHTML=h+'</div>';
+}
+function renderSet(){
+  var s=D.set,h='<h2>⚙️ الإعدادات</h2><div class="card">';
+  h+='<label>حجم الخط</label><div class="opts">'+optsHtml("font",["صغير","وسط","كبير","كبير جداً"],s.font,"w4")+'</div>';
+  h+='<label>الوضع الليلي (مريح للعين قبل النوم)</label><div class="opts">'+optsHtml("night",["نهاري ☀️","ليلي 🌙"],s.night?1:0)+'</div>';
+  h+='<label>الأصوات</label><div class="opts">'+optsHtml("sound",["شغّال 🔔","مقفول 🔕"],s.sound?0:1)+'</div>';
+  h+='<label>قراءة الحكاية بصوت عالي تلقائياً</label><div class="opts">'+optsHtml("voice",["مقفول","شغّال 🔊"],s.voice?1:0)+'</div>';
+  h+='<label>سرعة الصوت</label><div class="opts">'+optsHtml("rate",["بطيء","وسط","سريع"],s.rate,"w3")+'</div>';
+  h+='<label>سرعة التشغيل التلقائي</label><div class="opts">'+optsHtml("speed",["بطيء","وسط","سريع"],s.speed,"w3")+'</div>';
+  h+='<label>مؤقت النوم (تظلم الشاشة بعد)</label><div class="opts">'+optsHtml("sleepm",["بدون","٥ دقايق","١٠ دقايق","٢٠ دقيقة"],[0,5,10,20].indexOf(s.sleep),"w4")+'</div></div>';
+  h+='<div class="card"><h3>نسخة احتياطية</h3><button class="btn sec" data-act="exp">📤 اعمل نسخة احتياطية</button><textarea id="bk" placeholder="الصق هنا نسخة احتياطية ثم اضغط استيراد"></textarea><button class="btn sec" data-act="imp">📥 استيراد</button><button class="btn sec" data-act="reset">🧹 مسح كل البيانات</button></div>';
+  h+='<div class="card"><h3>عن البرنامج</h3><p style="line-height:1.8">حكاية بطلها طفلك: ٧ حكايات تتغير حسب اسم الطفل ونوعه وسنه. شغّال بدون إنترنت.<br>صنع بواسطة ياسين حسام</p><button class="btn sec" data-act="hint">📱 إزاي أضيفه على الشاشة الرئيسية؟</button></div>';
+  $("tab-set").innerHTML=h;
+}
+function showTab(v){
+  var ids=["new","lib","ach","set"],i,b=$("bar").getElementsByTagName("div");
+  for(i=0;i<ids.length;i++){$("tab-"+ids[i]).style.display=ids[i]===v?"block":"none";b[i].className=ids[i]===v?"on":"";}
+  window.scrollTo(0,0);
+}
+function openFrom(o,p){
+  F.n=o.n;F.g=o.g;F.a=o.a;F.t=o.t;F.c=o.c||0;F.p=o.p||0;F.par=o.par||"";
+  applyAccent();story=STORIES[F.t];buildSeq();pos=p||0;done=!!(p===undefined)&&false;
+  curEntry=null;done=false;
+  $("home").style.display="none";$("reader").style.display="block";$("bar").style.display="none";showPage();
+}
+
+/* ----- الأحداث ----- */
+function onAct(el,ev){
+  var a=el.getAttribute("data-act"),i=parseInt(el.getAttribute("data-i"),10),g=el.getAttribute("data-g"),v=el.getAttribute("data-v");
+  if(a==="opt"){
+    if(g==="g"){F.g=i===0?"m":"f";}else if(g==="a"){F.a=["s","m","l"][i];}else if(g==="t"){F.t=i;}else if(g==="c"){F.c=i;applyAccent();}else if(g==="p"){F.p=i;}
+    else if(g==="font"){D.set.font=i;}else if(g==="night"){D.set.night=i===1;}else if(g==="sound"){D.set.sound=i===0;}
+    else if(g==="voice"){D.set.voice=i===1;}else if(g==="rate"){D.set.rate=i;}else if(g==="speed"){D.set.speed=i;}
+    else if(g==="sleepm"){D.set.sleep=[0,5,10,20][i];sleepSet();}
+    save();applySettings();
+    if(g==="g"||g==="a"||g==="t"||g==="c"||g==="p"){var n=$("nm").value,pr=$("par").value;buildForm();$("nm").value=n;$("par").value=pr;}else{renderSet();}
+  }
+  else if(a==="go"){F.n=$("nm").value;startStory();}
+  else if(a==="rnd"){F.t=Math.floor(Math.random()*STORIES.length);F.n=$("nm").value;startStory();}
+  else if(a==="chip"){$("nm").value=D.recent[i];}
+  else if(a==="day"){var n2=$("nm").value;F.t=i;buildForm();$("nm").value=n2;toast("اتختارت حكاية اليوم ✅");}
+  else if(a==="resume"){openFrom(D.resume,D.resume.pos);}
+  else if(a==="tab"){showTab(v);}
+  else if(a==="home"){exitReader();showTab("new");}
+  else if(a==="next"){go(1);}else if(a==="prev"){go(-1);}
+  else if(a==="goto"){pos=i;showPage();}
+  else if(a==="font"){D.set.font=(D.set.font+1)%4;save();applySettings();}
+  else if(a==="night"){D.set.night=!D.set.night;save();applySettings();}
+  else if(a==="speak"){var it=seq[pos];speak(it.k==="p"?pageText(it.p):(it.k==="c"?"حكاية "+F.n+". "+story.name:fillTxt(ENDINGS[F.g])));}
+  else if(a==="auto"){if(autoOn){stopAuto();}else{autoOn=true;$("autob").innerHTML="⏸️ إيقاف التشغيل";scheduleAuto();}}
+  else if(a==="sleep"){D.set.sleep=D.set.sleep===0?10:(D.set.sleep===10?20:0);save();sleepSet();toast(D.set.sleep?"🌙 الشاشة هتظلم بعد "+ar(D.set.sleep)+" دقيقة":"تم إلغاء مؤقت النوم");}
+  else if(a==="wake"){$("sleepov").style.display="none";}
+  else if(a==="wa"){D.stats.shares++;checkBadges();save();window.open("https://wa.me/?text="+encodeURIComponent(fullText()),"_blank");}
+  else if(a==="nshare"){try{navigator.share({title:story.name,text:fullText()});D.stats.shares++;save();}catch(e){}}
+  else if(a==="cp"){$("cpb").innerHTML=copyText(fullText())?"✅ تم النسخ":"⚠️ انسخ يدوياً";}
+  else if(a==="txt"){downloadTxt();}
+  else if(a==="print"){var pb=$("printbox");pb.innerHTML=fullText().replace(/\n/g,"<br>");window.print();}
+  else if(a==="cert"){certificate();}
+  else if(a==="close"){$("modal").style.display="none";}
+  else if(a==="fav"){if(curEntry){curEntry.fav=!curEntry.fav;save();favLabel();}}
+  else if(a==="rate"){if(curEntry){curEntry.rate=i;save();drawStars();tone(880,0.2);}}
+  else if(a==="replay"){pos=0;showPage();}
+  else if(a==="favf"){favOnly=!favOnly;renderLib();}
+  else if(a==="lfav"){D.lib[i].fav=!D.lib[i].fav;save();renderLib();}
+  else if(a==="ldel"){D.lib.splice(i,1);save();renderLib();}
+  else if(a==="lopen"){openFrom(D.lib[i],0);}
+  else if(a==="exp"){try{$("bk").value=JSON.stringify(D);}catch(e){}}
+  else if(a==="imp"){try{var o=JSON.parse($("bk").value);if(o&&o.lib){D=o;save();toast("تم الاستيراد ✅");renderLib();renderAch();renderSet();applySettings();}}catch(e){toast("النص غير صحيح");}}
+  else if(a==="reset"){if(window.confirm("مسح كل البيانات؟")){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}
+  else if(a==="hint"){var mm=$("modal");mm.innerHTML='<h3>📱 على الآيفون</h3><p style="line-height:1.9">افتح الصفحة في Safari، اضغط زر المشاركة (المربع والسهم)، ثم «إضافة إلى الشاشة الرئيسية». هتلاقي أيقونة الحكاية جاهزة.</p><button class="btn" data-act="close">تمام</button>';mm.style.display="block";}
+  else if(a==="mylink"){
+    F.n=$("nm").value;var u=location.href.split("#")[0]+"#n="+encodeURIComponent(F.n)+"&g="+F.g+"&a="+F.a+"&t="+F.t;
+    toast(copyText(u)?"🔗 تم نسخ الرابط":"انسخ الرابط يدوياً");
+  }
+}
+function parent(el){while(el&&el!==document){if(el.getAttribute&&el.getAttribute("data-act")){return el;}el=el.parentNode;}return null;}
+document.onclick=function(e){e=e||window.event;var t=e.target||e.srcElement,el=parent(t);if(el){onAct(el,e);}};
+var tx0=0,ty0=0;
+document.ontouchstart=function(e){if(e.touches&&e.touches[0]){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;}};
+document.ontouchend=function(e){
+  if($("reader").style.display!=="block"||!e.changedTouches)return;
+  var dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;
+  if(Math.abs(dx)>60&&Math.abs(dy)<50){go(dx>0?1:-1);}
+};
+document.onkeydown=function(e){
+  e=e||window.event;if($("reader").style.display!=="block")return;
+  if(e.keyCode===37){go(1);}else if(e.keyCode===39){go(-1);}
+};
+window.onload=function(){
+  var c=$("ic");drawIcon(c);
+  try{var u=c.toDataURL("image/png");$("touch").href=u;$("fav").href=u;}catch(e){}
+  load();var k;for(k in D.last){F[k]=D.last[k];}
+  F.n=F.n||"";
+  /* رابط جاهز */
+  var h=location.hash,auto=false;
+  if(h.length>1){var ps=h.substring(1).split("&"),i2,kv;for(i2=0;i2<ps.length;i2++){kv=ps[i2].split("=");
+    try{var val=decodeURIComponent(kv[1]||"");if(kv[0]==="n"){F.n=val;}else if(kv[0]==="g"){F.g=val==="f"?"f":"m";}else if(kv[0]==="a"){F.a=val;}else if(kv[0]==="t"){F.t=parseInt(val,10)||0;}else if(kv[0]==="go"){auto=true;}else if(kv[0]==="pg"){window.__pg=parseInt(val,10);}else if(kv[0]==="tab"){window.__tab=val;}}catch(e){}}}
+  if(F.t>=STORIES.length){F.t=0;}
+  applySettings();applyAccent();buildForm();syncInputs();renderLib();renderAch();renderSet();
+  $("nm").onkeyup=function(){F.n=$("nm").value;};
+  sleepSet();
+  setTimeout(function(){
+    $("splash").style.display="none";
+    if(window.__tab){showTab(window.__tab);}
+    if(auto){startStory();if(window.__pg){pos=window.__pg;showPage();}}
+    else if(!D.ios&&/iPhone|iPad/.test(navigator.userAgent)&&!window.navigator.standalone){D.ios=true;save();toast("💡 أضفه للشاشة الرئيسية من زر المشاركة");}
+  },2000);
+};
+window.onerror=function(m,u,l){var d=document.createElement("div");d.id="jserr";d.style.display="none";d.innerHTML=m+" @"+l;document.body.appendChild(d);};
+</script>
+</body>
+</html>
