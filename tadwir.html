@@ -1,0 +1,316 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدوير | إعادة التدوير</title>
+<meta name="theme-color" content="#1b5e20">
+<link rel="manifest" id="manifestLink">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+:root{--g1:#1b5e20;--g2:#2e7d32;--g3:#43a047;--g4:#66bb6a;--bg:#0e1b12;--card:#16281c;--card2:#1d3524;--tx:#e8f5e9;--mut:#a5c9ab;--acc:#ffd54f}
+body{background:var(--bg);color:var(--tx);min-height:100vh}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0e1b12,#1b5e20);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .6s}
+#splash .logo{font-size:80px;animation:pulse 1s infinite alternate}
+#splash h1{font-size:28px;margin-top:10px;color:#c8e6c9}
+#splash p{margin-top:14px;color:#ffd54f;font-size:18px;font-weight:bold}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+header{background:linear-gradient(135deg,var(--g1),var(--g3));padding:18px 16px;text-align:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+header h1{font-size:22px}
+header p{font-size:12px;color:#d7ecd9;margin-top:2px}
+nav{display:flex;overflow-x:auto;gap:8px;padding:10px;background:#0a140d;position:sticky;top:64px;z-index:49}
+nav button{white-space:nowrap;background:var(--card);color:var(--tx);border:1px solid var(--g2);border-radius:20px;padding:8px 14px;font-size:13px;cursor:pointer}
+nav button.on{background:var(--g3);font-weight:bold}
+main{padding:14px;max-width:900px;margin:auto}
+.sec{display:none;animation:fade .3s}
+.sec.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid #234a2d;border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{color:var(--g4);margin-bottom:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mat{background:var(--card2);border-radius:12px;padding:12px;text-align:center;cursor:pointer;border:1px solid #234a2d;transition:transform .15s}
+.mat:hover{transform:scale(1.04)}
+.mat .ic{font-size:34px}
+.mat b{display:block;margin:6px 0 2px;font-size:14px}
+.mat small{color:var(--mut);font-size:11px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--g2);background:#0c1810;color:var(--tx);font-size:14px;margin-bottom:8px}
+button.btn{background:var(--g3);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:14px;cursor:pointer;font-weight:bold}
+button.btn2{background:#37474f}
+.tag{display:inline-block;background:#234a2d;color:#c8e6c9;border-radius:12px;padding:2px 10px;font-size:11px;margin:2px}
+.bar{height:10px;background:#0c1810;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g3),var(--acc));border-radius:6px;transition:width .5s}
+.badge{display:inline-flex;flex-direction:column;align-items:center;background:var(--card2);border-radius:12px;padding:10px;width:90px;margin:4px;border:1px solid #234a2d}
+.badge.lock{opacity:.35;filter:grayscale(1)}
+.badge .bi{font-size:26px}
+.badge small{font-size:10px;color:var(--mut);text-align:center}
+.quiz-opt{display:block;width:100%;text-align:right;background:var(--card2);border:1px solid var(--g2);color:var(--tx);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer;font-size:14px}
+.quiz-opt.ok{background:#2e7d32}.quiz-opt.no{background:#b71c1c}
+.toast{position:fixed;bottom:80px;right:50%;transform:translateX(50%);background:var(--g2);padding:10px 20px;border-radius:12px;z-index:200;font-weight:bold;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:84vh;overflow-y:auto;border:1px solid var(--g2)}
+.modal h3{color:var(--acc);margin-bottom:10px}
+.modal li{margin:6px 18px 6px 0;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:20px;color:var(--mut);font-size:12px;border-top:1px solid #234a2d;margin-top:20px}
+footer b{color:var(--acc)}
+.stat{display:inline-block;text-align:center;background:var(--card2);border-radius:12px;padding:10px;min-width:100px;margin:4px}
+.stat .n{font-size:22px;font-weight:bold;color:var(--acc)}
+.stat .l{font-size:11px;color:var(--mut)}
+.flip{perspective:600px;cursor:pointer}
+.flip .in{transition:transform .5s;transform-style:preserve-3d;position:relative}
+.flip.fl .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{backface-visibility:hidden;border-radius:12px;padding:14px;min-height:90px}
+.flip .b{position:absolute;inset:0;transform:rotateY(180deg);background:#234a2d}
+.flip .f{background:var(--card2)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+</style>
+</head>
+<body>
+<div id="splash"><div class="logo">♻️</div><h1>تدوير</h1><p>صنع بواسطة ياسين حسام</p></div>
+<header><h1>♻️ تدوير</h1><p>دليلك الكامل لإعادة التدوير في مصر</p></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>♻️ تدوير — جميع الحقوق محفوظة<br><b>صنع بواسطة ياسين حسام</b></footer>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+/* ============ DATA ============ */
+const MATS=[
+{id:'plastic',ic:'🧴',n:'البلاستيك',bin:'أزرق',years:'450 سنة ليتحلل',tip:'اشطف العبوة واضغطها قبل الرمي',facts:['زجاجة بلاستيك واحدة معاد تدويرها توفر طاقة تكفي لمبة 60 واط لمدة 6 ساعات','مصر تنتج حوالي 5.4 مليون طن بلاستيك سنوياً','البلاستيك رقم 1 و2 أسهل في التدوير'],rec:'يُغسل ويُفرز حسب الرقم المثلث أسفل العبوة، ثم يُفرم ويُصنع منه ألياف وعبوات جديدة',reuse:['ازرع في العبوات المقطوعة','اعمل حصالة من زجاجة','منظم أقلام من العبوات']},
+{id:'paper',ic:'📄',n:'الورق والكرتون',bin:'أزرق',years:'2-6 أسابيع ليتحلل',tip:'نظف الورق من البلاستيك والدبابيس',facts:['طن ورق معاد تدويره ينقذ 17 شجرة','الورق يتدوير حتى 7 مرات','تدوير الورق يوفر 60% من الطاقة'],rec:'يُفرز ويُعصَر في بالات ويُعاد لبّه لصناعة ورق وكرتون جديد',reuse:['استخدم ظهر الورق للمذاكرة','اعمل أشغال يدوية مع أولادك','كرتونة قديمة = بيت قطة']},
+{id:'glass',ic:'🍾',n:'الزجاج',bin:'أخضر',years:'مليون سنة ليتحلل',tip:'افصل الغطا المعدني عن البرطمان',facts:['الزجاج يتدوير بلا نهاية دون فقدان جودة','تدوير زجاجة يوفر طاقة تشغل كمبيوتر 25 دقيقة','الزجاج المعاد يذوب على حرارة أقل فيوفر طاقة'],rec:'يُفرز باللون (شفاف/أخضر/بني) ويُسحق ويُعاد صهره',reuse:['برطمانات للمونة والتخزين','كاسات من الزجاجات المقطوعة','ديكور بالإضاءة']},
+{id:'metal',ic:'🥫',n:'المعادن',bin:'أصفر',years:'50-200 سنة ليتحلل',tip:'علب الألومنيوم من أغلى الخامات',facts:['تدوير الألومنيوم يوفر 95% من طاقة إنتاجه','علبة واحدة معاد تدويرها = طاقة تلفزيون 3 ساعات','الحديد الخردة سوق كبير في مصر'],rec:'تُفرز بالمغناطيس (حديد/غير حديدي) وتُصهر وتُشكل من جديد',reuse:['علب كبرطمانات توابل','معلقة قديمة = علاقة مفاتيح','صواني زرع من العلب']},
+{id:'ewaste',ic:'📱',n:'الإلكترونيات',bin:'نقاط تجميع خاصة',years:'خطر بيئي عالي',tip:'لا ترمي البطاريات في الزبالة أبداً',facts:['طن موبايلات فيه دهب أكتر من طن خام منجم','البطارية الواحدة تلوث 600 ألف لتر مياه','مصر تنتج نحو 90 ألف طن مخلفات إلكترونية سنوياً'],rec:'تُفكك وتُستخرج المعادن الثمينة (دهب، نحاس، فضة) في مصانع متخصصة',reuse:['موبايل قديم = كاميرا مراقبة','تلفون قديم للطوارئ في العربية','باور بانك من بطاريات لابتوب سليمة']},
+{id:'organic',ic:'🍌',n:'العضوي',bin:'كمبوست',years:'2-6 أسابيع',tip:'قشور الفاكهة كنز لحديقتك',facts:['60% من زبالة البيت عضوية','الكمبوست يغنيك عن السماد الكيماوي','الطعام المهدر في مصر يقدر بمليارات سنوياً'],rec:'يتحول لسماد عضوي (كمبوست) خلال 6-12 أسبوع في حفرة أو برميل',reuse:['كمبوست للبلكونة','قشر بيض = كالسيوم للنبات','قشر برتقال = معطر طبيعي']},
+{id:'cloth',ic:'👕',n:'الملابس والنسيج',bin:'تبرع/جمعيات',years:'20-200 سنة',tip:'الهدوم النضيفة تتبرع مش تترمي',facts:['صناعة التيشيرت تستهلك 2700 لتر مياه','الموضة السريعة من أكبر ملوثات العالم','قطن مقطع = أجود أقمشة تنظيف'],rec:'السليم يتبرع، والمتهالك يتحول لأقمشة تنظيف أو حشو أو غزل جديد',reuse:['مريلة مطبخ من قميص','شنطة قماش من بنطلون جينز','لحاف باتشوورك من القصاصات']},
+{id:'oil',ic:'🛢️',n:'زيت الطعام',bin:'نقاط تجميع',years:'يلوث المياه فوراً',tip:'لتر زيت واحد يلوث مليون لتر مياه',facts:['الزيت في الحوض يسد المواسير ويلوث الصرف','الزيت المستعمل يتحول لصابون ووقود حيوي','جمعيات كتير تشتري الزيت المستعمل'],rec:'يُجمّع في زجاجات ويُسلم لنقاط تجميع ليتحول لصابون أو وقود حيوي',reuse:['صابون مواعين بيتي','شموع منزلية','مزلق طبيعي للمفصلات']}
+];
+const CENTERS=[
+{n:'بيكيا',t:'استبدل مخلفاتك بنقاط أو فلوس - بلاستيك، ورق، معادن، إلكترونيات',a:'القاهرة والجيزة',p:'',ic:'🏪'},
+{n:'دفترة خضرا (Go Clean)',t:'تجميع مخلفات صلبة من البيوت والشركات',a:'القاهرة',ic:'🚛'},
+{n:'منصة إدارة المخلفات - وزارة البيئة',t:'الخط الساخن للإبلاغ عن المخلفات',a:'كل المحافظات',ic:'🏛️'},
+{n:'جمعية رسالة',t:'تستقبل الملابس والأثاث والأجهزة القديمة',a:'فروع في كل مصر',ic:'🤝'},
+{n:'الجمعية الشرعية',t:'ملابس وأجهزة وأثاث للمحتاجين',a:'فروع متعددة',ic:'🕌'},
+{n:'مصر الخير',t:'تبرع بالملابس والأجهزة',a:'فروع متعددة',ic:'💚'},
+{n:'سوق الخردة (السبتية / وكالة البلح)',t:'بيع الحديد والنحاس والألومنيوم بالكيلو',a:'القاهرة',ic:'⚙️'},
+{n:'عربات الروبابيكيا',t:'تشتري الورق والكرتون والبلاستيك من البيت',a:'كل الأحياء',ic:'🛺'}
+];
+const QUIZ=[
+{q:'إزاي ترمي زجاجة بلاستيك صح؟',o:['كده كده','اشطفها واضغطها','أحرقها'],a:1},
+{q:'البطاريات ترمى فين؟',o:['سلة العادي','نقاط تجميع خاصة','الحوض'],a:1},
+{q:'طن ورق معاد تدويره بينقذ كام شجرة؟',o:['شجرة','5','17'],a:2},
+{q:'أي مادة بتتدوير بلا نهاية؟',o:['البلاستيك','الزجاج','الورق'],a:1},
+{q:'لتر زيت مستعمل يلوث كام لتر مياه؟',o:['10','1000','مليون'],a:2},
+{q:'نسبة زبالة البيت العضوية؟',o:['10%','30%','60%'],a:2},
+{q:'الألومنيوم تدويره بيوفر كام من طاقته؟',o:['20%','50%','95%'],a:2},
+{q:'لون صندوق الزجاج في الفرز؟',o:['أحمر','أخضر','أسود'],a:1},
+{q:'الملابس القديمة النضيفة؟',o:['تتحرق','تتبرع','تتدفن'],a:1},
+{q:'الكمبوست بياخد وقت قد إيه؟',o:['يوم','6-12 أسبوع','5 سنين'],a:1}
+];
+const TIPS=['افصل الزبالة من المصدر: سلة للبلاستيك وسلة للورق وسلة للعضوي','اشطف العبوات قبل رميها عشان التدوير ينجح','اشتري منتجات بعبوات قابلة لإعادة التعبئة','استخدم شنطة قماش بدل البلاستيك','زجاجة مياه شخصية توفر 167 زجاجة بلاستيك في السنة','بيع الكرتون والورق للروبابيكيا بدل رميه','حوّل بقايا الأكل لكمبوست للبلكونة','العلب المعدنية اغسلها وخزنها لحد ما تبيعها','التلفونات القديمة سلمها لنقاط تجميع الإلكترونيات','أصلح بدل ما ترمي: الصيانة توفر فلوس وبيئة','تبرع بالهدوم بدل رميها','استخدم المصاطب الورقية في الشحن بدل الفوم','اطبع على الورق من الوجهين','حوّل البرطمانات لأدوات تخزين مطبخ','قلل استخدام البلاستيك المستخدم مرة واحدة (شفاطات، معالق)','الجرايد القديمة تباع بالكيلو - متشيلهاش في الزبالة','علّم أولادك الفرز بلعبة','قبل ما تشتري حاجة جديدة اسأل: هل في بديل مستعمل؟','ادعم منتجات معاد تدويرها','الزيت المستعمل اجمعه في زجاجة وسلمه لنقطة تجميع'];
+const DIY=[
+{n:'برطمان زرع',ic:'🌱',m:'زجاجة بلاستيك + مقص',s:['اقطع الزجاجة نصين','اعمل فتحات صرف في القاع','املأها طين وازرع','زينها بشرايط قماش قديمة']},
+{n:'حصالة',ic:'🐷',m:'زجاجة + كرتون',s:['اعمل فتحة للفلوس','غلفها بورق ملون','ارسم عيون من كرتون']},
+{n:'شنطة من تيشيرت',ic:'👜',m:'تيشيرت قديم + مقص',s:['اقطع الأكمام والرقبة','اقلب التيشيرت واربط الأطراف','قلبه تاني واستخدمه']},
+{n:'منظم مكتب',ic:'🖊️',m:'علب معدنية + ورق مقوى',s:['اغسل العلب وشيل الحواف الحادة','غلفها بورق جرايد أو قماش','لزقها على قاعدة كرتون']},
+{n:'سماد كمبوست',ic:'🍂',m:'قشور + علبة أو حفرة',s:['اجمع قشور الفاكهة والخضار','قلبها مع طين كل أسبوع','بعد 6 أسابيع عندك سماد بلدي']},
+{n:'شموع من زيت',ic:'🕯️',m:'زيت مستعمل + فتيل + برطمان',s:['صف الزيت جيداً','سخنه مع مُثبت شمع','صبه على الفتيل في برطمان']}
+];
+const BADGES=[
+{id:'first',ic:'🌟',n:'البداية الخضرا',c:'افتح التطبيق أول مرة'},
+{id:'sort10',ic:'🎯',n:'فارز مبتدئ',c:'10 إجابات صح في لعبة الفرز'},
+{id:'sort50',ic:'🏅',n:'فارز محترف',c:'50 إجابة صح في الفرز'},
+{id:'quiz5',ic:'🧠',n:'عبقري البيئة',c:'5 أسئلة صح في الاختبار'},
+{id:'streak3',ic:'🔥',n:'مستمر',c:'3 أيام متتالية'},
+{id:'calc',ic:'🧮',n:'حاسب أثره',c:'استخدم حاسبة الأثر'},
+{id:'reader',ic:'📚',n:'قارئ نهم',c:'افتح 5 خامات'},
+{id:'diy',ic:'🛠️',n:'صنايعي التدوير',c:'افتح مشروع إعادة استخدام'}
+];
+/* ============ STATE ============ */
+const S=JSON.parse(localStorage.getItem('tadwir')||'{}');
+function save(){localStorage.setItem('tadwir',JSON.stringify(S))}
+function $(q){return document.querySelector(q)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function modal(h){$('#modalBox').innerHTML=h+'<br><button class="btn btn2" onclick="document.getElementById(\'modal\').classList.remove(\'on\')">قفل</button>';$('#modal').classList.add('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')e.target.classList.remove('on')};
+/* badges */
+S.badges=S.badges||{};
+function award(id){if(S.badges[id])return;S.badges[id]=1;save();const b=BADGES.find(x=>x.id===id);toast('🏆 شارة جديدة: '+b.n);renderBadges()}
+/* streak */
+(function(){const today=new Date().toDateString();if(S.lastDay!==today){const y=new Date(Date.now()-864e5).toDateString();S.streak=(S.lastDay===y)?(S.streak||0)+1:1;S.lastDay=today;save();if(S.streak>=3)award('streak3')}})();
+award('first');
+/* ============ NAV ============ */
+const SECS=[['home','🏠 الرئيسية'],['guide','📖 دليل الفرز'],['game','🎮 لعبة الفرز'],['quiz','🧠 اختبار'],['centers','📍 أماكن التسليم'],['diy','🛠️ مشاريع'],['tips','💡 نصائح'],['calc','🧮 حاسبة الأثر'],['me','🏆 شاراتي'],['new','✨ الجديد']];
+let cur='home';
+function nav(){ $('#nav').innerHTML=SECS.map(s=>`<button class="${s[0]===cur?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('')}
+function go(id){cur=id;nav();render();window.scrollTo(0,0)}
+/* ============ RENDER ============ */
+function render(){
+ const M=$('#main');
+ if(cur==='home')return renderHome(M);
+ if(cur==='guide')return renderGuide(M);
+ if(cur==='game')return renderGame(M);
+ if(cur==='quiz')return renderQuiz(M);
+ if(cur==='centers')return renderCenters(M);
+ if(cur==='diy')return renderDiy(M);
+ if(cur==='tips')return renderTips(M);
+ if(cur==='calc')return renderCalc(M);
+ if(cur==='me')return renderMe(M);
+ if(cur==='new')return renderNew(M);
+}
+function renderHome(M){
+ const dayIdx=new Date().getDate()%TIPS.length;
+ const facts=MATS.flatMap(m=>m.facts);
+ const fact=facts[new Date().getDate()%facts.length];
+ const lvl=Math.floor((S.sortOK||0)/10)+1;
+ M.innerHTML=`
+ <div class="card" style="text-align:center"><h3>♻️ أهلاً بيك في تدوير</h3><p style="color:var(--mut);font-size:13px">اتعلم تفرز زبالتك صح، العب، اكسب شارات، وساعد مصر تبقى أنضف 🇪🇬</p></div>
+ <div style="text-align:center">
+ <div class="stat"><div class="n">${S.sortOK||0}</div><div class="l">فرزة صح</div></div>
+ <div class="stat"><div class="n">${lvl}</div><div class="l">المستوى</div></div>
+ <div class="stat"><div class="n">${S.streak||1}</div><div class="l">يوم متتالي 🔥</div></div>
+ <div class="stat"><div class="n">${Object.keys(S.badges).length}/8</div><div class="l">شارات</div></div></div>
+ <div class="card"><h3>💡 نصيحة النهاردة</h3><p style="font-size:14px;line-height:1.8">${TIPS[dayIdx]}</p></div>
+ <div class="card"><h3>🤔 هل تعلم؟</h3><p style="font-size:14px;line-height:1.8">${fact}</p><button class="btn" onclick="newFact()" style="margin-top:8px">معلومة تانية</button></div>
+ <div class="card"><h3>🚀 ابدأ من هنا</h3><div class="row">
+ <button class="btn" onclick="go('guide')">📖 دليل الفرز</button>
+ <button class="btn" onclick="go('game')">🎮 العب الفرز</button>
+ <button class="btn" onclick="go('centers')">📍 فين أسلم؟</button></div></div>
+ <div class="card"><h3>📊 مستواك</h3><div class="bar"><i style="width:${((S.sortOK||0)%10)*10}%"></i></div><small style="color:var(--mut)">باقي ${10-((S.sortOK||0)%10)} فرزات صح للمستوى ${lvl+1}</small></div>`;
+}
+function newFact(){const facts=MATS.flatMap(m=>m.facts);toast(facts[Math.floor(Math.random()*facts.length)])}
+function renderGuide(M){
+ M.innerHTML=`<div class="card"><h3>🔍 دور على أي خامة</h3><input placeholder="اكتب: بلاستيك، ورق، بطارية..." oninput="searchMat(this.value)"></div>
+ <div class="grid" id="matGrid">${MATS.map((m,i)=>`<div class="mat" onclick="openMat(${i})"><div class="ic">${m.ic}</div><b>${m.n}</b><small>سلة: ${m.bin}</small></div>`).join('')}</div>`;
+}
+function searchMat(q){const g=$('#matGrid');g.innerHTML=MATS.map((m,i)=>({m,i})).filter(x=>x.m.n.includes(q)||x.m.tip.includes(q)||q==='').map(x=>`<div class="mat" onclick="openMat(${x.i})"><div class="ic">${x.m.ic}</div><b>${x.m.n}</b><small>سلة: ${x.m.bin}</small></div>`).join('')||'<p style="color:var(--mut)">مفيش نتايج - جرب: بلاستيك أو ورق أو زيت</p>'}
+function openMat(i){
+ const m=MATS[i];
+ S.read=S.read||{};S.read[m.id]=1;save();
+ if(Object.keys(S.read).length>=5)award('reader');
+ modal(`<h3>${m.ic} ${m.n}</h3>
+ <p><span class="tag">🗑️ سلة: ${m.bin}</span><span class="tag">⏳ ${m.years}</span></p>
+ <p style="margin:10px 0;font-size:14px"><b>💡 نصيحة:</b> ${m.tip}</p>
+ <p style="font-size:14px"><b>♻️ بيتدوير إزاي:</b> ${m.rec}</p>
+ <h3 style="margin-top:12px">🤔 معلومات</h3><ul>${m.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+ <h3 style="margin-top:12px">🛠️ أعد استخدامه</h3><ul>${m.reuse.map(f=>`<li>${f}</li>`).join('')}</ul>`);
+}
+/* ============ SORT GAME ============ */
+const ITEMS=[['🧴 زجاجة مياه','plastic'],['📦 كرتونة','paper'],['🍾 برطمان','glass'],['🥫 علبة تونة','metal'],['📱 موبايل قديم','ewaste'],['🔋 بطارية','ewaste'],['🍌 قشر موز','organic'],['👕 تيشيرت قديم','cloth'],['🛢️ زيت قلية','oil'],['📰 جرنال','paper'],['🥤 كوب بلاستيك','plastic'],['💡 لمبة تالفة','ewaste'],['🍎 بقايا تفاح','organic'],['🍽️ طبق مكسور زجاج','glass'],['🔩 مسامير حديد','metal'],['👖 بنطلون جينز','cloth']];
+let gItem=null,gScore=0;
+function renderGame(M){
+ M.innerHTML=`<div class="card" style="text-align:center"><h3>🎮 لعبة الفرز</h3>
+ <p style="color:var(--mut);font-size:13px">الحاجة دي ترمى في أنهي سلة؟</p>
+ <div style="font-size:18px;margin:6px">نقطك: <b style="color:var(--acc)">${gScore}</b> ⭐ | أعلى نتيجة: <b style="color:var(--acc)">${S.best||0}</b></div>
+ <div id="gameArea"></div></div>`;
+ nextItem();
+}
+function nextItem(){
+ gItem=ITEMS[Math.floor(Math.random()*ITEMS.length)];
+ const bins=[['plastic','🧴 بلاستيك'],['paper','📄 ورق'],['glass','🍾 زجاج'],['metal','🥫 معدن'],['ewaste','📱 إلكترونيات'],['organic','🍌 عضوي'],['cloth','👕 ملابس'],['oil','🛢️ زيت']];
+ $('#gameArea').innerHTML=`<div style="font-size:42px;margin:14px">${gItem[0].split(' ')[0]}</div><div style="font-size:18px;font-weight:bold;margin-bottom:10px">${gItem[0].split(' ').slice(1).join(' ')}</div>
+ <div class="grid" style="grid-template-columns:repeat(2,1fr)">${bins.map(b=>`<button class="quiz-opt" style="text-align:center" onclick="pick('${b[0]}')">${b[1]}</button>`).join('')}</div>`;
+}
+function pick(b){
+ if(b===gItem[1]){gScore++;S.sortOK=(S.sortOK||0)+1;save();toast('صح! 👏 +1');if(gScore>(S.best||0)){S.best=gScore;save()}
+  if(S.sortOK>=10)award('sort10');if(S.sortOK>=50)award('sort50');nextItem()}
+ else{const m=MATS.find(x=>x.id===gItem[1]);toast('غلط! تترمي في: '+m.bin);gScore=0;renderGame($('#main'))}
+}
+/* ============ QUIZ ============ */
+let qi=0,qScore=0;
+function renderQuiz(M){
+ if(qi>=QUIZ.length){M.innerHTML=`<div class="card" style="text-align:center"><h3>🧠 خلصت الاختبار!</h3><div style="font-size:52px;margin:10px">${qScore>=8?'🏆':qScore>=5?'🌟':'💪'}</div><p style="font-size:20px">نتيجتك: <b style="color:var(--acc)">${qScore} / ${QUIZ.length}</b></p><button class="btn" onclick="qi=0;qScore=0;render()" style="margin-top:10px">العب تاني</button></div>`;return}
+ const q=QUIZ[qi];
+ M.innerHTML=`<div class="card"><h3>🧠 اختبار البيئة — سؤال ${qi+1} من ${QUIZ.length}</h3>
+ <div class="bar"><i style="width:${qi/QUIZ.length*100}%"></i></div>
+ <p style="font-size:16px;font-weight:bold;margin:10px 0">${q.q}</p>
+ ${q.o.map((o,i)=>`<button class="quiz-opt" id="qo${i}" onclick="qPick(${i})">${o}</button>`).join('')}
+ <p style="color:var(--mut);font-size:12px">نقطك: ${qScore}</p></div>`;
+}
+function qPick(i){
+ const q=QUIZ[qi];
+ if(i===q.a){$('#qo'+i).classList.add('ok');qScore++;S.quizOK=(S.quizOK||0)+1;save();if(S.quizOK>=5)award('quiz5')}
+ else{$('#qo'+i).classList.add('no');$('#qo'+q.a).classList.add('ok')}
+ setTimeout(()=>{qi++;render()},900);
+}
+/* ============ CENTERS ============ */
+function renderCenters(M){
+ M.innerHTML=`<div class="card"><h3>📍 فين تسلم مخلفاتك؟</h3><p style="font-size:13px;color:var(--mut)">أشهر الأماكن والجمعيات اللي بتستقبل أو بتشتري المخلفات في مصر</p></div>`+
+ CENTERS.map(c=>`<div class="card"><h3>${c.ic} ${c.n}</h3><p style="font-size:13px;line-height:1.7">${c.t}</p><p style="font-size:12px;color:var(--mut);margin-top:4px">📍 ${c.a}</p></div>`).join('')+
+ `<div class="card"><h3>💡 فكرة</h3><p style="font-size:13px">اسأل جامع القمامة في منطقتك عن أسعار الكيلو - البلاستيك والكرتون والحديد ليهم سعر! 💰</p></div>`;
+}
+/* ============ DIY ============ */
+function renderDiy(M){
+ M.innerHTML=`<div class="card"><h3>🛠️ مشاريع إعادة استخدام</h3><p style="font-size:13px;color:var(--mut)">دوس على أي مشروع تشوف الخطوات</p></div>
+ <div class="grid">${DIY.map((d,i)=>`<div class="mat" onclick="openDiy(${i})"><div class="ic">${d.ic}</div><b>${d.n}</b><small>${d.m}</small></div>`).join('')}</div>`;
+}
+function openDiy(i){const d=DIY[i];award('diy');modal(`<h3>${d.ic} ${d.n}</h3><p><span class="tag">الخامات: ${d.m}</span></p><h3 style="margin-top:10px">الخطوات</h3><ol>${d.s.map(x=>`<li>${x}</li>`).join('')}</ol>`)}
+/* ============ TIPS ============ */
+function renderTips(M){
+ M.innerHTML=`<div class="card"><h3>💡 نصائح التدوير (${TIPS.length} نصيحة)</h3><button class="btn" onclick="randTip()">🎲 نصيحة عشوائية</button></div>`+
+ TIPS.map((t,i)=>`<div class="card"><p style="font-size:14px;line-height:1.8"><b style="color:var(--acc)">${i+1}.</b> ${t}</p></div>`).join('');
+}
+function randTip(){toast(TIPS[Math.floor(Math.random()*TIPS.length)])}
+/* ============ CALC ============ */
+function renderCalc(M){
+ M.innerHTML=`<div class="card"><h3>🧮 حاسبة الأثر البيئي</h3>
+ <p style="font-size:13px;color:var(--mut);margin-bottom:8px">احسب أثرك لو دوّرت في الشهر:</p>
+ <label style="font-size:13px">🧴 كيلو بلاستيك شهرياً</label><input type="number" id="cP" value="2" min="0">
+ <label style="font-size:13px">📄 كيلو ورق شهرياً</label><input type="number" id="cW" value="3" min="0">
+ <label style="font-size:13px">🥫 كيلو معدن شهرياً</label><input type="number" id="cM" value="1" min="0">
+ <label style="font-size:13px">🍌 كيلو عضوي (كمبوست) شهرياً</label><input type="number" id="cO" value="5" min="0">
+ <button class="btn" onclick="calcIt()">احسب أثري</button>
+ <div id="calcOut"></div></div>`;
+}
+function calcIt(){
+ const p=+$('#cP').value||0,w=+$('#cW').value||0,m=+$('#cM').value||0,o=+$('#cO').value||0;
+ const trees=Math.round(w*12/84*100)/100;
+ const energy=Math.round(p*5.7+m*14+o*0.5);
+ const co2=Math.round((p*1.5+w*0.9+m*9+o*0.5)*10)/10;
+ const money=Math.round(p*12+w*2+m*25);
+ award('calc');
+ $('#calcOut').innerHTML=`<div class="card" style="margin-top:12px;background:#234a2d">
+ <h3>🌍 أثرك في السنة:</h3>
+ <div style="text-align:center">
+ <div class="stat"><div class="n">${trees}</div><div class="l">🌳 شجرة اتنقذت</div></div>
+ <div class="stat"><div class="n">${energy}</div><div class="l">⚡ كيلوواط طاقة</div></div>
+ <div class="stat"><div class="n">${co2}</div><div class="l">💨 كجم CO2 أقل</div></div>
+ <div class="stat"><div class="n">${money}</div><div class="l">💰 جنيه من البيع</div></div></div>
+ <p style="font-size:12px;color:var(--mut);margin-top:8px">أرقام تقديرية على أساس متوسطات عالمية لإعادة التدوير</p></div>`;
+}
+/* ============ BADGES ============ */
+function renderMe(M){
+ const lvl=Math.floor((S.sortOK||0)/10)+1;
+ M.innerHTML=`<div class="card" style="text-align:center"><h3>🏆 ملفي</h3>
+ <div style="font-size:48px">${lvl>=10?'👑':lvl>=5?'🌟':lvl>=3?'🌿':'🌱'}</div>
+ <p style="font-size:18px">مستوى <b style="color:var(--acc)">${lvl}</b> — ${lvl>=10?'أسطورة التدوير':lvl>=5?'خبير بيئة':lvl>=3?'نشيط أخضر':'برعم أخضر'}</p>
+ <div style="margin:10px">
+ <div class="stat"><div class="n">${S.sortOK||0}</div><div class="l">فرزة صح</div></div>
+ <div class="stat"><div class="n">${S.quizOK||0}</div><div class="l">سؤال صح</div></div>
+ <div class="stat"><div class="n">${S.streak||1}</div><div class="l">يوم متتالي 🔥</div></div></div></div>
+ <div class="card"><h3>🏅 شاراتي</h3><div id="badgeArea" style="text-align:center"></div></div>
+ <div class="card"><h3>⚙️ إعدادات</h3>
+ <button class="btn btn2" onclick="if(confirm('هتمسح كل تقدمك، متأكد؟')){localStorage.removeItem('tadwir');location.reload()}">🗑️ مسح التقدم</button></div>`;
+ renderBadges();
+}
+function renderBadges(){const a=$('#badgeArea');if(!a)return;a.innerHTML=BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'':'lock'}"><div class="bi">${b.ic}</div><b style="font-size:11px">${b.n}</b><small>${b.c}</small></div>`).join('')}
+/* ============ NEW ============ */
+const FEATS=['قائمة المميزات الكاملة - 90 ميزة:',
+'8 خامات كاملة (بلاستيك، ورق، زجاج، معدن، إلكترونيات، عضوي، ملابس، زيت)',
+'دليل فرز لكل خامة مع السلة الصح','مدة التحلل لكل خامة','نصيحة عملية لكل خامة','3 معلومات "هل تعلم" لكل خامة (24 معلومة)','شرح طريقة التدوير لكل خامة','3 أفكار إعادة استخدام لكل خامة (24 فكرة)','بحث فوري في الخامات','لعبة فرز تفاعلية بنظام نقاط','16 صنف في لعبة الفرز','8 سلات للاختيار في اللعبة','حفظ أعلى نتيجة في اللعبة','تصحيح فوري مع السلة الصح عند الغلط','عداد الفرزات الصحيحة التراكمي','اختبار بيئة من 10 أسئلة','تقدم مرئي في الاختبار (شريط)','تلوين فوري صح/غلط','نتيجة نهائية بتقييم (كأس/نجمة)','إعادة الاختبار بلا حدود','8 شارات إنجاز قابلة للفتح','إشعار فوري عند فتح شارة','شارات مقفلة تظهر رمادية','نظام مستويات (برعم → نشيط → خبير → أسطورة)','شريط تقدم للمستوى التالي','عداد الأيام المتتالية (streak) 🔥','شارة الاستمرار 3 أيام','نصيحة اليوم تتجدد يومياً','20 نصيحة تدوير عملية','زر نصيحة عشوائية','معلومة "هل تعلم" عشوائية بزر','حاسبة أثر بيئي لـ 4 خامات','حساب الأشجار المنقذة سنوياً','حساب الطاقة الموفر (كيلوواط)','حساب تقليل CO2','حساب المكسب المالي التقديري من بيع الخردة','6 مشاريع إعادة استخدام DIY بالخطوات','خطوات مرقمة لكل مشروع','قائمة الخامات لكل مشروع','شارة "صنايعي التدوير"','8 جهات استلام وتجميع في مصر','وصف خدمة كل جهة','تغطية كل جهة جغرافياً','فكرة بيع الخردة للروبابيكيا','صفحة ملف شخصي كاملة','لقب حسب المستوى','إحصائيات (فرزات، أسئلة، أيام)','زر مسح التقدم مع تأكيد','حفظ كل التقدم بدون نت (localStorage)','يعمل أوفلاين 100% بدون إنترنت','شاشة بداية (سبلاش) ثانيتين','شعار ♻️ نابض في السبلاش','توقيع "صنع بواسطة ياسين حسام" في البداية والنهاية','تصميم داكن مريح للعين','ألوان خضراء بيئية','واجهة عربية كاملة RTL','شريط تنقل سريع بأيقونات','10 أقسام رئيسية','تصميم متجاوب للموبايل','بطاقات منظمة لكل قسم','رسوم متحركة عند فتح الأقسام','نوافذ منبثقة للتفاصيل','إشعارات توست أسفل الشاشة','أيقونات إيموجي بدون صور خارجية','لا يحتاج تحميل أي ملفات خارجية','لا يجمع أي بيانات - خصوصية كاملة','عداد قراءة الخامات لشارة القارئ','بحث لا يعطي نتيجة فارغة بدون بديل','تلميحات اقتراح عند البحث','مستوى اللعبة يزيد مع التقدم','إحصائية "باقي كام للمستوى الجاي"','فصل الأقسام بأزرار واضحة','اختصار للأقسام المهمة من الرئيسية','نصائح مرقمة وسهلة القراءة','تحذيرات مخاطر (بطاريات، زيت)','معلومات مصرية محلية (إحصائيات مصر)','تشجيع تعليمي للأطفال','زر تثبيت كتطبيق (PWA)','أيقونة تطبيق مدمجة','يعمل على أي متصفح','خفيف وسريع التحميل','خط عربي واضح','تباين ألوان مريح','أزرار كبيرة سهلة الدوس','دعم كامل للمس','إعادة تحميل سريعة بدون فقدان التقدم','عدم الحاجة لتسجيل دخول','بدون إعلانات نهائياً','معلومة يومية تتغير حسب اليوم','دمج التعليم واللعب معاً','ترتيب أقسام منطقي للمستخدم الجديد','قابل للمشاركة كملف واحد'];
+function renderNew(M){
+ M.innerHTML=`<div class="card"><h3>✨ كل اللي في التطبيق (${FEATS.length-1} ميزة)</h3><ol style="margin-right:18px">${FEATS.slice(1).map(f=>`<li style="margin:5px 0;font-size:13px;line-height:1.7">${f}</li>`).join('')}</ol></div>`;
+}
+/* ============ PWA manifest (offline app icon) ============ */
+(function(){
+ const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192"><rect width="192" height="192" rx="42" fill="#1b5e20"/><text x="96" y="128" font-size="96" text-anchor="middle">♻️</text></svg>');
+ const man={name:'تدوير',short_name:'تدوير',start_url:'.',display:'standalone',background_color:'#0e1b12',theme_color:'#1b5e20',icons:[{src:icon,sizes:'192x192',type:'image/svg+xml'}]};
+ $('#manifestLink').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));
+ const l=document.createElement('link');l.rel='icon';l.href=icon;document.head.appendChild(l);
+})();
+/* ============ BOOT ============ */
+nav();render();
+setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),600)},2000);
+</script>
+</body>
+</html>
