@@ -1,0 +1,1352 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مترو الأنفاق — القاهرة</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مترو القاهرة">
+<meta name="description" content="خريطة مترو الأنفاق بالقاهرة ومسار الرحلة وسعر التذكرة — يعمل بدون إنترنت">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='16' y='12' width='32' height='30' rx='8' fill='%23f8fafc'/%3E%3Crect x='21' y='18' width='22' height='11' rx='3' fill='%230f172a'/%3E%3Ccircle cx='24' cy='36' r='3' fill='%230f172a'/%3E%3Ccircle cx='40' cy='36' r='3' fill='%230f172a'/%3E%3Crect x='14' y='48' width='36' height='4' rx='2' fill='%23ef4444'/%3E%3Crect x='14' y='54' width='22' height='3' rx='1.5' fill='%233b82f6'/%3E%3Crect x='40' y='54' width='10' height='3' rx='1.5' fill='%2322c55e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --red:#e11d48; --blue:#2563eb; --green:#16a34a;
+  --bg:#0b1220; --bg2:#0f172a; --card:#141f33; --card2:#1b2840;
+  --line:#24334d; --txt:#eaf0fa; --dim:#9db0cc; --dim2:#6f84a3;
+  --acc:#38bdf8; --gold:#fbbf24; --ok:#22c55e; --warn:#f97316;
+  --r:16px; --fs:16px; --sh:0 6px 24px rgba(0,0,0,.28);
+  --sab:env(safe-area-inset-bottom,0px);
+}
+html[data-theme="light"]{
+  --bg:#eef2f8; --bg2:#ffffff; --card:#ffffff; --card2:#f3f6fb;
+  --line:#dbe3ef; --txt:#0d1726; --dim:#5a6b83; --dim2:#8294ab;
+  --acc:#0369a1; --sh:0 6px 20px rgba(16,32,60,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Geeza Pro",sans-serif;
+  font-size:var(--fs); line-height:1.55; overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+html[data-num="ar"] .num{font-variant-numeric:normal}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:inherit}
+a{color:var(--acc)}
+.hide{display:none !important}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ---------- splash ---------- */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(120% 90% at 50% 0%,#16233c 0%,#0b1220 60%,#070d18 100%);transition:opacity .45s ease,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .logo{width:132px;height:132px;filter:drop-shadow(0 12px 30px rgba(56,189,248,.28));animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+#splash h1{margin:0;font-size:26px;letter-spacing:.3px;color:#f2f7ff}
+#splash .sub{color:#8fa6c6;font-size:14px;margin-top:-10px}
+#splash .made{margin-top:6px;font-size:13px;color:#c9d8ef;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  padding:7px 16px;border-radius:999px}
+#splash .lines{display:flex;gap:6px;margin-top:2px}
+#splash .lines i{width:34px;height:5px;border-radius:3px;display:block}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.hdr{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:760px;margin:0 auto}
+.hdr .ico{width:38px;height:38px;flex:0 0 38px}
+.hdr .ttl{display:flex;flex-direction:column;line-height:1.15}
+.hdr .ttl b{font-size:17px}
+.hdr .ttl span{font-size:11.5px;color:var(--dim)}
+.hdr .grow{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);color:var(--txt)}
+.iconbtn:active{transform:scale(.96)}
+
+/* ---------- tabs ---------- */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:70;display:flex;background:color-mix(in srgb,var(--bg2) 94%,transparent);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--sab)}
+nav.tabs button{flex:1;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--dim2);font-size:11px}
+nav.tabs button .ti{width:23px;height:23px;display:block}
+nav.tabs button.on{color:var(--acc)}
+nav.tabs button.on .ti{transform:translateY(-1px)}
+main{padding:12px 0 calc(78px + var(--sab));max-width:760px;margin:0 auto}
+.page{display:none;padding:0 14px}
+.page.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+
+/* ---------- cards / text ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.card.tight{padding:10px}
+h2.sec{font-size:14px;color:var(--dim);font-weight:600;margin:16px 2px 8px;display:flex;align-items:center;gap:8px}
+h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 8px}
+small,.small{font-size:12.5px;color:var(--dim)}
+.mono{font-variant-numeric:tabular-nums}
+.muted{color:var(--dim)}
+
+/* ---------- station pickers ---------- */
+.pick{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;width:100%;text-align:right}
+.pick .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+.pick .lbl{display:flex;flex-direction:column;min-width:0;flex:1}
+.pick .lbl small{font-size:11px;color:var(--dim)}
+.pick .lbl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick .arrow{color:var(--dim2)}
+.rowswap{display:flex;align-items:center;gap:10px;margin:10px 0}
+.rowswap .col{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.swapbtn{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:0 0 42px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#04121e;font-weight:700;
+  border-radius:14px;padding:13px 18px;width:100%;font-size:16px;border:0}
+.btn:active{transform:scale(.99)}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.btn.sm{padding:9px 12px;font-size:13.5px;width:auto;border-radius:11px}
+.btn.danger{background:#7f1d1d;color:#fee2e2}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--dim)}
+.chip.on{background:color-mix(in srgb,var(--acc) 18%,var(--card2));border-color:var(--acc);color:var(--txt);font-weight:600}
+
+/* ---------- route result ---------- */
+.rhead{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
+.rhead .big{flex:1;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 22%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));border-radius:var(--r);padding:12px}
+.rhead .big .v{font-size:28px;font-weight:800;line-height:1.1}
+.rhead .big .k{font-size:11.5px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.stat b{display:block;font-size:17px}
+.stat span{font-size:11px;color:var(--dim)}
+.leg{border-right:3px solid var(--acc);padding:0 12px 0 0;margin:0 4px 12px 0}
+.leg .lt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;margin-bottom:2px;flex-wrap:wrap}
+.leg .lt .small{white-space:normal;min-width:0;flex:1}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff}
+.badge i{width:8px;height:8px;border-radius:50%;background:#fff;display:block;opacity:.9}
+.stoplist{list-style:none;margin:6px 0 0;padding:0}
+.stoplist li{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:14px;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.stoplist li:last-child{border:0}
+.stoplist .n{width:22px;height:22px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--dim);flex:0 0 22px}
+.stoplist .tp{font-size:10.5px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);padding:1px 6px;border-radius:6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:4px;border-radius:2px;display:block}
+
+/* ---------- map ---------- */
+.mapbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.mapbox{position:relative;height:calc(100dvh - 250px);min-height:340px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;touch-action:none;box-shadow:var(--sh)}
+.mapbox svg{display:block;width:100%;height:100%;cursor:grab}
+.mapbox.drag svg{cursor:grabbing}
+.mapctl{position:absolute;bottom:10px;left:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.mapctl button{width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;backdrop-filter:blur(8px)}
+.maphint{position:absolute;top:8px;right:10px;background:color-mix(in srgb,var(--bg2) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;color:var(--dim);backdrop-filter:blur(8px)}
+svg .stn{cursor:pointer}
+svg text{user-select:none;paint-order:stroke;stroke:var(--bg);stroke-width:2.5px;stroke-linejoin:round;font-family:inherit}
+svg .lbl{font-size:15px;fill:var(--txt)}
+svg .lbl.term{font-size:19px;font-weight:700}
+svg .lbl.tp{font-size:15.5px;font-weight:700;fill:var(--gold)}
+svg .nile{fill:none;stroke:#38bdf8;stroke-opacity:.14;stroke-linecap:round}
+html[data-theme="light"] svg .nile{stroke-opacity:.16}
+svg .nilelbl{fill:var(--dim2);font-size:13px;stroke:none;opacity:.8}
+svg .routeglow{fill:none;stroke:#fff;stroke-opacity:.85;stroke-linecap:round;stroke-linejoin:round}
+svg.hasroute .lbl{opacity:.12}
+svg .routelbl{font-size:17px;font-weight:700;fill:#fff;stroke:rgba(5,10,20,.85);stroke-width:4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-logo" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="15" fill="#0f172a"/>
+    <rect x="16" y="11" width="32" height="31" rx="9" fill="#f8fafc"/>
+    <rect x="21" y="17" width="22" height="12" rx="3.5" fill="#0f172a"/>
+    <circle cx="24.5" cy="35.5" r="3.2" fill="#0f172a"/>
+    <circle cx="39.5" cy="35.5" r="3.2" fill="#0f172a"/>
+    <rect x="12" y="47" width="40" height="4.6" rx="2.3" fill="#e11d48"/>
+    <rect x="12" y="54" width="24" height="3.4" rx="1.7" fill="#2563eb"/>
+    <rect x="40" y="54" width="12" height="3.4" rx="1.7" fill="#16a34a"/>
+  </symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19h4.4a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h4.4"/>
+  </symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Z"/><path d="M9 4v13M15 7v13"/>
+  </symbol>
+  <symbol id="i-station" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6v3M12 17.4v3M3.6 12h3M17.4 12h3"/>
+  </symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6Z"/><path d="M13 5v14" stroke-dasharray="2 3"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5.5 15.5V6.2A2.2 2.2 0 0 1 7.7 4H17"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor">
+    <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div id="splash">
+  <svg class="logo"><use href="#i-logo"/></svg>
+  <h1>مترو الأنفاق</h1>
+  <div class="sub">القاهرة الكبرى · الخطوط الثلاثة</div>
+  <div class="lines"><i style="background:#e11d48"></i><i style="background:#2563eb"></i><i style="background:#16a34a"></i></div>
+  <div class="made">صنع بواسطة ياسين حسام</div>
+</div>
+
+<header>
+  <div class="hdr">
+    <svg class="ico"><use href="#i-logo"/></svg>
+    <div class="ttl"><b>مترو الأنفاق</b><span>خريطة · مسار · تذكرة</span></div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="btnTheme" title="الوضع الليلي" aria-label="تغيير الوضع">🌙</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ROUTE ============ -->
+  <section class="page on" id="p-route">
+    <div class="card">
+      <div class="rowswap">
+        <div class="col">
+          <button class="pick" id="pickFrom"><span class="dot" style="background:#22c55e"></span>
+            <span class="lbl"><small>من محطة</small><b id="fromName">اختر محطة القيام</b></span><span class="arrow">▾</span></button>
+          <button class="pick" id="pickTo"><span class="dot" style="background:#e11d48"></span>
+            <span class="lbl"><small>إلى محطة</small><b id="toName">اختر محطة الوصول</b></span><span class="arrow">▾</span></button>
+        </div>
+        <button class="swapbtn" id="btnSwap" title="تبديل" aria-label="تبديل المحطتين">⇅</button>
+      </div>
+      <button class="btn" id="btnGo" style="margin-top:6px">احسب المسار</button>
+      <div class="chips" id="quickChips" style="margin-top:10px"></div>
+    </div>
+    <div id="routeOut"></div>
+    <div id="routeEmpty">
+      <div class="card" style="text-align:center">
+        <svg style="width:52px;height:52px;display:inline-block"><use href="#i-logo"/></svg>
+        <h3 style="margin-top:8px">اختار محطتين واعرف رحلتك</h3>
+        <p class="small">المسار الأسرع، عدد المحطات، التبديلات، اتجاه القطار، والزمن التقديري — وسعر التذكرة حسب التعريفة الرسمية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="page" id="p-map">
+    <div class="chips" id="mapChips">
+      <button class="chip on" data-line="all">كل الخطوط</button>
+      <button class="chip on" data-line="1">الخط الأول</button>
+      <button class="chip on" data-line="2">الخط الثاني</button>
+      <button class="chip on" data-line="3">الخط الثالث</button>
+      <button class="chip" id="chipLabels">أسماء المحطات</button>
+      <button class="chip" id="chipFull">ملء الشاشة</button>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <div class="maphint" id="maphint">اسحب للتحريك · اضغط محطة</div>
+      <div class="mapctl">
+        <button id="zIn" aria-label="تكبير">＋</button>
+        <button id="zOut" aria-label="تصغير">－</button>
+        <button id="zFit" aria-label="ملء" style="font-size:13px">⤢</button>
+      </div>
+      <svg id="map" viewBox="230 20 1160 1530" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مترو الأنفاق"></svg>
+    </div>
+    <div class="card tight" id="mapStn" style="margin-top:10px">
+      <div class="small">اضغط على أي محطة على الخريطة لعرض تفاصيلها.</div>
+    </div>
+    <div class="card tight"><div class="legend">
+      <span><i style="background:#e11d48"></i>الخط الأول</span>
+      <span><i style="background:#2563eb"></i>الخط الثاني</span>
+      <span><i style="background:#16a34a"></i>الخط الثالث</span>
+      <span><i style="background:#fbbf24"></i>محطة تبادلية</span>
+    </div></div>
+  </section>
+
+  <!-- ============ STATIONS ============ -->
+  <section class="page" id="p-stations">
+    <div class="card tight" style="display:flex;gap:8px;align-items:center">
+      <input id="stnSearch" type="search" placeholder="ابحث باسم المحطة…" aria-label="بحث المحطات"
+        style="flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--txt)">
+      <button class="btn sm ghost" id="btnAZ">أ–ي</button>
+    </div>
+    <div class="chips" id="stnChips">
+      <button class="chip on" data-f="all">الكل <span id="cAll"></span></button>
+      <button class="chip" data-f="1">الأول</button>
+      <button class="chip" data-f="2">الثاني</button>
+      <button class="chip" data-f="3">الثالث</button>
+      <button class="chip" data-f="x">تبادلية</button>
+    </div>
+    <div id="stnList"></div>
+  </section>
+
+  <!-- ============ FARES ============ -->
+  <section class="page" id="p-fares">
+    <h2 class="sec">تعريفة التذاكر</h2>
+    <div class="card">
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="color:var(--dim);font-size:12.5px;text-align:right">
+          <th style="padding:6px 4px">عدد المحطات</th><th>جمهور</th><th>كبار السن/الجيش</th><th>ذوي الاحتياجات</th></tr></thead>
+        <tbody id="fareTable"></tbody>
+      </table></div>
+      <p class="small" style="margin-top:10px">التعريفة المعمول بها من ٢٧ مارس ٢٠٢٦، حسب عدد المحطات المقطوعة، وتُطبق على الخطوط الثلاثة.</p>
+    </div>
+
+    <h2 class="sec">حاسبة التذكرة</h2>
+    <div class="card">
+      <label class="small">عدد المحطات: <b id="calcN" class="num">9</b></label>
+      <input id="calcRange" type="range" min="1" max="39" value="9" style="width:100%;margin:8px 0">
+      <div class="stats" style="margin:6px 0 0">
+        <div class="stat"><b id="calcPrice" class="num">10</b><span>جنيه (جمهور)</span></div>
+        <div class="stat"><b id="calcOld" class="num">5</b><span>كبار السن</span></div>
+        <div class="stat"><b id="calcDis" class="num">5</b><span>ذوي الاحتياجات</span></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+        <label class="small" style="flex:0 0 auto">عدد الأفراد</label>
+        <input id="calcPeople" type="number" min="1" max="30" value="1" inputmode="numeric"
+          style="width:76px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--txt);text-align:center">
+        <div class="small">الإجمالي: <b id="calcTotal" class="num">10</b> جنيه</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+        <label class="small" style="flex:0 0 auto">معاك</label>
+        <input id="calcMoney" type="number" min="0" step="5" value="20" inputmode="numeric"
+          style="width:86px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--txt);text-align:center">
+        <div class="small">تكفي <b id="calcTrips" class="num">2</b> رحلة</div>
+      </div>
+    </div>
+
+    <h2 class="sec">الاشتراكات الشهرية</h2>
+    <div class="card">
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead><tr style="color:var(--dim);font-size:12.5px;text-align:right"><th style="padding:6px 4px">المناطق</th><th>جمهور</th><th>الجيش/الشرطة</th></tr></thead>
+        <tbody id="subTable"></tbody>
+      </table></div>
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap">
+        <label class="small">رحلاتك في الشهر</label>
+        <input id="calcMonth" type="number" min="1" max="200" value="40" inputmode="numeric"
+          style="width:80px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--txt);text-align:center">
+        <div class="small" id="beOut"></div>
+      </div>
+    </div>
+    <p class="small" style="padding:0 2px">الأسعار رسمية وموثقة من بوابة محافظة القاهرة وبيانات وزارة النقل. التطبيق غير رسمي.</p>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section class="page" id="p-more">
+    <h2 class="sec">الإعدادات</h2>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0">
+        <div><b>الوضع</b><div class="small">ليلي / نهاري / تلقائي</div></div>
+        <div class="chips" style="padding:0">
+          <button class="chip" data-theme="dark">ليلي</button>
+          <button class="chip" data-theme="light">نهاري</button>
+          <button class="chip" data-theme="auto">تلقائي</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)">
+        <div><b>حجم الخط</b><div class="small">صغير / متوسط / كبير</div></div>
+        <div class="chips" style="padding:0">
+          <button class="chip" data-fs="0.92">ص</button><button class="chip" data-fs="1">م</button><button class="chip" data-fs="1.12">ك</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)">
+        <div><b>الأرقام</b><div class="small">عربية (٩) أو إنجليزية (9)</div></div>
+        <div class="chips" style="padding:0">
+          <button class="chip" data-num="ar">٩</button><button class="chip" data-num="en">9</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)">
+        <div><b>الحركة والأنيميشن</b><div class="small">إيقافه يخلي التطبيق أهدى</div></div>
+        <button class="chip" id="chipMotion">تشغيل</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)">
+        <div><b>أسماء المحطات على الخريطة</b></div>
+        <button class="chip" id="chipLabels2">إظهار</button>
+      </div>
+    </div>
+
+    <h2 class="sec">المفضلة والسجل</h2>
+    <div class="card" id="favBox"></div>
+    <div class="card" id="histBox"></div>
+
+    <h2 class="sec">مواعيد التشغيل</h2>
+    <div class="card" id="hoursBox"></div>
+
+    <h2 class="sec">إحصاءات الشبكة</h2>
+    <div class="card" id="netBox"></div>
+
+    <h2 class="sec">الميزات</h2>
+    <div class="card"><ol id="featList" style="margin:0;padding-inline-start:22px;font-size:13.5px;color:var(--dim)"></ol></div>
+
+    <h2 class="sec">عن التطبيق</h2>
+    <div class="card" id="aboutBox"></div>
+
+    <div style="text-align:center;padding:18px 0 6px">
+      <svg style="width:54px;height:54px"><use href="#i-logo"/></svg>
+      <div style="font-weight:700;margin-top:6px">صنع بواسطة ياسين حسام</div>
+      <div class="small">مترو الأنفاق — القاهرة · <span id="verTxt">الإصدار 1.0</span></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="route" class="on"><svg class="ti"><use href="#i-route"/></svg>المسار</button>
+  <button data-tab="map"><svg class="ti"><use href="#i-map"/></svg>الخريطة</button>
+  <button data-tab="stations"><svg class="ti"><use href="#i-station"/></svg>المحطات</button>
+  <button data-tab="fares"><svg class="ti"><use href="#i-ticket"/></svg>التذاكر</button>
+  <button data-tab="more"><svg class="ti"><use href="#i-more"/></svg>المزيد</button>
+</nav>
+
+<div id="picker" class="hide" style="position:fixed;inset:0;z-index:200;background:rgba(3,8,18,.6);backdrop-filter:blur(3px)">
+  <div style="position:absolute;inset:auto 0 0 0;max-height:86vh;background:var(--bg2);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;padding:10px 12px calc(12px + var(--sab))">
+    <div style="display:flex;align-items:center;gap:10px;padding:4px 2px 8px">
+      <b id="pickerTitle" style="flex:1">اختر محطة</b>
+      <button class="iconbtn" id="pickerClose" aria-label="إغلاق">✕</button>
+    </div>
+    <input id="pickerSearch" type="search" placeholder="ابحث…" aria-label="بحث"
+      style="background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--txt);margin-bottom:8px">
+    <div id="pickerList" style="overflow:auto;-webkit-overflow-scrolling:touch"></div>
+  </div>
+</div>
+
+<div id="toast" class="hide" style="position:fixed;bottom:calc(92px + var(--sab));right:50%;transform:translateX(50%);z-index:300;
+  background:#0b1220;color:#fff;border:1px solid #2b3a55;border-radius:12px;padding:9px 16px;font-size:13.5px;box-shadow:0 8px 30px rgba(0,0,0,.4)"></div>
+
+<script>
+/* ============================================================
+   بيانات الشبكة — الخطوط الثلاثة العاملة (٨٤ محطة)
+   المصادر: بوابة محافظة القاهرة (خطوط ومحطات)، الهيئة القومية للأنفاق (مواعيد)،
+   وزارة النقل (التعريفة من ٢٧ مارس ٢٠٢٦)
+   ============================================================ */
+const RAW = [
+/* id, ar, en, x, y, lines, labelSide, note */
+["helwan","حلوان","Helwan",560,1520,[1],"r","حديقة اليابان"],
+["ainhelwan","عين حلوان","Ain Helwan",560,1474,[1],"r",""],
+["helwanuni","جامعة العاصمة","Capital University",560,1428,[1],"r","كانت باسم جامعة حلوان"],
+["wadihof","وادي حوف","Wadi Hof",560,1382,[1],"r",""],
+["hadayekhelwan","حدائق حلوان","Hadayek Helwan",560,1336,[1],"r",""],
+["maasara","المعصرة","El-Maasara",560,1290,[1],"r",""],
+["toraasmant","طرة الأسمنت","Tora El-Asmant",560,1244,[1],"r",""],
+["kozzika","كوتسيكا","Kozzika",560,1198,[1],"r",""],
+["torabalad","طرة البلد","Tora El-Balad",560,1152,[1],"r",""],
+["sakanatmaadi","ثكنات المعادي","Sakanat El-Maadi",560,1106,[1],"r",""],
+["maadi","المعادي","Maadi",560,1060,[1],"r",""],
+["hadayekmaadi","حدائق المعادي","Hadayek El-Maadi",560,1014,[1],"r",""],
+["darsalam","دار السلام","Dar El-Salam",560,968,[1],"r",""],
+["zahraa","الزهراء","El-Zahraa",560,922,[1],"r",""],
+["margirgis","مار جرجس","Mar Girgis",560,876,[1],"r","مصر القديمة والكنيسة المعلقة"],
+["maleksaleh","الملك الصالح","El-Malek El-Saleh",560,830,[1],"r",""],
+["sayedazeinab","السيدة زينب","Al-Sayeda Zeinab",560,784,[1],"r",""],
+["saadzaghloul","سعد زغلول","Saad Zaghloul",560,738,[1],"r",""],
+["sadat","السادات","Sadat",560,692,[1,2],"r","التحرير والمتحف المصري"],
+["nasser","جمال عبد الناصر","Nasser",560,646,[1,3],"l","شارع ٢٦ يوليو","عبد الناصر"],
+["orabi","عرابي","Orabi",560,600,[1],"l",""],
+["shohadaa","الشهداء","Al-Shohadaa",560,554,[1,2],"r","محطة مصر / رمسيس"],
+["ghamra","غمرة","Ghamra",600,516,[1],"t",""],
+["demerdash","الدمرداش","El-Demerdash",640,478,[1],"t",""],
+["manshietsadr","منشية الصدر","Manshiet El-Sadr",680,440,[1],"t","جامعة عين شمس"],
+["kobriqobba","كوبري القبة","Kobri El-Qobba",720,402,[1],"t",""],
+["hammamatqobba","حمامات القبة","Hammamat El-Qobba",760,364,[1],"t",""],
+["sarayqobba","سراي القبة","Saray El-Qobba",800,326,[1],"t",""],
+["hadayekzaitoun","حدائق الزيتون","Hadayek El-Zaitoun",840,288,[1],"t",""],
+["helmeyetzaitoun","حلمية الزيتون","Helmeyet El-Zaitoun",880,250,[1],"t",""],
+["matareyya","المطرية","El-Matareyya",920,212,[1],"t",""],
+["ainshams","عين شمس","Ain Shams",960,174,[1],"t",""],
+["ezbetnakhl","عزبة النخل","Ezbet El-Nakhl",1000,136,[1],"t",""],
+["marg","المرج","El-Marg",1040,98,[1],"t",""],
+["newmarg","المرج الجديدة","New El-Marg",1080,60,[1],"t",""],
+/* الخط الثاني */
+["mounib","المنيب","El-Mounib",270,1210,[2],"l",""],
+["sakiamekky","ساقية مكي","Sakiat Mekky",270,1140,[2],"l",""],
+["ommelmasryeen","أم المصريين","Omm El-Masryeen",270,1070,[2],"l","ضواحي الجيزة"],
+["giza","الجيزة","Giza",270,1000,[2],"l","سكك حديد الجيزة وباصات الهرم"],
+["faisal","فيصل","Faisal",295,930,[2],"l",""],
+["cairo_univ","جامعة القاهرة","Cairo University",340,864,[2,3],"l","جامعة القاهرة"],
+["bohoth","البحوث","El Bohoth",395,821,[2],"l",""],
+["dokki","الدقي","Dokki",450,778,[2],"l",""],
+["opera","الأوبرا","Opera",505,735,[2],"l","دار الأوبرا والزمالك"],
+["naguib","محمد نجيب","Mohamed Naguib",630,650,[2],"r","قصر عابدين"],
+["attaba","العتبة","Attaba",700,600,[2,3],"r","وسط البلد"],
+["masarra","مسرة","Masarra",430,356,[2],"l",""],
+["rodefarag","روض الفرج","Rod El-Farag",430,310,[2],"l",""],
+["santateresa","سانتا تريزا","St. Teresa",430,264,[2],"l",""],
+["khalafawy","الخلفاوي","Khalafawy",430,218,[2],"l",""],
+["mezallat","المظلات","Mezallat",430,172,[2],"l",""],
+["zeraa","كلية الزراعة","Kolleyyet El-Zeraa",430,126,[2],"l",""],
+["shubra","شبرا الخيمة","Shubra El-Kheima",430,80,[2],"l",""],
+/* الخط الثالث — فرع محور روض الفرج */
+["maspero","ماسبيرو","Maspero",495,600,[3],"b",""],
+["safaahegazy","صفاء حجازي","Safaa Hegazy",440,578,[3],"b",""],
+["kitkat","الكيت كات","Kit Kat",385,556,[3],"b",""],
+["sudan","السودان","Sudan",345,510,[3],"l",""],
+["imbaba","إمبابة","Imbaba",310,462,[3],"l",""],
+["elbohy","البوهي","El-Bohy",285,412,[3],"l",""],
+["qawmia","القومية","El-Qawmia",272,362,[3],"l",""],
+["ringroad","الطريق الدائري","Ring Road",264,312,[3],"l",""],
+["rodefaragaxis","محور روض الفرج","Rod El-Farag Corridor",258,262,[3],"l",""],
+/* الخط الثالث — فرع جامعة القاهرة */
+["tawfikia","التوفيقية","Tawfikia",345,600,[3],"r",""],
+["wadinile","وادي النيل","Wadi El Nile",310,645,[3],"l",""],
+["arableague","جامعة الدول العربية","Gamat El Dowal",290,700,[3],"l",""],
+["boulakdakrour","بولاق الدكرور","Boulak El Dakrour",305,770,[3],"l",""],
+/* الخط الثالث — الفرع الشرقي */
+["babelshaaria","باب الشعرية","Bab El Shaaria",740,620,[3],"b","القاهرة الإسلامية"],
+["geish","الجيش","El Geish",780,640,[3],"b",""],
+["abdoupasha","عبده باشا","Abdou Pasha",820,660,[3],"b",""],
+["abbassia","العباسية","Abbassia",860,680,[3],"b",""],
+["fairzone","أرض المعارض","Fair Zone",900,700,[3],"b",""],
+["stadium","الإستاد","Stadium",940,720,[3],"b","استاد القاهرة"],
+["koleyetbanat","كلية البنات","Koleyet El-Banat",975,700,[3],"t",""],
+["ahram","الأهرام","Al-Ahram",1010,680,[3],"t",""],
+["haroun","هارون","Haroun",1045,660,[3],"t",""],
+["heliopolissq","ميدان هليوبوليس","Heliopolis Square",1080,640,[3],"t",""],
+["alfmasakan","ألف مسكن","Alf Maskan",1115,620,[3],"t",""],
+["nadishams","نادي الشمس","Nadi El-Shams",1150,600,[3],"t",""],
+["nozha","النزهة","El-Nozha",1185,580,[3],"t",""],
+["heshambarakat","هشام بركات","Hesham Barakat",1220,560,[3],"t",""],
+["qobaa","قباء","Qobaa",1255,540,[3],"t",""],
+["omarkhattab","عمر بن الخطاب","Omar Ibn El-Khattab",1290,520,[3],"t",""],
+["haykestep","الهايكستب","El Haykestep",1325,500,[3],"t",""],
+["adlymansour","عدلي منصور","Adly Mansour",1360,480,[3],"r","تبادل مع القطار الكهربائي LRT"]
+];
+
+const STATIONS = {};
+RAW.forEach(r=>{
+  STATIONS[r[0]] = {id:r[0], ar:r[1], en:r[2], x:r[3], y:r[4], lines:r[5], side:r[6], note:r[7]||"", short:r[8]||""};
+});
+const S = id => STATIONS[id];
+
+const LINES = {
+  1:{n:"الخط الأول", color:"#e11d48", short:"١", routes:[
+    ["helwan","ainhelwan","helwanuni","wadihof","hadayekhelwan","maasara","toraasmant","kozzika","torabalad","sakanatmaadi","maadi","hadayekmaadi","darsalam","zahraa","margirgis","maleksaleh","sayedazeinab","saadzaghloul","sadat","nasser","orabi","shohadaa","ghamra","demerdash","manshietsadr","kobriqobba","hammamatqobba","sarayqobba","hadayekzaitoun","helmeyetzaitoun","matareyya","ainshams","ezbetnakhl","marg","newmarg"]
+  ]},
+  2:{n:"الخط الثاني", color:"#2563eb", short:"٢", routes:[
+    ["mounib","sakiamekky","ommelmasryeen","giza","faisal","cairo_univ","bohoth","dokki","opera","sadat","naguib","attaba","shohadaa","masarra","rodefarag","santateresa","khalafawy","mezallat","zeraa","shubra"]
+  ]},
+  3:{n:"الخط الثالث", color:"#16a34a", short:"٣", routes:[
+    ["adlymansour","haykestep","omarkhattab","qobaa","heshambarakat","nozha","nadishams","alfmasakan","heliopolissq","haroun","ahram","koleyetbanat","stadium","fairzone","abbassia","abdoupasha","geish","babelshaaria","attaba","nasser","maspero","safaahegazy","kitkat","sudan","imbaba","elbohy","qawmia","ringroad","rodefaragaxis"],
+    ["adlymansour","haykestep","omarkhattab","qobaa","heshambarakat","nozha","nadishams","alfmasakan","heliopolissq","haroun","ahram","koleyetbanat","stadium","fairzone","abbassia","abdoupasha","geish","babelshaaria","attaba","nasser","maspero","safaahegazy","kitkat","tawfikia","wadinile","arableague","boulakdakrour","cairo_univ"]
+  ]}
+};
+
+/* التعريفة الرسمية (وزارة النقل — من ٢٧ مارس ٢٠٢٦) */
+const FARES = [
+  {max:9,  p:10, old:5, dis:5, label:"حتى ٩ محطات"},
+  {max:16, p:12, old:6, dis:5, label:"١٠ – ١٦ محطة"},
+  {max:23, p:15, old:8, dis:5, label:"١٧ – ٢٣ محطة"},
+  {max:39, p:20, old:10, dis:5, label:"٢٤ – ٣٩ محطة"}
+];
+const SUBS = [
+  {z:"منطقة واحدة", p:390, m:300},
+  {z:"منطقتين", p:440, m:360},
+  {z:"٣ أو ٤ مناطق", p:510, m:450},
+  {z:"٥ أو ٦ مناطق", p:600, m:600}
+];
+/* مواعيد التشغيل — التوقيت الشتوي من ٢٩ أكتوبر ٢٠٢٦ (الهيئة القومية للأنفاق) */
+const HOURS = {
+  first:"٥:١٥ ص", 
+  lines:[
+    {n:"الخط الأول", first:"٥:١٥ ص من حلوان والمرج الجديدة", last:"١١:٤٠ م من حلوان والمرج الجديدة", freq:"كل ٤ دقائق تقريبًا"},
+    {n:"الخط الثاني", first:"٥:١٥ ص من شبرا الخيمة والمنيب", last:"١١:٥٥ م من شبرا الخيمة · ١٢:٠٥ ص من المنيب", freq:"كل ٣ دقائق تقريبًا"},
+    {n:"الخط الثالث", first:"٥:١٥ ص (عدلي منصور ↔ جامعة القاهرة) · ٥:٢٠ ص (عدلي منصور → محور روض الفرج)", last:"١١:٣٣ م (عدلي منصور → جامعة القاهرة) · ١١:٢٩ م (عدلي منصور → محور روض الفرج) · ١١:٥٢ م (جامعة القاهرة → عدلي منصور) · ١١:٥٥ م (محور روض الفرج → عدلي منصور)", freq:"كل ٤ – ٨ دقائق"}
+  ],
+  transfer:[
+    {s:"السادات", t:"١٢:٢٥ ص", l:"الخطان الأول والثاني"},
+    {s:"جمال عبد الناصر", t:"١٢:٠٠ ص", l:"الخطان الأول والثالث"},
+    {s:"العتبة", t:"١٢:٠٠ ص", l:"الخطان الثاني والثالث"},
+    {s:"جامعة القاهرة", t:"١١:٤٥ م", l:"الخطان الثاني والثالث"}
+  ]
+};
+
+const FEATURES = [
+"شاشة بداية ٢ ثانية بهوية التطبيق","أيقونة التطبيق مرسومة جوه الملف","«صنع بواسطة ياسين حسام» في البداية وآخر التطبيق",
+"واجهة عربية كاملة من اليمين لليسار","يعمل بدون إنترنت — مفيش أي طلب خارجي","الخطوط الثلاثة العاملة كاملة","٨٤ محطة بأسمائها العربية",
+"المحطات التبادلية الخمسة مميزة بلون ذهبي","خريطة مرسومة داخل الملف (SVG) مش صورة","تكبير وتصغير الخريطة","سحب الخريطة بالإصبع",
+"ملء الشاشة للخريطة","إعادة ضبط العرض بضغطة","إظهار/إخفاء أسماء المحطات","فلترة الخطوط على الخريطة",
+"الضغط على أي محطة يعرض تفاصيلها","تمييز المسار المحسوب على الخريطة","رسم متحرك للمسار","مفتاح ألوان الخطوط","نهر النيل كمرجع بصري",
+"اختيار محطة القيام من قائمة قابلة للبحث","اختيار محطة الوصول","بحث ذكي يتجاهل الهمزات والتشكيل","تبديل القيام والوصول بضغطة",
+"اختيار سريع لآخر المحطات المستخدمة","حساب المسار الأسرع بين أي محطتين","عدد المحطات المقطوعة","عدد التبديلات",
+"الزمن التقديري للرحلة","اتجاه القطار في كل جزء (ناحية المحطة النهائية)","خطوات الرحلة بالتفصيل","قائمة كل المحطات اللي تمر بيها",
+"تمييز محطة التبديل داخل الخطوات","سعر التذكرة محسوب تلقائيًا للمسار","بديل تاني للمسار (أقل تبديل)","نسخ المسار كنص",
+"مشاركة المسار على واتساب أو أي تطبيق","حفظ المسار في المفضلة","سجل آخر الرحلات","عكس المسار بضغطة","طباعة المسار",
+"ساعة الوصول التقديرية","عدّاد المحطات المتبقية في الخطوات","تنبيه قبل محطة التبديل","قائمة محطات كل خط بالترتيب",
+"بيانات المحطة (الخطوط، المحطات المجاورة، معالم قريبة)","قائمة المحطات التبادلية","حفظ محطات في المفضلة","فلترة المحطات حسب الخط",
+"عدد محطات كل خط","إحصاءات الشبكة (خطوط، محطات، أطوال)","جدول تعريفة التذاكر الرسمي","حاسبة التذكرة بعدد المحطات",
+"حساب تكلفة مجموعة أفراد","تعريفة كبار السن والعسكريين","تعريفة ذوي الاحتياجات الخاصة","جدول الاشتراك الشهري",
+"حاسبة نقطة التعادل للاشتراك","حاسبة «بفلوسك كام رحلة»","مواعيد أول قطار لكل خط","مواعيد آخر قطار لكل خط",
+"مواعيد مقابلة آخر القطارات في التبادل","معدل تكرار القطارات","تنبيه لو الوقت الحالي خارج مواعيد التشغيل","الوضع الليلي",
+"الوضع النهاري","وضع تلقائي حسب إعداد الجهاز","٣ أحجام للخط","أرقام عربية أو إنجليزية","تقليل الحركة","حفظ الإعدادات على الجهاز",
+"الرجوع لآخر شاشة مفتوحة","مشاركة التطبيق","نسخ رابط التطبيق","التثبيت على الشاشة الرئيسية بعنوان وأيقونة","شاشة رأسية وأفقية",
+"تصميم متجاوب لكل المقاسات","أزرار كبيرة تنفع بإيد واحدة","اختصارات لوحة المفاتيح","دعم قارئ الشاشة (ARIA)","فهرس أبجدي للمحطات",
+"بحث سريع من أعلى صفحة المحطات","زر الرجوع لأعلى الصفحة","نسخ اسم المحطة","قائمة الـ٩٠ ميزة جوه التطبيق",
+"مصادر البيانات وتاريخ آخر تحديث","تنبيه إن التطبيق مش رسمي","نصائح للراكب","معلومات الخط الرابع (تحت الإنشاء)",
+"كل حاجة في ملف واحد — مفيش ملفات تانية"
+];
+const APP_VER = "1.0";
+const DATA_UPDATED = "٥ ديسمبر ٢٠٢٦";
+/* ============================================================ أدوات ============================================================ */
+const ARD="٠١٢٣٤٥٦٧٨٩";
+const $=id=>document.getElementById(id);
+const KEY="metroYH_v1";
+const state={from:null,to:null,tab:"route",theme:"dark",fs:1,num:"ar",labels:false,motion:true,
+  favRoutes:[],favStations:[],history:[],lastRoute:null,mapLines:[1,2,3]};
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");Object.assign(state,o);}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const n=v=>state.num==="ar"?String(v).replace(/\d/g,d=>ARD[+d]):String(v);
+const pad2=v=>(v<10?"0":"")+v;
+function norm(s){return String(s||"").replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim().toLowerCase();}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.remove("hide");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add("hide"),2200);}
+function copyText(txt,msg){ 
+  const done=()=>toast(msg||"تم النسخ");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}
+  else fallback();
+  function fallback(){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("مش قادر ينسخ");}ta.remove();}
+}
+function badge(line,extra){const L=LINES[line];return `<span class="badge" style="background:${L.color}"><i></i>${L.n}${extra?" · "+extra:""}</span>`;}
+const totalStations=()=>Object.keys(STATIONS).length;
+const interchanges=()=>Object.values(STATIONS).filter(s=>s.lines.length>1);
+
+/* ============================================================ الإعدادات ============================================================ */
+function applySettings(){
+  const root=document.documentElement;
+  let th=state.theme;
+  if(th==="auto") th=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+  root.dataset.theme=th;
+  root.style.setProperty("--fs",(16*state.fs).toFixed(1)+"px");
+  root.dataset.num=state.num;
+  root.dataset.motion=state.motion?"on":"off";
+  $("btnTheme").innerHTML = th==="dark"
+    ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6Z"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>';
+  document.querySelectorAll("[data-theme]").forEach(b=>b.classList.toggle("on",b.dataset.theme===state.theme));
+  document.querySelectorAll("[data-fs]").forEach(b=>b.classList.toggle("on",+b.dataset.fs===state.fs));
+  document.querySelectorAll("[data-num]").forEach(b=>b.classList.toggle("on",b.dataset.num===state.num));
+  $("chipMotion").textContent=state.motion?"مفعّلة":"متوقفة";
+  $("chipMotion").classList.toggle("on",!state.motion);
+  $("chipLabels2").textContent=state.labels?"مفعّلة":"متوقفة";
+  $("chipLabels").classList.toggle("on",state.labels);
+  const mt=document.querySelector('meta[name="theme-color"]'); if(mt) mt.content = th==="dark"?"#0b1220":"#eef2f8";
+}
+
+/* ============================================================ التبويبات ============================================================ */
+function go(tab,scroll=true){
+  state.tab=tab;save();
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+tab));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  if(scroll) window.scrollTo({top:0,behavior:state.motion?"smooth":"auto"});
+  if(tab==="map"&&!mapBuilt) buildMap();
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+/* ============================================================ قوائم المحطات ============================================================ */
+function allStationsSorted(){return Object.values(STATIONS).sort((a,b)=>a.ar.localeCompare(b.ar,"ar"));}
+let pickMode="from";
+function openPicker(mode){
+  pickMode=mode;
+  $("pickerTitle").textContent = mode==="from"?"محطة القيام":"محطة الوصول";
+  $("pickerSearch").value="";
+  renderPicker("");
+  $("picker").classList.remove("hide");
+  setTimeout(()=>$("pickerSearch").focus(),60);
+}
+function renderPicker(q){
+  const nq=norm(q);
+  let list=allStationsSorted();
+  if(nq) list=list.filter(s=>norm(s.ar).includes(nq)||norm(s.en).includes(nq)||s.lines.some(l=>norm(LINES[l].n).includes(nq)));
+  $("pickerList").innerHTML = list.length?list.map(s=>`
+    <button data-st="${s.id}" style="display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:11px 6px;border-bottom:1px solid var(--line)">
+      <span style="display:flex;gap:3px">${s.lines.map(l=>`<i style="width:9px;height:9px;border-radius:50%;background:${LINES[l].color};display:block"></i>`).join("")}</span>
+      <span style="flex:1"><b style="font-size:15px">${s.ar}</b>${s.note?`<div class="small">${s.note}</div>`:""}</span>
+      ${s.lines.length>1?'<span class="tp" style="font-size:10px;color:var(--gold)">تبادلية</span>':""}
+    </button>`).join(""):`<div class="small" style="padding:20px;text-align:center">مفيش محطة بالاسم ده</div>`;
+  $("pickerList").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.st;
+    if(pickMode==="from") state.from=id; else state.to=id;
+    $("picker").classList.add("hide"); save(); paintPicks();
+    if(state.from&&state.to) calcRoute();
+  });
+}
+$("pickerSearch").oninput=e=>renderPicker(e.target.value);
+$("pickerClose").onclick=()=>$("picker").classList.add("hide");
+$("picker").onclick=e=>{if(e.target.id==="picker")$("picker").classList.add("hide");};
+$("pickFrom").onclick=()=>openPicker("from");
+$("pickTo").onclick=()=>openPicker("to");
+$("btnSwap").onclick=()=>{const a=state.from;state.from=state.to;state.to=a;save();paintPicks();if(state.from&&state.to)calcRoute();};
+function paintPicks(){
+  $("fromName").textContent = state.from?S(state.from).ar:"اختر محطة القيام";
+  $("toName").textContent = state.to?S(state.to).ar:"اختر محطة الوصول";
+}
+
+/* اختيار سريع */
+function paintQuick(){
+  const recents=[...new Set(state.history.flatMap(h=>[h.from,h.to]))].slice(0,4);
+  const picks=recents.length?recents:["sadat","shohadaa","attaba","cairo_univ","adlymansour","helwan"];
+  $("quickChips").innerHTML = picks.map(id=>`<button class="chip" data-q="${id}">${S(id).ar}</button>`).join("");
+  $("quickChips").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+    if(!state.from||(state.from&&state.to)){state.from=b.dataset.q;state.to=state.from===state.to?null:state.to;}
+    else state.to=b.dataset.q;
+    save();paintPicks();
+    if(state.from&&state.to) calcRoute(); else toast("اختار المحطة التانية");
+  });
+}
+
+/* ============================================================ صفحة المحطات ============================================================ */
+let stnFilter="all", stnQuery="", azMode=false;
+function renderStations(){
+  let list=allStationsSorted();
+  if(stnFilter==="x") list=list.filter(s=>s.lines.length>1);
+  else if(stnFilter!=="all") list=list.filter(s=>s.lines.includes(+stnFilter));
+  if(stnQuery) list=list.filter(s=>norm(s.ar).includes(norm(stnQuery))||norm(s.en).includes(norm(stnQuery)));
+  if(azMode) list.sort((a,b)=>a.ar.localeCompare(b.ar,"ar"));
+  const groups={};
+  list.forEach(s=>{const k=s.lines[0];(groups[k]=groups[k]||[]).push(s);});
+  let html="";
+  if(!list.length) html=`<div class="card" style="text-align:center" class="small">مفيش نتائج</div>`;
+  else if(stnFilter==="all"&&!stnQuery&&!azMode){
+    [1,2,3].forEach(l=>{
+      const arr=groups[l]||[];
+      if(!arr.length) return;
+      html+=`<h2 class="sec">${LINES[l].n} · ${n(arr.length)} محطة</h2>`;
+      html+=`<div class="card tight">${arr.map(stnRow).join("")}</div>`;
+    });
+  } else {
+    html=`<div class="card tight">${list.map(stnRow).join("")}</div>`;
+  }
+  $("stnList").innerHTML=html;
+  $("stnList").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openStation(b.dataset.open));
+}
+function stnRow(s){
+  const fav=state.favStations.includes(s.id);
+  return `<div style="display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)">
+    <span style="display:flex;gap:3px">${s.lines.map(l=>`<i style="width:9px;height:9px;border-radius:50%;background:${LINES[l].color};display:block"></i>`).join("")}</span>
+    <button data-open="${s.id}" style="flex:1;text-align:right;font-size:14.5px">${s.ar}${s.note?`<span class="small"> · ${s.note}</span>`:""}</button>
+    <button data-fav="${s.id}" aria-label="مفضلة" style="font-size:15px;opacity:${fav?1:.35}">${fav?"★":"☆"}</button>
+  </div>`;
+}
+$("stnSearch").oninput=e=>{stnQuery=e.target.value;renderStations();};
+$("stnChips").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
+  stnFilter=b.dataset.f;azMode=false;
+  $("stnChips").querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));
+  renderStations();
+});
+$("btnAZ").onclick=()=>{azMode=!azMode;$("btnAZ").classList.toggle("on",azMode);renderStations();toast(azMode?"ترتيب أبجدي":"ترتيب حسب الخط");};
+
+/* بطاقة محطة (شيت) */
+function openStation(id){
+  const s=S(id);
+  const idx=[];s.lines.forEach(l=>{LINES[l].routes.forEach(r=>{const i=r.indexOf(id);if(i>=0)idx.push({l,i,r});});});
+  const neighbors=[];
+  idx.forEach(o=>{
+    const r=o.r;
+    if(o.i>0)neighbors.push({l:o.l,id:r[o.i-1],dir:"ناحية "+S(r[0]).ar});
+    if(o.i<r.length-1)neighbors.push({l:o.l,id:r[o.i+1],dir:"ناحية "+S(r[r.length-1]).ar});
+  });
+  const seen=new Set();const nbs=neighbors.filter(x=>{const k=x.id+x.l+x.dir;if(seen.has(k))return false;seen.add(k);return true;});
+  const html=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <h3 style="margin:0;flex:1">${s.ar}</h3>
+      <button class="iconbtn" onclick="copyText('${s.ar}','تم نسخ اسم المحطة')" aria-label="نسخ"><svg width="17" height="17" style="vertical-align:-3px"><use href="#i-copy"/></svg></button>
+      <button class="iconbtn" onclick="openStationClose()" aria-label="إغلاق">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${s.lines.map(l=>badge(l)).join("")}
+      ${s.lines.length>1?'<span class="badge" style="background:#b45309">تبادلية</span>':""}</div>
+    ${s.note?`<p class="small" style="margin:0 0 8px">${s.note}</p>`:""}
+    <div class="small" style="margin-bottom:6px">المحطات المجاورة:</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
+      ${nbs.map(x=>`<button data-nb="${x.id}" style="display:flex;align-items:center;gap:8px;text-align:right;font-size:14px">
+        <i style="width:8px;height:8px;border-radius:50%;background:${LINES[x.l].color};display:block"></i>
+        <span style="flex:1">${S(x.id).ar}</span><span class="small">${x.dir}</span></button>`).join("")}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn sm" style="flex:1" onclick="setEnd('from','${s.id}')">القيام من هنا</button>
+      <button class="btn sm ghost" style="flex:1" onclick="setEnd('to','${s.id}')">الوصول هنا</button>
+    </div>`;
+  const box=$("mapStn");box.innerHTML=html;
+  box.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>openStation(b.dataset.nb));
+  const d=$("stnDetail");if(d){d.innerHTML=html;d.classList.remove("hide");d.querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>openStation(b.dataset.nb));}
+  if(state.tab!=="stations"&&state.tab!=="map") go("stations");
+}
+function openStationClose(){if($("stnDetail"))$("stnDetail").classList.add("hide");}
+function setEnd(which,id){
+  state[which]=id;save();paintPicks();go("route");
+  if(state.from&&state.to)calcRoute(); else toast(which==="from"?"اتحددت محطة القيام":"اتحددت محطة الوصول");
+}
+
+/* ============================================================ التذاكر ============================================================ */
+function fareFor(stops){return FARES.find(f=>stops<=f.max)||FARES[FARES.length-1];}
+function renderFares(){
+  $("fareTable").innerHTML=FARES.map(f=>`<tr style="border-top:1px solid var(--line)">
+    <td style="padding:8px 4px">${f.label}</td><td><b>${n(f.p)}</b></td><td>${n(f.old)}</td><td>${n(f.dis)}</td></tr>`).join("");
+  $("subTable").innerHTML=SUBS.map(s=>`<tr style="border-top:1px solid var(--line)">
+    <td style="padding:8px 4px">${s.z}</td><td><b>${n(s.p)}</b></td><td>${n(s.m)}</td></tr>`).join("");
+  $("cAll").textContent="("+n(totalStations())+")";
+}
+function calcFare(){
+  const stops=+$("calcRange").value, f=fareFor(stops), people=Math.max(1,+$("calcPeople").value||1), money=Math.max(0,+$("calcMoney").value||0);
+  $("calcN").textContent=n(stops);
+  $("calcPrice").textContent=n(f.p);
+  $("calcOld").textContent=n(f.old);
+  $("calcDis").textContent=n(f.dis);
+  $("calcTotal").textContent=n(f.p*people);
+  $("calcTrips").textContent=n(Math.floor(money/f.p));
+  const trips=Math.max(1,+$("calcMonth").value||1);
+  const cheapest=SUBS[0].p, daily=trips*f.p;
+  $("beOut").innerHTML = daily>=cheapest
+    ? `بتدفع ${n(daily)} جنيه في الشهر — الاشتراك أرخص.`
+    : `بتدفع ${n(daily)} جنيه في الشهر — التذكرة أرخص من الاشتراك.`;
+}
+["calcRange","calcPeople","calcMoney","calcMonth"].forEach(id=>{$(id).oninput=calcFare;$(id).onchange=calcFare;});
+
+/* ============================================================ المزيد ============================================================ */
+function renderMore(){
+  $("hoursBox").innerHTML=`
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+      <b>التوقيت الشتوي — من ٢٩ أكتوبر ٢٠٢٦</b></div>
+    ${HOURS.lines.map(l=>`<div style="padding:8px 0;border-top:1px solid var(--line)">
+      <b style="font-size:14px">${l.n}</b>
+      <div class="small">أول قطار: ${l.first}</div>
+      <div class="small">آخر قطار: ${l.last}</div>
+      <div class="small">التكرار: ${l.freq}</div></div>`).join("")}
+    <div class="small" style="margin-top:8px"><b>مقابلة آخر القطارات في محطات التبادل:</b></div>
+    ${HOURS.transfer.map(t=>`<div class="small" style="display:flex;justify-content:space-between;padding:3px 0"><span>${t.s} (${t.l})</span><b>${t.t}</b></div>`).join("")}
+    <div class="small" style="margin-top:8px;color:var(--warn)">${serviceStatus()}</div>`;
+  $("netBox").innerHTML=`
+    <div class="stats" style="margin:0">
+      <div class="stat"><b>${n(3)}</b><span>خطوط</span></div>
+      <div class="stat"><b>${n(totalStations())}</b><span>محطة</span></div>
+      <div class="stat"><b>${n(interchanges().length)}</b><span>تبادلية</span></div>
+    </div>
+    <div class="small" style="margin-top:10px;line-height:1.9">
+      الخط الأول: ${n(35)} محطة · ${n(44.3)} كم (حلوان ↔ المرج الجديدة)<br>
+      الخط الثاني: ${n(20)} محطة · ${n(21.6)} كم (شبرا الخيمة ↔ المنيب)<br>
+      الخط الثالث: ${n(34)} محطة · ${n(41.2)} كم (عدلي منصور ↔ محور روض الفرج / جامعة القاهرة)<br>
+      إجمالي الشبكة: ${n(84)} محطة · حوالي ${n(107)} كم — أول مترو في أفريقيا والشرق الأوسط (١٩٨٧).
+    </div>
+    <div class="small" style="margin-top:8px">الخط الرابع تحت الإنشاء (المرحلة الأولى تُفتتح تقريبًا ٢٠٢٨) — مش داخل الحساب هنا.</div>`;
+  $("featList").innerHTML=FEATURES.map(f=>`<li style="padding:2px 0">${f}</li>`).join("");
+  $("aboutBox").innerHTML=`
+    <p class="small">تطبيق خريطة ومسار لمترو الأنفاق بالقاهرة الكبرى — ملف واحد يعمل بدون إنترنت.</p>
+    <div class="small" style="line-height:1.9">
+      <b>المصادر:</b> بوابة محافظة القاهرة (الخطوط والمحطات)، الهيئة القومية للأنفاق (مواعيد التشغيل)، وزارة النقل (تعريفة ٢٧ مارس ٢٠٢٦)، وبيانات الخط الثالث (فرع جامعة القاهرة ومحور روض الفرج).<br>
+      <b>آخر تحديث للبيانات:</b> ${DATA_UPDATED}<br>
+      <b>تنبيه:</b> التطبيق غير رسمي وغير تابع لمترو الأنفاق. المواعيد والتعريفة ممكن تتغير — راجع اللوحات في المحطة قبل السفر.<br>
+      <b>الإصدار:</b> ${APP_VER} · صنع بواسطة ياسين حسام.
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn sm ghost" style="flex:1" onclick="shareApp()">شارك التطبيق</button>
+      <button class="btn sm ghost" style="flex:1" onclick="copyText(location.href,'تم نسخ رابط التطبيق')">انسخ الرابط</button>
+    </div>
+    <div class="small" style="margin-top:10px"><b>نصائح:</b> احتفظ بالكارت مشحون، اسأل الموظف لو مش متأكد من اتجاه القطار، وابدأ من المحطة النهائية على اللوحة عشان تتأكد إنك في الاتجاه الصح. في وقت الذروة سيب مسافة أمان على الرصيف.</div>`;
+  renderFavHist();
+}
+function isServiceOn(){
+  const d=new Date(), m=d.getHours()*60+d.getMinutes();
+  return m>=5*60+15 || m<=5;
+}
+function serviceStatus(){
+  return isServiceOn()
+    ? '<span style="color:var(--ok)">●</span> دلوقتي جوه مواعيد التشغيل (٥:١٥ ص – ١٢:٠٥ ص)'
+    : '<span style="color:var(--warn)">●</span> برة مواعيد التشغيل — أول قطار ٥:١٥ ص';
+}
+function renderFavHist(){
+  $("favBox").innerHTML = `
+    <div class="small" style="margin-bottom:6px">المسارات المحفوظة</div>
+    ${state.favRoutes.length?state.favRoutes.map((r,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">
+      <button data-fr="${i}" style="flex:1;text-align:right;font-size:14px">${S(r.from).ar} → ${S(r.to).ar}</button>
+      <button data-delr="${i}" style="color:var(--dim)" aria-label="حذف">✕</button></div>`).join(""):'<div class="small">مفيش مسارات محفوظة</div>'}
+    <div class="small" style="margin:10px 0 6px">المحطات المفضلة</div>
+    ${state.favStations.length?state.favStations.map((id,i)=>`<div style="display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)">
+      <button data-fs="${id}" style="flex:1;text-align:right;font-size:14px">${S(id).ar}</button>
+      <button data-dels="${i}" style="color:var(--dim)" aria-label="حذف">✕</button></div>`).join(""):'<div class="small">مفيش محطات مفضلة</div>'}`;
+  $("histBox").innerHTML = `<div class="small" style="margin-bottom:6px">آخر الرحلات</div>`+
+    (state.history.length?state.history.slice(0,8).map((h,i)=>`<button data-hr="${i}" style="display:flex;gap:8px;width:100%;text-align:right;padding:8px 0;border-top:1px solid var(--line);font-size:14px">
+      <span style="flex:1">${S(h.from).ar} → ${S(h.to).ar}</span><span class="small">${h.fare?n(h.fare)+" جنيه":""}</span></button>`).join("")
+      :'<div class="small">لسه مفيش رحلات</div>');
+  $("favBox").querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{const r=state.favRoutes[+b.dataset.fr];state.from=r.from;state.to=r.to;save();paintPicks();go("route");calcRoute();});
+  $("favBox").querySelectorAll("[data-delr]").forEach(b=>b.onclick=()=>{state.favRoutes.splice(+b.dataset.delr,1);save();renderFavHist();});
+  $("favBox").querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{state.from=b.dataset.fs;save();paintPicks();go("route");toast("اتحددت محطة القيام");});
+  $("favBox").querySelectorAll("[data-dels]").forEach(b=>b.onclick=()=>{state.favStations.splice(+b.dataset.dels,1);save();renderFavHist();renderStations();});
+  $("histBox").querySelectorAll("[data-hr]").forEach(b=>b.onclick=()=>{const h=state.history[+b.dataset.hr];state.from=h.from;state.to=h.to;save();paintPicks();go("route");calcRoute();});
+}
+function toggleFavStation(id){
+  const i=state.favStations.indexOf(id);
+  if(i>=0)state.favStations.splice(i,1); else state.favStations.push(id);
+  save();renderStations();toast(i>=0?"اتشالت من المفضلة":"اتضافت للمفضلة");
+}
+function shareApp(){
+  const txt="تطبيق مترو الأنفاق — خريطة ومسار وسعر التذكرة (يعمل بدون إنترنت) — صنع بواسطة ياسين حسام\n"+location.href;
+  if(navigator.share){navigator.share({title:"مترو الأنفاق",text:txt}).catch(()=>{});}
+  else copyText(txt,"تم نسخ نص المشاركة");
+}
+/* ============================================================ محرك المسارات ============================================================ */
+const GRAPH={};
+(function buildGraph(){
+  Object.keys(STATIONS).forEach(id=>GRAPH[id]=[]);
+  [1,2,3].forEach(l=>{
+    LINES[l].routes.forEach((r,ri)=>{
+      for(let i=0;i<r.length-1;i++){
+        GRAPH[r[i]].push({to:r[i+1],line:l,ri,dir:1});
+        GRAPH[r[i+1]].push({to:r[i],line:l,ri,dir:-1});
+      }
+    });
+  });
+})();
+
+function Heap(){this.a=[];}
+Heap.prototype.push=function(x){const a=this.a;a.push(x);let i=a.length-1;while(i>0){const p=(i-1)>>1;if(a[p].c<=a[i].c)break;[a[p],a[i]]=[a[i],a[p]];i=p;}};
+Heap.prototype.pop=function(){const a=this.a;if(!a.length)return null;const top=a[0],last=a.pop();if(a.length){a[0]=last;let i=0;for(;;){let l=i*2+1,r=l+1,m=i;if(l<a.length&&a[l].c<a[m].c)m=l;if(r<a.length&&a[r].c<a[m].c)m=r;if(m===i)break;[a[m],a[i]]=[a[i],a[m]];i=m;}}return top;};
+
+function findPath(from,to,opt){
+  opt=opt||{};
+  const tPen=opt.transferPenalty||4, avoid=opt.avoid||{};
+  const start=from+"|0", dist={}, prev={};
+  dist[start]=0;
+  const h=new Heap(); h.push({k:start,st:from,line:0,c:0});
+  let goal=null;
+  while(true){
+    const cur=h.pop(); if(!cur) break;
+    if(cur.c>dist[cur.k]) continue;
+    if(cur.st===to){goal=cur.k;break;}
+    const edges=GRAPH[cur.st]||[];
+    for(const e of edges){
+      const transfer=e.line!==cur.line;
+      let c=2;
+      if(transfer){c+=tPen; if(avoid[cur.st]) c+=opt.avoidPenalty||40;}
+      const nk=e.to+"|"+e.line, nc=cur.c+c;
+      if(dist[nk]===undefined||nc<dist[nk]-1e-9){
+        dist[nk]=nc; prev[nk]={k:cur.k,st:cur.st,e};
+        h.push({k:nk,st:e.to,line:e.line,c:nc});
+      }
+    }
+  }
+  if(!goal) return null;
+  const edges=[]; let k=goal;
+  while(prev[k]){edges.push({from:prev[k].st,e:prev[k].e});k=prev[k].k;}
+  edges.reverse();
+  return edges;
+}
+
+function buildRoute(edges){
+  if(!edges||!edges.length) return null;
+  const legs=[]; let cur=null;
+  edges.forEach(({from,e})=>{
+    if(!cur||cur.line!==e.line){cur={line:e.line,ri:e.ri,dir:e.dir,stops:[from],from};legs.push(cur);}
+    cur.stops.push(e.to);
+  });
+  const stops=edges.length, transfers=legs.length-1;
+  const minutes=Math.round(stops*2+transfers*4+3);
+  const fare=fareFor(stops);
+  const path=[legs[0].stops[0]].concat(legs.map(l=>l.stops[l.stops.length-1]));
+  return {legs,stops,transfers,minutes,fare,path,edges};
+}
+function legDirection(leg){
+  const r=LINES[leg.line].routes[leg.ri];
+  const term=leg.dir>0?r[r.length-1]:r[0];
+  if(leg.line===3&&leg.dir<0){
+    const ki=r.indexOf("kitkat"), last=r.indexOf(leg.stops[leg.stops.length-1]);
+    if(ki>=0&&last>=0&&last<=ki) return "محور روض الفرج / جامعة القاهرة";
+  }
+  return S(term).ar;
+}
+function signature(r){return r.legs.map(l=>l.line+":"+l.stops[0]+">"+l.stops[l.stops.length-1]).join("|");}
+
+let ROUTES=[],activeRoute=0;
+function calcRoute(){
+  if(!state.from||!state.to){toast("اختار محطة القيام والوصول");return;}
+  if(state.from===state.to){toast("نفس المحطة — اختار محطة تانية");return;}
+  const p1=findPath(state.from,state.to,{});
+  const p2=findPath(state.from,state.to,{transferPenalty:25});
+  const avoid={}; if(p1){buildRoute(p1).legs.slice(1).forEach(l=>avoid[l.stops[0]]=1);}
+  const p3=Object.keys(avoid).length?findPath(state.from,state.to,{avoid}):null;
+  const out=[],sig=new Set();
+  [[p1,"الأسرع"],[p2,"أقل تبديل"],[p3,"بديل"]].forEach(([p,label])=>{
+    const r=buildRoute(p); if(!r)return; const s=signature(r); if(sig.has(s))return; sig.add(s);
+    r.label=label; out.push(r);
+  });
+  if(!out.length){toast("مفيش مسار");return;}
+  ROUTES=out; activeRoute=0;
+  renderRoute();
+  if(!state.history.length||state.history[0].from!==state.from||state.history[0].to!==state.to){
+    state.history.unshift({from:state.from,to:state.to,fare:out[0].fare.p,ts:Date.now()});
+    state.history=state.history.slice(0,10);save();paintQuick();
+  }
+  const h=`#from=${state.from}&to=${state.to}`;
+  if(location.hash!==h) history.replaceState(null,"",h);
+}
+
+function routeText(r){
+  const L=[`مترو الأنفاق: من ${S(state.from).ar} إلى ${S(state.to).ar}`];
+  r.legs.forEach((leg,i)=>{
+    L.push(`${i+1}) ${LINES[leg.line].n} — من ${S(leg.stops[0]).ar} إلى ${S(leg.stops[leg.stops.length-1]).ar} (ناحية ${legDirection(leg)}) — ${n(leg.stops.length-1)} محطة`);
+  });
+  L.push(`الإجمالي: ${n(r.stops)} محطة · ${n(r.transfers)} تبديل · حوالي ${n(r.minutes)} دقيقة · التذكرة ${n(r.fare.p)} جنيه`);
+  L.push("— تطبيق مترو الأنفاق · صنع بواسطة ياسين حسام");
+  return L.join("\n");
+}
+
+function renderRoute(){
+  const r=ROUTES[activeRoute];
+  if(!r)return;
+  $("routeEmpty").classList.add("hide");
+  const eta=new Date(Date.now()+r.minutes*60000);
+  const etaTxt=pad2(eta.getHours())+":"+pad2(eta.getMinutes());
+  const opts=ROUTES.map((x,i)=>`<button class="chip ${i===activeRoute?"on":""}" data-opt="${i}">${x.label} · ${n(x.minutes)} د</button>`).join("");
+  let legsHtml="";
+  r.legs.forEach((leg,i)=>{
+    const line=LINES[leg.line];
+    const dir=legDirection(leg);
+    const stopItems=leg.stops.map((id,ix)=>{
+      const isStart=ix===0,isEnd=ix===leg.stops.length-1;
+      const isTp=S(id).lines.length>1;
+      return `<li><span class="n">${n(ix+1)}</span>
+        <span style="flex:1${isTp?";color:var(--gold);font-weight:600":""}">${S(id).ar}</span>
+        ${isTp&&!isStart&&!isEnd?'<span class="tp">تبادلية</span>':""}
+        ${isEnd?'<span class="small">النزول</span>':""}</li>`;
+    }).join("");
+    const open=leg.stops.length<=14?" open":"";
+    legsHtml+=`<div class="leg" style="border-color:${line.color}">
+      <div class="lt"><span class="badge" style="background:${line.color}"><i></i>${line.n}</span>
+        <span class="small" style="font-weight:400">ناحية ${dir}</span></div>
+      <div class="small" style="margin:2px 0 0">${S(leg.stops[0]).ar} ← ${S(leg.stops[leg.stops.length-1]).ar} · ${n(leg.stops.length-1)} محطة</div>
+      <details${open} style="margin-top:6px"><summary class="small" style="cursor:pointer">كل المحطات (${n(leg.stops.length)})</summary>
+        <ul class="stoplist">${stopItems}</ul></details>
+      ${i<r.legs.length-1?`<div class="small" style="color:var(--warn);margin-top:6px">⇄ بدّل في ${S(leg.stops[leg.stops.length-1]).ar} — استعد قبل المحطة</div>`:""}
+    </div>`;
+  });
+  $("routeOut").innerHTML=`
+    <div class="rhead">
+      <div class="big"><div class="k">الزمن التقديري</div><div class="v">${n(r.minutes)} <span style="font-size:14px">دقيقة</span></div>
+        <div class="k" style="margin-top:4px">الوصول حوالي ${n(etaTxt)}</div></div>
+      <div class="big" style="background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 20%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--gold) 40%,var(--line))">
+        <div class="k">التذكرة</div><div class="v">${n(r.fare.p)} <span style="font-size:14px">جنيه</span></div>
+        <div class="k" style="margin-top:4px">${r.fare.label}</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${n(r.stops)}</b><span>محطة</span></div>
+      <div class="stat"><b>${n(r.transfers)}</b><span>تبديل</span></div>
+      <div class="stat"><b>${n(r.legs.length)}</b><span>خط</span></div>
+    </div>
+    <div class="chips" style="margin-bottom:10px">${opts}</div>
+    <div class="card">${legsHtml}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn sm ghost" id="rCopy" style="flex:1">نسخ</button>
+      <button class="btn sm ghost" id="rShare" style="flex:1">مشاركة</button>
+      <button class="btn sm ghost" id="rSave" style="flex:1">حفظ</button>
+      <button class="btn sm ghost" id="rMap" style="flex:1">على الخريطة</button>
+      <button class="btn sm ghost" id="rRev" style="flex:1">عكس</button>
+      <button class="btn sm ghost" id="rPrint" style="flex:1">طباعة</button>
+    </div>`;
+  $("routeOut").querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{activeRoute=+b.dataset.opt;renderRoute();});
+  $("rCopy").onclick=()=>copyText(routeText(r),"تم نسخ المسار");
+  $("rShare").onclick=()=>{const t=routeText(r);if(navigator.share)navigator.share({title:"مساري في المترو",text:t}).catch(()=>{});else copyText(t,"تم نسخ المسار");};
+  $("rSave").onclick=()=>{state.favRoutes.unshift({from:state.from,to:state.to});state.favRoutes=state.favRoutes.slice(0,12);save();renderFavHist();toast("اتحفظ المسار");};
+  $("rMap").onclick=()=>{go("map");setTimeout(()=>{if(!mapBuilt)buildMap();drawRouteOnMap(r);fitStations([...new Set(r.legs.flatMap(l=>l.stops))]);},80);};
+  $("rRev").onclick=()=>{const a=state.from;state.from=state.to;state.to=a;save();paintPicks();calcRoute();};
+  $("rPrint").onclick=()=>window.print();
+  if(mapBuilt) drawRouteOnMap(r);
+}
+$("btnGo").onclick=()=>{calcRoute();document.getElementById("routeOut").scrollIntoView({behavior:state.motion?"smooth":"auto",block:"start"});};
+
+/* ============================================================ الخريطة ============================================================ */
+let mapBuilt=false,view={k:1,tx:0,ty:0},routeShown=null;
+const SVGNS="http://www.w3.org/2000/svg";
+const VB={x:230,y:20,w:1160,h:1530};
+const CX=VB.x+VB.w/2, CY=VB.y+VB.h/2;
+function svgEl(tag,attrs){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function buildMap(){
+  const svg=$("map");svg.innerHTML="";
+  const vp=svgEl("g",{id:"viewport"});svg.appendChild(vp);
+  /* النيل */
+  const nile=svgEl("path",{d:"M 528 20 C 500 260 498 460 516 660 C 532 840 500 1120 486 1600",class:"nile","stroke-width":26});
+  vp.appendChild(nile);
+  const nl=svgEl("text",{x:520,y:1420,class:"nilelbl","text-anchor":"middle",transform:"rotate(-88 520 1420)"});
+  nl.textContent="نهر النيل";vp.appendChild(nl);
+  /* الخطوط */
+  [1,2,3].forEach(l=>{
+    LINES[l].routes.forEach(r=>{
+      const pts=r.map(id=>S(id).x+","+S(id).y).join(" ");
+      vp.appendChild(svgEl("polyline",{points:pts,fill:"none",stroke:"var(--bg)","stroke-width":14,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.95,"data-line":l}));
+      vp.appendChild(svgEl("polyline",{points:pts,fill:"none",stroke:LINES[l].color,"stroke-width":8.5,"stroke-linecap":"round","stroke-linejoin":"round","data-line":l}));
+    });
+  });
+  /* المحطات */
+  Object.values(STATIONS).forEach(s=>{
+    const g=svgEl("g",{class:"stn","data-st":s.id,role:"button","aria-label":s.ar});
+    const tp=s.lines.length>1;
+    g.appendChild(svgEl("circle",{cx:s.x,cy:s.y,r:tp?9:6,fill:tp?"#fff":"var(--bg)",stroke:tp?"#fbbf24":LINES[s.lines[0]].color,"stroke-width":tp?4:3}));
+    g.appendChild(svgEl("circle",{cx:s.x,cy:s.y,r:22,fill:"transparent"}));
+    vp.appendChild(g);
+  });
+  /* الأسماء */
+  Object.values(STATIONS).forEach(s=>{
+    const tp=s.lines.length>1;
+    const isTerm=["helwan","newmarg","shubra","mounib","adlymansour","rodefaragaxis","cairo_univ"].includes(s.id);
+    const t=svgEl("text",{class:"lbl"+(tp?" tp":"")+(isTerm?" term":""),"data-lbl":s.id});
+    t.textContent=s.short||s.ar;
+    if(s.side==="r"){t.setAttribute("x",s.x+13);t.setAttribute("y",s.y+5);t.setAttribute("text-anchor","start");}
+    else if(s.side==="l"){t.setAttribute("x",s.x-13);t.setAttribute("y",s.y+5);t.setAttribute("text-anchor","end");}
+    else if(s.side==="t"){t.setAttribute("x",s.x);t.setAttribute("y",s.y-16);t.setAttribute("text-anchor","middle");}
+    else {t.setAttribute("x",s.x);t.setAttribute("y",s.y+26);t.setAttribute("text-anchor","middle");}
+    vp.appendChild(t);
+  });
+  const rl=svgEl("g",{id:"routeLayer"});vp.appendChild(rl);
+  mapBuilt=true;
+  attachMapEvents();
+  applyView();
+  paintMapFilters();
+  if(routeShown)drawRouteOnMap(routeShown);
+}
+function fitStations(ids,pad){
+  const pts=ids.map(id=>S(id)).filter(Boolean);
+  if(!pts.length)return;
+  const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+  const minx=Math.min.apply(null,xs),maxx=Math.max.apply(null,xs),miny=Math.min.apply(null,ys),maxy=Math.max.apply(null,ys);
+  const p=pad==null?190:pad;
+  const bw=Math.max(120,(maxx-minx)+p), bh=Math.max(120,(maxy-miny)+p);
+  let k=Math.min(VB.w/bw,VB.h/bh);
+  k=Math.max(.6,Math.min(4.5,k));
+  view.k=k;
+  view.tx=CX-k*((minx+maxx)/2);
+  view.ty=CY-k*((miny+maxy)/2);
+  applyView();
+}
+function applyView(){
+  const vp=$("viewport");if(!vp)return;
+  vp.setAttribute("transform",`translate(${view.tx} ${view.ty}) scale(${view.k})`);
+  const svg=$("map");
+  svg.classList.toggle("showlabels",state.labels||view.k>1.55);
+}
+function paintMapFilters(){
+  const svg=$("map");
+  svg.querySelectorAll("[data-line]").forEach(p=>{p.style.display=state.mapLines.includes(+p.dataset.line)?"":"none";});
+  const off=l=>state.mapLines.includes(l)?"":"none";
+  svg.querySelectorAll("[data-st]").forEach(g=>{
+    const s=S(g.dataset.st);
+    g.style.display=s.lines.some(l=>state.mapLines.includes(l))?"":"none";
+  });
+  svg.querySelectorAll("[data-lbl]").forEach(t=>{
+    const s=S(t.dataset.lbl);
+    t.style.display=s.lines.some(l=>state.mapLines.includes(l))?"":"none";
+  });
+}
+$("mapChips").querySelectorAll("[data-line]").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.line;
+  if(v==="all"){state.mapLines=state.mapLines.length===3?[1]:[1,2,3];}
+  else{const l=+v;state.mapLines=state.mapLines.includes(l)?state.mapLines.filter(x=>x!==l):[...state.mapLines,l];if(!state.mapLines.length)state.mapLines=[1,2,3];}
+  $("mapChips").querySelectorAll("[data-line]").forEach(x=>x.classList.toggle("on",x.dataset.line==="all"?state.mapLines.length===3:state.mapLines.includes(+x.dataset.line)));
+  save();paintMapFilters();
+});
+$("chipLabels").onclick=()=>{state.labels=!state.labels;save();applySettings();applyView();};
+$("chipLabels2").onclick=()=>{state.labels=!state.labels;save();applySettings();applyView();};
+$("chipFull").onclick=()=>{
+  const b=$("mapbox");
+  if(!document.fullscreenElement){if(b.requestFullscreen)b.requestFullscreen().catch(()=>{});}
+  else document.exitFullscreen();
+};
+
+function mapGeom(){
+  const svg=$("map"),r=svg.getBoundingClientRect();
+  const base=Math.min(r.width/VB.w,r.height/VB.h);
+  return {r,base,ox:(r.width-VB.w*base)/2,oy:(r.height-VB.h*base)/2};
+}
+function zoomAt(px,py,ratio){
+  const {r,base,ox,oy}=mapGeom();
+  const ux=((px-r.left-ox)/base-view.tx)/view.k, uy=((py-r.top-oy)/base-view.ty)/view.k;
+  const k2=Math.min(4.5,Math.max(.6,view.k*ratio));
+  view.tx=(px-r.left-ox)/base-ux*k2;
+  view.ty=(py-r.top-oy)/base-uy*k2;
+  view.k=k2;applyView();
+}
+function attachMapEvents(){
+  const box=$("mapbox"),svg=$("map");
+  let drag=null;
+  svg.addEventListener("pointerdown",e=>{
+    if(e.target.closest("[data-st]"))return;
+    drag={x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty,moved:false};
+    box.classList.add("drag");
+  });
+  window.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const {base}=mapGeom();
+    const dx=(e.clientX-drag.x)/(base*view.k), dy=(e.clientY-drag.y)/(base*view.k);
+    if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4)drag.moved=true;
+    view.tx=drag.tx+dx;view.ty=drag.ty+dy;applyView();
+  });
+  window.addEventListener("pointerup",()=>{drag=null;box.classList.remove("drag");});
+  svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.16:1/1.16);},{passive:false});
+  svg.addEventListener("click",e=>{
+    const g=e.target.closest("[data-st]");
+    if(g)openStation(g.dataset.st);
+  });
+  $("zIn").onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.35);};
+  $("zOut").onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.35);};
+  $("zFit").onclick=()=>{view={k:1,tx:0,ty:0};applyView();};
+}
+function drawRouteOnMap(r){
+  routeShown=r;
+  const layer=$("routeLayer");if(!layer)return;
+  layer.innerHTML="";
+  const svg=$("map");
+  const onRoute=new Set(r.legs.flatMap(l=>l.stops));
+  svg.classList.add("hasroute");
+  svg.querySelectorAll("polyline[data-line]").forEach(p=>{p.style.opacity=.18;});
+  svg.querySelectorAll("[data-st]").forEach(g=>{g.style.opacity=onRoute.has(g.dataset.st)?1:.22;});
+  svg.querySelectorAll("[data-lbl]").forEach(t=>{t.style.opacity=onRoute.has(t.dataset.lbl)?"":".12";});
+  r.legs.forEach((leg,i)=>{
+    const pts=leg.stops.map(id=>S(id).x+","+S(id).y).join(" ");
+    const glow=svgEl("polyline",{points:pts,fill:"none",stroke:"#fff","stroke-width":12,"stroke-linecap":"round","stroke-linejoin":"round",opacity:.55});
+    const pl=svgEl("polyline",{points:pts,fill:"none",stroke:LINES[leg.line].color,"stroke-width":9,"stroke-linecap":"round","stroke-linejoin":"round",
+      "stroke-dasharray":leg.stops.length*60,"stroke-dashoffset":state.motion?leg.stops.length*60:0});
+    layer.appendChild(glow);layer.appendChild(pl);
+    if(state.motion)requestAnimationFrame(()=>{pl.style.transition="stroke-dashoffset .9s ease";pl.setAttribute("stroke-dashoffset",0);});
+  });
+  /* أسماء المحطات المهمة على المسار */
+  if(!state.labels){
+    const keys=[];
+    r.legs.forEach((leg,i)=>{keys.push(leg.stops[0]);if(i<r.legs.length-1)keys.push(leg.stops[leg.stops.length-1]);});
+    keys.push(r.legs[r.legs.length-1].stops.slice(-1)[0]);
+    [...new Set(keys)].forEach(id=>{
+      const st=S(id);
+      const t=svgEl("text",{class:"routelbl",x:st.x,y:st.y-16,"text-anchor":"middle"});
+      t.textContent=st.ar;layer.appendChild(t);
+    });
+  }
+  /* محطات المسار */
+  r.legs.forEach(leg=>{
+    [leg.stops[0],leg.stops[leg.stops.length-1]].forEach(id=>{
+      layer.appendChild(svgEl("circle",{cx:S(id).x,cy:S(id).y,r:12,fill:"none",stroke:"#fff","stroke-width":3,opacity:.9}));
+    });
+  });
+  /* تركيز الخريطة على المسار */
+  const xs=r.legs.flatMap(l=>l.stops.map(id=>S(id).x)), ys=r.legs.flatMap(l=>l.stops.map(id=>S(id).y));
+  const minX=Math.min(...xs)-95,maxX=Math.max(...xs)+60,minY=Math.min(...ys)-70,maxY=Math.max(...ys)+70;
+  const w=maxX-minX,h=maxY-minY;
+  view.k=Math.min(4.5,Math.max(.7,Math.min(VB.w/w,VB.h/h)));
+  view.tx=CX-view.k*(minX+w/2);view.ty=CY-view.k*(minY+h/2);
+  applyView();
+}
+/* ============================================================ شيت المحطة ============================================================ */
+function openPicker(mode){
+  pickMode=mode;
+  $("pickerTitle").textContent = mode==="from"?"محطة القيام":"محطة الوصول";
+  $("pickerSearch").classList.remove("hide");
+  $("pickerSearch").value="";
+  renderPicker("");
+  $("picker").classList.remove("hide");
+  setTimeout(()=>$("pickerSearch").focus(),60);
+}
+function openStation(id){
+  const s=S(id);
+  const idx=[];s.lines.forEach(l=>{LINES[l].routes.forEach(r=>{const i=r.indexOf(id);if(i>=0)idx.push({l,i,r});});});
+  const seen=new Set(),nbs=[];
+  idx.forEach(o=>{
+    const r=o.r;
+    [[o.i-1,"ناحية "+S(r[0]).ar],[o.i+1,"ناحية "+S(r[r.length-1]).ar]].forEach(([j,dir])=>{
+      if(j<0||j>=r.length)return;const k=r[j]+o.l+dir;if(seen.has(k))return;seen.add(k);
+      nbs.push({l:o.l,id:r[j],dir});
+    });
+  });
+  const html=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px">${s.lines.map(l=>badge(l)).join("")}
+      ${s.lines.length>1?'<span class="badge" style="background:#b45309">محطة تبادلية</span>':""}</div>
+    ${s.note?`<p class="small" style="margin:0 0 8px">${s.note}</p>`:""}
+    <div class="small" style="margin:6px 0">المحطات المجاورة</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:10px">
+      ${nbs.map(x=>`<button data-nb="${x.id}" style="display:flex;align-items:center;gap:8px;text-align:right;font-size:14px;padding:8px 2px;border-bottom:1px solid var(--line)">
+        <i style="width:8px;height:8px;border-radius:50%;background:${LINES[x.l].color};display:block"></i>
+        <span style="flex:1">${S(x.id).ar}</span><span class="small">${x.dir}</span></button>`).join("")}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn sm" style="flex:1" data-set="from">القيام من هنا</button>
+      <button class="btn sm ghost" style="flex:1" data-set="to">الوصول هنا</button>
+      <button class="btn sm ghost" style="flex:0 0 auto" data-copyname><svg width="17" height="17" style="vertical-align:-3px"><use href="#i-copy"/></svg></button>
+    </div>`;
+  $("pickerTitle").textContent=s.ar;
+  $("pickerSearch").classList.add("hide");
+  $("pickerList").innerHTML=html;
+  $("picker").classList.remove("hide");
+  $("pickerList").querySelectorAll("[data-nb]").forEach(b=>b.onclick=()=>openStation(b.dataset.nb));
+  $("pickerList").querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{setEnd(b.dataset.set,id);$("picker").classList.add("hide");});
+  $("pickerList").querySelector("[data-copyname]").onclick=()=>copyText(s.ar,"تم نسخ اسم المحطة");
+  $("mapStn").innerHTML=`<div style="display:flex;align-items:center;gap:8px">
+    <b style="flex:1">${s.ar}</b><span class="small">${s.lines.map(l=>LINES[l].n).join(" · ")}</span>
+    <button class="btn sm ghost" data-mapopen>تفاصيل</button></div>
+    ${s.note?`<div class="small">${s.note}</div>`:""}`;
+  $("mapStn").querySelector("[data-mapopen]").onclick=()=>openStation(id);
+}
+function openStationClose(){$("picker").classList.add("hide");}
+
+/* ============================================================ البداية ============================================================ */
+function parseHash(){
+  const h=location.hash.replace(/^#/,"");
+  const q={};(h?h.split("&"):[]).forEach(p=>{const [k,v]=p.split("=");if(k)q[k]=decodeURIComponent(v||"");});
+  if(q.from&&STATIONS[q.from])state.from=q.from;
+  if(q.to&&STATIONS[q.to])state.to=q.to;
+  if(q.tab)state.tab=q.tab;
+  if(q.labels==="1")state.labels=true;
+  if(q.theme)state.theme=q.theme;
+  return q;
+}
+function boot(){
+  load();
+  const q=parseHash();
+  applySettings();paintPicks();paintQuick();
+  renderStations();renderFares();calcFare();renderMore();
+  go(state.tab||"route",false);
+  if(state.from&&state.to)calcRoute();
+  if(state.tab==="map"&&q.fit==="route"&&routeShown){buildMap();fitStations([...new Set(routeShown.legs.flatMap(l=>l.stops))]);}
+  if(state.tab==="map"){buildMap();if(q.z){view.k=Math.max(.6,Math.min(4.5,+q.z));view.tx=CX-view.k*(+(q.cx||CX));view.ty=CY-view.k*(+(q.cy||CY));applyView();}}
+  if(q.stn&&STATIONS[q.stn])setTimeout(function(){openStation(q.stn);},250);
+  /* شاشة البداية */
+  const noSplash=/(^|[?&])nosplash=1/.test(location.search)||q.nosplash==="1";
+  const sp=$("splash");
+  if(noSplash){sp.remove();}
+  else setTimeout(()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),600);},2100);
+  /* زر الرجوع لأعلى */
+  const up=document.createElement("button");
+  up.id="toTop";up.textContent="↑";up.setAttribute("aria-label","رجوع لأعلى");
+  up.style.cssText="position:fixed;bottom:calc(88px + var(--sab));left:14px;z-index:80;width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);display:none;font-size:18px";
+  document.body.appendChild(up);
+  up.onclick=()=>window.scrollTo({top:0,behavior:state.motion?"smooth":"auto"});
+  window.addEventListener("scroll",()=>{up.style.display=window.scrollY>420?"block":"none";});
+  /* تنبيه مواعيد التشغيل */
+  if(!isServiceOn()){
+    const b=document.createElement("div");
+    b.className="card";b.style.cssText="border-color:#7c2d12;background:color-mix(in srgb,var(--warn) 12%,var(--card));margin-bottom:12px";
+    b.innerHTML=`<div class="small">دلوقتي برة مواعيد تشغيل المترو (٥:١٥ ص – ١٢:٠٥ ص). التطبيق بيحسب المسار عادي، بس القطر مش شغال دلوقتي.</div>`;
+    document.getElementById("p-route").prepend(b);
+  }
+  /* اختصارات لوحة المفاتيح */
+  window.addEventListener("keydown",e=>{
+    if(/input|textarea/i.test(e.target.tagName))return;
+    const k=e.key;
+    if(k==="1")go("route");else if(k==="2")go("map");else if(k==="3")go("stations");
+    else if(k==="4")go("fares");else if(k==="5")go("more");
+    else if(k==="f")openPicker("from");else if(k==="t")openPicker("to");
+    else if(k==="s")$("btnSwap").click();
+    else if(k==="/"){go("stations");setTimeout(()=>$("stnSearch").focus(),80);}
+    else if(k==="Escape")$("picker").classList.add("hide");
+    else if(k==="+"||k==="=")$("zIn")&&$("zIn").click();
+    else if(k==="-")$("zOut")&&$("zOut").click();
+  });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if(state.theme==="auto")applySettings();});
+  window.addEventListener("hashchange",()=>{const q=parseHash();if(q.from&&q.to){paintPicks();calcRoute();}});
+}
+document.addEventListener("DOMContentLoaded",boot);
+if(document.readyState!=="loading")boot();
+</script>
+<style>
+@media print{
+  header,nav.tabs,#splash,#toTop,.mapctl,#picker,#toast,.chips{display:none!important}
+  main{padding:0}.page{display:none!important}#p-route{display:block!important}
+  body{background:#fff;color:#000}.card{box-shadow:none;border-color:#ccc;background:#fff}
+  .rhead .big{background:#f6f6f6!important;border-color:#ddd!important}
+}
+html[data-motion="off"] *{animation:none!important;transition:none!important}
+svg .lbl{opacity:0;transition:opacity .18s}
+svg.showlabels .lbl{opacity:1}
+svg .lbl.term,svg .lbl.tp{opacity:1}
+@media (max-width:380px){.hdr .ttl b{font-size:15.5px}#splash h1{font-size:22px}}
+@media (orientation:landscape) and (max-height:520px){
+  .mapbox{height:calc(100dvh - 150px)}
+  #splash .logo{width:88px;height:88px}#splash h1{font-size:20px}
+  main{padding-bottom:64px}
+}
+</style>
+</body>
+</html>
