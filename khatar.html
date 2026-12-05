@@ -1,0 +1,1047 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>علامات الخطر — اعرف · اتصل · أنقذ</title>
+<meta name="theme-color" content="#070c15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="علامات الخطر">
+<meta name="description" content="دليل سريع لعلامات الخطر: الجلطة، الذبحة، الاختناق، النزيف وغيرها — يعمل بدون إنترنت. صنع بواسطة ياسين حسام">
+<link rel="apple-touch-icon" sizes="512x512" href="khatar-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23070c15'/%3E%3Cpath d='M256 86 400 140v112c0 86-60 144-144 176-84-32-144-90-144-176V140Z' fill='%23e11d48'/%3E%3Cpath d='M150 252h44l18-52 30 104 22-52h98' fill='none' stroke='%23fff' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --red:#e11d48; --red2:#ff3b5c; --amber:#f59e0b; --green:#22c55e; --blue:#38bdf8;
+  --bg:#070c15; --bg2:#0c1422; --card:#111b2c; --card2:#17243a; --line:#22324b;
+  --txt:#eef4ff; --dim:#9db0cc; --dim2:#6d82a1;
+  --acc:#ff3b5c; --sh:0 10px 30px rgba(0,0,0,.35);
+  --r:18px; --fs:16px; --sab:env(safe-area-inset-bottom,0px); --sat:env(safe-area-inset-top,0px);
+}
+html[data-theme="light"]{
+  --bg:#f2f5fb; --bg2:#ffffff; --card:#ffffff; --card2:#eef2f9; --line:#dde5f0;
+  --txt:#0b1422; --dim:#51637d; --dim2:#7d8fa8; --acc:#d61c43; --sh:0 8px 24px rgba(20,40,80,.10);
+}
+html[data-contrast="high"]{ --line:#5b6f8f; --dim:#c9d6e8; }
+html[data-theme="light"][data-contrast="high"]{ --line:#8fa3bd; --dim:#2d3d52; }
+html[data-fs="s"]{ --fs:14.5px } html[data-fs="l"]{ --fs:18.5px }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Geeza Pro",sans-serif;
+  font-size:var(--fs);line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--acc);text-decoration:none}
+.hide{display:none!important}
+.wrap{max-width:780px;margin:0 auto;padding:0 14px}
+main{padding:10px 0 calc(92px + var(--sab))}
+.page{display:none;animation:fade .22s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2.sec{font-size:15px;margin:20px 2px 9px;color:var(--dim);font-weight:700;display:flex;align-items:center;gap:7px}
+h2.sec:before{content:"";width:4px;height:15px;border-radius:3px;background:var(--red2);display:inline-block}
+.small{font-size:13px;color:var(--dim)}
+.tiny{font-size:11.5px;color:var(--dim2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:var(--sh);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(max-width:360px){.grid6{grid-template-columns:repeat(2,1fr)}}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(120% 90% at 50% 0%,#1a1020 0%,#0b0f1a 55%,#05080f 100%);transition:opacity .5s ease,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .logo{width:112px;height:112px;filter:drop-shadow(0 12px 30px rgba(225,29,72,.45));animation:pop .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+#splash h1{margin:4px 0 0;font-size:30px;letter-spacing:.5px}
+#splash .sub{color:#c3cfe2;font-size:14px}
+#splash .ecg{width:190px;height:34px;margin-top:4px}
+#splash .ecg path{stroke:#ff3b5c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.5s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#splash .made{margin-top:8px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:99px}
+header{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.hdr{display:flex;align-items:center;gap:10px;padding:9px 14px;max-width:780px;margin:0 auto}
+.hdr .ico{width:38px;height:38px;flex:0 0 auto}
+.hdr .ttl{display:flex;flex-direction:column;line-height:1.25}
+.hdr .ttl b{font-size:16.5px}
+.hdr .ttl span{font-size:11.5px;color:var(--dim)}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--card2);border:1px solid var(--line);font-size:17px}
+.sos-pill{display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:800;font-size:14px;
+  padding:8px 13px;border-radius:99px;box-shadow:0 6px 18px rgba(225,29,72,.35)}
+.sos-pill svg{width:16px;height:16px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:70;display:flex;background:color-mix(in srgb,var(--bg2) 94%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:var(--sab)}
+nav.tabs button{flex:1;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--dim2);font-size:11px}
+nav.tabs button .ti{width:23px;height:23px;display:block}
+nav.tabs button.on{color:var(--acc)}
+nav.tabs button.on .ti{transform:translateY(-1px)}
+.sos{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-bottom:12px;
+  background:linear-gradient(150deg,#b3123a 0%,#e11d48 48%,#8d0f2c 100%);box-shadow:0 16px 36px rgba(190,18,60,.35)}
+.sos:after{content:"";position:absolute;inset:auto -40px -70px auto;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
+.sos-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sos .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11.5px;
+  padding:3px 10px;border-radius:99px;font-weight:700}
+.sos h2{margin:9px 0 2px;font-size:25px;color:#fff;line-height:1.3}
+.sos p{margin:0;color:#ffd7df;font-size:13.5px}
+.callbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:13px 0 10px;background:#fff;color:#a30f31;
+  border-radius:16px;padding:13px;font-weight:900;font-size:22px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.callbtn svg{width:24px;height:24px}
+.sos-actions{display:flex;gap:8px}
+.sos-actions button{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;
+  border-radius:12px;padding:9px;font-size:13.5px;font-weight:700}
+.qtile{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 8px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;justify-content:center}
+.qtile .em{font-size:24px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:var(--card2)}
+.qtile b{font-size:12.5px;font-weight:700;line-height:1.25}
+.qtile:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:11px 14px;
+  background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px}
+.btn svg{width:18px;height:18px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.green{background:var(--green);border-color:var(--green);color:#04140a}
+.btn.block{width:100%}
+.btn:active{transform:scale(.98)}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.search svg{width:19px;height:19px;color:var(--dim2);flex:0 0 auto}
+.search input{border:0;background:none;outline:none;width:100%;font-size:15px}
+.search input::placeholder{color:var(--dim2)}
+.sitem{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:11px 12px;margin-bottom:8px}
+.sitem .em{font-size:21px;width:42px;height:42px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sitem .tx{flex:1;min-width:0}
+.sitem .tx b{display:block;font-size:14.5px;margin-bottom:1px}
+.sitem .tx span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sitem .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:0 0 auto;box-shadow:0 0 0 3px rgba(225,29,72,.15)}
+.sitem .fav{color:var(--dim2);font-size:16px;padding:4px}
+.checkcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.checkcard .em{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--card2)}
+.checkcard b{display:block;font-size:15px}
+.checkcard span{font-size:12.5px;color:var(--dim)}
+.checkcard .go{margin-inline-start:auto;color:var(--acc);font-weight:800;font-size:20px}
+.timer{font-variant-numeric:tabular-nums;font-size:44px;font-weight:900;text-align:center;letter-spacing:2px;line-height:1.1}
+.timerbar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:10px 0}
+.timerbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));transition:width .4s linear}
+.cpr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0}
+.cpr-circle{width:170px;height:170px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,rgba(225,29,72,.30),rgba(225,29,72,.06) 70%);border:2px solid rgba(225,29,72,.5);transition:transform .07s}
+.cpr-circle.beat{transform:scale(1.055);box-shadow:0 0 0 14px rgba(225,29,72,.10)}
+.cpr-circle b{font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.cpr-circle span{font-size:12px;color:var(--dim)}
+.cpr-stats{display:flex;gap:18px;font-size:12.5px;color:var(--dim)}
+.cpr-stats b{color:var(--txt);font-size:15px}
+.onset{display:flex;align-items:center;gap:14px}
+.ring{width:92px;height:92px;flex:0 0 auto;position:relative}
+.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ring .bgc{fill:none;stroke:var(--card2);stroke-width:9}
+.ring .fgc{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--dim)}
+.ring .lbl b{font-size:17px;color:var(--txt);font-variant-numeric:tabular-nums}
+.onset .tx{flex:1}
+.onset .tx b{font-size:14.5px}
+.onset input[type=time]{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 9px;margin-top:7px;width:100%}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;
+  padding:10px 11px;outline:none}
+.field textarea{min-height:62px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--acc)}
+.medcard{background:linear-gradient(150deg,#141f33,#0d1626);border:1px solid var(--line);border-radius:18px;padding:15px;position:relative;overflow:hidden}
+html[data-theme="light"] .medcard{background:linear-gradient(150deg,#fff,#eef3fb)}
+.medcard .mh{display:flex;align-items:center;gap:9px;border-bottom:1px dashed var(--line);padding-bottom:9px;margin-bottom:9px}
+.medcard .mh b{font-size:15px}
+.medcard .mh .bd{margin-inline-start:auto;background:var(--red);color:#fff;border-radius:9px;padding:3px 9px;font-weight:800;font-size:13px}
+.mrow{display:flex;gap:8px;font-size:13px;padding:3px 0}
+.mrow span{color:var(--dim);min-width:78px;flex:0 0 auto}
+.mrow b{font-weight:600}
+.lrow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow .tx{flex:1;min-width:0}
+.lrow .tx b{display:block;font-size:13.5px}
+.lrow .tx span{font-size:11.5px;color:var(--dim)}
+.lrow .del{color:var(--dim2);padding:6px}
+.empty{text-align:center;color:var(--dim2);font-size:13px;padding:14px 4px}
+.numrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.numrow:last-child{border-bottom:0}
+.numrow .nm{flex:1}
+.numrow .nm b{display:block;font-size:14px}
+.numrow .nm span{font-size:11.5px;color:var(--dim)}
+.numrow a{background:var(--red);color:#fff;font-weight:800;border-radius:10px;padding:7px 13px;font-size:14px;font-variant-numeric:tabular-nums}
+#sheet{position:fixed;inset:0;z-index:200;background:rgba(2,6,14,.66);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+#sheet.hide{display:none}
+.sheetbox{width:100%;max-width:780px;max-height:92vh;overflow-y:auto;background:var(--bg2);border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line);padding:8px 16px calc(20px + var(--sab));animation:up .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sheethead{position:sticky;top:0;background:var(--bg2);z-index:2;display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.sheethead b{font-size:16px}
+.sheethead .x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.urg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px}
+.urg.red{background:rgba(225,29,72,.16);color:#ff6b86}
+.urg.amber{background:rgba(245,158,11,.16);color:#fbbf24}
+html[data-theme="light"] .urg.red{color:#b3123a}
+html[data-theme="light"] .urg.amber{color:#a16207}
+.blk{margin-top:14px}
+.blk h3{font-size:14px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+.blk h3 .n{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;background:var(--card2)}
+.blk ul{margin:0;padding-inline-start:4px;list-style:none}
+.blk li{display:flex;gap:8px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 75%,transparent)}
+.blk li:last-child{border-bottom:0}
+.blk li:before{content:"•";color:var(--acc);font-weight:900}
+.blk.do li:before{content:"✓";color:var(--green)}
+.blk.dont li:before{content:"✕";color:var(--red)}
+.blk.call li:before{content:"!";color:var(--amber);font-weight:900}
+.qbox{text-align:center;padding:12px 4px 4px}
+.qbox .qn{font-size:12px;color:var(--dim)}
+.qbox h3{font-size:20px;margin:8px 0 4px;line-height:1.4}
+.qbox p{font-size:13px;color:var(--dim);margin:0 0 16px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{padding:18px 10px;border-radius:16px;font-weight:900;font-size:17px;border:1px solid var(--line)}
+.yn .yes{background:rgba(225,29,72,.14);border-color:rgba(225,29,72,.45);color:#ff6b86}
+.yn .no{background:var(--card2);color:var(--txt)}
+html[data-theme="light"] .yn .yes{color:#b3123a}
+.prog{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--red);transition:width .25s}
+.result{border-radius:18px;padding:16px;margin-bottom:12px;border:1px solid}
+.result.red{background:rgba(225,29,72,.12);border-color:rgba(225,29,72,.45)}
+.result.amber{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45)}
+.result.green{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.4)}
+.result h3{margin:0 0 4px;font-size:20px}
+.result p{margin:0;font-size:13.5px;color:var(--dim)}
+.result .big{font-size:13.5px;margin-top:9px;color:var(--txt)}
+.qopt{display:block;width:100%;text-align:right;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:8px;font-size:13.5px}
+.qopt.ok{border-color:var(--green);background:rgba(34,197,94,.12)}
+.qopt.bad{border-color:var(--red);background:rgba(225,29,72,.12)}
+.chk{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13.5px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{width:19px;height:19px;accent-color:var(--red);flex:0 0 auto}
+.chk.done span{text-decoration:line-through;color:var(--dim2)}
+#toast{position:fixed;bottom:calc(96px + var(--sab));right:50%;transform:translateX(50%);z-index:300;
+  background:#1c2a40;color:#fff;border:1px solid #33496b;padding:10px 16px;border-radius:99px;font-size:13px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .25s,transform .25s;opacity:1}
+#toast.hide{opacity:0;transform:translateX(50%) translateY(8px);pointer-events:none}
+#sosScreen{position:fixed;inset:0;z-index:500;background:linear-gradient(160deg,#8d0f2c,#e11d48 55%,#5c0a1e);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#sosScreen.hide{display:none}
+#sosScreen h2{font-size:26px;margin:0}
+#sosScreen .bigcall{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;background:#fff;color:#a30f31;
+  font-size:34px;font-weight:900;border-radius:22px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+#sosScreen .bigcall svg{width:32px;height:32px}
+#sosScreen .close{position:absolute;top:calc(16px + var(--sat));left:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  border-radius:50%;width:40px;height:40px;font-size:20px;color:#fff}
+#sosScreen .contact{width:100%;max-width:420px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;color:#fff}
+#sosScreen .contact b{flex:1;text-align:right;font-size:15px}
+.disclaimer{font-size:11.5px;color:var(--dim2);line-height:1.6;padding:6px 4px 0;text-align:center}
+.featlist{margin:0;padding-inline-start:20px;font-size:12.5px;color:var(--dim);line-height:1.9;columns:1}
+@media(min-width:560px){.featlist{columns:2;column-gap:22px}}
+.credit{text-align:center;padding:20px 0 8px}
+.credit svg{width:56px;height:56px}
+.credit b{display:block;margin-top:7px;font-size:15px}
+@media print{
+  body{background:#fff;color:#000}
+  header,nav.tabs,#splash,#toast,.noprint,#sheet,.sos{display:none!important}
+  .card,.medcard{border:1px solid #999;box-shadow:none;background:#fff;color:#000}
+  .medcard .mh b,.mrow b{color:#000}
+  body.print-card .mrow span{color:#555}
+  body.print-card .medcard{background:#fff}
+  main{padding:0}
+  body.print-card .page .wrap > *:not(#medCard){display:none!important}
+  body.print-card .page .wrap{padding:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0b1220"/>
+  <path d="M256 86 400 140v112c0 86-60 144-144 176-84-32-144-90-144-176V140Z" fill="#e11d48"/>
+  <path d="M150 252h44l18-52 30 104 22-52h98" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8 2.5 17.2A1.6 1.6 0 0 0 3.9 19.6h16.2a1.6 1.6 0 0 0 1.4-2.4L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5M12 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5Z"/><path d="M8 9h8M8 13h5"/></symbol>
+<symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a3.8 3.8 0 0 1 5 5L8 23l-4-4Z" transform="translate(0 -2) scale(.9)"/><path d="m6 6 12 12"/><path d="M4 4h4v4H4z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5.5 15.5V6.2A2.2 2.2 0 0 1 7.7 4H17"/></symbol>
+</defs></svg>
+
+<div id="splash">
+  <svg class="logo"><use href="#i-logo"/></svg>
+  <h1>علامات الخطر</h1>
+  <div class="sub">اعرف العلامة · اتصل بسرعة · أنقذ حياة</div>
+  <svg class="ecg" viewBox="0 0 190 34"><path d="M2 20h30l8-14 10 26 12-22 9 10h28l8-8 8 8h33l8-6 8 6h22"/></svg>
+  <div class="made">صنع بواسطة ياسين حسام</div>
+</div>
+
+<header>
+  <div class="hdr">
+    <svg class="ico"><use href="#i-logo"/></svg>
+    <div class="ttl"><b>علامات الخطر</b><span>دليل الطوارئ السريع</span></div>
+    <div class="grow"></div>
+    <button class="iconbtn" id="btnTheme" aria-label="تغيير الوضع">🌙</button>
+    <button class="sos-pill" id="btnSos"><svg><use href="#i-phone"/></svg> إسعاف</button>
+  </div>
+</header>
+<main>
+<section class="page on" id="p-home">
+  <div class="wrap">
+    <div class="sos">
+      <div class="sos-top"><span class="pill">طوارئ · مصر</span><span class="pill" id="sosTime">متاح دائمًا</span></div>
+      <h2>في خطر دلوقتي؟</h2>
+      <p>لو فيه علامة من علامات الجلطة أو الذبحة، متستناش. اتصل بالإسعاف فورًا.</p>
+      <a class="callbtn" href="tel:123" id="call123"><svg><use href="#i-phone"/></svg> اتصل بالإسعاف ١٢٣</a>
+      <div class="sos-actions">
+        <button id="btnSosScreen">وضع الطوارئ</button>
+        <button id="btnShareLoc">شارك موقعي</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <button class="card" style="margin:0;text-align:right" onclick="go('check')">
+        <div class="row"><span style="font-size:24px">🩺</span><div class="grow"><b style="font-size:15px">فحص سريع</b><div class="small">جاوب أسئلة في ثواني</div></div></div>
+      </button>
+      <button class="card" style="margin:0;text-align:right" onclick="go('tools')">
+        <div class="row"><span style="font-size:24px">⏱️</span><div class="grow"><b style="font-size:15px">الوقت الذهبي</b><div class="small">احسب من بداية الأعراض</div></div></div>
+      </button>
+    </div>
+
+    <h2 class="sec">آخر مرة كنت كويس</h2>
+    <div class="card">
+      <div class="onset">
+        <div class="ring">
+          <svg viewBox="0 0 100 100"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fgc" id="onsetArc" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="0"/></svg>
+          <div class="lbl"><b id="onsetPct">—</b><span>من ٤.٥ ساعة</span></div>
+        </div>
+        <div class="tx">
+          <b id="onsetTitle">حدد وقت بداية الأعراض</b>
+          <div class="small" id="onsetSub">ده أهم رقم بيحتاجه الدكتور في الجلطة.</div>
+          <input type="time" id="onsetTime" aria-label="وقت بداية الأعراض">
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;gap:7px">
+        <button class="btn red" style="flex:1.2" id="btnOnsetNow">بدأت دلوقتي</button>
+        <button class="btn" style="flex:1" id="btnOnsetCopy">نسخ الوقت</button>
+        <button class="btn" style="flex:.8" id="btnOnsetClear">مسح</button>
+      </div>
+      <div class="tiny" style="margin-top:8px">الوقت الذهبي للجلطة غالبًا أول ٤.٥ ساعة. كل دقيقة بتفرق.</div>
+    </div>
+
+    <h2 class="sec">أهم العلامات</h2>
+    <div class="grid6" id="quickSigns"></div>
+
+    <h2 class="sec">نصيحة النهارده</h2>
+    <div class="card" id="tipBox"></div>
+
+    <div class="card" style="background:var(--card2)">
+      <div class="row"><span style="font-size:22px">📞</span><div class="grow"><b>أرقام الطوارئ</b><div class="small">إسعاف ١٢٣ · نجدة ١٢٢ · مطافي ١٨٠ · صحة ١٠٥</div></div><button class="btn" onclick="go('profile');setTimeout(()=>document.getElementById('numbersBox').scrollIntoView({behavior:'smooth'}),80)">عرض</button></div>
+    </div>
+    <div class="disclaimer">التطبيق ده معلومات إرشادية مش تشخيص ولا بديل عن الطبيب أو الإسعاف. في أي شك، اتصل بـ ١٢٣.</div>
+  </div>
+</section>
+
+<section class="page" id="p-signs">
+  <div class="wrap">
+    <div class="search"><svg><use href="#i-search"/></svg><input id="signSearch" placeholder="دوّر على علامة أو عرض… مثال: صداع، نزيف، سكر" autocomplete="off"></div>
+    <div class="chips" id="catChips"></div>
+    <div id="signList"></div>
+    <div id="noResults" class="empty hide">مفيش نتايج. جرّب كلمة تانية.</div>
+    <div class="disclaimer">لو العرض شديد أو بيزيد، متستناش البحث. اتصل بـ ١٢٣.</div>
+  </div>
+</section>
+
+<section class="page" id="p-check">
+  <div class="wrap">
+    <h2 class="sec">فحص سريع</h2>
+    <div class="checkcard" onclick="startCheck('stroke')"><div class="em">🧠</div><div class="grow"><b>علامات الجلطة</b><span>BE-FAST · ٦ أسئلة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="startCheck('heart')"><div class="em">❤️</div><div class="grow"><b>علامات الذبحة أو الجلطة القلبية</b><span>٥ أسئلة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="startCheck('general')"><div class="em">🚨</div><div class="grow"><b>فحص عام: خطر ولا لأ؟</b><span>٦ أسئلة لكل الطوارئ</span></div><div class="go">‹</div></div>
+    <div class="card" style="background:var(--card2)">
+      <b style="font-size:14px">قبل ما تبدأ</b>
+      <div class="small" style="margin-top:4px">الفحص ده بيساعدك تعرف إذا كان لازم تتصل بالإسعاف بسرعة. مش بيشخّص ومش بيستبدل رأي الدكتور. لو حاسس إن في حاجة غلط، اتصل بـ ١٢٣ حتى لو النتيجة طلعت مطمنة.</div>
+    </div>
+    <div id="checkArea"></div>
+  </div>
+</section>
+
+<section class="page" id="p-tools">
+  <div class="wrap">
+    <h2 class="sec">أدوات الإنقاذ</h2>
+    <div class="checkcard" onclick="openCpr()"><div class="em">🫀</div><div class="grow"><b>الإنعاش القلبي (CPR)</b><span>مترونوم ١١٠ نبضة + دليل خطوة بخطوة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openTimer('bleed')"><div class="em">🩸</div><div class="grow"><b>مؤقت النزيف</b><span>اضغط ١٠ دقايق متسيبش</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openTimer('burn')"><div class="em">🔥</div><div class="grow"><b>مؤقت تبريد الحرق</b><span>مياه جارية ٢٠ دقيقة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openTimer('seizure')"><div class="em">⚡</div><div class="grow"><b>مؤقت التشنجات</b><span>٥ دقايق = اتصل بالإسعاف</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openGuide('choking')"><div class="em">🫁</div><div class="grow"><b>الاختناق</b><span>كبير · طفل · رضيع</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openGuide('recovery')"><div class="em">🛌</div><div class="grow"><b>وضعية الإفاقة</b><span>خطوة بخطوة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openScript()"><div class="em">🗣️</div><div class="grow"><b>قول إيه للمسعف؟</b><span>نص جاهز بالمعلومات المهمة</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openGuide('kit')"><div class="em">🧰</div><div class="grow"><b>شنطة الإسعافات</b><span>قائمة تجهزها وتعلّم عليها</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openGuide('plan')"><div class="em">🏠</div><div class="grow"><b>خطة العيلة للطوارئ</b><span>أرقام · نقطة تجمع · أدوية</span></div><div class="go">‹</div></div>
+    <div class="checkcard" onclick="openGuide('first5')"><div class="em">⏱️</div><div class="grow"><b>أول ٥ دقايق</b><span>اعمل إيه بالترتيب</span></div><div class="go">‹</div></div>
+    <div id="toolsArea"></div>
+  </div>
+</section>
+<section class="page" id="p-profile">
+  <div class="wrap">
+    <h2 class="sec">بطاقتي الطبية</h2>
+    <div class="medcard" id="medCard"></div>
+    <div class="row" style="margin:10px 0 18px;flex-wrap:wrap">
+      <button class="btn" id="btnCopyCard"><svg><use href="#i-copy"/></svg> نسخ</button>
+      <button class="btn" id="btnPrintCard">🖨️ طباعة</button>
+      <button class="btn" id="btnShareCard"><svg><use href="#i-share"/></svg> مشاركة</button>
+    </div>
+
+    <h2 class="sec">بياناتي</h2>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><label>الاسم</label><input id="pfName" placeholder="اسمك"></div>
+        <div class="field"><label>السن</label><input id="pfAge" type="number" inputmode="numeric" placeholder="مثال: 23"></div>
+        <div class="field"><label>فصيلة الدم</label>
+          <select id="pfBlood" dir="ltr" style="text-align:right"><option value="">مش عارف</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+        </div>
+        <div class="field"><label>الوزن (كجم)</label><input id="pfWeight" type="number" inputmode="numeric" placeholder="اختياري"></div>
+      </div>
+      <div class="field"><label>العنوان (للطوارئ)</label><input id="pfAddress" placeholder="الشارع، المنطقة، أقرب علامة"></div>
+      <div class="field"><label>أمراض مزمنة</label><textarea id="pfCond" placeholder="مثال: ضغط، سكر، ربو…"></textarea></div>
+      <div class="field"><label>أدوية بتاخدها</label><textarea id="pfMeds" placeholder="اسم الدواء والجرعة"></textarea></div>
+      <div class="field"><label>حساسية من إيه</label><textarea id="pfAllergy" placeholder="مثال: بنسلين، مكسرات…"></textarea></div>
+      <div class="field"><label>ملاحظات مهمة</label><textarea id="pfNotes" placeholder="مثال: حامل، منظم ضربات قلب، زراعة كلى…"></textarea></div>
+      <div class="tiny">البيانات دي بتتخزن على جهازك بس، مش بتتبعت لأي حد.</div>
+    </div>
+
+    <h2 class="sec">جهات اتصال الطوارئ</h2>
+    <div class="card">
+      <div id="contactsBox"></div>
+      <div class="grid2" style="margin-top:8px">
+        <div class="field"><label>الاسم</label><input id="ctName" placeholder="مثال: ماما"></div>
+        <div class="field"><label>الرقم</label><input id="ctPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <button class="btn block" id="btnAddContact">+ إضافة جهة اتصال</button>
+    </div>
+
+    <h2 class="sec">أرقام الطوارئ</h2>
+    <div class="card" id="numbersBox"></div>
+
+    <h2 class="sec">قياساتي</h2>
+    <div class="card">
+      <div class="grid3">
+        <div class="field"><label>النوع</label><select id="vType"><option value="bp">ضغط</option><option value="sugar">سكر</option><option value="pulse">نبض</option><option value="temp">حرارة</option></select></div>
+        <div class="field"><label>القيمة</label><input id="vVal" placeholder="120/80" inputmode="text"></div>
+        <div class="field"><label>الثانية</label><input id="vVal2" placeholder="اختياري" inputmode="numeric"></div>
+      </div>
+      <button class="btn block" id="btnAddVital">+ سجّل القياس</button>
+      <div id="vitalsBox" style="margin-top:8px"></div>
+    </div>
+
+    <h2 class="sec">سجل الأعراض</h2>
+    <div class="card">
+      <div class="field"><label>إيه اللي حصل؟</label><input id="epNote" placeholder="مثال: دوخة وصداع من نص ساعة"></div>
+      <button class="btn block" id="btnAddEpisode">+ سجّل في السجل</button>
+      <div id="episodesBox" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" style="flex:1" id="btnExportLog">⬇️ تصدير السجل</button>
+        <button class="btn" style="flex:1" id="btnCopyLog">نسخ</button>
+      </div>
+    </div>
+
+    <h2 class="sec">تعلّم</h2>
+    <div class="card">
+      <div class="row"><span style="font-size:22px">🧠</span><div class="grow"><b>اختبر معرفتك</b><div class="small">١٠ أسئلة سريعة عن الجلطة والذبحة</div></div><button class="btn" id="btnQuiz">ابدأ</button></div>
+    </div>
+    <div class="card">
+      <div class="row"><span style="font-size:22px">💡</span><div class="grow"><b>حقائق سريعة</b><div class="small">حاجات بتفرق في الطوارئ</div></div><button class="btn" onclick="openGuide('facts')">اقرأ</button></div>
+    </div>
+    <div class="card">
+      <div class="row"><span style="font-size:22px">⚖️</span><div class="grow"><b>الفرق بين حاجات متشابهة</b><div class="small">ذبحة ولا حرقة؟ جلطة ولا دوخة؟</div></div><button class="btn" onclick="openGuide('diff')">اقرأ</button></div>
+    </div>
+
+    <h2 class="sec">الإعدادات</h2>
+    <div class="card">
+      <div class="row" style="padding:7px 0"><div class="grow"><b>الوضع الليلي</b><div class="small">أريح للعين بالليل</div></div><button class="btn" id="setTheme">تبديل</button></div>
+      <div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow"><b>حجم الخط</b><div class="small">صغير · عادي · كبير</div></div><button class="btn" id="setFont">تبديل</button></div>
+      <div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow"><b>تباين عالي</b><div class="small">حدود أوضح للناس اللي بتشوف بصعوبة</div></div><button class="btn" id="setContrast">تبديل</button></div>
+      <div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow"><b>اهتزاز الأزرار</b><div class="small">رد فعل لمسي</div></div><button class="btn" id="setVibe">تبديل</button></div>
+      <div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><div class="grow"><b>صوت المؤقتات</b><div class="small">بيب عند انتهاء الوقت</div></div><button class="btn" id="setSound">تبديل</button></div>
+    </div>
+
+    <h2 class="sec">النسخ الاحتياطي</h2>
+    <div class="card">
+      <div class="small" style="margin-bottom:9px">كل بياناتك (الملف، الاتصالات، السجل) على جهازك. خد نسخة قبل ما تغيّر الموبايل.</div>
+      <div class="row">
+        <button class="btn" style="flex:1" id="btnBackup">⬇️ نسخة احتياطية</button>
+        <button class="btn" style="flex:1" id="btnRestore">⬆️ استرجاع</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json,.json" class="hide">
+      <button class="btn ghost block" id="btnWipe" style="margin-top:10px;color:#ff6b86">مسح كل البيانات</button>
+    </div>
+
+    <h2 class="sec">عن التطبيق</h2>
+    <div class="card" id="aboutBox"></div>
+    <h2 class="sec">الميزات</h2>
+    <div class="card"><ol class="featlist" id="featList"></ol></div>
+
+    <div class="credit">
+      <svg><use href="#i-logo"/></svg>
+      <b>صنع بواسطة ياسين حسام</b>
+      <div class="small">علامات الخطر · الإصدار 1.0</div>
+    </div>
+    <div class="disclaimer">المحتوى الطبي مبني على إرشادات منظمة الصحة العالمية، NHS، وجمعية القلب الأمريكية. التطبيق مش بديل عن التشخيص الطبي.</div>
+  </div>
+</section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="home" class="on"><svg class="ti"><use href="#i-home"/></svg>الرئيسية</button>
+  <button data-tab="signs"><svg class="ti"><use href="#i-alert"/></svg>العلامات</button>
+  <button data-tab="check"><svg class="ti"><use href="#i-check"/></svg>فحص</button>
+  <button data-tab="tools"><svg class="ti"><use href="#i-tools"/></svg>أدوات</button>
+  <button data-tab="profile"><svg class="ti"><use href="#i-user"/></svg>ملفي</button>
+</nav>
+
+<div id="sheet" class="hide">
+  <div class="sheetbox" role="dialog" aria-modal="true">
+    <div class="sheethead"><b id="sheetTitle">تفاصيل</b><button class="x" id="sheetX" aria-label="إغلاق">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="hide"></div>
+
+<div id="sosScreen" class="hide">
+  <button class="close" id="sosClose" aria-label="إغلاق">✕</button>
+  <svg style="width:64px;height:64px"><use href="#i-logo"/></svg>
+  <h2>وضع الطوارئ</h2>
+  <div style="color:#ffd7df;font-size:14px;max-width:340px">لو فيه خطر على حياة حد: اتصل بالإسعاف فورًا، وابدأ الإنعاش لو الشخص مش بيتنفس.</div>
+  <a class="bigcall" href="tel:123"><svg><use href="#i-phone"/></svg> ١٢٣</a>
+  <div id="sosContacts" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px"></div>
+  <button class="btn" style="background:#fff;color:#a30f31;font-weight:800" id="sosCpr">ابدأ الإنعاش CPR</button>
+</div>
+
+<script>
+const SIGNS=[
+{id:'stroke',em:'🧠',name:'جلطة دماغية',cat:'neuro',urg:'red',tag:'كل دقيقة بتفرق — اتصل ١٢٣ فورًا',
+ signs:['وش مايل أو مبتسمش بالتساوي','ضعف أو تنميل في دراع أو رجل، غالبًا ناحية واحدة','كلام متلخبط أو مش قادر تتكلم/تفهم','دوخة مفاجئة أو فقدان توازن','شوف مش واضح أو فقدان نظر في عين','صداع شديد مفاجئ من غير سبب'],
+ do:['اتصل بالإسعاف ١٢٣ فورًا','سجّل وقت آخر مرة كان الشخص فيها كويس','خليه نايم على جنبه لو بيترجّع','فك أي حاجة ضيقة حول الرقبة','اقعد جنبه وطمنه','لو فقد الوعي وتنفسه مش طبيعي، ابدأ إنعاش'],
+ dont:['متديش أسبرين ولا أي دوا من غير تعليمات الإسعاف','متديلوش أكل ولا شرب','متسيبهوش لوحده','متعتمدش على إن الأعراض خفت — لازم مستشفى','متوديهوش بنفسك لو ممكن الإسعاف'],
+ call:['أي علامة من دول ظهرت فجأة','الأعراض راحت — برضه اتصل، ممكن تكون نوبة إنذار','العلامات ظهرت خلال آخر ٢٤ ساعة']},
+{id:'tia',em:'⚠️',name:'نوبة إنذار (TIA)',cat:'neuro',urg:'red',tag:'أعراض جلطة بتروح لوحدها — برضه طوارئ',
+ signs:['ضعف أو تنميل بسيط في ناحية واحدة','كلام متلخبط لدقايق','شوف مش واضح لفترة قصيرة','دوخة أو عدم توازن مؤقت'],
+ do:['اتصل بالإسعاف أو روح الطوارئ فورًا حتى لو الأعراض اختفت','سجّل الوقت بالظبط','خلي حد معاك','ابلغ الدكتور إن الأعراض راحت لوحدها'],
+ dont:['متقولش «خلاص خفيت» وتنسى الموضوع','متستناش لبكرة','متديرش نفسك للمستشفى لو حاسس بدوخة'],
+ call:['أي أعراض جلطة ولو دقيقة واحدة','الأعراض رجعت تاني']},
+{id:'heart',em:'❤️',name:'ذبحة أو جلطة قلبية',cat:'heart',urg:'red',tag:'ألم صدر ضاغط — اتصل ١٢٣',
+ signs:['ضغط أو عصر في نص الصدر بقاله أكتر من دقايق','ألم بينتشر للدراع أو الكتف أو الرقبة أو الفك أو الضهر أو المعدة','ضيق نفس مع أو من غير ألم صدر','عرق بارد وغثيان','دوخة أو إجهاد غريب','عند الستات: ضيق نفس وغثيان وألم ضهر/فك وإجهاد أكتر من ألم الصدر'],
+ do:['اتصل بالإسعاف ١٢٣','خليه يقعد مستريح ويفك الهدوم الضيقة','لو عنده أسبرين ٣٠٠ مجم ومش عنده حساسية ولا نزيف، ياخده يمضغه — بعد ما تتأكد من الإسعاف','لو عنده بخاخ angina (GTN) يستخدمه زي ما الدكتور قال','راقب التنفس والوعي','لو فقد الوعي وتنفسه مش طبيعي، ابدأ CPR'],
+ dont:['متخليهوش يسوق نفسه','متديلوش أسبرين لو عنده حساسية أو نزيف نشط','متستناش لحد ما الألم يزيد','متديلوش أكل تقيل'],
+ call:['ألم صدر ضاغط أو حارق جديد','ألم بينتشر للدراع/الفك/الرقبة','ضيق نفس شديد أو عرق بارد','الشخص فقد الوعي']},
+{id:'arrest',em:'🫀',name:'توقف القلب',cat:'heart',urg:'red',tag:'مش بيتنفس — ابدأ إنعاش فورًا',
+ signs:['الشخص مش بيرد على النداء','مش بيتنفس أو بيتنفس بشكل غريب (شخير/لهاث)','مفيش حركة ولا كحة'],
+ do:['اتصل بالإسعاف ١٢٣ أو خلي حد يتصل','ابدأ ضغطات صدر فورًا: ١٠٠–١٢٠ في الدقيقة، عمق ٥–٦ سم','لو متدرب: ٣٠ ضغطة + ٢ نفس','استخدم AED لو موجود','بدّل مع حد كل ١–٢ دقيقة','متوقفش غير لما الإسعاف يوصل أو الشخص يبدأ يتنفس'],
+ dont:['متضيعش وقت في البحث عن النبض','متوقفش الضغطات عشان تتكلم','متسيبش الشخص لوحده'],
+ call:['أي شخص مش بيرد ومش بيتنفس طبيعي — فورًا']},
+{id:'breathing',em:'🫁',name:'ضيق تنفس أو أزمة ربو',cat:'breathing',urg:'red',tag:'مش قادر يتكلم من التعب — طوارئ',
+ signs:['ضيق نفس شديد أو مش قادر يقول جملة كاملة','صفير في الصدر أو كحة شديدة','شفايف أو وش مزرق','استخدام عضلات الرقبة والصدر للتنفس','تعب شديد أو تشوش'],
+ do:['اتصل بالإسعاف لو الضيق شديد','خليه يقعد منتصب ويسند دراعاته','لو عنده بخاخ ربو: بخة كل ٣٠–٦٠ ثانية لحد ١٠ بخات','هدّيه وساعده يتنفس ببطء','راقب الوعي والتنفس'],
+ dont:['متنيمهوش على ضهره','متديلوش حاجة يبلعها وهو مش قادر يتنفس','متسيبهوش لوحده'],
+ call:['شفايف مزرقّة','مش قادر يتكلم','البخاخ مش بيفرق','تعب أو تشوش']},
+{id:'choking',em:'😮',name:'اختناق',cat:'breathing',urg:'red',tag:'مش قادر يتنفس أو يكح — تصرف فورًا',
+ signs:['مش قادر يتكلم أو يكح أو يتنفس','ماسك رقبته','وش بيزرق','كحة ضعيفة أو مفيش صوت'],
+ do:['لو بيكح بقوة: شجعه يكح وسيبه','لو مش قادر يتنفس: ٥ ضربات على الضهر بين الكتفين','بعدها ٥ ضغطات بطن (Heimlich) للكبار والأطفال فوق سنة','كرر ٥+٥ لحد ما يخرج الجسم أو يفقد الوعي','لو فقد الوعي: اتصل ١٢٣ وابدأ CPR','للرضيع تحت سنة: ٥ ضربات ضهر + ٥ ضغطات صدر'],
+ dont:['متديش مياه عشان يبلع','متدخلش صوابعك من غير ما تشوف الجسم','متعملش ضغط بطن لحامل في آخر الحمل — استخدم ضغط صدر'],
+ call:['مش قادر يتنفس بعد المحاولات','فقد الوعي','اختناق بجسم حاد أو بطارية']},
+{id:'bleeding',em:'🩸',name:'نزيف شديد',cat:'injury',urg:'red',tag:'دم غزير — اضغط فورًا',
+ signs:['دم بينزف بقوة أو بيدفع','دم مش بيوقف بعد دقايق','شحوب وعرق ودوخة','الملابس بتتشرب دم بسرعة'],
+ do:['اضغط بقوة مباشرة على الجرح بإيدك أو قماش نظيف','سيب الضغط ١٠ دقايق من غير ما تشيل القماش','لو اتشرب دم، حط طبقة تانية فوقها','ارفع الجزء المصاب لو ممكن','اتصل ١٢٣ لو النزيف شديد أو مش بيوقف','لو نزيف في طرف ومش بيوقف: tourniquet فوق الجرح لو متدرب'],
+ dont:['متشيلش القماش المتشرب دم','متحطش تراب أو قهوة أو أي حاجة على الجرح','متفكش الرباط كل شوية','متسيبش الشخص لوحده'],
+ call:['نزيف مش بيوقف بعد ١٠ دقايق ضغط','دم غزير','شحوب أو إغماء','جرح في الرقبة أو البطن أو الفخذ']},
+{id:'seizure',em:'⚡',name:'تشنجات',cat:'neuro',urg:'red',tag:'متلمسوش — احمي راسه ووقّت',
+ signs:['اهتزاز أو تصلب في الجسم','فقدان وعي مؤقت','شد في العين أو الجسم','ريالة أو عض على اللسان','بعدها تشوش أو نوم'],
+ do:['سيب مساحة حواليه وشيل الحاجات الصلبة','حط حاجة طرية تحت راسه','فك أي حاجة ضيقة حول الرقبة','وقّت التشنج','بعد ما يهدى: حطه في وضعية الإفاقة','اتصل ١٢٣ لو التشنج أكتر من ٥ دقايق أو متكرر'],
+ dont:['متحطش أي حاجة في بقّه — لا معلقة ولا صوابع','متمسكوش بيه عشان توقف التشنج','متديلوش أكل أو شرب لحد ما يرجع لوعيه','متحاولش تنقله إلا لو في خطر'],
+ call:['التشنج أكتر من ٥ دقايق','تشنج تاني من غير ما يرجع لوعيه','أول تشنج في حياته','إصابة أو صعوبة تنفس','حامل أو عنده سكر']},
+{id:'fainting',em:'😵',name:'فقدان وعي أو إغماء',cat:'neuro',urg:'red',tag:'مش بيرد — اتأكد من التنفس',
+ signs:['سقط فجأة','مش بيرد على النداء','شحوب وعرق','تنفس سطحي'],
+ do:['اتصل ١٢٣ لو مش رجع لوعيه بسرعة','اتأكد إنه بيتنفس','لو بيتنفس: حطه في وضعية الإفاقة','ارفع رجليه لو الإغماء بسيط','فك الهدوم الضيقة','راقب لحد ما الإسعاف يوصل'],
+ dont:['متسكبش مياه على وشه','متديلوش أكل أو شرب وهو مش واعي','متحركوش لو ممكن يكون عنده إصابة رقبة'],
+ call:['مش رجع لوعيه في دقيقة','مش بيتنفس طبيعي','إصابة في الراس','ألم صدر أو ضربات قلب غريبة','حامل أو عنده سكر']},
+{id:'allergy',em:'🐝',name:'حساسية مفرطة',cat:'allergy',urg:'red',tag:'تورم في الوش أو صعوبة تنفس — طوارئ',
+ signs:['تورم في الوش أو الشفايف أو اللسان أو الزور','صعوبة تنفس أو صفير','طفح منتشر وحكة شديدة','دوخة أو إغماء','قيء أو مغص بعد أكل/لدغة'],
+ do:['اتصل ١٢٣ فورًا','لو عنده حقنة أدرينالين (EpiPen) استخدمها في الفخذ الخارجي فورًا','خليه نايم وارفع رجليه لو حاسس بدوخة','لو عنده صعوبة تنفس خليه يقعد','لو الأعراض مااتحسنتش بعد ٥ دقايق، جرعة تانية لو متاحة','ابدأ CPR لو فقد الوعي'],
+ dont:['متستناش تشوف التورم بيزيد','متديلوش أدوية حساسية عادية بدل الأدرينالين','متخليهوش يقف فجأة لو حاسس بدوخة'],
+ call:['تورم في الزور أو اللسان','صعوبة تنفس','دوخة شديدة أو إغماء','أعراض بعد لدغة أو دوا جديد']},
+{id:'poison',em:'☠️',name:'تسمم',cat:'poison',urg:'red',tag:'متخليهوش يرجّع — اتصل فورًا',
+ signs:['بلع دوا أو مادة تنظيف أو سم','حرقان في الفم أو الزور','قيء أو مغص','تشوش أو نعاس','ضيق تنفس أو تشنجات'],
+ do:['اتصل بالإسعاف ١٢٣ أو مركز السموم فورًا','خد علبة الدوا أو المادة معاك','لو الشخص واعي: متديلوش أكل أو شرب','لو فقد الوعي: وضعية الإفاقة واتصل ١٢٣','لو المادة على الجلد: اغسل بمياه جارية ٢٠ دقيقة','لو في العين: اغسل بمياه ٢٠ دقيقة'],
+ dont:['متحاولش تخليه يرجّع','متديلوش لبن أو مياه','متديلوش أي دوا','متستناش ظهور أعراض'],
+ call:['أي بلع لمادة سامة أو جرعة زيادة','تشوش أو نعاس','ضيق تنفس أو تشنج','حرقان في الفم أو الزور']},
+{id:'burn',em:'🔥',name:'حروق',cat:'injury',urg:'red',tag:'مياه جارية ٢٠ دقيقة — مش تلج',
+ signs:['احمرار وألم','فقاعات','جلد أبيض أو متفحم','حرق كهربائي أو كيميائي'],
+ do:['شيل الحرق تحت مياه جارية فاترة ٢٠ دقيقة','شيل الهدوم والحلي لو مش ملزوقين بالجلد','غطيه بكيس بلاستيك نظيف أو قماش ناعم مش وبر','اتصل ١٢٣ لو الحرق كبير أو في الوش أو اليدين أو المفاصل','لو حرق كيميائي: اغسل ٢٠ دقيقة واتصل','لو حرق كهربائي: اتصل حتى لو الحرق شكله صغير'],
+ dont:['متحطش تلج','متحطش معجون سنان أو زبدة أو زيت','متفرقعش الفقاعات','متلزقش قطن أو لزق على الحرق'],
+ call:['حرق أكبر من كف اليد','حرق في الوش أو الرقبة أو اليد أو المفاصل','حرق كهربائي أو كيميائي','طفل أو كبير سن','جلد أبيض أو متفحم']}
+];
+SIGNS.push(
+{id:'heat',em:'🌡️',name:'ضربة شمس',cat:'heat',urg:'red',tag:'جسم سخن وتشوش — برّده فورًا',
+ signs:['حرارة جسم عالية','جلد سخن وجاف أو عرق غزير','تشوش أو كلام متلخبط','غثيان وصداع','فقدان وعي أو تشنج'],
+ do:['اتصل ١٢٣','انقله لمكان بارد وظل','شيل الهدوم الزايدة','برّده بمياه فاترة على الجسم ومراوح','حط كمادات باردة على الرقبة والإبطين','لو واعي اديله مياه للشرب ببطء'],
+ dont:['متديش أسبرين أو باراسيتامول','متديلوش مشروبات فيها كافيين أو سكر كتير','متحطش تلج مباشر على الجلد','متسيبهوش في الشمس'],
+ call:['تشوش أو فقدان وعي','حرارة عالية جدًا','تشنج','مش بيتعرق والجلد سخن وجاف']},
+{id:'hypo',em:'🍬',name:'نقص سكر الدم',cat:'sugar',urg:'red',tag:'عرق ورجفة وتشوش — سكر سريع',
+ signs:['رجفة وعرق بارد','جوع شديد ودوخة','تشوش أو عصبية','شفايف أو لسان متلخبط','فقدان وعي في الحالات الشديدة'],
+ do:['لو واعي: اديله ١٥–٢٠ جرام سكر سريع (نص كوب عصير أو ٣ ملاعق سكر في مياه)','استنى ١٥ دقيقة وقيس السكر تاني','لو لسه منخفض كرر','لو فقد الوعي: مفيش أكل أو شرب، حطه في وضعية الإفاقة واتصل ١٢٣','لو عنده حقنة جلوكاجون استخدمها'],
+ dont:['متديلوش سكر لو مش واعي','متديلوش شوكولاتة أو أكل دهني بدل السكر السريع','متسيبهوش لوحده'],
+ call:['فقد الوعي','تشنج','مش بيتحسن بعد جرعتين سكر','عنده سكر منخفض متكرر']},
+{id:'hyper',em:'📈',name:'ارتفاع سكر شديد',cat:'sugar',urg:'red',tag:'عطش وترجيع وتنفس عميق — مستشفى',
+ signs:['عطش شديد وتبول كتير','غثيان وترجيع وألم بطن','تنفس عميق وسريع','ريحة فاكهة في النفس','تشوش أو نعاس'],
+ do:['اتصل ١٢٣ أو روح الطوارئ فورًا','متديش أنسولين إضافي من غير تعليمات','اديله مياه لو واعي','راقب الوعي والتنفس'],
+ dont:['متستناش','متديلوش سكر','متديلوش أنسولين من غير ما تعرف الجرعة'],
+ call:['ترجيع متكرر','تنفس عميق','تشوش أو نعاس','ألم بطن شديد']},
+{id:'electric',em:'⚡',name:'صدمة كهربائية',cat:'injury',urg:'red',tag:'اقطع الكهرباء قبل ما تلمسه',
+ signs:['فقدان وعي','حرق في مكان اللمس','صعوبة تنفس','ضربات قلب غير منتظمة'],
+ do:['اقطع مصدر الكهرباء فورًا','متلمسش الشخص قبل قطع الكهرباء','اتصل ١٢٣','لو مش بيتنفس ابدأ CPR','غطي الحروق بقماش نضيف','خليه تحت مراقبة حتى لو حس إنه كويس'],
+ dont:['متلمسش الشخص وهو متصل بالكهرباء','متحطش مياه على حرق كهربائي','متسيبهوش لوحده'],
+ call:['أي صدمة كهربائية بتيار عالي','فقدان وعي','حرق','حامل','ضربات قلب غريبة']},
+{id:'drowning',em:'🌊',name:'الغرق',cat:'injury',urg:'red',tag:'طلّعه بأمان وابدأ تنفس صناعي',
+ signs:['الشخص في المياه ومش قادر يطلع','كحة وضيق تنفس بعد الطلوع','تشوش أو فقدان وعي','شفايف مزرقّة'],
+ do:['طلّعه من المياه بأمان من غير ما تعرض نفسك للخطر','اتصل ١٢٣','لو مش بيتنفس: ٥ أنفاس إنقاذ ثم CPR','لو بيتنفس: حطه في وضعية الإفاقة ودفّيه','شيل الهدوم المبلولة'],
+ dont:['متنطش في المياه لو مش متدرب','متعلّقهوش من رجليه','متضيعش وقت في محاولة إخراج المياه من الصدر'],
+ call:['أي حالة غرق','كحة مستمرة أو ضيق تنفس','تشوش']},
+{id:'head',em:'🤕',name:'إصابة الرأس أو الرقبة',cat:'injury',urg:'red',tag:'متتحركوش — راقب الوعي',
+ signs:['فقدان وعي ولو ثواني','صداع شديد أو ترجيع','تشوش أو نعاس','سائل شفاف من الأنف أو الأذن','بؤبؤ عين مختلف عن التاني','ضعف في طرف'],
+ do:['اتصل ١٢٣ لو فيه أي علامة خطر','خلي الشخص ثابت ومتحركوش','لو لازم تتحرك، ثبّت الرقبة بإيديك','حط كمادة باردة على التورم','راقب الوعي كل شوية'],
+ dont:['متحركش الرقبة','متديلوش مسكن قوي','متخليهوش ينام لو فيه تشوش','متسيبهوش لوحده'],
+ call:['فقدان وعي','ترجيع متكرر','تشوش أو نعاس','سائل من الأنف/الأذن','ضعف أو تشنج']},
+{id:'fracture',em:'🦴',name:'كسور',cat:'injury',urg:'amber',tag:'ثبّت المكان — متحاولش تعدله',
+ signs:['ألم شديد وتورم','تشوه في الطرف','مش قادر يحرك الطرف','طقطقة وقت الإصابة','جلد مفتوح فوق الكسر'],
+ do:['ثبّت الطرف زي ما هو','حط كمادة باردة ٢٠ دقيقة','ارفع الطرف لو ممكن','اتصل ١٢٣ لو الكسر مفتوح أو الطرف متشوه أو حاسس بتنميل','روح مستشفى لأي كسر مشكوك فيه'],
+ dont:['متحاولش تعدل العضم','متحطش دوا على الجرح المفتوح','متخليش الشخص ياكل أو يشرب لو محتاج عملية'],
+ call:['كسر مفتوح','تشوه واضح','تنميل أو شحوب في الطرف','كسر في الفخذ أو الحوض أو الرقبة']},
+{id:'snake',em:'🐍',name:'لدغة عقرب أو ثعبان',cat:'poison',urg:'red',tag:'متشفطش السم — مستشفى فورًا',
+ signs:['ألم شديد وتورم في مكان اللدغة','عرق ورجفة','غثيان وترجيع','صعوبة تنفس أو بلع','تشوش'],
+ do:['اتصل ١٢٣ أو روح أقرب مستشفى فورًا','خلي المصاب ساكن ومتحركش كتير','شيل الحلي والهدوم الضيقة','ثبّت الجزء المصاب في مستوى القلب','صور اللدغة أو افتكر شكل الزاحف لو آمن'],
+ dont:['متشفطش السم بفمك','متعملش شق أو كي','متربطش رباط ضاغط','متحطش تلج','متخليهوش يمشي لو ممكن'],
+ call:['أي لدغة من ثعبان أو عقرب','صعوبة تنفس','تورم منتشر','تشوش أو إغماء']},
+{id:'animal',em:'🐕',name:'عضة حيوان',cat:'injury',urg:'amber',tag:'اغسل ١٥ دقيقة — مستشفى للسعار',
+ signs:['جرح أو خدش من حيوان','نزيف','ألم وتورم','علامات عدوى بعد يومين'],
+ do:['اغسل الجرح بمياه وصابون ١٥ دقيقة','حط مطهر','غطي بضمادة نظيفة','روح مستشفى فورًا لتقييم السعار والتيتانوس','اتصل ١٢٣ لو نزيف شديد'],
+ dont:['متسدش الجرح العميق بنفسك','متستناش','متلمسش الحيوان'],
+ call:['عضة في الوش أو اليد','جرح عميق','حيوان مش معروف أو سايب','علامات سعار في الحيوان']},
+{id:'nosebleed',em:'👃',name:'نزيف الأنف',cat:'injury',urg:'amber',tag:'اقعد واتحنى لقدام — متبصش لفوق',
+ signs:['دم من الأنف','دم بينزل في الزور','دوخة لو النزيف كتير'],
+ do:['اقعد واتحنى لقدام','اقرص الجزء الطري من الأنف ١٠–١٥ دقيقة','اتنفس من بقك','حط كمادة باردة على الأنف','اتصل ١٢٣ لو مش وقف بعد ٢٠ دقيقة'],
+ dont:['مترجعش راسك لفوق','متحطش قطن جوه الأنف','متخرخشش الأنف بعد النزيف'],
+ call:['نزيف أكتر من ٢٠ دقيقة','نزيف بعد ضربة في الراس','دوخة أو شحوب','بتاخد مميعات دم']},
+{id:'pregnancy',em:'🤰',name:'علامات خطر الحمل',cat:'pregnancy',urg:'red',tag:'أي علامة من دول — مستشفى فورًا',
+ signs:['نزيف من المهبل','صداع شديد أو شوف مش واضح','تورم مفاجئ في الوش أو الإيدين','ألم شديد تحت الضلوع أو في البطن','قلة حركة الجنين','تسريب مياه أو انقباضات مبكرة','حرارة أو تشنجات'],
+ do:['اتصل ١٢٣ أو روح مستشفى الولادة فورًا','سجّلي وقت بداية أي علامة','خدي بطاقتك الطبية وأوراق الحمل','خلي حد معاكي','لو نزيف: ارتاحي ومتتحركيش كتير'],
+ dont:['متستنيش','متاخديش دوا من غير استشارة','متعتمديش على إن الأعراض بسيطة'],
+ call:['نزيف','صداع شديد أو تشوش نظر','تورم مفاجئ','قلة حركة الجنين','تسريب مياه']},
+{id:'child',em:'🧒',name:'علامات خطر عند الأطفال',cat:'child',urg:'red',tag:'طفل مش بيرضع أو بيتنفس بصعوبة — طوارئ',
+ signs:['حرارة عالية في طفل أقل من ٣ شهور','صعوبة تنفس أو سحب في الضلوع','مش قادر يرضع أو يشرب','ترجيع متكرر','قلة بول أو جفاف','نعاس شديد أو تشنج','طفح مش بيروح لما تضغط عليه','شفايف مزرقّة'],
+ do:['اتصل ١٢٣ أو روح طوارئ الأطفال فورًا','قيس الحرارة','حط الطفل في وضعية مريحة','لو عنده حرارة، متغطيهوش كتير','لو تشنج: احمي راسه ووقّت'],
+ dont:['متديلوش دوا من غير جرعة مناسبة','متغطيهوش زيادة','متستناش لو فيه نعاس شديد أو صعوبة تنفس'],
+ call:['طفل أقل من ٣ شهور بحرارة','صعوبة تنفس','شفايف مزرقّة','تشنج','جفاف أو قلة بول']},
+{id:'bp',em:'🩺',name:'ارتفاع ضغط شديد',cat:'heart',urg:'red',tag:'قراءة عالية + أعراض — طوارئ',
+ signs:['ضغط ١٨٠/١٢٠ أو أعلى','صداع شديد','شوف مش واضح','ألم صدر أو ضيق نفس','ضعف في طرف أو كلام متلخبط','تشوش'],
+ do:['لو معاك أعراض: اتصل ١٢٣ فورًا','اقعد وارتاح ٥ دقايق وقيس تاني','متاخدش دوا إضافي من غير تعليمات','سجّل القراءة والوقت'],
+ dont:['متستناش لو فيه أعراض','متاخدش جرعة زيادة من دوا الضغط','متعملش مجهود'],
+ call:['ضغط عالي مع ألم صدر','ضيق نفس','صداع شديد أو تشوش نظر','ضعف أو كلام متلخبط']}
+);
+const GUIDES={
+choking:{title:'الاختناق — خطوة بخطوة',sections:[
+ {h:'كبير أو طفل فوق سنة وواعي',items:['لو بيكح بقوة: شجعه يكح وسيبه','لو مش قادر يتنفس: ٥ ضربات قوية على الضهر بين الكتفين','بعدها ٥ ضغطات بطن (Heimlich): إيدك فوق السرة وتحت القص وادفع لداخل ولأعلى','كرر ٥ ضربات ضهر + ٥ ضغطات بطن','لو فقد الوعي: اتصل ١٢٣ وابدأ CPR']},
+ {h:'رضيع أقل من سنة',items:['حط الرضيع على ساعدك ووشه لتحت','٥ ضربات على الضهر بين الكتفين','اقلبه و٥ ضغطات صدر بإصبعين على نص الصدر','كرر لحد ما يخرج الجسم أو يوصل الإسعاف','متستخدمش ضغط بطن للرضيع']},
+ {h:'حامل في آخر الحمل',items:['استخدم ضغط صدر بدل ضغط البطن','٥ ضربات ضهر + ٥ ضغطات صدر','اتصل ١٢٣ فورًا']},
+ {h:'متنساش',items:['متديش مياه','متدخلش صوابعك من غير ما تشوف الجسم','لو الجسم بطارية أو حاد: مستشفى فورًا حتى لو خرج']}
+]},
+recovery:{title:'وضعية الإفاقة',sections:[
+ {h:'امتى تستخدمها',items:['الشخص فاقد الوعي لكن بيتنفس','مفيش اشتباه إصابة رقبة أو ضهر','عشان يفضل مجرى التنفس مفتوح']},
+ {h:'الخطوات',items:['اقعد جنبه على ركبتك','افرد دراعه اللي ناحيتك بزاوية قائمة','حط دراعه التاني على صدره وحط إيده على خده','اثني ركبته البعيدة ولفه ناحية جسمك على جنبه','مايل راسه لورا شوية عشان يتنفس','اتصل ١٢٣ وراقب التنفس كل دقيقة']},
+ {h:'تحذير',items:['لو فيه اشتباه إصابة رقبة، متحركوش إلا لو مش بيتنفس','لو التنفس وقف: ابدأ CPR فورًا']}
+]},
+kit:{title:'شنطة الإسعافات',sections:[
+ {h:'أساسيات',items:['شاش طبي معقم وأربطة','لزق طبي بأحجام','قفازات نظيفة','مقص ومِلقط','مطهر (بيتادين أو كحول)','كمادات باردة فورية','ترمومتر','قناع تنفس صناعي (اختياري)']},
+ {h:'أدوية أساسية',items:['مسكن (باراسيتامول)','مضاد حساسية','محلول معالجة جفاف','أسبرين ٣٠٠ مجم (للكبار فقط وبعد استشارة)','أدوية الأمراض المزمنة لمدة أسبوع']},
+ {h:'مهم',items:['راجع الشنطة كل ٦ شهور','شيل المنتهي','خليها في مكان معروف للكل','علّم على كل حاجة عندك في القائمة']}
+]},
+plan:{title:'خطة العيلة للطوارئ',sections:[
+ {h:'قبل الطوارئ',items:['اكتب أرقام الإسعاف وجهات الاتصال في ورقة على التلاجة','حدد نقطة تجمع قريبة من البيت','اتفق مين مسؤول عن مين (أطفال/كبار سن)','اعرف أقرب مستشفى وطريقها','خلي بطاقة طبية لكل فرد في المحفظة']},
+ {h:'وقت الطوارئ',items:['اتصل ١٢٣ وحدد العنوان بوضوح','ابعت حد يستقبل الإسعاف عند الباب','خد الأدوية والأوراق','متسيبش الأطفال لوحدهم','بلّغ جهة اتصال واحدة وهي تبلغ الباقي']},
+ {h:'بعد الطوارئ',items:['سجّل إيه اللي حصل','راجع الأدوية والتعليمات','حدّث بطاقات الطوارئ']}
+]},
+facts:{title:'حقائق سريعة',sections:[
+ {h:'الجلطة',items:['كل دقيقة تأخير في الجلطة = خلايا مخ أكتر بتضيع','العلاج ممكن يفرق جدًا في أول ٤.٥ ساعة','الأعراض اللي بتروح لوحدها برضه طوارئ (TIA)','الجلطة ممكن تحصل لأي سن مش كبار بس']},
+ {h:'القلب',items:['ألم الصدر اللي بيضغط وينتشر مش لازم يكون شديد عشان يكون جلطة','الستات ممكن يجيهم ضيق نفس وغثيان وألم ضهر بدل ألم صدر كلاسيكي','الأسبرين مش لكل حد: ممنوع مع الحساسية أو النزيف','الذبحة بتستجيب للراحة، الجلطة لا']},
+ {h:'الإنعاش',items:['ضغطات الصدر ١٠٠–١٢٠ في الدقيقة وعمق ٥–٦ سم','متوقفش الضغطات غير لما الإسعاف يوصل','لو مش متدرب على النفس الصناعي: ضغطات مستمرة أحسن من مفيش','AED لو موجود بيزيد فرص النجاة']}
+]},
+diff:{title:'حاجات بتتشابه — إزاي تفرق؟',sections:[
+ {h:'ذبحة ولا حرقة معدة؟',items:['حرقة: حرقان بعد الأكل أو النوم، بيتحسن بمضاد حموضة','ذبحة: ضغط أو عصر في الصدر، مجهود، بينتشر للدراع/الفك، مع عرق وغثيان','لو جديد أو شديد أو مع ضيق نفس: اعتبرها قلب واتصل ١٢٣']},
+ {h:'جلطة ولا دوخة عادية؟',items:['دوخة عادية: بتتحسن لما تقعد، غالبًا مع وقوف سريع أو مجهود','جلطة: مفاجئة + ضعف ناحية واحدة أو كلام متلخبط أو شوف متغير','أي علامة جلطة = ١٢٣ حتى لو خفت']},
+ {h:'نوبة هلع ولا ذبحة؟',items:['نوبة هلع: خفقان وسرعة نفس وتنميل حوالين الفم، بتبدأ مع توتر','الذبحة ممكن تتشابه جدًا','متشخصش نفسك: ألم صدر جديد أو شديد = طوارئ']}
+]}
+};
+const QUIZ=[
+{q:'أول حاجة تعملها لو شكيت إن حد عنده جلطة؟',opts:['اتصل بالإسعاف ١٢٣','تنيمه يستريح','تديله أسبرين'],a:0,why:'الجلطة طوارئ وقت. الاتصال بالإسعاف هو أول خطوة، والوقت بيفرق في العلاج.'},
+{q:'هل تدّي أسبرين لحد عنده أعراض جلطة؟',opts:['أيوه على طول','لا، إلا لو الإسعاف قال','أسبرين للجلطة أفضل حاجة'],a:1,why:'الأسبرين مش مناسب لكل جلطة (ممكن يكون نزيف في المخ). متديش دوا من غير تعليمات الإسعاف.'},
+{q:'ليه وقت بداية الأعراض مهم؟',opts:['عشان نعرف ناخد مسكن','عشان العلاج ممكن يكون في أول ٤.٥ ساعة','مش مهم'],a:1,why:'بعض علاجات الجلطة لازم تبدأ في نافذة زمنية قصيرة، وأول ٤.٥ ساعة هي الأهم.'},
+{q:'شخص بيتشنج على الأرض. تعمل إيه؟',opts:['تحط معلقة في بقّه','تمسكه جامد','تحمي راسه وتوقّت التشنج'],a:2,why:'متتحطش أي حاجة في البق. احمي الراس وشيل الحاجات الصلبة ووقّت.'},
+{q:'حرق في الإيد. إيه الصح؟',opts:['تلج','مياه جارية ٢٠ دقيقة','معجون سنان'],a:1,why:'المياه الجارية الفاترة ٢٠ دقيقة هي الأساس. التلج والمعجون بيأذوا.'},
+{q:'نزيف شديد والقماش اتشرب دم. تعمل إيه؟',opts:['تشيل القماش','تحط طبقة تانية فوقه','تغسل الجرح'],a:1,why:'متشيلش القماش المتشرب. حط طبقة تانية وكمّل ضغط.'},
+{q:'حد بلع مادة تنظيف. تعمل إيه؟',opts:['تخليه يرجّع','تديله لبن','تتصل بالإسعاف ومتحاولش ترجّعه'],a:2,why:'الترجيع ممكن يحرق الزور تاني ويسبب اختناق. اتصل فورًا.'},
+{q:'ألم صدر ضاغط بينتشر للدراع والفك. إيه التصرف؟',opts:['اتصل ١٢٣','استنى شوية','خد مسكن'],a:0,why:'ده وصف ذبحة/جلطة قلبية. اتصل بالإسعاف فورًا.'},
+{q:'معدل ضغطات الإنعاش للكبار؟',opts:['٦٠ في الدقيقة','١٠٠–١٢٠ في الدقيقة','١٥٠ في الدقيقة'],a:1,why:'١٠٠–١٢٠ ضغطة في الدقيقة بعمق ٥–٦ سم.'},
+{q:'شخص مش بيرد ومش بيتنفس طبيعي. تبدأ إيه؟',opts:['تشوف نبضه دقيقة','تبدأ CPR فورًا','تحط مياه على وشه'],a:1,why:'ابدأ ضغطات الصدر فورًا واتصل ١٢٣. مفيش وقت للبحث عن النبض.'}
+];
+const TIPS=[
+'وقت بداية الأعراض هو أهم معلومة تدّيها للمسعف. سجّله.',
+'متديش أسبرين لحد عنده أعراض جلطة من غير تعليمات الإسعاف.',
+'في الحرق: مياه جارية ٢٠ دقيقة. مش تلج ومش معجون.',
+'في التشنج: احمي الراس ووقّت. متحطش حاجة في البق.',
+'ألم صدر جديد أو ضاغط = طوارئ. متستناش.',
+'لو الأعراض راحت لوحدها، برضه اتصل. ممكن تكون نوبة إنذار.',
+'اربط رقم الإسعاف ١٢٣ في المفضلة على تليفونك.',
+'اعرف أقرب مستشفى فيه طوارئ قبل ما تحتاجها.',
+'خلي بطاقة طبية بسيطة في محفظتك: فصيلة الدم والأدوية والحساسية.',
+'لو حد فقد الوعي ومش بيتنفس: ابدأ ضغطات الصدر فورًا.',
+'الأسبرين ممنوع لو فيه حساسية أو نزيف نشط.',
+'متسيبش شخص بعد إغماء لوحده. راقب تنفسه.'
+];
+const FEATURES=[
+'ملف HTML واحد يشتغل بدون إنترنت','شاشة بداية بهوية التطبيق','«صنع بواسطة ياسين حسام» في البداية وآخر التطبيق','أيقونة التطبيق مرسومة جوه الملف','واجهة عربية من اليمين لليسار','وضع ليلي ونهاري','٣ أحجام للخط','وضع تباين عالي','حفظ الإعدادات على الجهاز','شريط تنقل سفلي سريع',
+'زر إسعاف ثابت في كل الشاشات','وضع طوارئ بشاشة كبيرة وأزرار ضخمة','اهتزاز عند الأزرار المهمة','تصميم مناسب للموبايل والشاشات الكبيرة','قائمة الميزات جوه التطبيق','اتصال مباشر بالإسعاف ١٢٣','أرقام طوارئ مصر (نجدة، مطافي، صحة، غاز، كهرباء)','أرقام قابلة للتعديل والحفظ','جهات اتصال طوارئ متعددة','اتصال بضغطة من جهة الاتصال',
+'بطاقة طبية شخصية','نسخ البطاقة الطبية','طباعة البطاقة الطبية','مشاركة البطاقة الطبية','فصيلة الدم والسن والوزن','الأمراض المزمنة','الأدوية الحالية','الحساسية','ملاحظات طبية مهمة','نسخة احتياطية كاملة (JSON)',
+'استرجاع النسخة الاحتياطية','مسح كل البيانات','مكتبة ٢٥ علامة خطر','بحث فوري في العلامات','تصنيفات (قلب، مخ، تنفس، إصابات…)','علامات كل حالة بالتفصيل','خطوات «اعمل إيه» لكل حالة','«متعملش إيه» الأخطاء الشائعة','«اتصل بالإسعاف امتى»','اتصال من داخل كل علامة',
+'مشاركة أي علامة','قراءة صوتية للعلامة','مفضلة العلامات','آخر العلامات اللي فتحتها','أهم العلامات في الرئيسية','فحص الجلطة BE-FAST','فحص الذبحة والجلطة القلبية','فحص عام لكل الطوارئ','نتيجة واضحة بثلاث مستويات','تسجيل وقت بداية الأعراض',
+'عدّاد الوقت الذهبي ٤.٥ ساعة','دايرة تقدم للوقت الذهبي','تنبيه لو الوقت قل','نسخ وقت البداية','إضافة وقت البداية لرسالة المسعف','أسئلة نعم/لا كبيرة','رجوع وتعديل الإجابات','حفظ نتيجة الفحص في السجل','تنبيه إن الفحص مش تشخيص','مترونوم إنعاش ١١٠ نبضة',
+'بيب صوتي مع كل ضغطة','اهتزاز مع النبض','عدّاد ضغطات ووقت','دليل إنعاش للكبار','دليل إنعاش للأطفال والرضع','إبقاء الشاشة شغالة أثناء الإنعاش','دليل الاختناق للكبار والأطفال','دليل الاختناق للرضع','مؤقت النزيف ١٠ دقايق','مؤقت تبريد الحروق ٢٠ دقيقة',
+'مؤقت التشنجات ٥ دقايق','مؤقت عام بأي مدة','تنبيه صوتي واهتزاز عند انتهاء المؤقت','وضعية الإفاقة خطوة بخطوة','نص جاهز تقوله للمسعف','إضافة موقعك للرسالة','مشاركة النص واتساب','شنطة إسعافات بقائمة تعلّم عليها','خطة العيلة للطوارئ','اختبر معرفتك ١٠ أسئلة',
+'شرح الإجابة بعد كل سؤال','درجة ونتيجة','نصيحة اليوم','حقائق سريعة','الفرق بين الذبحة وحرقة المعدة','الفرق بين الجلطة والدوخة العادية','أول ٥ دقايق في الطوارئ','سجل الأعراض','سجل الضغط والسكر والنبض','تنبيه للقراءات الخطرة'
+];
+const NUMBERS=[
+{n:'الإسعاف',v:'123',note:'طوارئ طبية — الأولوية دايمًا'},
+{n:'النجدة',v:'122',note:'شرطة'},
+{n:'المطافي',v:'180',note:'حرائق'},
+{n:'طوارئ الصحة',v:'105',note:'وزارة الصحة'},
+{n:'طوارئ الغاز',v:'129',note:'تسريب غاز'},
+{n:'طوارئ الكهرباء',v:'121',note:'أعطال كهرباء'},
+{n:'الطوارئ العامة',v:'112',note:'رقم موحد'}
+];
+const CPR={
+adult:{title:'إنعاش كبير',steps:['اتصل ١٢٣ أو خلي حد يتصل','حط الشخص على أرض صلبة على ضهره','حط كعب إيدك في نص الصدر','اضغط ٥–٦ سم بمعدل ١٠٠–١٢٠ في الدقيقة','لو متدرب: ٣٠ ضغطة + ٢ نفس','بدّل مع حد كل ١–٢ دقيقة','استخدم AED لو موجود']},
+child:{title:'إنعاش طفل (١–١٢ سنة)',steps:['اتصل ١٢٣','ابدأ ٥ أنفاس إنقاذ','٣٠ ضغطة صدر بعمق ثلث الصدر تقريبًا','٢ نفس إنقاذ','كرر ٣٠:٢','لو لوحدك: دقيقة إنعاش قبل ما تتصل']},
+infant:{title:'إنعاش رضيع (أقل من سنة)',steps:['اتصل ١٢٣','٥ أنفاس إنقاذ لطيفة','٣٠ ضغطة بإصبعين على نص الصدر','٢ نفس لطيف','كرر ٣٠:٢','متضغطش بعمق زيادة']}
+};
+const CHECKS={
+stroke:{title:'فحص الجلطة',sub:'BE-FAST — ٦ أسئلة',type:'any',qs:[
+ {t:'فقد توازن مفاجئ؟',h:'مش قادر يمشي أو بيلف أو حاسس إن الدنيا بتلف'},
+ {t:'شوفه اتغير فجأة؟',h:'عين مش واضحة، شايف حاجتين، أو فقد جزء من النظر'},
+ {t:'وشه مايل؟',h:'خليه يبتسم — لو الابتسامة مايلة أو ناحية مش بتتحرك'},
+ {t:'دراعه ضعيف؟',h:'خليه يرفع الإيدين ويقفل عينه — لو واحد بينزل'},
+ {t:'كلامه متلخبط؟',h:'خليه يكرر جملة بسيطة — لو الكلام مش واضح'},
+ {t:'صداع شديد مفاجئ؟',h:'أسوأ صداع في حياته أو بدأ فجأة'}
+]},
+heart:{title:'فحص الذبحة والجلطة القلبية',sub:'٥ أسئلة',type:'heart',qs:[
+ {t:'ألم أو ضغط في نص الصدر؟',h:'بقاله أكتر من دقايق، أو بيروح ويرجع'},
+ {t:'الألم بينتشر؟',h:'للدراع أو الكتف أو الرقبة أو الفك أو الضهر أو المعدة'},
+ {t:'ضيق نفس؟',h:'مع أو من غير ألم الصدر'},
+ {t:'عرق بارد أو غثيان؟',h:'حاسس إنه هيرجع أو بيعرق من غير مجهود'},
+ {t:'دوخة أو إجهاد غريب؟',h:'تعب مفاجئ مش معتاد عليه'}
+]},
+general:{title:'فحص عام: خطر ولا لأ؟',sub:'٦ أسئلة لكل الطوارئ',type:'any',qs:[
+ {t:'مش بيرد أو مش بيتنفس طبيعي؟',h:'مش بيرد على النداء أو تنفسه شخير/متقطع'},
+ {t:'نزيف شديد مش بيوقف؟',h:'دم غزير أو بيدفع'},
+ {t:'صعوبة تنفس شديدة؟',h:'مش قادر يقول جملة كاملة أو شفايفه مزرقّة'},
+ {t:'ألم صدر ضاغط؟',h:'ضغط أو عصر في الصدر'},
+ {t:'تشنج أو فقدان وعي؟',h:'اهتزاز أو سقوط مفاجئ'},
+ {t:'تورم في الوش أو الزور؟',h:'حساسية شديدة أو صعوبة بلع'}
+]}
+};
+const KEY='khatar.v1';
+const DEFAULT={theme:'dark',fs:'m',contrast:'normal',vibe:true,sound:true,
+ profile:{name:'',age:'',blood:'',weight:'',cond:'',meds:'',allergy:'',notes:''},
+ contacts:[],numbers:NUMBERS.map(x=>({...x})),vitals:[],episodes:[],favs:[],recent:[],
+ onset:null,checklist:{},lastCheck:null};
+let state=JSON.parse(JSON.stringify(DEFAULT));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object')state=deepMerge(JSON.parse(JSON.stringify(DEFAULT)),o);}catch(e){}}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])){a[k]=deepMerge(a[k]||{},b[k]);}else a[k]=b[k];}return a;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function norm(s){return String(s||'').toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'').replace(/[^\w\u0600-\u06FF ]/g,' ').replace(/\s+/g,' ').trim();}
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),2400);}
+function haptic(ms){if(state.vibe&&navigator.vibrate){try{navigator.vibrate(ms||18);}catch(e){}}}
+let AC;
+function beep(freq,dur,vol){if(!state.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=freq||880;g.gain.value=vol||.16;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(dur||.09));o.stop(AC.currentTime+(dur||.09));}catch(e){}}
+function speak(txt){try{if(!window.speechSynthesis){toast('القراءة الصوتية مش متاحة');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;speechSynthesis.speak(u);}catch(e){toast('القراءة الصوتية مش متاحة');}}
+function copyTxt(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('تم النسخ ✓')).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ ✓');}catch(e){toast('مش قادر أنسخ');}document.body.removeChild(ta);}
+function shareTxt(t,title){if(navigator.share){navigator.share({title:title||'علامات الخطر',text:t}).catch(()=>{});}else copyTxt(t);}
+function download(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+function arNum(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+function fmtDT(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes());}
+function todayStr(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function applySettings(){const h=document.documentElement;h.dataset.theme=state.theme;h.dataset.fs=state.fs;h.dataset.contrast=state.contrast;document.querySelector('meta[name=theme-color]').setAttribute('content',state.theme==='light'?'#f2f5fb':'#070c15');
+ const tb=document.getElementById('btnTheme');if(tb)tb.innerHTML=state.theme==='dark'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>':'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>';}
+function go(tab){$$('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+tab));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));window.scrollTo({top:0,behavior:'smooth'});if(tab==='signs')renderSigns();if(tab==='profile')renderProfile();haptic();}
+function openSheet(title,html){$('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;$('#sheet').classList.remove('hide');document.body.style.overflow='hidden';}
+function closeSheet(){if(window.__cprStop)window.__cprStop();if(window.__timerStop)window.__timerStop();if(window.speechSynthesis)speechSynthesis.cancel();$('#sheet').classList.add('hide');$('#sheetBody').innerHTML='';document.body.style.overflow='';}
+const CATS=[['all','الكل'],['heart','قلب'],['neuro','مخ وأعصاب'],['breathing','تنفس'],['injury','إصابات'],['poison','تسمم'],['heat','حرارة'],['sugar','سكر'],['allergy','حساسية'],['pregnancy','حمل'],['child','أطفال']];
+let curCat='all',curQ='';
+function renderQuick(){const ids=['stroke','heart','choking','bleeding','seizure','allergy'];$('#quickSigns').innerHTML=ids.map(id=>{const s=SIGNS.find(x=>x.id===id);return '<button class="qtile" onclick="openSign(\''+id+'\')"><span class="em">'+s.em+'</span><b>'+s.name+'</b></button>';}).join('');}
+function renderChips(){const box=$('#catChips');box.innerHTML=CATS.map(([k,n])=>'<button class="chip'+(curCat===k?' on':'')+'" onclick="setCat(\''+k+'\')">'+n+'</button>').join('');}
+function setCat(k){curCat=k;renderChips();renderSigns();haptic();}
+function signMatches(s,q){if(!q)return true;const hay=norm([s.name,s.tag,...s.signs,...s.do,...s.dont,...s.call].join(' '));return q.split(' ').every(w=>hay.includes(w));}
+function renderSigns(){renderChips();const q=norm(curQ);let list=SIGNS.filter(s=>(curCat==='all'||s.cat===curCat)&&signMatches(s,q));
+ if(!q&&!curCat.startsWith('fav')){const favs=state.favs.map(id=>SIGNS.find(s=>s.id===id)).filter(Boolean);if(favs.length){list=[...favs,...list.filter(s=>!state.favs.includes(s.id))];}}
+ const recent=state.recent.map(id=>SIGNS.find(s=>s.id===id)).filter(Boolean).slice(0,3);
+ $('#noResults').classList.toggle('hide',list.length>0);
+ $('#signList').innerHTML=list.map(s=>{const fav=state.favs.includes(s.id);return '<div class="sitem"><span class="em">'+s.em+'</span><div class="tx" onclick="openSign(\''+s.id+'\')"><b>'+s.name+'</b><span>'+s.tag+'</span></div><button class="fav" onclick="toggleFav(\''+s.id+'\',event)" aria-label="مفضلة">'+(fav?'★':'☆')+'</button><span class="dot"></span></div>';}).join('')
+ +(!q&&recent.length?'<div class="tiny" style="margin:12px 4px 6px">آخر ما فتحت</div>'+recent.map(s=>'<div class="sitem" onclick="openSign(\''+s.id+'\')"><span class="em">'+s.em+'</span><div class="tx"><b>'+s.name+'</b><span>'+s.tag+'</span></div><span class="dot"></span></div>').join(''):'');
+}
+function toggleFav(id,ev){if(ev)ev.stopPropagation();const i=state.favs.indexOf(id);if(i>=0)state.favs.splice(i,1);else state.favs.push(id);save();renderSigns();haptic();toast(i>=0?'اتشالت من المفضلة':'اتضافت للمفضلة ★');}
+function openSign(id){const s=SIGNS.find(x=>x.id===id);if(!s)return;state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);save();
+ const badge=s.urg==='red'?'<span class="urg red">طوارئ — اتصل ١٢٣</span>':'<span class="urg amber">محتاج متابعة طبية</span>';
+ const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
+ const html='<div class="row" style="margin-bottom:8px"><span style="font-size:30px">'+s.em+'</span><div class="grow"><div style="font-size:19px;font-weight:800">'+esc(s.name)+'</div>'+badge+'</div></div>'
+ +'<div class="small" style="margin-bottom:10px">'+esc(s.tag)+'</div>'
+ +'<div class="blk"><h3><span class="n">١</span> العلامات</h3><ul>'+li(s.signs)+'</ul></div>'
+ +'<div class="blk do"><h3><span class="n">٢</span> اعمل إيه</h3><ul>'+li(s.do)+'</ul></div>'
+ +'<div class="blk dont"><h3><span class="n">٣</span> متعملش إيه</h3><ul>'+li(s.dont)+'</ul></div>'
+ +'<div class="blk call"><h3><span class="n">!</span> اتصل بالإسعاف امتى</h3><ul>'+li(s.call)+'</ul></div>'
+ +'<div class="row" style="margin-top:16px;flex-wrap:wrap">'
+ +'<a class="btn red" style="flex:1" href="tel:123"><svg><use href="#i-phone"/></svg> ١٢٣</a>'
+ +'<button class="btn" onclick="speakSign(\''+s.id+'\')"><svg><use href="#i-mic"/></svg> اسمع</button>'
+ +'<button class="btn" onclick="shareSign(\''+s.id+'\')"><svg><use href="#i-share"/></svg> شارك</button>'
+ +'<button class="btn" onclick="saveEpisode(\''+s.name+'\')">سجّل</button></div>'
+ +'<div class="tiny" style="margin-top:12px">معلومات إرشادية مش تشخيص. في الشك اتصل بـ ١٢٣.</div>';
+ openSheet(s.name,html);haptic();
+}
+function speakSign(id){const s=SIGNS.find(x=>x.id===id);if(!s)return;speak(s.name+'. العلامات: '+s.signs.join('. ')+'. اعمل إيه: '+s.do.join('. ')+'. متعملش: '+s.dont.join('. ')+'. اتصل بالإسعاف لو: '+s.call.join('. '));}
+function shareSign(id){const s=SIGNS.find(x=>x.id===id);if(!s)return;shareTxt('🚨 '+s.name+'\n'+s.tag+'\n\nالعلامات:\n- '+s.signs.join('\n- ')+'\n\nاعمل إيه:\n- '+s.do.join('\n- ')+'\n\nمتعملش:\n- '+s.dont.join('\n- ')+'\n\nاتصل بالإسعاف لو:\n- '+s.call.join('\n- ')+'\n\nمن تطبيق «علامات الخطر» — صنع بواسطة ياسين حسام');}
+function renderTip(){const i=new Date().getDate()%TIPS.length;$('#tipBox').innerHTML='<div class="row"><span style="font-size:22px">💡</span><div class="grow" style="font-size:13.5px">'+esc(TIPS[i])+'</div></div>';}
+function setOnset(ts){state.onset=ts;save();renderOnset();}
+function renderOnset(){const now=Date.now();const arc=$('#onsetArc');
+ if(!state.onset){$('#onsetTitle').textContent='حدد وقت بداية الأعراض';$('#onsetSub').textContent='ده أهم رقم بيحتاجه الدكتور في الجلطة.';arc.setAttribute('stroke-dashoffset','264');$('#onsetPct').textContent='—';$('#onsetTime').value='';return;}
+ const el=Math.max(0,now-state.onset);const mins=Math.floor(el/60000);const win=270;const rem=win-mins;const pct=Math.min(1,el/(win*60000));
+ arc.setAttribute('stroke-dashoffset',String(264*(1-pct)));
+ $('#onsetPct').textContent=arNum(Math.min(100,Math.round(pct*100)))+'٪';
+ const t=new Date(state.onset);$('#onsetTime').value=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+ if(rem>0){$('#onsetTitle').textContent=mins<1?'الوقت بدأ دلوقتي':'بقالك '+arNum(mins)+' دقيقة';$('#onsetSub').textContent='فاضل حوالي '+arNum(rem)+' دقيقة في النافذة الذهبية (٤.٥ ساعة).';}
+ else{$('#onsetTitle').textContent='الوقت الذهبي خلص';$('#onsetSub').textContent='روح الطوارئ فورًا. التأخير بيزود الضرر.';}
+ if(rem<=60&&rem>0&&!window.__onsetWarned){window.__onsetWarned=true;toast('⚠️ فاضل أقل من ساعة في الوقت الذهبي');haptic([60,40,60]);}
+}
+GUIDES.first5={title:'أول ٥ دقايق في الطوارئ',sections:[
+ {h:'١ — اتأكد من الأمان',items:['شوف المكان آمن قبل ما تقرب (كهرباء، نار، مرور)','متعرّضش نفسك للخطر — منقذ مصاب مش بيساعد حد']},
+ {h:'٢ — اتصل بالإسعاف',items:['اتصل ١٢٣ وحدد العنوان بدقة','قول إيه اللي حصل ولو الشخص واعي','متقفلش الخط غير لما يقولوا لك']},
+ {h:'٣ — اتأكد من الوعي والتنفس',items:['نادي عليه واسأله: إنت كويس؟','لو مش بيرد: افتح مجرى الهواء واتأكد إنه بيتنفس','لو مش بيتنفس طبيعي: ابدأ ضغطات الصدر']},
+ {h:'٤ — أوقف النزيف وبرّد الحرق',items:['ضغط مباشر على أي نزيف','مياه جارية ٢٠ دقيقة لأي حرق']},
+ {h:'٥ — راقب وسجّل',items:['سجّل وقت بداية الأعراض','راقب الوعي والتنفس لحد ما الإسعاف يوصل','خد الأدوية والأوراق لو ممكن']}
+]};
+let chk=null;
+function startCheck(type){chk={type,idx:0,ans:[]};renderCheck();haptic();}
+function renderCheck(){const c=CHECKS[chk.type];const q=c.qs[chk.idx];const pct=Math.round((chk.idx)/c.qs.length*100);
+ $('#checkArea').innerHTML='<div class="card"><div class="row" style="margin-bottom:6px"><b>'+c.title+'</b><span class="tiny" style="margin-inline-start:auto">'+c.sub+'</span></div>'
+ +'<div class="prog"><i style="width:'+pct+'%"></i></div>'
+ +'<div class="qbox"><div class="qn">سؤال '+(chk.idx+1)+' من '+c.qs.length+'</div><h3>'+esc(q.t)+'</h3><p>'+esc(q.h)+'</p>'
+ +'<div class="yn"><button class="yes" onclick="answerQ(1)">أيوه</button><button class="no" onclick="answerQ(0)">لا</button></div></div>'
+ +(chk.idx>0?'<button class="btn ghost block" style="margin-top:12px" onclick="backQ()">‹ رجوع</button>':'')
+ +'</div>';
+ $('#checkArea').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function answerQ(v){chk.ans[chk.idx]=v;haptic();if(chk.idx<CHECKS[chk.type].qs.length-1){chk.idx++;renderCheck();}else finishCheck();}
+function backQ(){if(chk.idx>0){chk.idx--;renderCheck();}}
+function finishCheck(){const c=CHECKS[chk.type];const yes=chk.ans.filter(x=>x).length;let level='green',title='',body='';
+ if(chk.type==='heart'){if(chk.ans[0]||chk.ans[1]||yes>=2){level='red';title='اشتباه ذبحة — اتصل ١٢٣';body='ألم صدر ضاغط أو بينتشر لازم يتعامل كطوارئ فورًا. متخليش الشخص يسوق، وخليه يقعد مستريح.';}else if(yes===1){level='amber';title='محتاج تقييم طبي';body='في عرض واحد ممكن يكون مرتبط بالقلب. الأفضل تتصل بالطبيب أو تروح طوارئ النهارده، ولو الألم زاد اتصل ١٢٣.';}else{level='green';title='مفيش علامات ذبحة واضحة';body='لو حسّيت بألم صدر ضاغط أو ضيق نفس، متستناش — اتصل ١٢٣.';}}
+ else if(chk.type==='general'){if(yes>0){level='red';title='خطر — اتصل ١٢٣ فورًا';body='في علامة من علامات الطوارئ. متستناش ومتوديش الشخص بنفسك لو الإسعاف متاح.';}else{level='green';title='مفيش علامة طوارئ واضحة';body='لو حاسس إن في حاجة غلط أو الأعراض بتزيد، اتصل بالطبيب أو بالإسعاف. الشك في الطوارئ سبب كافي.';}}
+ else{if(yes>0){level='red';title='اشتباه جلطة — اتصل ١٢٣ فورًا';body='أي علامة من BE-FAST معناها طوارئ وقت. سجّل وقت بداية الأعراض، ومتديش أسبرين ولا أكل.';}else{level='green';title='مفيش علامات جلطة واضحة';body='لو ظهرت أي علامة فجأة، اتصل ١٢٣ فورًا. الأعراض اللي بتروح لوحدها برضه طوارئ.';}}
+ state.lastCheck={type:chk.type,level,ts:Date.now()};save();
+ const res='<div class="result '+level+'"><h3>'+title+'</h3><p>'+body+'</p><div class="big">'+(level==='red'?'لو الأعراض ظهرت فجأة أو بتزيد، كل دقيقة بتفرق.':'راقب الأعراض، ولو زادت اتصل فورًا.')+'</div></div>'
+ +'<div class="row" style="flex-wrap:wrap;margin-bottom:10px">'+(level==='red'?'<a class="btn red" style="flex:1" href="tel:123"><svg><use href="#i-phone"/></svg> اتصل ١٢٣</a>':'')
+ +'<button class="btn" onclick="go(\'home\');setTimeout(()=>document.getElementById(\'onsetTime\').focus(),300)">سجّل وقت البداية</button>'
+ +'<button class="btn" onclick="saveCheckResult()">احفظ النتيجة</button>'
+ +'<button class="btn" onclick="shareCheckResult()"><svg><use href="#i-share"/></svg> شارك</button></div>'
+ +'<button class="btn ghost block" onclick="startCheck(\''+chk.type+'\')">إعادة الفحص</button>'
+ +'<div class="tiny" style="margin-top:12px;text-align:center">الفحص ده إرشادي ومش تشخيص. لو في شك اتصل بـ ١٢٣.</div>';
+ $('#checkArea').innerHTML=res;window.__lastResult={title,body,level};haptic([80,50,80]);$('#checkArea').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function saveCheckResult(){if(!state.lastCheck)return;const c=CHECKS[state.lastCheck.type];state.episodes.unshift({id:Date.now(),ts:Date.now(),note:'فحص: '+c.title+' — '+window.__lastResult.title,kind:'check'});save();renderEpisodes();toast('اتحفظت في السجل ✓');}
+function shareCheckResult(){if(!window.__lastResult)return;shareTxt('🚨 '+window.__lastResult.title+'\n'+window.__lastResult.body+'\n\nمن تطبيق «علامات الخطر» — صنع بواسطة ياسين حسام');}
+let cprOn=false,cprTimer=null,cprCount=0,cprSec=0,cprTab='adult';
+function openCpr(){cprTab='adult';cprCount=0;cprSec=0;cprOn=false;
+ openSheet('الإنعاش القلبي', '<div class="row" style="gap:6px;margin-bottom:10px">'+['adult','child','infant'].map(k=>'<button class="chip'+(k==='adult'?' on':'')+'" id="cprTab-'+k+'" onclick="setCprTab(\''+k+'\')">'+CPR[k].title+'</button>').join('')+'</div>'
+ +'<div class="cpr-wrap"><div class="cpr-circle" id="cprCircle"><b id="cprNum">0</b><span>ضغطة</span></div>'
+ +'<div class="cpr-stats"><span>الوقت <b id="cprTime">0:00</b></span><span>المعدل <b>١١٠/د</b></span></div>'
+ +'<div class="row" style="width:100%;margin-top:8px"><button class="btn red" style="flex:1" id="cprBtn" onclick="cprToggle()">ابدأ</button><button class="btn" onclick="cprReset()">صفّر</button></div></div>'
+ +'<div class="blk" id="cprSteps"></div>'
+ +'<div class="tiny" style="margin-top:10px">اتصل ١٢٣ الأول. الضغطات ٥–٦ سم للكبار، ومتوقفش غير لما الإسعاف يوصل.</div>');
+ renderCprSteps();window.__cprStop=cprStop;
+}
+function setCprTab(k){cprTab=k;['adult','child','infant'].forEach(x=>{const b=document.getElementById('cprTab-'+x);if(b)b.classList.toggle('on',x===k);});renderCprSteps();haptic();}
+function renderCprSteps(){const box=document.getElementById('cprSteps');if(!box)return;box.innerHTML='<h3><span class="n">✓</span> '+CPR[cprTab].title+' — الخطوات</h3><ul>'+CPR[cprTab].steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';}
+function cprToggle(){if(cprOn){cprPause();}else{cprStart();}}
+function cprStart(){if(cprOn)return;cprOn=true;const b=document.getElementById('cprBtn');if(b){b.textContent='إيقاف مؤقت';b.classList.remove('red');}
+ if(navigator.wakeLock&&!window.__wl){navigator.wakeLock.request('screen').then(w=>{window.__wl=w;}).catch(()=>{});}
+ cprTimer=setInterval(()=>{cprCount++;cprSec+=0.545;const n=document.getElementById('cprNum'),c=document.getElementById('cprCircle'),t=document.getElementById('cprTime');
+  if(n)n.textContent=cprCount;if(t)t.textContent=Math.floor(cprSec/60)+':'+String(Math.floor(cprSec%60)).padStart(2,'0');
+  if(c){c.classList.add('beat');setTimeout(()=>c.classList.remove('beat'),80);}
+  beep(880,.05,.12);if(state.vibe&&navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
+ },545);}
+function cprPause(){cprOn=false;clearInterval(cprTimer);const b=document.getElementById('cprBtn');if(b){b.textContent='كمّل';b.classList.add('red');}}
+function cprReset(){cprPause();cprCount=0;cprSec=0;const n=document.getElementById('cprNum'),t=document.getElementById('cprTime');if(n)n.textContent='0';if(t)t.textContent='0:00';}
+function cprStop(){cprPause();if(window.__wl){try{window.__wl.release();}catch(e){}window.__wl=null;}}
+let tmKind='bleed',tmLeft=600,tmTotal=600,tmRun=false,tmTimer=null;
+const TIMERS={bleed:{t:'مؤقت النزيف',s:600,d:'اضغط بقوة ١٠ دقايق من غير ما تشيل القماش'},burn:{t:'تبريد الحرق',s:1200,d:'مياه جارية فاترة ٢٠ دقيقة'},seizure:{t:'مؤقت التشنجات',s:300,d:'لو التشنج كمّل ٥ دقايق اتصل ١٢٣'}};
+function openTimer(kind){tmKind=kind;const T=TIMERS[kind]||{t:'مؤقت',s:600,d:''};tmTotal=T.s;tmLeft=T.s;tmRun=false;
+ openSheet(T.t,'<div class="card" style="background:var(--card2)"><div class="small">'+esc(T.d)+'</div></div>'
+ +'<div class="timer" id="tmDisp">'+fmtSec(tmLeft)+'</div><div class="timerbar"><i id="tmBar" style="width:100%"></i></div>'
+ +'<div class="field'+(kind==='custom'?'':' hide')+'" id="tmCustomWrap"><label>المدة بالدقايق</label><input id="tmCustom" type="number" min="1" max="120" value="'+Math.round(tmTotal/60)+'" oninput="setCustom(this.value)"></div>'
+ +'<div class="row" style="margin-bottom:8px"><button class="btn red" style="flex:1" id="tmBtn" onclick="tmToggle()">ابدأ</button><button class="btn" onclick="tmReset()">صفّر</button></div>'
+ +'<div class="row" style="gap:6px">'+[['bleed','نزيف ١٠د'],['burn','حرق ٢٠د'],['seizure','تشنج ٥د'],['custom','مخصص']].map(([k,n])=>'<button class="chip'+(k===kind?' on':'')+'" onclick="openTimer(\''+k+'\')">'+n+'</button>').join('')+'</div>'
+ +'<div class="tiny" style="margin-top:10px">هيطلع صوت واهتزاز لما الوقت يخلص. سيب الشاشة مفتوحة.</div>');
+ window.__timerStop=tmStop;
+}
+function setCustom(v){const n=Math.max(1,Math.min(120,parseInt(v)||1));tmTotal=n*60;tmLeft=tmTotal;const d=document.getElementById('tmDisp'),bar=document.getElementById('tmBar');if(d)d.textContent=fmtSec(tmLeft);if(bar)bar.style.width='100%';}
+function fmtSec(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function tmToggle(){if(tmRun){tmPause();}else{tmRun=true;const b=document.getElementById('tmBtn');if(b){b.textContent='إيقاف مؤقت';b.classList.remove('red');}
+ if(navigator.wakeLock&&!window.__wl){navigator.wakeLock.request('screen').then(w=>{window.__wl=w;}).catch(()=>{});}
+ tmTimer=setInterval(()=>{tmLeft--;const d=document.getElementById('tmDisp'),bar=document.getElementById('tmBar');if(d)d.textContent=fmtSec(tmLeft);if(bar)bar.style.width=(tmLeft/tmTotal*100)+'%';
+  if(tmLeft<=0){clearInterval(tmTimer);tmRun=false;if(d)d.textContent='خلص الوقت';beep(1000,.35,.2);setTimeout(()=>beep(1000,.35,.2),450);haptic([200,80,200,80,200]);toast('خلص الوقت');}
+ },1000);}}
+function tmPause(){tmRun=false;clearInterval(tmTimer);const b=document.getElementById('tmBtn');if(b){b.textContent='كمّل';b.classList.add('red');}}
+function tmReset(){tmPause();tmLeft=tmTotal;const d=document.getElementById('tmDisp'),bar=document.getElementById('tmBar');if(d)d.textContent=fmtSec(tmLeft);if(bar)bar.style.width='100%';}
+function tmStop(){tmPause();}
+function openGuide(key){const g=GUIDES[key];if(!g)return;
+ let html=g.sections.map((s,si)=>'<div class="blk"><h3><span class="n">'+(si+1)+'</span> '+esc(s.h)+'</h3>'+(key==='kit'||key==='plan'?'<div>'+s.items.map((it,ii)=>chkRow(key+'-'+si+'-'+ii,it)).join('')+'</div>':'<ul>'+s.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')+'</div>').join('');
+ openSheet(g.title,html+'<div class="tiny" style="margin-top:14px">معلومات إرشادية. في الطوارئ اتصل ١٢٣.</div>');haptic();
+}
+function chkRow(id,txt){const on=!!state.checklist[id];return '<label class="chk'+(on?' done':'')+'"><input type="checkbox" '+(on?'checked':'')+' onchange="toggleChk(\''+id+'\',this)"><span>'+esc(txt)+'</span></label>';}
+function toggleChk(id,el){state.checklist[id]=el.checked;save();el.parentElement.classList.toggle('done',el.checked);haptic();}
+function openScript(){const p=state.profile;const onset=state.onset?fmtDT(state.onset):'مش محدد';
+ const txt='أنا محتاج إسعاف.\nالاسم: '+(p.name||'—')+'\nالسن: '+(p.age||'—')+'\nالعنوان: '+(p.address||'—')+'\nإيه اللي حصل: \nبدأت الأعراض: '+onset+'\nالوعي: (واعي / مش واعي)\nالتنفس: (طبيعي / صعب)\nأمراض: '+(p.cond||'—')+'\nأدوية: '+(p.meds||'—')+'\nحساسية: '+(p.allergy||'—')+'\nفصيلة الدم: '+(p.blood||'—')+'\nجهة اتصال: '+(state.contacts[0]?state.contacts[0].name+' '+state.contacts[0].phone:'—');
+ openSheet('قول إيه للمسعف', '<div class="small" style="margin-bottom:8px">عدّل النص واقرأه أو ابعته. المعلومات دي بتساعد الإسعاف يحدد الأولوية.</div><textarea id="scriptBox" style="width:100%;min-height:260px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.8">'+esc(txt)+'</textarea>'
+ +'<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn red" style="flex:1" onclick="copyScript()">نسخ</button><button class="btn" onclick="shareScript()">مشاركة</button><button class="btn green" onclick="waScript()">واتساب</button><button class="btn" onclick="addLocation()">📍 موقعي</button></div>'
+ +'<div class="tiny" style="margin-top:8px">مشاركة الموقع محتاجة إذن الموقع من المتصفح.</div>');
+}
+function copyScript(){const t=document.getElementById('scriptBox');if(t)copyTxt(t.value);}
+function shareScript(){const t=document.getElementById('scriptBox');if(t)shareTxt(t.value,'رسالة للمسعف');}
+function waScript(){const t=document.getElementById('scriptBox');if(!t)return;window.open('https://wa.me/?text='+encodeURIComponent(t.value),'_blank');}
+function addLocation(){if(!navigator.geolocation){toast('الموقع مش متاح');return;}toast('بجيب موقعك…');navigator.geolocation.getCurrentPosition(pos=>{const t=document.getElementById('scriptBox');if(t){t.value+='\nالموقع: https://maps.google.com/?q='+pos.coords.latitude.toFixed(5)+','+pos.coords.longitude.toFixed(5);}toast('اتضاف الموقع ✓');},()=>toast('مش قادر أجيب الموقع'),{enableHighAccuracy:true,timeout:9000});}
+function shareLocation(){addLocation();}
+let quizIdx=0,quizScore=0,quizAnswered=false;
+function openQuiz(){quizIdx=0;quizScore=0;quizAnswered=false;renderQuiz();}
+function renderQuiz(){if(quizIdx>=QUIZ.length){openSheet('نتيجة الاختبار','<div class="result '+(quizScore>=8?'green':quizScore>=5?'amber':'red')+'"><h3>'+quizScore+' من '+QUIZ.length+'</h3><p>'+(quizScore>=8?'ممتاز! عندك أساس قوي.':'كويس إنك بتتعلم. راجع الأسئلة اللي غلطت فيها.')+'</p></div><button class="btn red block" onclick="openQuiz()">جرّب تاني</button>');return;}
+ const q=QUIZ[quizIdx];quizAnswered=false;
+ openSheet('اختبر معرفتك', '<div class="prog"><i style="width:'+(quizIdx/QUIZ.length*100)+'%"></i></div><div class="qn tiny">سؤال '+(quizIdx+1)+' من '+QUIZ.length+' · النتيجة '+quizScore+'</div><h3 style="font-size:17px;margin:8px 0 12px">'+esc(q.q)+'</h3>'
+ +q.opts.map((o,i)=>'<button class="qopt" id="qo-'+i+'" onclick="quizPick('+i+')">'+esc(o)+'</button>').join('')
+ +'<div id="quizWhy" class="hide" style="margin-top:6px"><div class="card" style="background:var(--card2);font-size:13px">'+esc(q.why)+'</div><button class="btn red block" onclick="quizNext()">السؤال اللي بعده</button></div>');
+}
+function quizPick(i){if(quizAnswered)return;quizAnswered=true;const q=QUIZ[quizIdx];const ok=i===q.a;if(ok)quizScore++;
+ q.opts.forEach((_,j)=>{const b=document.getElementById('qo-'+j);if(!b)return;if(j===q.a)b.classList.add('ok');else if(j===i)b.classList.add('bad');});
+ document.getElementById('quizWhy').classList.remove('hide');haptic(ok?20:[60,40,60]);beep(ok?880:300,.12);
+}
+function quizNext(){quizIdx++;renderQuiz();}
+function medCardHTML(){const p=state.profile;const c=state.contacts[0];
+ const row=(l,v)=>v?'<div class="mrow"><span>'+l+'</span><b><bdi>'+esc(v)+'</bdi></b></div>':'';
+ return '<div class="mh"><span style="font-size:20px">🆘</span><b>بطاقة طوارئ</b><span class="bd"><bdi>'+esc(p.blood||'—')+'</bdi></span></div>'
+ +row('الاسم',p.name||'—')+row('السن',p.age)+row('العنوان',p.address)+row('أمراض',p.cond)+row('أدوية',p.meds)+row('حساسية',p.allergy)+row('ملاحظات',p.notes)
+ +(c?'<div class="mrow"><span>اتصال</span><b>'+esc(c.name)+' · <bdi>'+esc(c.phone)+'</bdi></b></div>':'')
+ +'<div class="tiny" style="margin-top:6px">في الطوارئ اتصل ١٢٣ · من تطبيق علامات الخطر</div>';
+}
+function renderProfile(){const p=state.profile;const set=(id,v)=>{const e=document.getElementById(id);if(e&&document.activeElement!==e)e.value=v||'';};
+ set('pfName',p.name);set('pfAge',p.age);set('pfBlood',p.blood);set('pfWeight',p.weight);set('pfCond',p.cond);set('pfMeds',p.meds);set('pfAllergy',p.allergy);set('pfNotes',p.notes);
+ $('#medCard').innerHTML=medCardHTML();renderContacts();renderNumbers();renderVitals();renderEpisodes();renderAbout();renderFeatures();
+}
+function bindProfileFields(){['Name','Age','Blood','Weight','Address','Cond','Meds','Allergy','Notes'].forEach(k=>{const e=document.getElementById('pf'+k);if(!e)return;e.addEventListener('input',()=>{state.profile[k.toLowerCase()]=e.value;save();$('#medCard').innerHTML=medCardHTML();});});}
+function renderContacts(){const box=$('#contactsBox');if(!box)return;if(!state.contacts.length){box.innerHTML='<div class="empty">مفيش جهات اتصال. ضيف رقم حد قريب منك.</div>';return;}
+ box.innerHTML=state.contacts.map((c,i)=>'<div class="lrow"><span style="font-size:18px">👤</span><div class="tx"><b>'+esc(c.name)+'</b><span><bdi>'+esc(c.phone)+'</bdi></span></div><a class="btn red" style="padding:6px 10px" href="tel:'+esc(c.phone)+'">اتصال</a><button class="del" onclick="delContact('+i+')">🗑️</button></div>').join('');}
+function addContact(){const n=$('#ctName').value.trim(),ph=$('#ctPhone').value.trim();if(!n||!ph){toast('اكتب الاسم والرقم');return;}state.contacts.push({name:n,phone:ph});save();$('#ctName').value='';$('#ctPhone').value='';renderContacts();renderProfile();haptic();toast('اتضافت ✓');}
+function delContact(i){state.contacts.splice(i,1);save();renderContacts();$('#medCard').innerHTML=medCardHTML();toast('اتشالت');}
+function renderNumbers(){const box=$('#numbersBox');if(!box)return;box.innerHTML=state.numbers.map((x,i)=>'<div class="numrow"><div class="nm"><b>'+esc(x.n)+'</b><span>'+esc(x.note||'')+'</span></div><a href="tel:'+esc(x.v)+'">'+esc(x.v)+'</a></div>').join('')+'<button class="btn ghost block" style="margin-top:8px" onclick="editNumbers()">تعديل الأرقام</button>';}
+function editNumbers(){openSheet('تعديل أرقام الطوارئ',state.numbers.map((x,i)=>'<div class="field"><label>'+esc(x.n)+'</label><input id="num-'+i+'" value="'+esc(x.v)+'" inputmode="tel"></div>').join('')+'<button class="btn red block" onclick="saveNumbers()">حفظ</button>');}
+function saveNumbers(){state.numbers.forEach((x,i)=>{const e=document.getElementById('num-'+i);if(e&&e.value.trim())x.v=e.value.trim();});save();renderNumbers();closeSheet();toast('اتحفظت ✓');}
+function flagVital(v){const t=v.type;let msg='',lvl='ok';
+ if(t==='bp'){const m=String(v.val).match(/(\d{2,3})\s*\/\s*(\d{2,3})/);if(m){const s=+m[1],d=+m[2];if(s>=180||d>=120){lvl='red';msg='ارتفاع شديد — لو معاك أعراض اتصل ١٢٣';}else if(s>=140||d>=90){lvl='amber';msg='مرتفع — راقب وروح للطبيب';}else if(s<90){lvl='amber';msg='منخفض — لو فيه دوخة اطلب مساعدة';}else msg='في المدى الطبيعي';}else msg='اكتب الضغط زي 120/80';}
+ if(t==='sugar'){const n=parseFloat(v.val);if(!isNaN(n)){if(n<70){lvl='red';msg='نقص سكر — خد سكر سريع واتصل لو مش بيتحسن';}else if(n>250){lvl='red';msg='مرتفع جدًا — اتصل بالطبيب';}else if(n>180){lvl='amber';msg='مرتفع — راقب';}else msg='في المدى المقبول';}}
+ if(t==='pulse'){const n=parseFloat(v.val);if(!isNaN(n)){if(n<50||n>120){lvl='amber';msg='نبض غير معتاد — لو فيه دوخة أو ألم صدر اطلب مساعدة';}else msg='في المدى الطبيعي';}}
+ if(t==='temp'){const n=parseFloat(v.val);if(!isNaN(n)){if(n>=39){lvl='red';msg='حرارة عالية — لو طفل صغير أو تشوش اتصل بالطبيب';}else if(n>=37.8){lvl='amber';msg='حرارة مرتفعة — راقب';}else msg='طبيعي';}}
+ return {msg,lvl};
+}
+function addVital(){const t=$('#vType').value;let val=$('#vVal').value.trim();const v2=$('#vVal2').value.trim();if(!val){toast('اكتب القيمة');return;}if(t==='bp'&&v2&&!val.includes('/'))val=val+'/'+v2;
+ const item={id:Date.now(),ts:Date.now(),type:t,val};item.flag=flagVital(item);state.vitals.unshift(item);if(state.vitals.length>200)state.vitals.pop();save();$('#vVal').value='';$('#vVal2').value='';renderVitals();haptic();toast('اتسجل ✓');}
+function renderVitals(){const box=$('#vitalsBox');if(!box)return;if(!state.vitals.length){box.innerHTML='<div class="empty">مفيش قياسات مسجلة.</div>';return;}
+ const names={bp:'ضغط',sugar:'سكر',pulse:'نبض',temp:'حرارة'};
+ box.innerHTML=state.vitals.slice(0,20).map(v=>'<div class="lrow"><div class="tx"><b>'+names[v.type]+': '+esc(v.val)+'</b><span>'+fmtDT(v.ts)+' · '+esc(v.flag?v.flag.msg:'')+'</span></div><span style="width:9px;height:9px;border-radius:50%;background:'+(v.flag&&v.flag.lvl==='red'?'var(--red)':v.flag&&v.flag.lvl==='amber'?'var(--amber)':'var(--green)')+'"></span><button class="del" onclick="delVital('+v.id+')">🗑️</button></div>').join('');}
+function delVital(id){state.vitals=state.vitals.filter(v=>v.id!==id);save();renderVitals();}
+function addEpisode(note,kind){note=note||$('#epNote').value.trim();if(!note){toast('اكتب إيه اللي حصل');return;}state.episodes.unshift({id:Date.now(),ts:Date.now(),note,kind:kind||'note'});if(state.episodes.length>300)state.episodes.pop();save();const e=$('#epNote');if(e)e.value='';renderEpisodes();haptic();toast('اتسجل في السجل ✓');}
+function saveEpisode(name){state.episodes.unshift({id:Date.now(),ts:Date.now(),note:'فتحت علامة: '+name,kind:'sign'});save();renderEpisodes();toast('اتسجل ✓');}
+function renderEpisodes(){const box=$('#episodesBox');if(!box)return;if(!state.episodes.length){box.innerHTML='<div class="empty">السجل فاضي.</div>';return;}
+ box.innerHTML='<div class="tiny" style="margin:4px 0 6px">'+state.episodes.length+' تسجيل</div>'+state.episodes.slice(0,25).map(e=>'<div class="lrow"><div class="tx"><b>'+esc(e.note)+'</b><span>'+fmtDT(e.ts)+'</span></div><button class="del" onclick="delEpisode('+e.id+')">🗑️</button></div>').join('');}
+function delEpisode(id){state.episodes=state.episodes.filter(e=>e.id!==id);save();renderEpisodes();}
+function logText(){return 'سجل الأعراض — علامات الخطر\n'+state.episodes.map(e=>fmtDT(e.ts)+' — '+e.note).join('\n')+'\n\nقياسات:\n'+state.vitals.map(v=>fmtDT(v.ts)+' — '+v.type+': '+v.val).join('\n');}
+function exportLog(){download('khatar-log.txt',logText());toast('اتصدّر ✓');}
+function renderAbout(){$('#aboutBox').innerHTML='<div class="small" style="line-height:1.8">تطبيق «علامات الخطر» دليل سريع للعلامات اللي لازم تتصرف عليها فورًا: الجلطة، الذبحة، الاختناق، النزيف، التشنجات، الحساسية، وغيرها.<br><br>كل حاجة جوه ملف واحد وبتشتغل بدون إنترنت. بياناتك بتتخزن على جهازك بس.<br><br>المحتوى مبني على إرشادات منظمة الصحة العالمية، NHS، وجمعية القلب الأمريكية. التطبيق مش بديل عن الطبيب أو الإسعاف.</div>';}
+function renderFeatures(){$('#featList').innerHTML=FEATURES.map(f=>'<li>'+esc(f)+'</li>').join('');}
+function copyOnset(){if(!state.onset){toast('حدد وقت البداية الأول');return;}const d=new Date(state.onset);const p=n=>String(n).padStart(2,'0');copyTxt('بدأت الأعراض الساعة '+p(d.getHours())+':'+p(d.getMinutes())+' يوم '+p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear());}
+function printCard(){document.body.classList.add('print-card');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('print-card'),800);},60);}
+function backup(){download('khatar-backup-'+todayStr()+'.json',JSON.stringify(state,null,2),'application/json');toast('اتعملت نسخة ✓');}
+function restore(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);state=deepMerge(JSON.parse(JSON.stringify(DEFAULT)),o);save();location.reload();}catch(e){toast('الملف مش صالح');}};r.readAsText(file);}
+function wipe(){if(confirm('هتمسح كل بياناتك (الملف، الاتصالات، السجل). متأكد؟')){localStorage.removeItem(KEY);location.reload();}}
+function cycleTheme(){state.theme=state.theme==='dark'?'light':'dark';save();applySettings();haptic();}
+function cycleFont(){const a=['s','m','l'];state.fs=a[(a.indexOf(state.fs)+1)%3];save();applySettings();haptic();toast('حجم الخط: '+(state.fs==='s'?'صغير':state.fs==='m'?'عادي':'كبير'));}
+function cycleContrast(){state.contrast=state.contrast==='high'?'normal':'high';save();applySettings();haptic();}
+function toggleVibe(){state.vibe=!state.vibe;save();haptic();toast(state.vibe?'الاهتزاز شغال':'الاهتزاز مقفول');}
+function toggleSound(){state.sound=!state.sound;save();beep(700,.1);toast(state.sound?'الصوت شغال':'الصوت مقفول');}
+function shareLocation(){if(!navigator.geolocation){toast('الموقع مش متاح');return;}toast('بجيب موقعك…');navigator.geolocation.getCurrentPosition(pos=>{const link='https://maps.google.com/?q='+pos.coords.latitude.toFixed(5)+','+pos.coords.longitude.toFixed(5);shareTxt('أنا محتاج مساعدة. موقعي: '+link,'موقعي');},()=>toast('مش قادر أجيب الموقع'),{enableHighAccuracy:true,timeout:9000});}
+function openSos(){const box=$('#sosContacts');box.innerHTML=state.contacts.length?state.contacts.map(c=>'<a class="contact" href="tel:'+esc(c.phone)+'"><span>📞</span><b>'+esc(c.name)+'</b><span><bdi>'+esc(c.phone)+'</bdi></span></a>').join(''):'<div class="tiny" style="color:#ffd7df">ضيف جهات اتصال من صفحة «ملفي»</div>';$('#sosScreen').classList.remove('hide');haptic([60,40,60]);}
+function closeSos(){$('#sosScreen').classList.add('hide');}
+function init(){
+ load();applySettings();
+ renderQuick();renderChips();renderSigns();renderTip();renderOnset();renderProfile();bindProfileFields();
+ $$('nav.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+ $('#btnTheme').onclick=cycleTheme;$('#btnSos').onclick=openSos;$('#btnSosScreen').onclick=openSos;$('#sosClose').onclick=closeSos;
+ $('#sosCpr').onclick=()=>{closeSos();go('tools');openCpr();};
+ $('#btnShareLoc').onclick=shareLocation;
+ $('#btnOnsetNow').onclick=()=>{setOnset(Date.now());window.__onsetWarned=false;toast('اتسجل وقت البداية ✓');};
+ $('#btnOnsetClear').onclick=()=>{state.onset=null;save();renderOnset();};
+ $('#btnOnsetCopy').onclick=copyOnset;
+ $('#onsetTime').onchange=e=>{const v=e.target.value;if(!v){state.onset=null;save();renderOnset();return;}const [h,m]=v.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d.getTime()>Date.now())d.setDate(d.getDate()-1);setOnset(d.getTime());window.__onsetWarned=false;};
+ $('#signSearch').oninput=e=>{curQ=e.target.value;renderSigns();};
+ $('#btnAddContact').onclick=addContact;
+ $('#btnAddVital').onclick=addVital;$('#btnAddEpisode').onclick=()=>addEpisode();
+ $('#btnExportLog').onclick=exportLog;$('#btnCopyLog').onclick=()=>copyTxt(logText());
+ $('#btnQuiz').onclick=openQuiz;
+ $('#btnCopyCard').onclick=()=>copyTxt($('#medCard').innerText);
+ $('#btnPrintCard').onclick=printCard;
+ $('#btnShareCard').onclick=()=>shareTxt($('#medCard').innerText,'بطاقتي الطبية');
+ $('#btnBackup').onclick=backup;$('#btnRestore').onclick=()=>$('#restoreFile').click();
+ $('#restoreFile').onchange=e=>{if(e.target.files[0])restore(e.target.files[0]);};
+ $('#btnWipe').onclick=wipe;
+ $('#setTheme').onclick=cycleTheme;$('#setFont').onclick=cycleFont;$('#setContrast').onclick=cycleContrast;$('#setVibe').onclick=toggleVibe;$('#setSound').onclick=toggleSound;
+ $('#sheetX').onclick=closeSheet;$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet();};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSos();closeSheet();}});
+ setInterval(renderOnset,30000);
+ const h=(location.hash||'').replace('#','');if(['home','signs','check','tools','profile'].includes(h))go(h);
+ setTimeout(()=>{const s=$('#splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),600);}},2000);
+}
+document.addEventListener('DOMContentLoaded',init);
+
+</script>
+</body>
+</html>
