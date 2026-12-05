@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<title>الصحة النفسية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f3d3e'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%237fd6c2' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%237fd6c2' opacity='.6'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3faf8;--card:#fff;--ink:#12302f;--mut:#5c7a78;--pri:#14887a;--pri2:#7fd6c2;--bd:#d6ece7;--warn:#c0392b}
+body.dark{--bg:#0c1f20;--card:#14302f;--ink:#e6f6f2;--mut:#9cc0ba;--pri:#4fc3ae;--pri2:#2a7d71;--bd:#244a47}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding-bottom:110px}
+header{background:linear-gradient(135deg,#0f3d3e,#14887a);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:20px;flex:1}
+header button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:6px 10px;font-size:18px;cursor:pointer}
+main{max-width:720px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h2,.card h3{margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;font-size:15px;color:var(--ink)}
+.tile b{display:block;font-size:30px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+.btn.red{background:var(--warn)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:8px 2px 4px;font-size:11px;color:var(--mut);cursor:pointer;font-family:inherit}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--pri);font-weight:bold}
+.page{display:none}.page.on{display:block}
+.mut{color:var(--mut);font-size:14px}
+.credit{text-align:center;color:var(--mut);font-size:13px;margin:26px 0 8px}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0f3d3e,#14887a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;transition:opacity .5s}
+#splash .o{width:90px;height:90px;border-radius:50%;border:5px solid #7fd6c2;display:flex;align-items:center;justify-content:center;animation:pl 2s ease-in-out infinite}
+#splash .o i{width:40px;height:40px;border-radius:50%;background:#7fd6c2;opacity:.7}
+@keyframes pl{50%{transform:scale(1.2)}}
+#splash h1{margin:18px 0 4px}#splash p{margin:0;opacity:.85}
+.breath{display:flex;flex-direction:column;align-items:center;padding:10px}
+#orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,var(--pri2),var(--pri));display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:bold;transition:transform 4s ease-in-out;margin:30px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--pri);color:var(--pri);background:transparent;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:14px;font-family:inherit}
+.chip.on{background:var(--pri);color:#fff}
+details{border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:bold}
+.say{border-right:4px solid var(--pri);padding:4px 10px;margin:6px 0;background:rgba(20,136,122,.08);border-radius:8px}
+.dont{border-right:4px solid var(--warn);padding:4px 10px;margin:6px 0;background:rgba(192,57,43,.08);border-radius:8px}
+textarea,input[type=text]{width:100%;border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:16px;font-family:inherit;background:var(--card);color:var(--ink)}
+.moods{display:flex;justify-content:space-between;font-size:34px;margin:8px 0}
+.moods span{cursor:pointer;opacity:.5;transition:.2s}.moods span.on{opacity:1;transform:scale(1.25)}
+.bar{display:flex;align-items:flex-end;gap:4px;height:80px}
+.bar div{flex:1;background:var(--pri);border-radius:4px 4px 0 0;min-height:4px}
+.alert{background:rgba(192,57,43,.1);border:1px solid var(--warn);border-radius:14px;padding:12px;margin:12px 0}
+.step{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.step input{width:20px;height:20px;margin-top:6px}
+.big{font-size:22px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="o"><i></i></div><h1>الصحة النفسية</h1><p>صنع بواسطة ياسين حسام</p></div>
+<header><h1>🌿 الصحة النفسية</h1><button id="dm" title="الوضع الليلي">🌙</button></header>
+<main>
+<!-- HOME -->
+<section class="page on" id="p-home">
+ <div class="card"><h2 id="greet">أهلاً</h2><div class="mut" id="dq"></div></div>
+ <div class="card"><h3>إزاي حاسس دلوقتي؟</h3>
+  <div class="moods" id="moodPick"><span data-m="1">😢</span><span data-m="2">😟</span><span data-m="3">😐</span><span data-m="4">🙂</span><span data-m="5">😄</span></div>
+  <div class="mut" id="moodMsg">اختار وشّك وهنقترح عليك حاجة تناسبك.</div>
+ </div>
+ <div class="grid">
+  <div class="tile" data-go="breath"><b>🌬️</b>تمارين التنفس</div>
+  <div class="tile" data-go="calm"><b>🧘</b>تهدئة فورية</div>
+  <div class="tile" data-go="talk"><b>💬</b>أقول إيه لحد زعلان؟</div>
+  <div class="tile" data-go="log"><b>📔</b>مزاجي ويومياتي</div>
+  <div class="tile" data-go="tools"><b>🧰</b>أدوات وعادات</div>
+  <div class="tile" data-go="help"><b>🆘</b>محتاج مساعدة</div>
+ </div>
+ <div class="card"><h3>جملة اليوم</h3><div id="aff" class="big"></div><button class="btn alt" id="affNext">جملة تانية</button></div>
+</section>
+
+<!-- BREATH -->
+<section class="page" id="p-breath">
+ <div class="card"><h2>تمارين التنفس</h2>
+  <div class="tabs" id="bTabs"></div>
+  <div class="mut" id="bDesc"></div>
+  <div class="breath"><div id="orb">ابدأ</div><div id="bInfo" class="mut"></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="bGo">ابدأ</button>
+   <select id="bRounds" class="chip" style="padding:6px"><option value="4">4 دورات</option><option value="6">6 دورات</option><option value="10">10 دورات</option><option value="0">مفتوح</option></select></div>
+   <label class="mut" style="margin-top:10px"><input type="checkbox" id="bSound" checked> نغمة خفيفة</label>
+   <label class="mut"><input type="checkbox" id="bVib" checked> اهتزاز</label>
+  </div>
+ </div>
+ <div class="card"><h3>معلومات سريعة</h3><div class="mut">الزفير الأطول من الشهيق بيهدّي الجهاز العصبي. لو دوخت اقعد وارجع لتنفسك الطبيعي. التمارين دي مش بديل للعلاج.</div>
+ <div id="bStat" class="mut"></div></div>
+</section>
+
+<!-- CALM -->
+<section class="page" id="p-calm">
+ <div class="card"><h2>تهدئة فورية</h2><div class="tabs" id="cTabs"></div><div id="cBody"></div></div>
+</section>
+
+<!-- TALK -->
+<section class="page" id="p-talk">
+ <div class="card"><h2>أقول إيه لحد زعلان؟</h2><div class="mut">اختار الموقف:</div><div class="tabs" id="tTabs"></div><div id="tBody"></div></div>
+ <div class="card"><h3>قواعد ذهبية للسماع</h3><div id="rules"></div></div>
+</section>
+
+<!-- LOG -->
+<section class="page" id="p-log">
+ <div class="card"><h2>مزاجك آخر 14 يوم</h2><div class="bar" id="chart"></div><div class="mut" id="avg"></div></div>
+ <div class="card"><h3>يومياتي</h3>
+  <div class="mut" id="jPrompt"></div>
+  <textarea id="jText" rows="4" placeholder="اكتب اللي جواك..."></textarea>
+  <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="jSave">احفظ</button><button class="btn alt" id="jNew">سؤال تاني</button></div>
+  <div id="jList"></div>
+ </div>
+ <div class="card"><h3>3 حاجات ممتن ليها النهارده</h3>
+  <input type="text" id="g1" placeholder="1"><br><br><input type="text" id="g2" placeholder="2"><br><br><input type="text" id="g3" placeholder="3"><br><br>
+  <button class="btn" id="gSave">احفظ</button><div class="mut" id="gMsg"></div></div>
+ <div class="card"><button class="btn alt" id="export">نسخ بياناتي كنص</button> <button class="btn red" id="wipe">مسح كل بياناتي</button></div>
+</section>
+
+<!-- TOOLS -->
+<section class="page" id="p-tools">
+ <div class="card"><h2>أدوات وعادات</h2><div class="tabs" id="oTabs"></div><div id="oBody"></div></div>
+</section>
+
+<!-- HELP -->
+<section class="page" id="p-help">
+ <div class="alert"><h3>لو في خطر على حياتك أو حياة حد دلوقتي</h3>
+  <p>اتصل بالإسعاف <b>123</b> أو روح لأقرب طوارئ، وكلّم حد قريب منك حالاً. ما تفضلش لوحدك.</p>
+  <a class="btn red" href="tel:123" style="text-decoration:none;display:inline-block">اتصل 123</a></div>
+ <div class="card"><h3>الخط الساخن للصحة النفسية (مصر)</h3>
+  <p>الأمانة العامة للصحة النفسية وعلاج الإدمان (وزارة الصحة): <b dir="ltr">16328</b> أو الأرضي <b dir="ltr">08008880700</b>.</p>
+  <a class="btn" href="tel:16328" style="text-decoration:none;display:inline-block">اتصل 16328</a>
+  <p class="mut">الأرقام ممكن تتغيّر، اتأكد منها لو ما ردّش حد.</p></div>
+ <div class="card"><h3>علامات إنك محتاج متخصص</h3>
+  <ul><li>حزن أو قلق مستمر أكتر من أسبوعين</li><li>نوم أو أكل اتغيروا بشكل كبير</li><li>مش قادر تشتغل أو تذاكر أو تتعامل مع الناس</li><li>نوبات هلع متكررة</li><li>أفكار إنك تأذي نفسك أو مفيش فايدة من الحياة</li><li>الاعتماد على مواد أو إدمان</li></ul>
+  <p class="mut">طلب المساعدة قوة مش ضعف. الطبيب النفسي أو الأخصائي النفسي بيساعدوا في حاجات كتير بتتعالج.</p></div>
+ <div class="card"><h3>خطة أمان شخصية</h3>
+  <div class="mut">اكتبها وانت هادي، علشان ترجعلها وقت الأزمة.</div>
+  <textarea id="plan1" rows="2" placeholder="علامات إني بدأت أتعب:"></textarea><br><br>
+  <textarea id="plan2" rows="2" placeholder="حاجات بعملها تهديني:"></textarea><br><br>
+  <textarea id="plan3" rows="2" placeholder="ناس أكلمهم (أسماء وأرقام):"></textarea><br><br>
+  <button class="btn" id="planSave">احفظ الخطة</button> <span class="mut" id="planMsg"></span></div>
+ <div class="card mut">التطبيق ده للتوعية والدعم الذاتي ومش بديل عن التشخيص أو العلاج من متخصص.</div>
+</section>
+<div class="credit">صنع بواسطة ياسين حسام</div>
+</main>
+<nav id="nav">
+ <button data-go="home" class="on"><span>🏠</span>الرئيسية</button>
+ <button data-go="breath"><span>🌬️</span>تنفس</button>
+ <button data-go="calm"><span>🧘</span>تهدئة</button>
+ <button data-go="talk"><span>💬</span>كلام</button>
+ <button data-go="log"><span>📔</span>مزاجي</button>
+ <button data-go="help"><span>🆘</span>مساعدة</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={get(k,d){try{const v=localStorage.getItem('mh_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('mh_'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),500)},2000);
+// theme
+if(S.get('dark',false))document.body.classList.add('dark');
+$('#dm').onclick=()=>{document.body.classList.toggle('dark');S.set('dark',document.body.classList.contains('dark'))};
+// nav
+function go(p){$$('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));if(p!=='breath')stopB();scrollTo(0,0);if(p==='log')renderLog()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)go(t.dataset.go)});
+function tabs(el,items,fn,first=0){el.innerHTML='';items.forEach((it,i)=>{const b=document.createElement('button');b.className='chip'+(i===first?' on':'');b.textContent=it.t;b.onclick=()=>{[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(it)};el.appendChild(b)});fn(items[first])}
+// greeting
+const h=new Date().getHours();$('#greet').textContent=h<5?'لسه صاحي؟ 🌙':h<12?'صباح الخير ☀️':h<18?'نهارك سعيد 🌤️':'مساء الخير 🌆';
+$('#dq').textContent='خد نفس عميق. مش لازم تكون كويس طول الوقت.';
+// affirmations
+const AFF=['مش لازم أكون مثالي علشان أستحق الراحة.','المشاعر الصعبة بتعدي، وأنا أقوى منها.','أنا بعمل اللي أقدر عليه، وده كفاية.','من حقي أقول لأ وأرتاح.','الخطوة الصغيرة برضه خطوة.','أنا مش لوحدي، وطلب المساعدة شجاعة.','أنا مش أفكاري، أنا اللي بلاحظها.','اللي فات علّمني، واللي جاي لسه ما اتكتبش.','أسمح لنفسي أغلط وأتعلم.','أنا أستاهل اللطف، خصوصاً من نفسي.','النهارده كفاية إني فضلت صامد.','التعب مش معناه إني فاشل.','أنفاسي هنا، وأنا هنا، ودي اللحظة الوحيدة اللي أقدر أتحكم فيها.','مش مطلوب مني أحل كل حاجة النهارده.','أنا أكبر من اللي بمر بيه.'];
+let ai=Math.floor(Math.random()*AFF.length);const showA=()=>$('#aff').textContent=AFF[ai%AFF.length];showA();$('#affNext').onclick=()=>{ai++;showA()};
+// mood
+const MM={1:['صعب عليّا إنك تعبان. جرّب تهدئة فورية، أو كلّم حد بتثق فيه.','calm'],2:['يوم تقيل. تنفس 4-7-8 ممكن يخفف التوتر.','breath'],3:['عادي. وقت كويس تكتب يومياتك أو تمشي شوية.','log'],4:['حلو! اكتب 3 حاجات ممتن ليها علشان تثبّت الإحساس ده.','log'],5:['جميل! شارك فرحتك مع حد النهارده 💚','log']};
+function setMood(m,save=true){$$('#moodPick span').forEach(s=>s.classList.toggle('on',+s.dataset.m===m));$('#moodMsg').innerHTML=MM[m][0]+' <a href="#" data-go="'+MM[m][1]+'" style="color:var(--pri)">افتح</a>';if(save){const L=S.get('moods',{});L[today()]=m;S.set('moods',L)}}
+$$('#moodPick span').forEach(s=>s.onclick=()=>setMood(+s.dataset.m));
+{const m=S.get('moods',{})[today()];if(m)setMood(m,false)}
+// breathing
+const BR=[
+{t:'4-7-8',d:'شهيق 4، حبس 7، زفير 8. ممتاز قبل النوم وعند القلق.',ph:[['شهيق',4,1.35],['احبس',7,1.35],['زفير',8,.8]]},
+{t:'الصندوق',d:'4 في 4: شهيق، حبس، زفير، حبس. بيركّز الذهن ويهدي قبل الاختبارات.',ph:[['شهيق',4,1.35],['احبس',4,1.35],['زفير',4,.8],['احبس',4,.8]]},
+{t:'زفير طويل',d:'شهيق 4 وزفير 6. أسهل واحد للمبتدئين.',ph:[['شهيق',4,1.35],['زفير',6,.8]]},
+{t:'متناغم',d:'5 شهيق و5 زفير (حوالي 6 أنفاس في الدقيقة). مناسب للاسترخاء اليومي.',ph:[['شهيق',5,1.35],['زفير',5,.8]]},
+{t:'البطن',d:'حط إيدك على بطنك. شهيق من الأنف 4 بتنفخ البطن، زفير بطيء من الفم 6.',ph:[['شهيق للبطن',4,1.35],['زفير ببطء',6,.8]]},
+{t:'تنهيدة',d:'شهيق عميق من الأنف، شهيق قصير تاني فوقه، وبعدين زفير طويل من الفم. بيهدّي بسرعة.',ph:[['شهيق',3,1.3],['شهيق صغير',1,1.4],['زفير طويل',7,.8]]}];
+let cur=BR[0],run=false,timer=null,ac=null;
+tabs($('#bTabs'),BR,b=>{stopB();cur=b;$('#bDesc').textContent=b.d});
+function beep(f){if(!$('#bSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.12,ac.currentTime+.1);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.9);o.start();o.stop(ac.currentTime+1)}catch(e){}}
+function stopB(){run=false;clearTimeout(timer);const o=$('#orb');if(!o)return;o.style.transitionDuration='.6s';o.style.transform='scale(1)';o.textContent='ابدأ';$('#bGo').textContent='ابدأ';$('#bInfo').textContent=''}
+$('#bGo').onclick=()=>{if(run){stopB();return}run=true;$('#bGo').textContent='إيقاف';const max=+$('#bRounds').value;let round=0,i=0;
+ const step=()=>{if(!run)return;const [n,sec,sc]=cur.ph[i];const o=$('#orb');o.style.transitionDuration=sec+'s';o.style.transform='scale('+sc+')';o.textContent=n;beep(n.includes('زفير')?330:n.includes('شهيق')?440:392);if($('#bVib').checked&&navigator.vibrate)navigator.vibrate(60);
+  $('#bInfo').textContent='دورة '+fmt(round+1)+(max?' من '+fmt(max):'');
+  let c=sec;const tick=()=>{if(!run)return;o.textContent=n+' '+fmt(c);c--;if(c>=0)timer=setTimeout(tick,1000)};tick();
+  timer=setTimeout(()=>{i++;if(i>=cur.ph.length){i=0;round++;if(max&&round>=max){done();return}}step()},sec*1000)};
+ const done=()=>{stopB();const st=S.get('bst',{n:0,d:{}});st.n++;st.d[today()]=(st.d[today()]||0)+1;S.set('bst',st);$('#bInfo').textContent='أحسنت! خلّصت التمرين 💚';bs()};step()};
+function bs(){const st=S.get('bst',{n:0,d:{}});$('#bStat').textContent='تمارين خلصتها: '+fmt(st.n)+' | النهارده: '+fmt(st.d[today()]||0)}bs();
+// calm
+const CALM=[
+{t:'5-4-3-2-1',h:'<p>ارجع للحاضر بحواسك:</p><div id="g54"></div>',init(){const L=['5 حاجات تشوفها','4 حاجات تلمسها','3 حاجات تسمعها','2 حاجة تشمها','1 حاجة تتذوقها'];$('#g54').innerHTML=L.map(x=>'<label class="step"><input type="checkbox"><span>'+x+'</span></label>').join('')}},
+{t:'نوبة هلع',h:'<div class="card"><ol><li>قول لنفسك: "ده هلع، مش خطر، وهيعدي في دقايق".</li><li>اقعد وسند ضهرك، وحط رجليك على الأرض.</li><li>زفير طويل: شهيق 4 وزفير 6 لمدة دقيقتين.</li><li>سمّي 5 حاجات حواليك.</li><li>ما تحاربش الإحساس، سيبه يعدي زي الموجة.</li><li>اشرب مية وبلل وشّك بمية باردة.</li></ol><button class="btn" data-go="breath">ابدأ تنفس</button><p class="mut">لو أول مرة وفيه ألم صدر شديد أو ضيق نفس حاد، روح الطوارئ للتأكد.</p></div>'},
+{t:'استرخاء العضلات',h:'<p>شدّ كل مجموعة 5 ثواني وبعدين سيبها 10 ثواني:</p><div id="pmr"></div>',init(){const L=['قبضة اليدين','الذراعين','الكتفين (ارفعهم للودن)','الوش (اقفل عينيك وكشّر)','الفك','الصدر والبطن','الفخدين','الساقين والقدمين (شدّ صوابعك)'];$('#pmr').innerHTML=L.map(x=>'<label class="step"><input type="checkbox"><span>'+x+'</span></label>').join('')}},
+{t:'تفريغ الأفكار',h:'<p>اكتب كل اللي في دماغك من غير ترتيب. الورقة بتشيل عنك.</p><textarea id="dump" rows="6"></textarea><br><br><button class="btn" id="dumpClr">امسح الورقة</button><p class="mut">ما بيتحفظش، هيتمسح.</p>',init(){$('#dumpClr').onclick=()=>{$('#dump').value='';}}},
+{t:'تأمل دقيقة',h:'<p>اقعد مرتاح، عينيك مقفولة، وركّز على تنفسك بس. لو الذهن شرد، رجّعه بلطف.</p><div class="big" id="medT">01:00</div><button class="btn" id="medGo">ابدأ</button>',init(){let t=null;$('#medGo').onclick=()=>{if(t){clearInterval(t);t=null;$('#medT').textContent='01:00';$('#medGo').textContent='ابدأ';return}let s=60;$('#medGo').textContent='إيقاف';t=setInterval(()=>{s--;$('#medT').textContent='00:'+String(s).padStart(2,'0');if(s<=0){clearInterval(t);t=null;$('#medT').textContent='تمام 💚';$('#medGo').textContent='ابدأ';if(navigator.vibrate)navigator.vibrate([100,50,100])}},1000)}}},
+{t:'الغضب',h:'<ol><li>اوقف: اخرج من الموقف لو تقدر.</li><li>عد من 10 ببطء.</li><li>زفير طويل 6 مرات.</li><li>اشرب مية بارد أو اغسل وشك.</li><li>اتحرك: امشي أو اضغط على كف إيدك.</li><li>ارجع للكلام لما تهدا ("أنا زعلان من..." مش "إنت دايماً...").</li></ol>'},
+{t:'قلق الاختبار',h:'<ol><li>اكتب أسوأ سيناريو وإزاي تتعامل معاه، غالباً مش مخيف.</li><li>نظّم اللي هتذاكره في خطوات صغيرة.</li><li>نام كفاية، النوم أهم من ساعة مذاكرة زيادة.</li><li>قبل الامتحان: تنفس الصندوق دقيقتين.</li><li>ابدأ بالأسئلة السهلة.</li></ol>'},
+{t:'الوحدة',h:'<ul><li>ابعت رسالة بسيطة لشخص واحد: "وحشتني، عامل إيه؟"</li><li>اطلع شوية في مكان فيه ناس حتى لو مش هتكلم.</li><li>اتطوع أو انضم لنشاط.</li><li>الوحدة إحساس مش حقيقة، وبيتغير.</li></ul>'},
+{t:'حزن / فقد',h:'<ul><li>الحزن طبيعي ومالوش موعد انتهاء.</li><li>اسمح لنفسك تعيط.</li><li>حافظ على الأساسيات: أكل، نوم، مية.</li><li>اتكلم عن اللي فقدته مع حد قريب.</li><li>لو مرّت شهور وانت مش قادر تمارس حياتك، كلّم متخصص.</li></ul>'}];
+tabs($('#cTabs'),CALM,c=>{$('#cBody').innerHTML=c.h;c.init&&c.init()});
+// talk
+const TALK=[
+{t:'زعلان وبيعيط',s:['أنا معاك.','خد وقتك، مش مستعجل.','مش لازم تتكلم لو مش عايز، أنا قاعد جنبك.','أكيد اللي بتحس بيه صعب.'],d:['كل حاجة هتبقى كويسة (من غير ما تفهم)','بطل عياط','متزعلش'],tip:'الوجود أهم من الكلام. اسكت واسمع، وناوله مناديل ومية.'},
+{t:'قلقان / متوتر',s:['إيه اللي مقلقك أكتر حاجة؟','تعالى ناخد نفس سوا.','أنا فاهم إن ده مخوف، ومعاك.','نفكر في أول خطوة صغيرة؟'],d:['ده مفيش منه حاجة','إنت بتبالغ','فكّر إيجابي'],tip:'ما تقللش من المشكلة. ساعده يقسمها لخطوات صغيرة.'},
+{t:'فقد حد عزيز',s:['البقاء لله، مش عارف أقول إيه، بس أنا هنا.','حابب تحكيلي عنه؟','أنا جنبك أي وقت.'],d:['ده قضاء وقدر، لازم تصبر','هو في مكان أحسن','لازم تقوى'],tip:'المواساة بالحضور والسماع. وبعد أسابيع كلّمه تاني، الناس بتنسى بعد الجنازة.'},
+{t:'فاشل في حاجة',s:['اللي حصل ما بيعرّفش قيمتك.','أكيد تعبت فيها وده باين.','تحب نحلل اللي حصل سوا ولا تفضفض الأول؟'],d:['كان لازم تذاكر أكتر','فلان أحسن منك','اتعلم من غلطتك (دلوقتي)'],tip:'اسمع الأول، والتحليل بعدين لما يهدا.'},
+{t:'غضبان',s:['باين إنك متضايق جداً، احكيلي.','من حقك تزعل.','عايز نمشي شوية؟'],d:['اهدى!','إنت غلطان','ما تتعصبش'],tip:'ما تتجادلش وهو في ذروة الغضب. اسمع، وصدّق على مشاعره، وبعدين الحل.'},
+{t:'قال إنه تعبان نفسياً',s:['شكراً إنك قلتلي، ده مش سهل.','أنا صدّقك ومعاك.','فكّرت تكلم متخصص؟ أقدر أساعدك أدوّر.','أنا مش هنكر عليك أو أحكم.'],d:['إنت كويس مفيش حاجة','دي حالة وهتعدي','متقولش لحد'],tip:'اسأل بوضوح عن الأمان، واعرض تساعده يوصل لمتخصص.'},
+{t:'أفكار إيذاء النفس',s:['أنا قلقان عليك وعايز أفهم. بتفكر تأذي نفسك؟','أنا هنا ومش همشي.','تعالى نكلم حد يساعدنا دلوقتي.'],d:['إنت أناني','فكّر في أهلك','متفكرش في الحاجات دي'],tip:'السؤال المباشر ما بيزرعش الفكرة. لو في خطر قريب: ما تسيبوش لوحده، اتصل بالإسعاف 123 أو الخط الساخن، وشيل الوسائل الخطرة.'},
+{t:'صاحب مكتئب',s:['وحشتني، إزيك؟ مش لازم ترد دلوقتي.','عايزني أجيلك؟','أنا هنا لو احتجتني.'],d:['اطلع وغيّر جو وخلاص','إنت عندك كل حاجة','دي أفكار سلبية'],tip:'تواصل بشكل منتظم حتى لو ما ردّش. الأفعال الصغيرة تفرق (أكل، مشوار).'},
+{t:'طفل زعلان',s:['شكلك زعلان، عايز تحكيلي؟','من حقك تزعل.','عايز حضن؟'],d:['ده مفيش حاجة','الرجالة ما بتعيطش','اسكت'],tip:'سمّي مشاعره: "أنت زعلان لأن..." وساعده يعبر قبل ما تحل.'}];
+tabs($('#tTabs'),TALK,x=>{$('#tBody').innerHTML='<h3>قول:</h3>'+x.s.map(a=>'<div class="say">'+a+'</div>').join('')+'<h3>تجنب:</h3>'+x.d.map(a=>'<div class="dont">'+a+'</div>').join('')+'<div class="card">💡 '+x.tip+'</div>'});
+$('#rules').innerHTML=['اسمع أكتر ما تتكلم.','صدّق على المشاعر بدل ما تصلّحها.','ما تقارنش ("فيه اللي أسوأ منك").','اسأل: "عايزني أسمعك ولا أساعدك أحل؟"','احترم الخصوصية.','اهتم بنفسك كمان.','اعرف حدودك، وشجّع على المتخصص عند الحاجة.'].map(x=>'<div class="say">'+x+'</div>').join('');
+// log
+const JP=['إيه أكتر حاجة شاغلة بالك النهارده؟','إيه حاجة صغيرة حلوة حصلت؟','لو صاحبك حس زيك دلوقتي، هتقوله إيه؟','إيه اللي في إيدك تغيره، وإيه مش في إيدك؟','مين شخص بتحس معاه بالأمان؟','إيه اللي عايز تسامح نفسك عليه؟','إيه اللي نفسك حد يعرفه عنك؟'];let jp=0;
+$('#jPrompt').textContent=JP[0];$('#jNew').onclick=()=>{jp=(jp+1)%JP.length;$('#jPrompt').textContent=JP[jp]};
+$('#jSave').onclick=()=>{const v=$('#jText').value.trim();if(!v)return;const L=S.get('journal',[]);L.unshift({d:today(),q:JP[jp],t:v});S.set('journal',L);$('#jText').value='';renderLog()};
+$('#gSave').onclick=()=>{const v=['#g1','#g2','#g3'].map(x=>$(x).value.trim()).filter(Boolean);if(!v.length)return;const L=S.get('grat',[]);L.unshift({d:today(),v});S.set('grat',L);['#g1','#g2','#g3'].forEach(x=>$(x).value='');$('#gMsg').textContent='تم الحفظ 💚 ('+fmt(L.length)+' يوم)'};
+function renderLog(){const M=S.get('moods',{});const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push(M[d]||0)}
+ $('#chart').innerHTML=days.map(v=>'<div style="height:'+(v?v*20:4)+'%;opacity:'+(v?1:.2)+'"></div>').join('');const vs=days.filter(Boolean);$('#avg').textContent=vs.length?'المتوسط: '+fmt((vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1))+' من 5':'سجّل مزاجك من الرئيسية.';
+ $('#jList').innerHTML=S.get('journal',[]).slice(0,5).map(j=>'<div class="say"><span class="mut">'+j.d+' - '+j.q+'</span><br>'+j.t.replace(/</g,'&lt;')+'</div>').join('')}
+$('#export').onclick=()=>{const t=JSON.stringify({moods:S.get('moods',{}),journal:S.get('journal',[]),grat:S.get('grat',[])},null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('تم النسخ'),()=>prompt('انسخ:',t))};
+$('#wipe').onclick=()=>{if(confirm('تمسح كل بياناتك؟')){Object.keys(localStorage).filter(k=>k.startsWith('mh_')).forEach(k=>localStorage.removeItem(k));location.reload()}};
+// plan
+['plan1','plan2','plan3'].forEach(k=>$('#'+k).value=S.get(k,''));
+$('#planSave').onclick=()=>{['plan1','plan2','plan3'].forEach(k=>S.set(k,$('#'+k).value));$('#planMsg').textContent='تم الحفظ'};
+// tools
+const TOOLS=[
+{t:'عادات يومية',h:'<ul><li>نوم 7-9 ساعات بمواعيد ثابتة</li><li>مشي 20 دقيقة</li><li>شمس الصبح</li><li>مية وأكل منتظم</li><li>تقليل الأخبار والسوشيال قبل النوم</li><li>وقت مع ناس بتحبهم</li><li>هواية من غير هدف</li></ul>'},
+{t:'تفعيل السلوك',h:'<p>لما تكون محبط، ابدأ بحاجة صغيرة جداً:</p><ul><li>غيّر هدومك</li><li>رتّب مكان واحد</li><li>مشي 5 دقايق</li><li>كلّم صاحب</li></ul><p class="mut">الحركة بتسبق المزاج، مش العكس.</p>'},
+{t:'تحدي الأفكار',h:'<ol><li>إيه الفكرة؟</li><li>إيه الدليل معاها؟ وإيه ضدها؟</li><li>صاحبي لو فكر كده هقوله إيه؟</li><li>إيه تفسير تاني أهدى؟</li></ol><div class="card mut">أخطاء التفكير الشائعة: التهويل، التعميم ("دايماً/أبداً")، قراءة الأفكار، التفكير بالأبيض والأسود.</div>'},
+{t:'إدارة الضغط',h:'<ul><li>اكتب اللي عليك وقسّمه: مهم/مستعجل</li><li>قلّل المهام: 3 أولويات في اليوم</li><li>استراحة 5 دقايق كل ساعة</li><li>قول "لأ" بلطف</li><li>اطلب مساعدة</li></ul>'},
+{t:'وقت المذاكرة',h:'<div class="big" id="pomT">25:00</div><button class="btn" id="pomGo">ابدأ 25 دقيقة</button><p class="mut">بعدها استراحة 5 دقايق.</p>',init(){let t=null,s=1500;const sh=()=>$('#pomT').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('#pomGo').onclick=()=>{if(t){clearInterval(t);t=null;s=1500;sh();$('#pomGo').textContent='ابدأ 25 دقيقة';return}$('#pomGo').textContent='إيقاف';t=setInterval(()=>{s--;sh();if(s<=0){clearInterval(t);t=null;s=1500;if(navigator.vibrate)navigator.vibrate([200,100,200]);$('#pomGo').textContent='ابدأ 25 دقيقة';alert('خلصت! خد استراحة 💚')}},1000)}}},
+{t:'أسئلة للنفس',h:'<ul><li>هل أكلت وشربت ونمت كفاية؟</li><li>هل اتحركت النهارده؟</li><li>هل كلمت حد؟</li><li>هل اللي حاسه مشاعر ولا حقائق؟</li><li>إيه أصغر شيء يخليني أحسن بـ 1%؟</li></ul>'},
+{t:'معلومات',h:'<ul><li>القلق والاكتئاب شائعين جداً وقابلين للعلاج.</li><li>الصحة النفسية زي الصحة الجسدية، تحتاج رعاية.</li><li>العلاج النفسي والدواء (بإشراف طبيب) فعّالين.</li><li>ما تسيبش دواء من غير ما تسأل دكتور.</li></ul>'}];
+tabs($('#oTabs'),TOOLS,o=>{$('#oBody').innerHTML=o.h;o.init&&o.init()});
+// offline
+</script>
+</body>
+</html>
