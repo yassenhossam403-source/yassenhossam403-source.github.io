@@ -1,0 +1,536 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f1535">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>تنظيم النوم</title>
+<script>
+// icon + manifest generated offline
+(function(){try{var c=document.createElement('canvas');c.width=c.height=512;var x=c.getContext('2d');
+var g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#2a3482');g.addColorStop(1,'#0b0f2b');x.fillStyle=g;x.fillRect(0,0,512,512);
+x.fillStyle='#ffe9a8';x.beginPath();x.arc(256,256,130,0,7);x.fill();x.globalCompositeOperation='destination-out';x.beginPath();x.arc(320,225,115,0,7);x.fill();x.globalCompositeOperation='source-over';
+x.fillStyle='#fff';[[110,110,7],[400,90,5],[420,380,6],[90,400,5],[350,430,4]].forEach(function(s){x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()});
+var u=c.toDataURL('image/png');
+var l=document.createElement('link');l.rel='apple-touch-icon';l.href=u;document.head.appendChild(l);
+var l2=document.createElement('link');l2.rel='icon';l2.href=u;document.head.appendChild(l2);
+var m={name:'تنظيم النوم',short_name:'النوم',display:'standalone',background_color:'#0f1535',theme_color:'#0f1535',dir:'rtl',lang:'ar',start_url:'.',icons:[{src:u,sizes:'512x512',type:'image/png'}]};
+var l3=document.createElement('link');l3.rel='manifest';l3.href='data:application/json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l3);
+window.__icon=u;}catch(e){}})();
+</script>
+<style>
+:root{--bg:#0f1535;--card:#1a2250;--card2:#232d66;--tx:#eef0ff;--mut:#9aa3d6;--ac:#ffd36e;--ac2:#7c8cff;--ok:#4fd1a1;--bad:#ff6b81;--fs:16px}
+body.light{--bg:#f1f3ff;--card:#fff;--card2:#e4e8ff;--tx:#161b44;--mut:#5b6399;--ac:#c77d00;--ac2:#4a5ae0}
+body.dim{filter:brightness(.6) sepia(.5)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;min-height:100vh;padding-bottom:150px}
+#splash{position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#2a3482,#0b0f2b);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s}
+#splash .m{font-size:80px;animation:fl 2s ease-in-out}
+#splash h1{margin:10px 0 4px}#splash p{color:#ffe9a8;margin:0}
+@keyframes fl{0%{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.1) rotate(5deg);opacity:1}100%{transform:scale(1)}}
+header{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+header h2{margin:0;font-size:1.35rem}
+.hb{background:var(--card);border:0;color:var(--tx);border-radius:12px;padding:8px 11px;font-size:1.1rem;margin-inline-start:6px}
+main{padding:8px 14px;max-width:640px;margin:auto}
+.tab{display:none}.tab.on{display:block;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #0003}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.mut{color:var(--mut);font-size:.85rem}
+.btn{background:var(--ac);color:#1b1b2f;border:0;border-radius:14px;padding:11px 16px;font-size:1rem;font-weight:700;cursor:pointer;margin:3px}
+.btn.s{background:var(--card2);color:var(--tx)}.btn.d{background:var(--bad);color:#fff}.btn.g{background:var(--ok);color:#06241a}
+input,select,textarea{width:100%;background:var(--card2);color:var(--tx);border:1px solid #ffffff22;border-radius:12px;padding:10px;font-size:1rem;font-family:inherit;margin:4px 0}
+textarea{min-height:80px}
+label{font-size:.88rem;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);display:flex;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -3px 14px #0005}
+nav button{flex:0 0 auto;min-width:64px;background:none;border:0;color:var(--mut);font-size:.72rem;padding:5px 6px;border-radius:12px;font-family:inherit}
+nav button span{display:block;font-size:1.35rem}nav button.on{color:var(--ac);background:var(--card2)}
+.credit{position:fixed;bottom:66px;inset-inline:0;text-align:center;font-size:.72rem;color:var(--mut);pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
+.big{font-size:2.2rem;font-weight:800;color:var(--ac);text-align:center;direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{background:var(--card2);border-radius:14px;padding:10px 14px;font-weight:700;direction:ltr;text-align:center;flex:1;min-width:80px}
+.chip small{display:block;color:var(--mut);font-weight:400;font-size:.7rem}
+.chip.best{outline:2px solid var(--ok)}
+.ck{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #ffffff14}
+.ck input{width:22px;height:22px;margin:0}.ck.done span{text-decoration:line-through;opacity:.55}
+.bar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.circle{width:200px;height:200px;border-radius:50%;margin:16px auto;background:radial-gradient(circle,var(--ac2),#2a3482);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;color:#fff;transition:transform 4s ease-in-out;text-align:center}
+.item{background:var(--card2);border-radius:12px;padding:10px;margin:6px 0}
+.item .t{display:flex;justify-content:space-between;gap:6px;font-weight:700}
+.star{font-size:1.6rem;cursor:pointer;opacity:.35}.star.on{opacity:1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--card2);border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font-size:1.4rem;color:var(--ac)}
+.warn{background:#ff6b8122;border:1px solid var(--bad);border-radius:12px;padding:10px;font-size:.88rem}
+#toast{position:fixed;top:14px;inset-inline:14px;background:var(--ok);color:#06241a;padding:12px;border-radius:14px;z-index:98;text-align:center;font-weight:700;display:none}
+#alarmov{position:fixed;inset:0;background:#000d;z-index:97;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;text-align:center}
+.q{font-weight:700;margin:10px 0 4px}
+.opt{display:block;width:100%;text-align:right;background:var(--card2);color:var(--tx);border:0;border-radius:12px;padding:10px;margin:4px 0;font-family:inherit;font-size:.95rem}
+.tag{display:inline-block;background:var(--card2);padding:3px 9px;border-radius:10px;font-size:.78rem;margin:2px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="m">🌙</div><h1>تنظيم النوم</h1><p>صنع بواسطة ياسين حسام</p></div>
+<div id="toast"></div>
+<div id="alarmov"><div style="font-size:70px">⏰</div><h2 id="alarmtxt">صباح الخير!</h2><button class="btn" onclick="stopAlarm()">إيقاف</button><button class="btn s" onclick="snooze()">غفوة 5 دقايق</button></div>
+
+<header><h2 id="ttl">🌙 تنظيم النوم</h2><div><button class="hb" onclick="toggleTheme()" title="الوضع">🌓</button><button class="hb" onclick="show('settings')" title="الإعدادات">⚙️</button></div></header>
+<main>
+
+<!-- HOME -->
+<section class="tab on" id="t-home">
+ <div class="card"><h3 id="greet">أهلاً</h3><div class="mut" id="homeSub"></div>
+  <div class="big" id="clock">--:--</div>
+  <div class="mut" style="text-align:center" id="nextBed"></div>
+  <div style="text-align:center;margin-top:8px"><button class="btn" onclick="goSleepNow()">😴 هنام دلوقتي</button><button class="btn s" onclick="show('log')">📝 سجّل نومي</button></div></div>
+ <div class="card"><h3>آخر 7 ليالي</h3><canvas id="mini" width="560" height="170" style="width:100%"></canvas><div class="mut" id="miniNote"></div></div>
+ <div class="stats" id="homeStats"></div>
+ <div class="card"><h3>💡 نصيحة النهارده</h3><div id="tipDay"></div><button class="btn s" onclick="newTip()">نصيحة تانية</button></div>
+ <div class="card"><h3>⚡ اختصارات</h3><div class="row">
+  <button class="btn s" onclick="show('cant')">😵 مش جايلي نوم</button>
+  <button class="btn s" onclick="show('sound')">🎧 أصوات</button>
+  <button class="btn s" onclick="show('breath')">🫁 تنفس</button>
+  <button class="btn s" onclick="show('nap')">💤 قيلولة</button></div></div>
+</section>
+
+<!-- CALC -->
+<section class="tab" id="t-calc">
+ <div class="card"><h3>⏰ لازم أصحى الساعة كام؟</h3>
+  <label>وقت الصحيان</label><input type="time" id="wakeIn" value="07:00" oninput="calcBed()">
+  <div class="mut">وقت تنام فيه عشان تصحى في نهاية دورة نوم كاملة (90 دقيقة) + ربع ساعة تنام فيها.</div>
+  <div class="chips" id="bedRes"></div></div>
+ <div class="card"><h3>🛏️ هنام دلوقتي… أصحى إمتى؟</h3>
+  <div class="chips" id="wakeRes"></div>
+  <label>أو اختار وقت نومك</label><input type="time" id="bedIn" oninput="calcWake()"></div>
+ <div class="card"><h3>🎯 عدد ساعات النوم المناسب لسنك</h3>
+  <label>سنك</label><input type="number" id="ageIn" min="1" max="100" placeholder="مثلاً 23" oninput="ageRec()">
+  <div id="ageRes" class="mut"></div></div>
+ <div class="card"><h3>☕ آخر ميعاد للكافيين</h3>
+  <div class="mut">الكافيين بيفضل في الجسم 5–6 ساعات. بنحسب بناءً على وقت نومك المعتاد.</div>
+  <label>وقت نومك المعتاد</label><input type="time" id="cafBed" value="23:30" oninput="caffeine()">
+  <div id="cafRes" style="font-weight:700;margin-top:6px"></div></div>
+ <div class="card"><h3>🍽️ آخر وجبة</h3><div id="mealRes" class="mut"></div></div>
+</section>
+
+<!-- LOG -->
+<section class="tab" id="t-log">
+ <div class="card"><h3>📝 سجّل ليلة نوم</h3>
+  <div class="row"><div><label>نمت الساعة</label><input type="time" id="lBed" value="23:30"></div><div><label>صحيت الساعة</label><input type="time" id="lWake" value="07:00"></div></div>
+  <label>التاريخ (ليلة اللي صحيت صباحها)</label><input type="date" id="lDate">
+  <label>الوقت اللي خدته عشان تنام (دقايق)</label><input type="number" id="lLat" value="15" min="0">
+  <label>صحيت كام مرة في الليل</label><input type="number" id="lWk" value="0" min="0">
+  <label>جودة النوم</label><div id="lStars"></div>
+  <label>المزاج الصبح</label><select id="lMood"><option>😄 ممتاز</option><option>🙂 كويس</option><option selected>😐 عادي</option><option>😩 تعبان</option><option>😡 متعصب</option></select>
+  <label>عوامل أثرت (اختياري)</label>
+  <div class="chips" id="lTags"></div>
+  <label>ملاحظة</label><textarea id="lNote" placeholder="أي حاجة تفتكرها…"></textarea>
+  <button class="btn g" onclick="saveLog()">💾 حفظ</button><button class="btn s" onclick="clearForm()">مسح</button></div>
+ <div class="card"><h3>السجل</h3><input id="logSearch" placeholder="🔎 ابحث في الملاحظات" oninput="renderLogs()"><div id="logList"></div></div>
+</section>
+
+<!-- STATS -->
+<section class="tab" id="t-stats">
+ <div class="card"><h3>📊 إحصائيات</h3>
+  <div class="row"><select id="range" onchange="renderStats()"><option value="7">آخر 7 أيام</option><option value="14">آخر 14 يوم</option><option value="30" selected>آخر 30 يوم</option><option value="9999">الكل</option></select></div>
+  <div class="stats" id="stStats" style="margin-top:8px"></div></div>
+ <div class="card"><h3>ساعات النوم</h3><canvas id="chartH" width="560" height="220" style="width:100%"></canvas></div>
+ <div class="card"><h3>الجودة</h3><canvas id="chartQ" width="560" height="180" style="width:100%"></canvas></div>
+ <div class="card"><h3>🔎 اكتشافات</h3><div id="insights" class="mut"></div></div>
+ <div class="card"><h3>💳 دَين النوم</h3><div id="debt"></div></div>
+ <div class="card"><h3>🏅 أوسمة</h3><div id="badges"></div></div>
+</section>
+
+<!-- WIND DOWN -->
+<section class="tab" id="t-wind">
+ <div class="card"><h3>🌆 روتين قبل النوم</h3><div class="mut">كل ما تعمل الروتين ده بانتظام جسمك بيتعود إن النوم قرب.</div>
+  <div class="bar" style="margin:10px 0"><i id="windBar" style="width:0"></i></div>
+  <div id="windList"></div>
+  <div class="row" style="margin-top:8px"><input id="windNew" placeholder="أضف خطوة…"><button class="btn s" style="flex:0" onclick="addWind()">＋</button></div>
+  <button class="btn s" onclick="resetWind()">🔄 ابدأ ليلة جديدة</button></div>
+ <div class="card"><h3>📵 مؤقت الشاشات</h3><div class="mut">فصّل الموبايل قبل النوم بـ 30–60 دقيقة.</div>
+  <div class="big" id="scrT">30:00</div>
+  <div style="text-align:center"><button class="btn" onclick="scrStart()">ابدأ</button><button class="btn s" onclick="scrStop()">إيقاف</button></div></div>
+ <div class="card"><h3>📓 فضفضة قبل النوم</h3><div class="mut">اكتب اللي في دماغك وسيبه هنا. وكمان اكتب أول 3 حاجات هتعملها بكره.</div>
+  <textarea id="dump" placeholder="اللي شاغلني…"></textarea>
+  <button class="btn g" onclick="saveDump()">حفظ وتفريغ</button>
+  <div id="dumpList"></div></div>
+ <div class="card"><h3>🙏 3 حاجات ممتن ليها</h3>
+  <input id="gr1" placeholder="1"><input id="gr2" placeholder="2"><input id="gr3" placeholder="3">
+  <button class="btn s" onclick="saveGr()">حفظ</button><div id="grList"></div></div>
+</section>
+
+<!-- SOUND -->
+<section class="tab" id="t-sound">
+ <div class="card"><h3>🎧 أصوات تنام عليها</h3><div class="mut">شغالة من غير نت. بتتوقف تلقائياً بمؤقت النوم.</div>
+  <div class="chips" id="sndBtns"></div>
+  <label>مستوى الصوت</label><input type="range" id="vol" min="0" max="100" value="40" oninput="setVol()">
+  <label>مؤقت الإيقاف</label>
+  <select id="sndTimer"><option value="0">بدون</option><option value="10">10 دقايق</option><option value="20">20 دقيقة</option><option value="30" selected>30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option></select>
+  <div class="mut" id="sndInfo" style="margin-top:6px">مفيش صوت شغال</div>
+  <button class="btn d" onclick="sndStop()">⏹ إيقاف</button>
+  <div class="mut" style="margin-top:6px">الصوت بيقل تدريجياً في آخر دقيقة.</div></div>
+ <div class="card"><h3>🔔 الصحيان</h3>
+  <label>وقت المنبه</label><input type="time" id="alTime" value="07:00">
+  <label>نافذة الصحيان الخفيف (دقايق قبل الميعاد)</label><select id="alWin"><option value="0">بدون</option><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option></select>
+  <div class="mut">مع الصفحة مفتوحة وماسحة الشاشة شغالة بيرن في الميعاد. ملحوظة: المتصفح مش بيضمن التنبيه لو الصفحة اتقفلت، فاحتفظ بمنبه الموبايل كاحتياطي.</div>
+  <button class="btn g" onclick="setAlarm()">تفعيل</button><button class="btn s" onclick="clearAlarm()">إلغاء</button>
+  <div id="alInfo" class="mut"></div></div>
+</section>
+
+<!-- BREATH -->
+<section class="tab" id="t-breath">
+ <div class="card"><h3>🫁 تنفس يساعد على النوم</h3>
+  <select id="bType" onchange="bReset()"><option value="478">4-7-8 (الأشهر للنوم)</option><option value="box">تنفس مربع 4-4-4-4</option><option value="478s">بطيء 4-6</option><option value="belly">بطن عميق 5-5</option></select>
+  <div class="circle" id="bCircle">جاهز</div>
+  <div class="mut" style="text-align:center" id="bCount"></div>
+  <div style="text-align:center"><button class="btn" onclick="bStart()">▶ ابدأ</button><button class="btn s" onclick="bReset()">⏹ إيقاف</button></div></div>
+ <div class="card"><h3>💆 استرخاء العضلات التدريجي</h3><div class="mut">شد كل عضلة 5 ثواني ثم سيبها 10 ثواني.</div>
+  <div id="pmr"></div><button class="btn s" onclick="pmrStart()">ابدأ الإرشاد</button><div id="pmrNow" style="font-weight:700;margin-top:8px"></div></div>
+ <div class="card"><h3>🧘 تأمل المسح الجسدي</h3><div id="scanTxt" class="mut">اضغط ابدأ وركّز على كل جزء في جسمك لمدة 15 ثانية.</div><button class="btn s" onclick="scanStart()">ابدأ</button></div>
+</section>
+
+<!-- CANT SLEEP -->
+<section class="tab" id="t-cant">
+ <div class="card"><h3>😵 مش جايلي نوم؟</h3><div class="mut">ماتبصش في الساعة ومتقلقش. جرب بالترتيب:</div>
+  <div id="cantList"></div></div>
+ <div class="card"><h3>⏱️ قاعدة الـ 20 دقيقة</h3><div class="mut">لو عدى 20 دقيقة وماجاش نوم، قوم من السرير واعمل حاجة هادية بإضاءة خافتة، وارجع لما تحس بنعاس.</div>
+  <div class="big" id="cantT">20:00</div><div style="text-align:center"><button class="btn" onclick="cantStart()">ابدأ العد</button><button class="btn s" onclick="cantStop()">إيقاف</button></div></div>
+ <div class="card"><h3>🔢 لعبة العد</h3><div class="mut">عُد تنازلياً من 300 بالطرح 3 (300، 297، 294…) بصوت هادي في دماغك. ده بيشغل العقل بدون تفكير مزعج.</div>
+  <div class="big" id="cntN">300</div><div style="text-align:center"><button class="btn s" onclick="cnt()">−3</button><button class="btn s" onclick="cntR()">من الأول</button></div></div>
+ <div class="card"><h3>🧠 أفكار بتزعجني</h3><div class="mut">اسأل نفسك: هل ممكن أحلها دلوقتي؟ لو لأ، اكتبها في «فضفضة» وارجع للتنفس.</div><button class="btn s" onclick="show('wind')">افتح الفضفضة</button></div>
+</section>
+
+<!-- NAP -->
+<section class="tab" id="t-nap">
+ <div class="card"><h3>💤 مؤقت القيلولة</h3>
+  <div class="chips"><button class="chip" onclick="napStart(20)">20 د<small>انتعاش سريع</small></button><button class="chip" onclick="napStart(30)">30 د<small>خفيفة</small></button><button class="chip" onclick="napStart(90)">90 د<small>دورة كاملة</small></button></div>
+  <div class="row"><input type="number" id="napC" placeholder="دقايق مخصصة" min="1" max="180"><button class="btn s" onclick="napStart(+$('napC').value)">ابدأ</button></div>
+  <div class="big" id="napT">00:00</div><div style="text-align:center"><button class="btn d" onclick="napStop()">إلغاء</button></div>
+  <div class="mut">الأفضل بين 1 و 3 العصر. بلاش قيلولة بعد 5 مساءً.</div></div>
+</section>
+
+<!-- LEARN -->
+<section class="tab" id="t-learn">
+ <div class="card"><h3>🕰️ اعرف نمطك (صباحي/ليلي)</h3><div id="quiz"></div></div>
+ <div class="card"><h3>📚 عادات النوم الصحي</h3><input id="tipSearch" placeholder="🔎 ابحث" oninput="renderTips()"><div id="tipList"></div></div>
+ <div class="card"><h3>🧬 مراحل النوم</h3><div class="mut">كل دورة حوالي 90 دقيقة، والليلة 4–6 دورات.</div>
+  <div class="item"><b>المرحلة 1–2 (نوم خفيف):</b> جسمك بيهدى وسهل تصحى.</div>
+  <div class="item"><b>المرحلة 3 (نوم عميق):</b> ترميم الجسم والمناعة، أكتر في أول الليل.</div>
+  <div class="item"><b>REM (الأحلام):</b> للذاكرة والمزاج، أكتر في آخر الليل.</div></div>
+ <div class="card"><h3>🚩 امتى تروح لدكتور؟</h3><div class="warn">لو بتشخر بشدة مع توقف نفس، نعاس شديد بالنهار، أرق أكتر من 3 أسابيع، حركة رجلين بالليل، أو كوابيس متكررة: اتكلم مع دكتور. التطبيق للتوعية وليس تشخيصاً طبياً.</div></div>
+ <div class="card"><h3>👶 للأطفال (إرشاد عام)</h3>
+  <div class="item">3–5 سنين: 10–13 ساعة</div><div class="item">6–12 سنة: 9–12 ساعة</div><div class="item">13–18 سنة: 8–10 ساعات</div><div class="item">الكبار: 7–9 ساعات</div></div>
+ <div class="card"><h3>🌙 رمضان والنوم</h3><div class="mut">قسّم نومك: 4–5 ساعات بعد السحور أو بعد التراويح، وقيلولة 20–30 دقيقة بعد الظهر. قلل الكافيين بعد الإفطار بساعتين.</div></div>
+</section>
+
+<!-- DREAMS -->
+<section class="tab" id="t-dreams">
+ <div class="card"><h3>💭 دفتر الأحلام</h3>
+  <input id="drT" placeholder="عنوان الحلم"><textarea id="drB" placeholder="اكتب اللي فاكره…"></textarea>
+  <select id="drK"><option>😊 حلو</option><option>😐 عادي</option><option>😨 كابوس</option><option>🤔 غريب</option></select>
+  <button class="btn g" onclick="saveDream()">حفظ</button>
+  <div id="drList"></div></div>
+</section>
+
+<!-- MORE -->
+<section class="tab" id="t-more">
+ <div class="card"><h3>🧮 تقييم نومك</h3><div id="scoreBox" class="mut">سجّل ليلة علشان يتحسب</div></div>
+ <div class="card"><h3>🗓️ خريطة آخر 35 يوم</h3><div id="heat" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div><div class="mut">أخضر = على هدفك · أصفر = قريب · أحمر = قليل · رمادي = بدون تسجيل</div></div>
+ <div class="card"><h3>⚡ تسجيل سريع</h3><div class="mut">نمت بالمعاد المستهدف؟ اضغط وخلاص (تسجيل بالأوقات المستهدفة وجودة 3).</div><button class="btn s" onclick="quickLog()">نمت زي هدفي</button></div>
+ <div class="card"><h3>🕒 ساعة جنب السرير</h3><div class="mut">شاشة سودا بساعة خافتة. اضغط عليها للخروج.</div><button class="btn s" onclick="bedClock()">افتح</button><button class="btn s" onclick="toggleDim()">🕶️ وضع معتم</button></div>
+ <div class="card"><h3>🌙 جدول ليلتك</h3><div class="mut">متى هتكون في كل مرحلة لو نمت في ميعادك المستهدف.</div><div id="nightTl"></div></div>
+ <div class="card"><h3>☕ عداد الكافيين اليوم</h3><div class="stats"><div class="stat"><b id="cafN">0</b>أكواب</div><div class="stat"><b id="cafL">—</b>آخر كوب</div></div><button class="btn s" onclick="addCaf()">＋ كوب</button><button class="btn s" onclick="resetCaf()">تصفير</button><div id="cafW" class="mut"></div></div>
+ <div class="card"><h3>✈️ تعويض السفر (جت لاج)</h3><div class="row"><div><label>فرق التوقيت (ساعات، + شرق / − غرب)</label><input type="number" id="jlD" value="3"></div></div><button class="btn s" onclick="jetlag()">احسب الخطة</button><div id="jlR"></div></div>
+ <div class="card"><h3>🌅 خطة الضوء</h3><div class="mut">الضوء هو أقوى مؤثر على ساعتك.</div>
+  <div class="item">☀️ <b>أول ساعة بعد الصحيان:</b> اطلع للشمس 10–20 دقيقة.</div><div class="item">🌤️ <b>العصر:</b> ضوء طبيعي يثبّت النشاط.</div><div class="item">🌆 <b>بعد المغرب:</b> قلل الإضاءة وخليها صفراء.</div><div class="item">🌑 <b>قبل النوم بساعة:</b> إضاءة خافتة جداً وبدون شاشة ساطعة.</div></div>
+ <div class="card"><h3>🛏️ فحص غرفة النوم</h3><div id="envL"></div><div id="envS" style="font-weight:700"></div></div>
+ <div class="card"><h3>🍌 أكل ينيّم / أكل يصحّي</h3><div class="item"><b>✅ يساعد:</b> موز، لبن دافي، شوفان، لوز، كمثرى، خس، عسل ملعقة صغيرة، شاي بابونج.</div><div class="item"><b>❌ يضر:</b> قهوة، شاي أسود، مشروبات طاقة، شوكولاتة كتير، أكل حار أو دسم، سكر زيادة قبل النوم.</div></div>
+ <div class="card"><h3>🤸 تمدد قبل النوم (5 دقايق)</h3><div id="strNow" style="font-weight:700;min-height:2em"></div><button class="btn s" onclick="strStart()">ابدأ</button></div>
+ <div class="card"><h3>📖 حواديت قبل النوم</h3><div id="stories"></div></div>
+ <div class="card"><h3>🧚 تخيّل هادي</h3><div class="item" id="viz">اضغط للتخيّل</div><button class="btn s" onclick="viz()">تخيّل تاني</button></div>
+ <div class="card"><h3>🤍 جملة تهدّي</h3><div class="item" id="aff"></div><button class="btn s" onclick="aff()">جملة تانية</button></div>
+ <div class="card"><h3>🏁 تحدي الأسبوع</h3><div id="chal"></div></div>
+ <div class="card"><h3>🩺 مقياس الأرق (مبسّط)</h3><div id="isi"></div><div id="isiR" class="item" style="display:none"></div><div class="mut">للتوعية فقط وليس تشخيصاً.</div></div>
+ <div class="card"><h3>😪 مقياس النعاس بالنهار (مبسّط)</h3><div class="mut">احتمال إنك تنام في كل موقف: 0 أبداً · 3 غالباً</div><div id="eps"></div><div id="epsR" class="item" style="display:none"></div></div>
+ <div class="card"><h3>❓ خرافات عن النوم</h3><div id="myth"></div></div>
+ <div class="card"><h3>📤 تصدير CSV</h3><button class="btn s" onclick="csv()">⬇️ حمّل جدول السجل</button></div>
+</section>
+
+<!-- SETTINGS -->
+<section class="tab" id="t-settings">
+ <div class="card"><h3>🎯 هدفي</h3>
+  <label>ساعات النوم المستهدفة</label><input type="number" step="0.5" id="sGoal" min="4" max="12">
+  <label>وقت النوم المستهدف</label><input type="time" id="sBed">
+  <label>وقت الصحيان المستهدف</label><input type="time" id="sWake">
+  <label>اسمك</label><input id="sName" placeholder="اختياري">
+  <label>تذكير قبل النوم (دقيقة)</label><select id="sRem"><option value="0">بدون</option><option value="15">15</option><option value="30" selected>30</option><option value="60">60</option></select>
+  <label>حجم الخط</label><input type="range" min="14" max="22" id="sFs" oninput="applyFs(this.value)">
+  <button class="btn g" onclick="saveSettings()">💾 حفظ</button></div>
+ <div class="card"><h3>🔔 الإشعارات</h3><button class="btn s" onclick="askNotif()">اسمح بالإشعارات</button><div class="mut" id="notifSt"></div></div>
+ <div class="card"><h3>💾 نسخة احتياطية</h3>
+  <button class="btn s" onclick="exportData()">⬇️ تصدير</button><button class="btn s" onclick="$('imp').click()">⬆️ استيراد</button><input type="file" id="imp" accept=".json" style="display:none" onchange="importData(event)">
+  <button class="btn s" onclick="shareReport()">📤 مشاركة تقرير أسبوعي</button>
+  <button class="btn d" onclick="wipe()">🗑️ مسح كل البيانات</button></div>
+ <div class="card"><h3>ℹ️ عن التطبيق</h3><div class="mut">تنظيم النوم، يشتغل بدون إنترنت وبياناتك على جهازك فقط. التطبيق للتوعية وليس بديلاً عن الطبيب.</div><div style="margin-top:8px;font-weight:700">صنع بواسطة ياسين حسام</div></div>
+</section>
+</main>
+<div class="credit">صنع بواسطة ياسين حسام</div>
+<nav id="nav"></nav>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var TABS=[['home','🏠','الرئيسية'],['calc','⏰','احسب'],['log','📝','سجل'],['stats','📊','إحصائيات'],['wind','🌆','قبل النوم'],['sound','🎧','أصوات'],['breath','🫁','تنفس'],['cant','😵','مش نايم'],['nap','💤','قيلولة'],['learn','📚','تعلم'],['dreams','💭','أحلام'],['more','✨','المزيد']];
+var DB;
+function load(){try{DB=JSON.parse(localStorage.getItem('sleepApp')||'{}')}catch(e){DB={}}
+ DB.logs=DB.logs||[];DB.dumps=DB.dumps||[];DB.gr=DB.gr||[];DB.dreams=DB.dreams||[];DB.set=DB.set||{goal:8,bed:'23:30',wake:'07:00',name:'',rem:30,fs:16};
+ DB.wind=DB.wind||{items:['أطفي الأنوار الساطعة','أشرب مية (مش كتير)','أفصل الموبايل','أغسل وشي وأسناني','أجهز لبس بكره','تنفس 4-7-8 دقيقتين','أقرا كام صفحة'],done:[]};}
+function save(){localStorage.setItem('sleepApp',JSON.stringify(DB))}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){e.style.display='none'},2500)}
+function pad(n){return (n<10?'0':'')+n}
+function fmt(d){return pad(d.getHours())+':'+pad(d.getMinutes())}
+function toMin(t){var p=t.split(':');return +p[0]*60+ +p[1]}
+function minFmt(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
+function dur(b,w){var d=toMin(w)-toMin(b);if(d<=0)d+=1440;return d}
+function hm(m){return Math.floor(m/60)+'س '+Math.round(m%60)+'د'}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* nav */
+function buildNav(){$('nav').innerHTML=TABS.map(function(t){return '<button id="nb-'+t[0]+'" onclick="show(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+function show(id){document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('on')});$('t-'+id).classList.add('on');
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('on')});var nb=$('nb-'+id);if(nb){nb.classList.add('on');nb.scrollIntoView({inline:'center',block:'nearest'})}
+ window.scrollTo(0,0);
+ if(id=='home')renderHome();if(id=='stats')renderStats();if(id=='log')renderLogs();if(id=='wind')renderWind();if(id=='learn'){renderTips();renderQuiz()}if(id=='dreams')renderDreams();if(id=='more')renderMore();if(id=='settings')fillSettings();if(id=='calc'){calcBed();calcWake();caffeine();meal()}}
+
+/* theme */
+function toggleTheme(){var l=document.body.classList.toggle('light');DB.light=l;save()}
+function applyFs(v){document.documentElement.style.setProperty('--fs',v+'px')}
+
+/* TIPS */
+var TIPS=['نام واصحى في نفس الميعاد كل يوم حتى الإجازة. ده أقوى عامل لتظبيط الساعة البيولوجية.','اتعرض لضوء الشمس 10–20 دقيقة أول ما تصحى.','الغرفة باردة ومظلمة وهادية: حوالي 18–22 درجة.','بلاش كافيين بعد العصر (6 ساعات قبل النوم على الأقل).','وقف الشاشات قبل النوم بساعة، أو فعّل وضع القراءة وقلل السطوع.','السرير للنوم فقط. بلاش مذاكرة أو شغل عليه.','ما تاكلش وجبة تقيلة قبل النوم بـ 3 ساعات.','الرياضة بتحسن النوم، بس بلاش تمرين عنيف قبل النوم بساعتين.','سيب الموبايل بعيد عن السرير أو في الوضع الصامت.','القيلولة تكون أقل من 30 دقيقة ومش بعد 5 العصر.','حمام دافي قبل النوم بساعة بيساعد الجسم يبرد وبعدين ينعس.','التدخين والنيكوتين بيخلوا النوم متقطع.','الكحول بيخليك تنام بسرعة بس النوم بيبقى سطحي.','لو مش جايلك نوم بعد 20 دقيقة قوم اعمل حاجة هادية.','متبصش في الساعة بالليل. بتزود التوتر.','اكتب اللي شاغلك على ورقة قبل النوم.','المخدة والمرتبة المريحة فرق كبير. غيّرهم كل 7–10 سنين.','سدادة الأذن وغطا العين ممكن يفرقوا لو في ضوضاء أو ضوء.','قلل المية قبل النوم بساعة عشان ماتقومش للحمام.','ضوء الصبح + ضوء خافت بالليل = ساعة بيولوجية سليمة.','نوم الإجازة الزيادة مش بيعوض كل الدين، بس ساعة أو ساعتين زيادة مفيدة.','لو بتشتغل بالليل: نام في غرفة مظلمة تماماً وكمّل بقيلولة.','ماتشربش مشروبات الطاقة بعد الظهر.','المغنيسيوم والمكملات: اسأل الدكتور الأول.'];
+var tipIdx=0;
+function newTip(){tipIdx=(tipIdx+1+Math.floor(Math.random()*5))%TIPS.length;$('tipDay').textContent=TIPS[tipIdx]}
+function renderTips(){var q=($('tipSearch').value||'').trim();$('tipList').innerHTML=TIPS.filter(function(t){return !q||t.indexOf(q)>-1}).map(function(t,i){return '<div class="item">'+esc(t)+'</div>'}).join('')||'<div class="mut">لا نتائج</div>'}
+
+/* HOME */
+function renderHome(){var h=new Date().getHours();var g=h<5?'لسه صاحي؟ 🌙':h<12?'صباح الخير ☀️':h<17?'نهارك سعيد 🌤️':h<21?'مساء الخير 🌆':'ليلة سعيدة 🌙';
+ $('greet').textContent=g+(DB.set.name?' يا '+DB.set.name:'');
+ $('homeSub').textContent='هدفك: '+DB.set.goal+' ساعات · نوم '+DB.set.bed+' · صحيان '+DB.set.wake;
+ var now=new Date();var tm=toMin(DB.set.bed);var cur=now.getHours()*60+now.getMinutes();var diff=tm-cur;if(diff<-120)diff+=1440;
+ $('nextBed').textContent=diff>0?'باقي '+hm(diff)+' على ميعاد النوم':'عدّى ميعاد نومك. يلا ننام 😴';
+ var L=lastN(7);var avg=L.length?L.reduce(function(a,l){return a+l.mins},0)/L.length:0;
+ var streak=goalStreak();
+ $('homeStats').innerHTML='<div class="stat"><b>'+(L.length?hm(avg):'—')+'</b>متوسط آخر 7</div><div class="stat"><b>'+streak+'</b>أيام متتالية على الهدف</div><div class="stat"><b>'+DB.logs.length+'</b>ليلة مسجلة</div><div class="stat"><b>'+(L.length?(L.reduce(function(a,l){return a+l.q},0)/L.length).toFixed(1):'—')+'/5</b>متوسط الجودة</div>';
+ drawBars($('mini'),lastN(7),false);
+ $('miniNote').textContent=L.length?'الخط المتقطع = هدفك':'سجّل أول ليلة علشان يظهر الرسم';
+ $('tipDay').textContent=TIPS[(new Date().getDate()+tipIdx)%TIPS.length];if(DB.logs.length){var sc=nightScore(DB.logs[DB.logs.length-1]);$('homeSub').textContent+=' · تقييم آخر ليلة '+sc+' ('+grade(sc)+')'}}
+setInterval(function(){var e=$('clock');if(e)e.textContent=fmt(new Date())},1000);
+function goSleepNow(){show('calc');calcWake();window.scrollTo(0,300)}
+
+/* CALC */
+function calcBed(){var w=toMin($('wakeIn').value||'07:00');var out='';
+ [6,5,4,3].forEach(function(c){var b=w-c*90-15;out+='<div class="chip'+(c==5||c==6?' best':'')+'">'+minFmt(b)+'<small>'+c+' دورات · '+(c*1.5)+' س</small></div>'});
+ $('bedRes').innerHTML=out}
+function calcWake(){var b;var bi=$('bedIn').value;if(bi)b=toMin(bi);else{var n=new Date();b=n.getHours()*60+n.getMinutes()}
+ var out='';[3,4,5,6].forEach(function(c){out+='<div class="chip'+(c>=5?' best':'')+'">'+minFmt(b+15+c*90)+'<small>'+c+' دورات · '+(c*1.5)+' س</small></div>'});$('wakeRes').innerHTML=out}
+function ageRec(){var a=+$('ageIn').value;var r=!a?'':a<=2?'11–14 ساعة':a<=5?'10–13 ساعة':a<=13?'9–12 ساعة':a<=17?'8–10 ساعات':a<=64?'7–9 ساعات':'7–8 ساعات';$('ageRes').textContent=r?'المناسب لسنك: '+r:''}
+function caffeine(){var b=toMin($('cafBed').value||'23:30');$('cafRes').textContent='آخر كوباية: '+minFmt(b-360)+' (6 ساعات قبل النوم)'}
+function meal(){var b=toMin(DB.set.bed);$('mealRes').innerHTML='آخر وجبة تقيلة: <b>'+minFmt(b-180)+'</b> · آخر سناك خفيف: <b>'+minFmt(b-60)+'</b>'}
+
+/* LOG */
+var curQ=3,curTags=[];var TAGSL=['☕ كافيين','🏋️ رياضة','📱 موبايل قبل النوم','🍔 أكل تقيل','😰 توتر','🎮 ألعاب','🔊 ضوضاء','🌡️ حر','🤒 مرض','🕌 قيام/سحور','🛌 قيلولة طويلة','🚽 حمام'];
+function buildStars(){$('lStars').innerHTML=[1,2,3,4,5].map(function(i){return '<span class="star'+(i<=curQ?' on':'')+'" onclick="curQ='+i+';buildStars()">⭐</span>'}).join('')}
+function buildTags(){$('lTags').innerHTML=TAGSL.map(function(t){return '<span class="tag" style="cursor:pointer;'+(curTags.indexOf(t)>-1?'background:var(--ac);color:#111':'')+'" onclick="togTag(\''+t+'\')">'+t+'</span>'}).join('')}
+function togTag(t){var i=curTags.indexOf(t);if(i>-1)curTags.splice(i,1);else curTags.push(t);buildTags()}
+function clearForm(){curQ=3;curTags=[];$('lNote').value='';buildStars();buildTags()}
+function saveLog(){var b=$('lBed').value,w=$('lWake').value,d=$('lDate').value||today();if(!b||!w){toast('اكتب الوقتين');return}
+ var m=dur(b,w);if(m<60||m>960){if(!confirm('المدة '+hm(m)+'. متأكد؟'))return}
+ var e={id:Date.now(),date:d,bed:b,wake:w,mins:m,lat:+$('lLat').value||0,wk:+$('lWk').value||0,q:curQ,mood:$('lMood').value,tags:curTags.slice(),note:$('lNote').value.trim()};
+ var ix=DB.logs.findIndex(function(l){return l.date==d});if(ix>-1){if(!confirm('في تسجيل لنفس اليوم. استبدله؟'))return;DB.logs[ix]=e}else DB.logs.push(e);
+ DB.logs.sort(function(a,b){return a.date<b.date?-1:1});save();toast('اتحفظ ✅ '+hm(m));clearForm();renderLogs()}
+function renderLogs(){var q=($('logSearch').value||'').trim();var L=DB.logs.slice().reverse().filter(function(l){return !q||(l.note+l.tags.join(' ')+l.mood).indexOf(q)>-1});
+ $('logList').innerHTML=L.map(function(l){return '<div class="item"><div class="t"><span>'+l.date+'</span><span>'+hm(l.mins)+' '+'⭐'.repeat(l.q)+'</span></div><div class="mut">'+l.bed+' ← '+l.wake+' · تأخر نوم '+l.lat+'د · صحيان '+l.wk+'× · '+esc(l.mood)+'</div>'+(l.tags.length?'<div>'+l.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>':'')+(l.note?'<div class="mut">'+esc(l.note)+'</div>':'')+'<button class="btn s" onclick="delLog('+l.id+')">حذف</button></div>'}).join('')||'<div class="mut">لا يوجد سجل بعد</div>'}
+function delLog(id){if(!confirm('حذف؟'))return;DB.logs=DB.logs.filter(function(l){return l.id!=id});save();renderLogs()}
+function lastN(n){var L=DB.logs.slice(-n);return L}
+function goalStreak(){var g=DB.set.goal*60-30,s=0;for(var i=DB.logs.length-1;i>=0;i--){if(DB.logs[i].mins>=g)s++;else break}return s}
+
+/* CHARTS */
+function drawBars(cv,L,full){var c=cv.getContext('2d');var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ var cs=getComputedStyle(document.body);var tx=cs.getPropertyValue('--mut').trim(),ac=cs.getPropertyValue('--ac2').trim(),ok=cs.getPropertyValue('--ok').trim();
+ if(!L.length){c.fillStyle=tx;c.font='16px Tahoma';c.textAlign='center';c.fillText('لا بيانات',W/2,H/2);return}
+ var max=Math.max(12,Math.ceil(Math.max.apply(null,L.map(function(l){return l.mins/60}))));var padB=26,padT=8;var ch=H-padB-padT;var bw=Math.min(50,(W-20)/L.length-6);
+ var gy=padT+ch-(DB.set.goal/max)*ch;c.strokeStyle=tx;c.setLineDash([5,5]);c.beginPath();c.moveTo(0,gy);c.lineTo(W,gy);c.stroke();c.setLineDash([]);
+ L.forEach(function(l,i){var x=10+i*((W-20)/L.length)+((W-20)/L.length-bw)/2;var h=(l.mins/60/max)*ch;c.fillStyle=l.mins/60>=DB.set.goal-.5?ok:ac;c.fillRect(x,padT+ch-h,bw,h);
+  c.fillStyle=tx;c.font='12px Tahoma';c.textAlign='center';c.fillText((l.mins/60).toFixed(1),x+bw/2,padT+ch-h-3);if(L.length<=15)c.fillText(l.date.slice(5),x+bw/2,H-8)})}
+function drawLine(cv,L){var c=cv.getContext('2d');var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);var cs=getComputedStyle(document.body);var tx=cs.getPropertyValue('--mut').trim(),ac=cs.getPropertyValue('--ac').trim();
+ if(L.length<2){c.fillStyle=tx;c.font='16px Tahoma';c.textAlign='center';c.fillText('محتاج ليلتين على الأقل',W/2,H/2);return}
+ c.strokeStyle=ac;c.lineWidth=3;c.beginPath();L.forEach(function(l,i){var x=15+i*(W-30)/(L.length-1);var y=H-15-((l.q-1)/4)*(H-30);if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.stroke();
+ L.forEach(function(l,i){var x=15+i*(W-30)/(L.length-1);var y=H-15-((l.q-1)/4)*(H-30);c.fillStyle=ac;c.beginPath();c.arc(x,y,4,0,7);c.fill()})}
+function rangeLogs(){var r=+$('range').value;return DB.logs.slice(-r)}
+function renderStats(){var L=rangeLogs();var n=L.length;
+ var avg=n?L.reduce(function(a,l){return a+l.mins},0)/n:0;var best=n?L.reduce(function(a,l){return l.q>a.q?l:a},L[0]):null;
+ var aq=n?L.reduce(function(a,l){return a+l.q},0)/n:0;var alat=n?L.reduce(function(a,l){return a+l.lat},0)/n:0;var awk=n?L.reduce(function(a,l){return a+l.wk},0)/n:0;
+ var eff=n?100*avg/(avg+alat):0;
+ $('stStats').innerHTML='<div class="stat"><b>'+(n?hm(avg):'—')+'</b>متوسط النوم</div><div class="stat"><b>'+(n?aq.toFixed(1):'—')+'</b>متوسط الجودة</div><div class="stat"><b>'+(n?Math.round(alat)+'د':'—')+'</b>متوسط تأخر النوم</div><div class="stat"><b>'+(n?awk.toFixed(1):'—')+'</b>مرات الصحيان</div><div class="stat"><b>'+(n?Math.round(eff)+'%':'—')+'</b>كفاءة النوم</div><div class="stat"><b>'+(n?Math.max.apply(null,L.map(function(l){return l.mins}))/60:'—')+'</b>أطول نوم (س)</div>';
+ drawBars($('chartH'),L.slice(-14),true);drawLine($('chartQ'),L.slice(-20));
+ // insights
+ var ins=[];if(n>=3){
+  var sd=Math.sqrt(L.reduce(function(a,l){return a+Math.pow(toMin(l.bed)>720?toMin(l.bed)-1440:toMin(l.bed),2)},0)/n-Math.pow(L.reduce(function(a,l){return a+(toMin(l.bed)>720?toMin(l.bed)-1440:toMin(l.bed))},0)/n,2));
+  ins.push(sd<45?'✅ ميعاد نومك ثابت تقريباً. ممتاز.':'⚠️ ميعاد نومك بيتغير كتير (±'+Math.round(sd)+' دقيقة). ثبّته.');
+  var tg={};L.forEach(function(l){l.tags.forEach(function(t){tg[t]=tg[t]||[];tg[t].push(l.q)})});
+  Object.keys(tg).forEach(function(t){if(tg[t].length>=2){var a=tg[t].reduce(function(x,y){return x+y},0)/tg[t].length;if(a<aq-.5)ins.push('📉 في الليالي اللي فيها «'+t+'» جودة نومك أقل ('+a.toFixed(1)+')');if(a>aq+.5)ins.push('📈 «'+t+'» مرتبط بنوم أحسن ('+a.toFixed(1)+')')}});
+  if(avg/60<DB.set.goal-1)ins.push('😴 متوسطك أقل من هدفك بساعة أو أكتر.');if(alat>30)ins.push('⏳ بتاخد وقت طويل عشان تنام. جرب تنفس 4-7-8 وروتين قبل النوم.');if(awk>=2)ins.push('🌙 بتصحى كتير بالليل. قلل السوائل والكافيين.');
+  var wk=L.filter(function(l){var d=new Date(l.date).getDay();return d==5||d==6}),wd=L.filter(function(l){var d=new Date(l.date).getDay();return d!=5&&d!=6});
+  if(wk.length&&wd.length){var a1=wk.reduce(function(a,l){return a+l.mins},0)/wk.length,a2=wd.reduce(function(a,l){return a+l.mins},0)/wd.length;if(a1-a2>90)ins.push('📅 بتنام في الإجازة أكتر بـ '+hm(a1-a2)+' من أيام الشغل. ده ممكن يبوظ الساعة.')}
+ }else ins.push('سجّل 3 ليالي على الأقل علشان تظهر الاكتشافات.');
+ $('insights').innerHTML=ins.map(function(i){return '<div class="item">'+i+'</div>'}).join('');
+ var last7=DB.logs.slice(-7);var debt=last7.reduce(function(a,l){return a+(DB.set.goal*60-l.mins)},0);
+ $('debt').innerHTML=last7.length?'<div class="big" style="color:'+(debt>0?'var(--bad)':'var(--ok)')+'">'+(debt>0?'−':'+')+hm(Math.abs(debt))+'</div><div class="mut" style="text-align:center">'+(debt>0?'عليك دَين نوم الأسبوع ده. عوّضه بنوم بدري، مش بقيلولة طويلة.':'ممتاز! مفيش دَين نوم.')+'</div>':'<div class="mut">لا بيانات</div>';
+ var B=[];if(DB.logs.length>=1)B.push(['🌱','أول ليلة']);if(DB.logs.length>=7)B.push(['📅','7 ليالي']);if(DB.logs.length>=30)B.push(['🏆','30 ليلة']);if(goalStreak()>=3)B.push(['🔥','3 ليالي على الهدف']);if(goalStreak()>=7)B.push(['💎','أسبوع على الهدف']);if(DB.dreams.length>=3)B.push(['💭','حالم']);if(DB.dumps.length>=3)B.push(['📓','مفرّغ أفكار']);
+ $('badges').innerHTML=B.length?B.map(function(b){return '<span class="tag" style="font-size:.95rem">'+b[0]+' '+b[1]+'</span>'}).join(''):'<div class="mut">كمّل التسجيل لتفتح الأوسمة</div>'}
+
+/* WIND */
+function renderWind(){var w=DB.wind;$('windList').innerHTML=w.items.map(function(t,i){var d=w.done.indexOf(i)>-1;return '<div class="ck'+(d?' done':'')+'"><input type="checkbox" '+(d?'checked':'')+' onchange="togWind('+i+')"><span style="flex:1">'+esc(t)+'</span><button class="hb" onclick="delWind('+i+')">✕</button></div>'}).join('');
+ $('windBar').style.width=(w.items.length?100*w.done.length/w.items.length:0)+'%';
+ $('dumpList').innerHTML=DB.dumps.slice(-3).reverse().map(function(d){return '<div class="item mut">'+d.date+': '+esc(d.t)+'</div>'}).join('');
+ $('grList').innerHTML=DB.gr.slice(-3).reverse().map(function(d){return '<div class="item mut">'+d.date+': '+d.l.map(esc).join(' · ')+'</div>'}).join('')}
+function togWind(i){var d=DB.wind.done,k=d.indexOf(i);if(k>-1)d.splice(k,1);else d.push(i);save();renderWind();if(d.length==DB.wind.items.length)toast('خلصت الروتين. تصبح على خير 🌙')}
+function addWind(){var v=$('windNew').value.trim();if(!v)return;DB.wind.items.push(v);$('windNew').value='';save();renderWind()}
+function delWind(i){DB.wind.items.splice(i,1);DB.wind.done=[];save();renderWind()}
+function resetWind(){DB.wind.done=[];save();renderWind()}
+var scrTm,scrLeft=1800;function scrStart(){scrStop();scrLeft=1800;scrTm=setInterval(function(){scrLeft--;$('scrT').textContent=pad(Math.floor(scrLeft/60))+':'+pad(scrLeft%60);if(scrLeft<=0){scrStop();beep();toast('📵 سيب الموبايل دلوقتي')}},1000)}
+function scrStop(){clearInterval(scrTm)}
+function saveDump(){var v=$('dump').value.trim();if(!v)return;DB.dumps.push({date:today(),t:v});$('dump').value='';save();toast('اتفرغت. ارتاح 🌿');renderWind()}
+function saveGr(){var l=[$('gr1').value,$('gr2').value,$('gr3').value].filter(function(x){return x.trim()});if(!l.length)return;DB.gr.push({date:today(),l:l});$('gr1').value=$('gr2').value=$('gr3').value='';save();toast('🙏');renderWind()}
+
+/* AUDIO */
+var AC,sndNode,gainN,sndTimerH,sndFade,curSnd='';
+var SNDS=[['white','⚪ أبيض'],['pink','🌸 وردي'],['brown','🟤 بني عميق'],['rain','🌧️ مطر'],['ocean','🌊 موج'],['fan','🌀 مروحة'],['wind','🍃 هواء'],['bin','🧠 دلتا 2Hz']];
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;AC=new C()}if(AC.state=='suspended')AC.resume();return AC}
+function noiseBuf(type){var a=ctx();var len=a.sampleRate*4,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);var l=0,b0=0,b1=0,b2=0;
+ for(var i=0;i<len;i++){var w=Math.random()*2-1;if(type=='brown'){l=(l+.02*w)/1.02;d[i]=l*3.5}else if(type=='pink'){b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.05;d[i]=(b0+b1+b2+w*.18)*.2}else d[i]=w*.5}return b}
+function sndPlay(k){sndStop(true);var a=ctx();gainN=a.createGain();gainN.gain.value=$('vol').value/100*.8;gainN.connect(a.destination);curSnd=k;
+ if(k=='bin'){var o1=a.createOscillator(),o2=a.createOscillator();o1.frequency.value=200;o2.frequency.value=202;var m=a.createChannelMerger(2);o1.connect(m,0,0);o2.connect(m,0,1);m.connect(gainN);o1.start();o2.start();sndNode=[o1,o2];}
+ else{var src=a.createBufferSource();var t=(k=='rain'||k=='fan'||k=='ocean'||k=='wind')?(k=='fan'?'brown':k=='rain'?'white':'pink'):k;src.buffer=noiseBuf(t);src.loop=true;var node=src;
+  if(k=='rain'){var f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1200;node.connect(f);node=f}
+  if(k=='fan'){var f2=a.createBiquadFilter();f2.type='lowpass';f2.frequency.value=500;node.connect(f2);node=f2}
+  if(k=='wind'){var f3=a.createBiquadFilter();f3.type='bandpass';f3.frequency.value=500;f3.Q.value=.8;var lf=a.createOscillator(),lg=a.createGain();lf.frequency.value=.12;lg.gain.value=300;lf.connect(lg);lg.connect(f3.frequency);lf.start();node.connect(f3);node=f3}
+  if(k=='ocean'){var g2=a.createGain();g2.gain.value=.5;var lf2=a.createOscillator(),lg2=a.createGain();lf2.frequency.value=.1;lg2.gain.value=.45;lf2.connect(lg2);lg2.connect(g2.gain);lf2.start();var f4=a.createBiquadFilter();f4.type='lowpass';f4.frequency.value=900;node.connect(f4);f4.connect(g2);node=g2}
+  node.connect(gainN);src.start();sndNode=[src]}
+ var nm=SNDS.filter(function(s){return s[0]==k})[0][1];var mins=+$('sndTimer').value;$('sndInfo').textContent='شغال: '+nm+(mins?' · يتوقف بعد '+mins+' دقيقة':'');
+ if(mins){sndTimerH=setTimeout(function(){fadeOut()},Math.max(1000,mins*60000-60000));}}
+function fadeOut(){if(!gainN)return;var a=ctx();gainN.gain.setTargetAtTime(0,a.currentTime,15);sndFade=setTimeout(function(){sndStop()},60000)}
+function sndStop(keep){clearTimeout(sndTimerH);clearTimeout(sndFade);if(sndNode){sndNode.forEach(function(n){try{n.stop()}catch(e){}});sndNode=null}if(gainN){try{gainN.disconnect()}catch(e){}gainN=null}curSnd='';if(!keep)$('sndInfo').textContent='مفيش صوت شغال'}
+function setVol(){if(gainN)gainN.gain.value=$('vol').value/100*.8}
+function beep(n){try{var a=ctx();[0,.3,.6].forEach(function(t,i){var o=a.createOscillator(),g=a.createGain();o.frequency.value=880+i*100;g.gain.value=.15;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])}
+
+/* ALARM */
+var alH,alSt,snzH,alBeepH;
+function setAlarm(){var t=$('alTime').value;if(!t)return;DB.alarm={t:t,win:+$('alWin').value};save();runAlarm();toast('⏰ تم التفعيل. سيب الشاشة شغالة')}
+function clearAlarm(){DB.alarm=null;save();clearInterval(alH);$('alInfo').textContent='';toast('اتلغى')}
+function runAlarm(){clearInterval(alH);if(!DB.alarm)return;$('alTime').value=DB.alarm.t;$('alWin').value=DB.alarm.win;$('alInfo').textContent='المنبه: '+DB.alarm.t+' (صحيان خفيف من '+minFmt(toMin(DB.alarm.t)-DB.alarm.win)+')';
+ alH=setInterval(function(){var n=new Date();var cur=n.getHours()*60+n.getMinutes();var t=toMin(DB.alarm.t);var key=today()+DB.alarm.t;if(DB.alarmDone==key)return;
+  if(cur>=t-DB.alarm.win&&cur<=t+2){fireAlarm(key)}},5000)}
+function fireAlarm(key){DB.alarmDone=key;save();$('alarmov').style.display='flex';var m=['صباح الخير! ☀️','يلا اصحى، يوم جديد','اتعرض للشمس أول ما تقوم ☀️'];$('alarmtxt').textContent=m[Math.floor(Math.random()*3)];beep();alBeepH=setInterval(beep,4000);notify('⏰ صحيّ النوم','وقت الصحيان');}
+function stopAlarm(){$('alarmov').style.display='none';clearInterval(alBeepH)}
+function snooze(){stopAlarm();snzH=setTimeout(function(){$('alarmov').style.display='flex';beep();alBeepH=setInterval(beep,4000)},300000);toast('غفوة 5 دقايق')}
+
+/* NOTIFS */
+function askNotif(){if(!('Notification' in window)){$('notifSt').textContent='غير مدعوم في هذا المتصفح';return}Notification.requestPermission().then(function(p){$('notifSt').textContent='الحالة: '+(p=='granted'?'مسموح ✅':'مرفوض')})}
+function notify(t,b){try{if('Notification' in window&&Notification.permission=='granted')new Notification(t,{body:b,icon:window.__icon})}catch(e){}}
+function bedReminder(){setInterval(function(){var r=+DB.set.rem;if(!r)return;var n=new Date();var cur=n.getHours()*60+n.getMinutes();var t=toMin(DB.set.bed)-r;var key=today()+'r';if(cur==((t%1440)+1440)%1440&&DB.remDone!=key){DB.remDone=key;save();toast('🌙 فاضل '+r+' دقيقة على النوم. ابدأ الروتين');notify('🌙 قرب ميعاد النوم','فاضل '+r+' دقيقة');beep()}},20000)}
+
+/* BREATH */
+var bTm,bRun=false;var BP={'478':[['شهيق',4],['احبس',7],['زفير',8]],box:[['شهيق',4],['احبس',4],['زفير',4],['احبس',4]],'478s':[['شهيق',4],['زفير',6]],belly:[['شهيق',5],['زفير',5]]};
+function bStart(){bReset();bRun=true;var p=BP[$('bType').value],i=0,cyc=0;(function step(){if(!bRun)return;var s=p[i%p.length];var c=$('bCircle');c.textContent=s[0];c.style.transition='transform '+s[1]+'s ease-in-out';c.style.transform=s[0]=='شهيق'?'scale(1.35)':s[0]=='زفير'?'scale(.7)':c.style.transform;var left=s[1];$('bCount').textContent=left+' · دورة '+(Math.floor(i/p.length)+1);
+ var iv=setInterval(function(){if(!bRun){clearInterval(iv);return}left--;$('bCount').textContent=(left>0?left:'')+' · دورة '+(Math.floor(i/p.length)+1);if(left<=0){clearInterval(iv);i++;if(i>=p.length*8){bReset();$('bCircle').textContent='أحسنت 🌙';return}bTm=setTimeout(step,0)}},1000)})()}
+function bReset(){bRun=false;clearTimeout(bTm);var c=$('bCircle');c.style.transform='scale(1)';c.textContent='جاهز';$('bCount').textContent=''}
+var PMR=['القدمين','السمانة','الفخذين','البطن','اليدين','الذراعين','الكتفين','الوجه والفك'];var pmrT;
+function pmrStart(){clearTimeout(pmrT);var i=0;(function s(){if(i>=PMR.length){$('pmrNow').textContent='سيب جسمك كله… استرخاء تام 🌙';return}$('pmrNow').textContent='شد: '+PMR[i]+' (5 ثواني) ثم سيبها';pmrT=setTimeout(function(){$('pmrNow').textContent='سيب '+PMR[i]+' واسترخي…';pmrT=setTimeout(function(){i++;s()},10000)},5000)})()}
+var SCAN=['أصابع القدمين','القدمين','السمانة','الركبتين','الفخذين','الحوض','البطن','الصدر','الظهر','اليدين','الكتفين','الرقبة','الوجه','قمة الراس'];var scanT;
+function scanStart(){clearTimeout(scanT);var i=0;(function s(){if(i>=SCAN.length){$('scanTxt').textContent='جسمك كله مرتاح. اسمح للنوم يجي 🌙';return}$('scanTxt').textContent='ركّز على: '+SCAN[i++]+' وسيبه يرتاح';scanT=setTimeout(s,15000)})()}
+
+/* CANT */
+var CANT=['🌬️ تنفس 4-7-8 لمدة 4 دورات','🚫 ما تبصش في الساعة','💡 اطفي كل الأضواء وبلاش موبايل','🧦 دفّي رجليك (شراب خفيف)','💆 استرخاء العضلات التدريجي','🧠 تخيّل مكان هادي بالتفصيل','📓 اكتب اللي شاغلك','🚶 بعد 20 دقيقة قوم واعمل حاجة هادية'];
+function renderCant(){$('cantList').innerHTML=CANT.map(function(t,i){return '<div class="ck"><input type="checkbox" onchange="this.parentNode.classList.toggle(\'done\')"><span>'+t+'</span></div>'}).join('')}
+var cT,cL=1200;function cantStart(){cantStop();cL=1200;cT=setInterval(function(){cL--;$('cantT').textContent=pad(Math.floor(cL/60))+':'+pad(cL%60);if(cL<=0){cantStop();beep();toast('قوم من السرير واعمل حاجة هادية')}},1000)}
+function cantStop(){clearInterval(cT)}
+var cn=300;function cnt(){cn-=3;if(cn<0)cn=300;$('cntN').textContent=cn}function cntR(){cn=300;$('cntN').textContent=cn}
+
+/* NAP */
+var nT,nL=0;function napStart(m){if(!m||m<1)return;napStop();nL=m*60;$('napT').textContent=pad(Math.floor(nL/60))+':'+pad(nL%60);nT=setInterval(function(){nL--;$('napT').textContent=pad(Math.floor(nL/60))+':'+pad(nL%60);if(nL<=0){napStop();$('alarmtxt').textContent='خلصت القيلولة ☀️';$('alarmov').style.display='flex';beep();alBeepH=setInterval(beep,4000)}},1000);toast('نوم هنيّ 😴 '+m+' دقيقة')}
+function napStop(){clearInterval(nT);$('napT').textContent='00:00'}
+
+/* QUIZ */
+var QZ=[['تصحى طبيعي (من غير منبه) الساعة:',['قبل 6','7–8','بعد 9']],['أفضل وقت تركيز عندك:',['الصبح بدري','نص النهار','بالليل']],['لو فاضي، بتنام الساعة:',['قبل 10','11–12','بعد 1']],['حاسس بنشاط أكتر:',['أول اليوم','عصر','بعد منتصف الليل']],['الفطار الصبح:',['بجوع','عادي','مبحبوش']]];var qa=[];
+function renderQuiz(){var h='';QZ.forEach(function(q,i){h+='<div class="q">'+(i+1)+'. '+q[0]+'</div>';q[1].forEach(function(o,j){h+='<button class="opt" id="q'+i+'_'+j+'" onclick="qAns('+i+','+j+')">'+o+'</button>'})});h+='<div id="qRes" class="item" style="display:none"></div>';$('quiz').innerHTML=h;qa=[]}
+function qAns(i,j){qa[i]=j;for(var k=0;k<3;k++){var b=$('q'+i+'_'+k);if(b)b.style.outline=k==j?'2px solid var(--ac)':'none'}
+ if(qa.filter(function(x){return x!==undefined}).length==QZ.length){var s=qa.reduce(function(a,b){return a+b},0);var r=s<=3?'🐦 صباحي: نام بدري (10–11) وركّز في أول النهار.':s<=7?'🕊️ متوسط: عندك مرونة. حافظ على ثبات الميعاد.':'🦉 ليلي: اتعرض للشمس الصبح وقلل الضوء بالليل عشان تقدّم ميعادك تدريجياً (15 دقيقة كل كام يوم).';$('qRes').style.display='block';$('qRes').innerHTML='<b>'+r+'</b>'}}
+
+/* DREAMS */
+function saveDream(){var t=$('drT').value.trim(),b=$('drB').value.trim();if(!t&&!b)return;DB.dreams.push({id:Date.now(),date:today(),t:t||'حلم',b:b,k:$('drK').value});$('drT').value=$('drB').value='';save();renderDreams();toast('اتحفظ 💭')}
+function renderDreams(){$('drList').innerHTML=DB.dreams.slice().reverse().map(function(d){return '<div class="item"><div class="t"><span>'+esc(d.t)+'</span><span>'+d.k+'</span></div><div class="mut">'+d.date+'</div><div>'+esc(d.b)+'</div><button class="btn s" onclick="delDream('+d.id+')">حذف</button></div>'}).join('')}
+function delDream(id){DB.dreams=DB.dreams.filter(function(d){return d.id!=id});save();renderDreams()}
+
+/* SETTINGS */
+function fillSettings(){var s=DB.set;$('sGoal').value=s.goal;$('sBed').value=s.bed;$('sWake').value=s.wake;$('sName').value=s.name;$('sRem').value=s.rem;$('sFs').value=s.fs||16;$('notifSt').textContent='الحالة: '+(('Notification' in window)?Notification.permission:'غير مدعوم')}
+function saveSettings(){DB.set={goal:+$('sGoal').value||8,bed:$('sBed').value||'23:30',wake:$('sWake').value||'07:00',name:$('sName').value.trim(),rem:+$('sRem').value,fs:+$('sFs').value};save();toast('اتحفظت ✅');show('home')}
+function exportData(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(DB)],{type:'application/json'}));a.download='sleep-backup-'+today()+'.json';a.click()}
+function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.logs)throw 0;DB=d;save();load();toast('تم الاستيراد ✅');show('home')}catch(x){toast('ملف غير صالح')}};r.readAsText(f)}
+function wipe(){if(confirm('هتمسح كل البيانات؟')&&confirm('متأكد؟ مفيش رجوع.')){localStorage.removeItem('sleepApp');load();show('home');toast('اتمسحت')}}
+function shareReport(){var L=DB.logs.slice(-7);if(!L.length){toast('مفيش بيانات');return}var avg=L.reduce(function(a,l){return a+l.mins},0)/L.length;var t='🌙 تقرير نومي (آخر '+L.length+' ليالي)\nالمتوسط: '+hm(avg)+'\nالجودة: '+(L.reduce(function(a,l){return a+l.q},0)/L.length).toFixed(1)+'/5\nالهدف: '+DB.set.goal+' ساعات\n— تنظيم النوم، صنع بواسطة ياسين حسام';if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(t);toast('اتنسخ التقرير')}}
+
+
+/* ===== MORE ===== */
+function nightScore(l){var g=DB.set.goal*60;var d=Math.max(0,100-Math.abs(l.mins-g)/g*140);var ef=100*l.mins/(l.mins+l.lat);var wk=Math.max(0,100-l.wk*15);return Math.round(.4*d+.2*ef+.2*wk+.2*(l.q*20))}
+function grade(s){return s>=90?'A+':s>=80?'A':s>=70?'B':s>=60?'C':s>=50?'D':'F'}
+function regScore(L){if(L.length<3)return null;var f=function(t){var m=toMin(t);return m>720?m-1440:m};var b=L.map(function(l){return f(l.bed)}),w=L.map(function(l){return toMin(l.wake)});var sd=function(a){var m=a.reduce(function(x,y){return x+y},0)/a.length;return Math.sqrt(a.reduce(function(x,y){return x+Math.pow(y-m,2)},0)/a.length)};return Math.max(0,Math.round(100-(sd(b)+sd(w))/2*0.8))}
+function renderMore(){var L=DB.logs;var h='';if(L.length){var last=L[L.length-1];var s=nightScore(last);var w=L.slice(-7).map(nightScore);var ws=Math.round(w.reduce(function(a,b){return a+b},0)/w.length);var rg=regScore(L.slice(-14));
+ h='<div class="stats"><div class="stat"><b>'+s+'</b>آخر ليلة ('+grade(s)+')</div><div class="stat"><b>'+ws+'</b>متوسط أسبوع ('+grade(ws)+')</div><div class="stat"><b>'+(rg===null?'—':rg)+'</b>انتظام النوم</div><div class="stat"><b>'+Math.round(100*Math.min(1,L.slice(-7).reduce(function(a,l){return a+l.mins},0)/(7*DB.set.goal*60)))+'%</b>تحقيق الهدف الأسبوعي</div></div>'}
+ else h='سجّل ليلة علشان يتحسب';$('scoreBox').innerHTML=h;
+ var hm2='';var map={};L.forEach(function(l){map[l.date]=l});var start=new Date();start.setDate(start.getDate()-34);for(var i=0;i<35;i++){var d=new Date(start);d.setDate(start.getDate()+i);var k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());var l=map[k];var c='#3a4170';if(l){var r=l.mins/60/DB.set.goal;c=r>=.94?'#4fd1a1':r>=.78?'#ffd36e':'#ff6b81'}hm2+='<div style="aspect-ratio:1;border-radius:6px;background:'+c+';font-size:.6rem;display:flex;align-items:center;justify-content:center;color:#0008">'+d.getDate()+'</div>'}$('heat').innerHTML=hm2;
+ var b=toMin(DB.set.bed);var ph=[['نوم خفيف',0,20],['نوم عميق',20,50],['REM',50,60]];var t='';for(var c2=0;c2<5;c2++){var st=b+15+c2*90;t+='<div class="item"><b>دورة '+(c2+1)+'</b> · '+minFmt(st)+' → '+minFmt(st+90)+'<div class="mut">'+(c2<2?'غالبها نوم عميق':c2>2?'غالبها REM وأحلام':'متوازنة')+'</div></div>'}$('nightTl').innerHTML=t;
+ cafRender();envRender();storiesR();chalR();isiR();epsR();mythR();viz();aff()}
+function quickLog(){var d=today();var e={id:Date.now(),date:d,bed:DB.set.bed,wake:DB.set.wake,mins:dur(DB.set.bed,DB.set.wake),lat:15,wk:0,q:3,mood:'😐 عادي',tags:[],note:'تسجيل سريع'};var ix=DB.logs.findIndex(function(l){return l.date==d});if(ix>-1){toast('في تسجيل بنفس اليوم');return}DB.logs.push(e);DB.logs.sort(function(a,b){return a.date<b.date?-1:1});save();toast('اتسجل ✅');renderMore()}
+function bedClock(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000;z-index:200;display:flex;align-items:center;justify-content:center;color:#5a1a1a;font-size:22vw;font-weight:800;direction:ltr';var up=function(){o.textContent=fmt(new Date())};up();var iv=setInterval(up,1000);o.onclick=function(){clearInterval(iv);o.remove()};document.body.appendChild(o)}
+function toggleDim(){document.body.classList.toggle('dim')}
+function cafRender(){var c=DB.caf&&DB.caf.d==today()?DB.caf:{d:today(),n:0,last:''};$('cafN').textContent=c.n;$('cafL').textContent=c.last||'—';var cut=toMin(DB.set.bed)-360;var cur=new Date().getHours()*60+new Date().getMinutes();$('cafW').innerHTML=c.n>=4?'<div class="warn">4 أكواب أو أكتر. كفاية النهارده.</div>':cur>cut&&cut>0?'<div class="warn">عدّى آخر ميعاد كافيين ('+minFmt(cut)+')</div>':'آخر ميعاد ليك: '+minFmt(cut)}
+function addCaf(){var c=DB.caf&&DB.caf.d==today()?DB.caf:{d:today(),n:0,last:''};c.n++;c.last=fmt(new Date());DB.caf=c;save();cafRender()}
+function resetCaf(){DB.caf={d:today(),n:0,last:''};save();cafRender()}
+function jetlag(){var d=+$('jlD').value;if(!d){$('jlR').innerHTML='<div class="mut">اكتب الفرق</div>';return}var days=Math.min(7,Math.ceil(Math.abs(d)/1.5));var step=d>0?-1:1;var h='<div class="mut">اتحرك '+(d>0?'بدري':'متأخر')+' ساعة كل يوم قبل السفر:</div>';var base=toMin(DB.set.bed);for(var i=1;i<=days;i++){h+='<div class="item">اليوم '+i+': نوم '+minFmt(base-(d>0?1:-1)*i*60)+' · صحيان '+minFmt(toMin(DB.set.wake)-(d>0?1:-1)*i*60)+'</div>'}h+='<div class="item">💡 '+(d>0?'السفر شرقاً: ضوء الصبح بعد الوصول، وتجنّب ضوء آخر النهار.':'السفر غرباً: ضوء المسا بعد الوصول.')+' واشرب مية وقلل الكافيين.</div>';$('jlR').innerHTML=h}
+var ENV=['الغرفة مظلمة تماماً','الحرارة 18–22°','هادية أو فيها صوت أبيض','المرتبة والمخدة مريحين','الموبايل بعيد عن السرير','تهوية كويسة','مفيش شاشات في الأوضة','الملايات نضيفة'];
+function envRender(){var d=DB.env||[];$('envL').innerHTML=ENV.map(function(t,i){return '<div class="ck'+(d.indexOf(i)>-1?' done':'')+'"><input type="checkbox" '+(d.indexOf(i)>-1?'checked':'')+' onchange="envT('+i+')"><span>'+t+'</span></div>'}).join('');$('envS').textContent='نتيجة غرفتك: '+d.length+'/'+ENV.length}
+function envT(i){DB.env=DB.env||[];var k=DB.env.indexOf(i);if(k>-1)DB.env.splice(k,1);else DB.env.push(i);save();envRender()}
+var STR=['رقبة: ميّل الراس يمين 20 ثانية','رقبة: ميّل شمال 20 ثانية','كتفين: لف للخلف 10 مرات','ضهر: اقعد وانحني لقدام 30 ثانية','وضع الطفل (child pose) 30 ثانية','اتمدد على ضهرك وضم ركبتك لصدرك 20 ثانية لكل رجل','الفخذ: مدّ رجل واحدة 20 ثانية لكل جنب','نفس عميق 5 مرات'];var strT;
+function strStart(){clearTimeout(strT);var i=0;(function s(){if(i>=STR.length){$('strNow').textContent='خلصت. تصبح على خير 🌙';return}$('strNow').textContent=(i+1)+'/'+STR.length+': '+STR[i++];strT=setTimeout(s,25000)})()}
+var STORIES=[['🌲 الغابة الهادية','تخيّل نفسك ماشي على ممر في غابة هادية. الشمس بتغيب والهوا ناعم. كل خطوة بتحس فيها إن جسمك أخف. في آخر الممر في بحيرة صافية، تقعد جنبها وتسمع المية. مع كل نفس بتحس بنعاس أكتر، وعينيك بتتقل…'],['🏖️ شاطئ بالليل','أنت على رمل دافي، والموج بيجي ويروح بإيقاع ثابت. السما مليانة نجوم. مع كل موجة بتاخد معاها فكرة من دماغك. الموجة تجي… وتاخد… وتروح.'],['🏡 بيت جدي','تخيّل بيت قديم دافي، ريحة خبز وشاي. سرير نضيف وبطانية تقيلة. صوت المطر على الشباك. كل حاجة آمنة، وانت مفيش حاجة لازم تعملها دلوقتي.']];
+function storiesR(){$('stories').innerHTML=STORIES.map(function(s,i){return '<div class="item"><div class="t"><span>'+s[0]+'</span><button class="btn s" onclick="this.parentNode.nextSibling.style.display=\'block\'">اقرا</button></div><div class="mut" style="display:none;margin-top:6px;line-height:1.9">'+s[1]+'</div></div>'}).join('')}
+var VIZ=['تخيّل سلم من 10 درجات، وكل درجة بتنزلها بتحس بهدوء أكتر.','تخيّل سحابة دافية تحت جسمك بترفعك بالراحة.','تخيّل نفسك بتكتب كل فكرة على ورقة وتسيبها تطفو على نهر.','تخيّل لون هادي (أزرق/أخضر) بيملأ جسمك من الراس للقدم.'];
+function viz(){$('viz').textContent=VIZ[Math.floor(Math.random()*VIZ.length)]}
+var AFF=['أنا سايب النهار وراي وأستحق أرتاح.','جسمي عارف ازاي ينام.','اللي مخلصش النهارده هيستنى بكره.','أنا في أمان ومرتاح.','النوم بيجي لوحده لما أبطل أجري وراه.','كل نفس بيرخيني أكتر.'];
+function aff(){$('aff').textContent=AFF[Math.floor(Math.random()*AFF.length)]}
+var CH=['ثبّت ميعاد الصحيان 7 أيام','فصّل الموبايل ساعة قبل النوم 5 ليالي','بلاش كافيين بعد 3 العصر لمدة أسبوع','اتعرض للشمس 15 دقيقة كل صبح','اعمل روتين قبل النوم كامل 5 ليالي','سجّل نومك 7 ليالي'];
+function chalR(){var c=DB.chal||{i:0,days:[]};$('chal').innerHTML='<div class="item"><b>'+CH[c.i%CH.length]+'</b><div class="bar" style="margin:8px 0"><i style="width:'+(c.days.length/7*100)+'%"></i></div>'+c.days.length+'/7 أيام</div><button class="btn g" onclick="chalDone()">أتممت النهارده ✅</button><button class="btn s" onclick="chalNext()">تحدي تاني</button>'}
+function chalDone(){var c=DB.chal||{i:0,days:[]};var t=today();if(c.days.indexOf(t)>-1){toast('اتسجل النهارده');return}c.days.push(t);DB.chal=c;save();if(c.days.length>=7){toast('🏆 خلصت التحدي!');c.i++;c.days=[]}else toast('برافو 💪');chalR()}
+function chalNext(){var c=DB.chal||{i:0,days:[]};c.i++;c.days=[];DB.chal=c;save();chalR()}
+var ISIQ=['صعوبة في بداية النوم','صعوبة في الاستمرار في النوم','الاستيقاظ بدري جداً','عدم الرضا عن نومك','تأثير النوم على نهارك'];var isiA=[];
+function isiR(){$('isi').innerHTML=ISIQ.map(function(q,i){return '<div class="q">'+q+'</div><select onchange="isiS('+i+',this.value)"><option value="">اختر</option><option value="0">لا شيء</option><option value="1">خفيف</option><option value="2">متوسط</option><option value="3">شديد</option><option value="4">شديد جداً</option></select>'}).join('')}
+function isiS(i,v){isiA[i]=v===''?undefined:+v;var n=isiA.filter(function(x){return x!==undefined}).length;if(n==ISIQ.length){var s=isiA.reduce(function(a,b){return a+b},0);var e=$('isiR');e.style.display='block';e.innerHTML='<b>'+s+'/20</b> · '+(s<=7?'ما في أرق واضح.':s<=14?'أرق خفيف. جرّب الروتين والتنفس.':'أرق ملحوظ. يُفضل تستشير دكتور.')}}
+var EPQ=['وانت قاعد بتقرا','وانت بتتفرج على التلفزيون','قاعد ساكن في مكان عام','راكب في العربية كراكب ساعة','بعد الغداء قاعد','بتتكلم مع حد','وانت واقف في طابور','بتسوق العربية وواقف في زحمة'];var epA=[];
+function epsR(){$('eps').innerHTML=EPQ.map(function(q,i){return '<div class="q">'+q+'</div><select onchange="epsS('+i+',this.value)"><option value="">اختر</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>'}).join('')}
+function epsS(i,v){epA[i]=v===''?undefined:+v;var n=epA.filter(function(x){return x!==undefined}).length;if(n==EPQ.length){var s=epA.reduce(function(a,b){return a+b},0);var e=$('epsR');e.style.display='block';e.innerHTML='<b>'+s+'/24</b> · '+(s<=9?'نعاس طبيعي.':s<=15?'نعاس زيادة. راجع نومك.':'نعاس شديد. الأفضل تكلم دكتور (خصوصاً مع السواقة).')}}
+var MY=[['لازم 8 ساعات للكل؟','لأ. الاحتياج بيختلف (7–9 للكبار)، المهم تصحى مرتاح.'],['أعوّض نوم الأسبوع كله في الإجازة؟','بيساعد جزئياً بس بيبوظ الميعاد.'],['الكحول بيحسّن النوم؟','بينيّم أسرع لكن بيضر جودته.'],['الشخير طبيعي دايماً؟','لو معاه توقف نفس أو نعاس شديد، استشر دكتور.'],['الموبايل مضر بس بسبب الضوء؟','الضوء + المحتوى المنبه الاتنين بيأثروا.'],['التمرين ليلاً ممنوع؟','الخفيف مقبول، العنيف قبل النوم بساعتين بيصحّي.']];
+function mythR(){$('myth').innerHTML=MY.map(function(m){return '<div class="item"><b>'+m[0]+'</b><div class="mut">'+m[1]+'</div></div>'}).join('')}
+function csv(){var r=['date,bed,wake,minutes,latency,wakeups,quality,mood,tags,note'];DB.logs.forEach(function(l){r.push([l.date,l.bed,l.wake,l.mins,l.lat,l.wk,l.q,l.mood,l.tags.join('|'),(l.note||'').replace(/[,\n]/g,' ')].join(','))});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.join('\n')],{type:'text/csv'}));a.download='sleep-log.csv';a.click()}
+
+/* INIT */
+load();if(DB.light)document.body.classList.add('light');applyFs(DB.set.fs||16);
+buildNav();buildStars();buildTags();renderCant();$('lDate').value=today();calcBed();calcWake();caffeine();meal();renderHome();$('nb-home').classList.add('on');
+$('bedIn').value='';runAlarm();bedReminder();
+setTimeout(function(){var s=$('splash');s.style.opacity=0;setTimeout(function(){s.style.display='none'},500)},2000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)renderHome()});
+</script>
+</body>
+</html>
