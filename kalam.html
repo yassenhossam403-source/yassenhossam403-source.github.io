@@ -185,10 +185,12 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #cq{font-size:12px;color:#9fd8c6;margin-top:8px;text-align:center;min-height:16px}
 /* مكالمة الفيديو */
 #remoteVideo{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-#localVideo{display:none;position:absolute;top:16px;left:16px;width:92px;height:126px;border-radius:14px;object-fit:cover;background:#000;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.5);transform:scaleX(-1)}
+#selfwrap{display:none;position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;width:96px;height:130px;border-radius:14px;overflow:hidden;background:#111;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.55);transform:scaleX(-1)}
+#selfwrap.hide{display:none!important}
+#localVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;display:block;transform:none;visibility:visible;opacity:1}
 #callscreen.video{padding:0;background:#000}
 #callscreen.video #remoteVideo{display:block}
-#callscreen.video #localVideo{display:block}
+#callscreen.video #selfwrap{display:block}
 #callscreen.video .cinfo{position:absolute;top:0;left:0;right:0;padding:12px 16px 26px;background:linear-gradient(rgba(0,0,0,.66),transparent);z-index:4;text-align:center}
 #callscreen.video .cavatar{display:none}
 #callscreen.video .level{display:none}
@@ -196,8 +198,8 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #callscreen.video .cstate{font-size:12px;margin-top:2px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #callscreen.video .timer{position:absolute;top:12px;right:14px;left:auto;margin:0;font-size:13px;z-index:6;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #callscreen.video #cq{position:absolute;bottom:108px;left:0;right:0;margin:0;z-index:5;text-shadow:0 1px 8px rgba(0,0,0,.9)}
-#callscreen.video .cbtns{position:absolute;bottom:0;left:0;right:0;padding:14px 10px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:6;justify-content:center;gap:12px}
-#callscreen.video .cbtn{width:54px;height:54px;font-size:20px}
+#callscreen.video .cbtns{position:absolute;bottom:0;left:0;right:0;padding:14px 6px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.72));z-index:6;justify-content:center;gap:8px}
+#callscreen.video .cbtn{width:47px;height:47px;font-size:17px}
 #callscreen.video .cbtn .lbl{font-size:8.5px}
 /* lock + toast */
 /* PIN lock */
@@ -282,8 +284,8 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 
 <audio id="remoteAudio" autoplay playsinline></audio>
 <div id="callscreen">
-  <video id="remoteVideo" autoplay playsinline></video>
-  <video id="localVideo" autoplay playsinline muted></video>
+  <video id="remoteVideo" autoplay playsinline webkit-playsinline></video>
+  <div id="selfwrap"><video id="localVideo" autoplay muted playsinline webkit-playsinline disablepictureinpicture></video></div>
   <div class="cinfo" id="cinfo" style="width:100%">
     <div class="cavatar" id="cavatar">؟</div>
     <div class="cname" id="cname">—</div>
@@ -1018,9 +1020,48 @@ async function tuneSender(sender){
 }
 async function getMedia(video){
   const a={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1};
+  C.mediaErr='';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ C.mediaErr='NoGUM'; throw new Error('NoGUM'); }
   if(!video) return navigator.mediaDevices.getUserMedia({audio:a});
-  try{ return await navigator.mediaDevices.getUserMedia({audio:a,video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:20,max:24},facingMode:(C.facing||'user')}}); }
-  catch(e){ toast('الكاميرا مش شغالة — هتبقى مكالمة صوت',3500); return navigator.mediaDevices.getUserMedia({audio:a}); }
+  const fm=C.facing||'user';
+  /* بنجرب كذا شكل من القيود: آيفون بيرفض بعض القيود ويرجع خطأ، ومش عايزين نخسر الكاميرا عشان كده */
+  const tries=[{width:{ideal:640},height:{ideal:480},frameRate:{ideal:20},facingMode:fm},{facingMode:fm},true];
+  for(const vc of tries){
+    try{ const st=await navigator.mediaDevices.getUserMedia({audio:a,video:vc}); if(st.getVideoTracks().length) return st; }
+    catch(e){ C.mediaErr=(e&&e.name)||'Error'; }
+  }
+  /* الكاميرا لوحدها + المايك لوحده، ونجمعهم */
+  try{
+    const vs=await navigator.mediaDevices.getUserMedia({video:true});
+    if(vs.getVideoTracks().length){
+      try{ const as=await navigator.mediaDevices.getUserMedia({audio:a}); as.getAudioTracks().forEach(t=>vs.addTrack(t)); }catch(e){}
+      return vs;
+    }
+  }catch(e){ C.mediaErr=(e&&e.name)||C.mediaErr; }
+  if(C.mediaErr==='NotAllowedError'||C.mediaErr==='SecurityError') toast('إذن الكاميرا مقفول — من إعدادات سفاري اسمح بالكاميرا والمايك لكلام',6500);
+  else if(C.mediaErr==='NotFoundError') toast('مفيش كاميرا متاحة على الجهاز',4000);
+  else toast('الكاميرا مش شغالة — هتبقى مكالمة صوت',4000);
+  return navigator.mediaDevices.getUserMedia({audio:a});
+}
+/* عرض كاميرتي: بيتأكد إن العنصر في الصفحة وظاهر، وبيعيد المحاولة زي آيفون ما بيحب */
+function lvEl(){ return document.getElementById('localVideo'); }
+function attachLocal(tries){
+  const v=lvEl(); if(!v) return;
+  const has=!!(C.local&&C.local.getVideoTracks().length);
+  if(!has){ try{ v.srcObject=null; }catch(e){} return; }
+  try{ v.muted=true; v.defaultMuted=true; v.volume=0; }catch(e){}
+  try{ v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('autoplay',''); }catch(e){}
+  try{ v.autoplay=true; }catch(e){}
+  if(v.srcObject!==C.local){
+    try{ v.srcObject=C.local; }
+    catch(e){ try{ v.srcObject=new MediaStream(C.local.getVideoTracks()); }catch(e2){} }
+  }
+  const kick=()=>{ try{ const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} };
+  kick();
+  if(!v.videoWidth||v.readyState<2||v.paused){
+    setTimeout(kick,120); setTimeout(kick,400); setTimeout(kick,1000);
+  }
+  if(tries&&tries>0&&(!v.videoWidth||v.readyState<2)) setTimeout(()=>attachLocal(tries-1),700);
 }
 async function tuneVideoSender(sender){
   try{ const p=sender.getParameters(); if(!p.encodings||!p.encodings.length) p.encodings=[{}];
@@ -1028,13 +1069,33 @@ async function tuneVideoSender(sender){
 }
 function addTracks(){
   if(!C.pc||!C.local) return;
-  C.local.getTracks().forEach(t=>{ const s=C.pc.addTrack(t,C.local); if(t.kind==='audio') tuneSender(s); else if(t.kind==='video') tuneVideoSender(s); });
+  C.local.getTracks().forEach(t=>{
+    const already=C.pc.getSenders().some(x=>x.track===t);
+    const s=already?C.pc.getSenders().find(x=>x.track===t):C.pc.addTrack(t,C.local);
+    if(t.kind==='audio') tuneSender(s); else if(t.kind==='video') tuneVideoSender(s);
+  });
+  /* نتأكد إن كاميرتي فعلًا مبعوتة للطرف التاني */
+  if(C.video&&C.local.getVideoTracks().length&&!C.pc.getSenders().some(x=>x.track&&x.track.kind==='video')){
+    try{ tuneVideoSender(C.pc.addTrack(C.local.getVideoTracks()[0],C.local)); }catch(e){}
+  }
 }
-function showLocal(){
-  const v=document.getElementById('localVideo'); if(!v) return;
-  if(C.local&&C.local.getVideoTracks().length){ if(v.srcObject!==C.local) v.srcObject=C.local; v.muted=true; try{ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){} }
-  else { try{ v.srcObject=null; }catch(e){} }
+function showLocal(){ attachLocal(2); }
+function startSelfWatch(){
+  stopSelfWatch();
+  C.selfWatch=setInterval(()=>{
+    if(!C.video||!C.local) return;
+    if(C.state!=='calling'&&C.state!=='connecting'&&C.state!=='connected') return;
+    const v=lvEl(); if(!v) return;
+    if(!v.srcObject||v.paused||v.readyState<2||v.videoWidth===0) attachLocal(0);
+  },1300);
 }
+function stopSelfWatch(){ if(C.selfWatch){ clearInterval(C.selfWatch); C.selfWatch=null; } }
+function selfVisible(on){ const w=document.getElementById('selfwrap'); if(w) w.classList.toggle('hide',!on); }
+['loadedmetadata','canplay','playing'].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target&&e.target.id==='localVideo'&&C.local){ attachLocal(1); }
+},true));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&C.video&&C.local){ setTimeout(()=>attachLocal(2),200); } });
+window.addEventListener('orientationchange',()=>{ setTimeout(()=>{ if(C.video&&C.local) attachLocal(2); },450); });
 function newPc(){
   const pc=new RTCPeerConnection(ICE);
   pc.onicecandidate=e=>{ if(e.candidate) sendSig({t:'call-ice',cand:e.candidate.toJSON()}); };
@@ -1071,6 +1132,7 @@ const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAAB
   if(C.state==='idle'||C.state==='ended') return;
   try{ if(audioCtx&&audioCtx.state!=='running') audioCtx.resume(); }catch(e){}
   const el=remoteAudioEl(); if(el&&C.remoteStream&&(el.paused||!C.audioOk)) attachRemote();
+  if(C.video&&C.local) attachLocal(1);
 },true));
 function sendSig(obj){ if(C.code) Net.send(C.code,Object.assign({from:S.me.id,at:nowT()},obj)); }
 
@@ -1102,7 +1164,8 @@ function paintCall(){
     btns.push('<button class="cbtn '+(C.muted?'act':'')+'" data-c="mute">'+(C.muted?'🔇':'🎙')+'<span class="lbl">'+(C.muted?'مكتوم':'كتم')+'</span></button>');
     if(C.video){
       btns.push('<button class="cbtn '+(C.camOn?'':'act')+'" data-c="cam">'+(C.camOn?'🎥':'🚫')+'<span class="lbl">'+(C.camOn?'الكاميرا':'مقفولة')+'</span></button>');
-      btns.push('<button class="cbtn" data-c="flip">🔄<span class="lbl">اقلب</span></button>');
+      btns.push('<button class="cbtn '+(C.selfHidden?'act':'')+'" data-c="self">'+(C.selfHidden?'🙈':'👁')+'<span class="lbl">كاميرتي</span></button>');
+      btns.push('<button class="cbtn" data-c="flip">🔄<span class="lbl">اقلب الكاميرا</span></button>');
     }
     btns.push('<button class="cbtn '+(C.speaker?'act':'')+'" data-c="speaker">🔊<span class="lbl">سبيكر</span></button>');
     btns.push('<button class="cbtn hang" data-c="hang">📵<span class="lbl">قطع</span></button>');
@@ -1115,14 +1178,16 @@ async function startCall(video){
   if(!S.active){ toast('افتح محادثة الأول'); return; }
   if(C.state!=='idle'&&C.state!=='ended'){ toast('في مكالمة شغالة'); return; }
   if(!window.RTCPeerConnection){ toast('المتصفح ده مش بيدعم المكالمات'); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast('لازم تفتح الرابط بـ https عشان الكاميرا تشتغل'); return; }
   unlockAudio(); C.remoteStream=null;
   C.video=!!video; C.camOn=true; C.facing='user'; C.incomingVideo=false;
   C.code=S.active; C.peerName=(DB.convs[S.active]||{}).peerName||'صاحبك'; C.role='caller'; C.state='calling';
   showCall(); ring('out');
   try{ C.local=await getMedia(C.video); }catch(e){ C.state='ended'; hideCall(); toast('محتاج إذن المايك'); return; }
-  if(C.video&&!C.local.getVideoTracks().length) C.video=false;
+  C.selfHidden=false; selfVisible(true);
+  if(C.video&&!C.local.getVideoTracks().length){ C.video=false; toast('مفيش كاميرا — المكالمة صوت بس',4000); }
   C.pc=newPc(); addTracks();
-  if(C.video) showLocal();
+  if(C.video){ showLocal(); startSelfWatch(); }
   const offer=await C.pc.createOffer({offerToReceiveAudio:true,offerToReceiveVideo:C.video});
   offer.sdp=mungeSdp(offer.sdp);
   await C.pc.setLocalDescription(offer);
@@ -1171,9 +1236,10 @@ async function acceptCall(){
   C.video=!!C.incomingVideo; C.camOn=true; C.facing='user';
   stopRing(); C.state='connecting'; paintCall();
   try{ C.local=await getMedia(C.video); }catch(e){ endCall(); toast('محتاج إذن المايك'); return; }
-  if(C.video&&!C.local.getVideoTracks().length) C.video=false;
+  C.selfHidden=false; selfVisible(true);
+  if(C.video&&!C.local.getVideoTracks().length){ C.video=false; toast('مفيش كاميرا — المكالمة صوت بس',4000); }
   C.pc=newPc(); addTracks();
-  if(C.video) showLocal();
+  if(C.video){ showLocal(); startSelfWatch(); }
   await C.pc.setRemoteDescription({type:'offer',sdp:C.offerSdp});
   await flushIce();
   const ans=await C.pc.createAnswer();
@@ -1192,6 +1258,7 @@ function callAction(a){
   else if(a==='speaker'){ toggleSpeaker(); }
   else if(a==='cam'){ toggleCam(); }
   else if(a==='flip'){ flipCamera(); }
+  else if(a==='self'){ C.selfHidden=!C.selfHidden; selfVisible(!C.selfHidden); if(!C.selfHidden) attachLocal(2); paintCall(); toast(C.selfHidden?'كاميرتي اتخفت':'كاميرتي ظهرت',1600); }
 }
 function toggleCam(){
   C.camOn=!C.camOn;
@@ -1199,14 +1266,22 @@ function toggleCam(){
   paintCall(); toast(C.camOn?'الكاميرا شغالة':'الكاميرا مقفولة');
 }
 async function flipCamera(){
-  if(!C.local||!C.pc){ return; }
-  C.facing=(C.facing==='environment')?'user':'environment';
-  try{
-    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:C.facing},audio:false});
-    const t=st.getVideoTracks()[0];
-    const sender=C.pc.getSenders().find(x=>x.track&&x.track.kind==='video');
-    if(sender&&t){ await sender.replaceTrack(t); const old=C.local.getVideoTracks()[0]; if(old){ try{ C.local.removeTrack(old); }catch(e){} old.stop(); } C.local.addTrack(t); showLocal(); toast('الكاميرا اتقلبت'); }
-  }catch(e){ toast('مش عارف أقلب الكاميرا'); }
+  if(!C.local) return;
+  const next=(C.facing==='environment')?'user':'environment';
+  let st=null;
+  const tries=[{facingMode:{exact:next}},{facingMode:next},true];
+  for(const vc of tries){ try{ st=await navigator.mediaDevices.getUserMedia({video:vc,audio:false}); break; }catch(e){} }
+  if(!st||!st.getVideoTracks().length){ toast('مفيش كاميرا تانية على الجهاز',3000); return; }
+  const nt=st.getVideoTracks()[0];
+  C.facing=next;
+  const old=C.local.getVideoTracks()[0];
+  const sender=C.pc&&C.pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+  if(sender){ try{ await sender.replaceTrack(nt); }catch(e){} }
+  else if(C.pc){ try{ tuneVideoSender(C.pc.addTrack(nt,C.local)); }catch(e){} }
+  if(old){ try{ C.local.removeTrack(old); }catch(e){} try{ old.stop(); }catch(e){} }
+  try{ C.local.addTrack(nt); }catch(e){}
+  attachLocal(2);
+  toast('الكاميرا اتقلبت',1600);
 }
 function toggleSpeaker(){
   C.speaker=!C.speaker;
@@ -1233,14 +1308,14 @@ function startTimer(){
 }
 function stopTimer(){ if(C.timer){ clearInterval(C.timer); C.timer=null; } }
 function endCall(silent){
-  stopRing(); stopTimer(); stopStats(); stopLevel();
+  stopRing(); stopTimer(); stopStats(); stopLevel(); stopSelfWatch();
   try{ if(C.pc){ C.pc.getSenders().forEach(s=>{try{s.track&&s.track.stop();}catch(e){}}); C.pc.close(); } }catch(e){}
   try{ if(C.local) C.local.getTracks().forEach(t=>t.stop()); }catch(e){}
   if(C.remoteEl){ C.remoteEl.srcObject=null; try{C.remoteEl.removeAttribute('src');}catch(e){} } C.remoteStream=null;
   const rv=document.getElementById('remoteVideo'), lv=document.getElementById('localVideo');
   if(rv){ try{ rv.srcObject=null; }catch(e){} }
   if(lv){ try{ lv.srcObject=null; }catch(e){} }
-  C.video=false; C.camOn=true; C.incomingVideo=false;
+  C.video=false; C.camOn=true; C.incomingVideo=false; C.selfHidden=false; selfVisible(true);
   if(C.state==='connected'||C.state==='connecting') markCallDuration();
   C.pc=null; C.local=null; C.role=null; C.state='ended'; C.pendingIce=[]; C.offerSdp=null; C.started=0;
   stopWake();
