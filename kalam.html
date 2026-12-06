@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>كلام — شات ومكالمة صوت</title>
 <meta name="theme-color" content="#0b7a60">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,7 +34,10 @@ body{
 }
 #app{height:100%;display:flex;flex-direction:column}
 button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,textarea,select{font-family:inherit;font-size:inherit}
+input,textarea,select{font-family:inherit;font-size:16px !important;-webkit-text-size-adjust:100%}
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
+button,.btn,.conv,nav button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#pinlock,#pinkeys,#pinkeys button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 /* splash */
 #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(160deg,#0b7a60,#08130f 70%);color:#fff;transition:opacity .45s ease}
@@ -240,6 +243,7 @@ main{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
   </main>
 </div>
 
+<audio id="remoteAudio" autoplay playsinline></audio>
 <div id="callscreen">
   <div style="width:100%">
     <div class="cavatar" id="cavatar">؟</div>
@@ -288,7 +292,7 @@ const SECURE = !!(window.crypto && window.crypto.subtle && window.isSecureContex
 
 /* ---------- storage ---------- */
 let DB=(()=>{ try{ const raw=JSON.parse(localStorage.getItem(LS)||'{}');
-  return {convs:raw.convs||{},order:raw.order||[],cfg:Object.assign({},DEF.cfg,raw.cfg||{}),me:Object.assign({},DEF.me,raw.me||{}),pin:raw.pin||null};
+  return {convs:raw.convs||{},order:raw.order||[],cfg:Object.assign({},DEF.cfg,raw.cfg||{}),me:Object.assign({},DEF.me,raw.me||{}),pin:raw.pin||null,cid:raw.cid||('k'+Math.random().toString(36).slice(2,12)+Date.now().toString(36))};
 }catch(e){ return {convs:{},order:[],cfg:Object.assign({},DEF.cfg),me:Object.assign({},DEF.me)}; } })();
 let saveTimer=null;
 function save(now){ clearTimeout(saveTimer); const doSave=()=>{ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){ toast('مساحة التخزين اتمليت — امسح محادثة قديمة'); } };
@@ -381,13 +385,14 @@ class Mqtt{
       if(!this.closedByUs) this.state('closed',{was}); };
   }
   _send(u){ if(this.ws&&this.ws.readyState===1){ try{ this.ws.send(u); this.hs.onBytes(0,u.length); return true; }catch(e){} } return false; }
-  _connect(){ this._send(packet(1,0,mstr('MQTT').concat([4,0x02],u16(60),mstr(this.id)))); }
-  subscribe(topic){ this.topics.add(topic); if(!this.ok) return; this._send(packet(8,2,u16(this.pid++).concat(mstr(topic),[0]))); }
+  _connect(){ this._send(packet(1,0,mstr('MQTT').concat([4,0x00],u16(30),mstr(this.id)))); }
+  subscribe(topic){ this.topics.add(topic); if(!this.ok) return; this._send(packet(8,2,u16(this.nid()).concat(mstr(topic),[1]))); }
+  nid(){ this.pid=(this.pid%65000)+1; return this.pid; }
   unsubscribe(topic){ this.topics.delete(topic); }
-  publish(topic,obj){ const payload=enc.encode(JSON.stringify(obj)); return this._send(packet(3,0,mstr(topic).concat(Array.from(payload)))); }
+  publish(topic,obj){ const payload=enc.encode(JSON.stringify(obj)); return this._send(packet(3,2,mstr(topic).concat(u16(this.nid()),Array.from(payload)))); }
   ping(){ if(!this.ok) return; this.pingAt=nowT(); this._send(packet(12,0,[])); }
-  _startPing(){ this._stopPing(); const iv=DB.cfg.saveData?60000:25000;
-    this.pingT=setInterval(()=>{ if(nowT()-this.lastIn>120000){ this.close(); return; } this.ping(); },iv); }
+  _startPing(){ this._stopPing(); const iv=DB.cfg.saveData?20000:12000;
+    this.pingT=setInterval(()=>{ if(nowT()-this.lastIn>45000){ this.close(); return; } this.ping(); },iv); }
   _stopPing(){ if(this.pingT){ clearInterval(this.pingT); this.pingT=null; } }
   close(silent){ this.closedByUs=!!silent; try{ this.ws&&this.ws.close(); }catch(e){} const was=this.ok; this.ok=false; this._stopPing();
     if(!silent){ this.state('closed',{was}); } }
@@ -398,18 +403,19 @@ class Mqtt{
       let mult=1,len=0,byte=0;
       do{ byte=u[i++]; len+=(byte&127)*mult; mult*=128; }while(byte&128 && i<u.length);
       const body=u.slice(i,i+len); i+=len;
-      this._handle(type,body);
+      this._handle(type,body,b0&15);
     }
   }
-  _handle(type,b){
+  _handle(type,b,fl){
     if(type===2){
       if(b[1]===0){ this.ok=true; this.state('online');
-        this.topics.forEach(t=>this._send(packet(8,2,u16(this.pid++).concat(mstr(t),[0]))));
+        this.topics.forEach(t=>this._send(packet(8,2,u16(this.nid()).concat(mstr(t),[1]))));
         this._startPing(); this.ping();
       } else { this.state('error',{msg:'السيرفر رفض الاتصال ('+b[1]+')'}); this.close(); }
     } else if(type===3){
       let p=0; const tl=(b[p]<<8)|b[p+1]; p+=2;
       const topic=dec.decode(b.slice(p,p+tl)); p+=tl;
+      const qos=(fl>>1)&3; if(qos>0){ const pid=(b[p]<<8)|b[p+1]; p+=2; this._send(packet(4,0,u16(pid))); }
       const payload=dec.decode(b.slice(p));
       try{ this.hs.onMsg(topic,JSON.parse(payload)); }catch(e){}
     } else if(type===13){ if(this.pingAt){ S.net.rtt=nowT()-this.pingAt; this.pingAt=0; paintNet(); } }
@@ -423,7 +429,7 @@ const Net={cli:null,url:'',state:'idle',retry:0,timer:null,
     this.url=DB.cfg.custom&&DB.cfg.custom.trim()? DB.cfg.custom.trim() : (BROKERS[DB.cfg.broker]||BROKERS[0]).url;
     if(!/^wss?:\/\//.test(this.url)) this.url='wss://'+this.url;
     this.state='connecting'; paintNet();
-    const cli=new Mqtt(this.url,'kalam-'+rnd(10).toLowerCase(),{
+    const cli=new Mqtt(this.url,DB.cid,{
       onState:(s,x)=>this.onState(s,x),
       onMsg:(t,m)=>onPacket(t,m),
       onBytes:(i,o)=>{ S.net.in+=i; S.net.out+=o; }
@@ -434,7 +440,7 @@ const Net={cli:null,url:'',state:'idle',retry:0,timer:null,
   },
   onState(s,x){
     this.state=s;
-    if(s==='online'){ this.retry=0; flushQueue(); }
+    if(s==='online'){ this.retry=0; flushQueue(); setTimeout(requestSync,1200); }
     if(s==='closed'||s==='error'){
       if(x&&x.msg) toast(x.msg);
       this.retry++;
@@ -451,6 +457,21 @@ const Net={cli:null,url:'',state:'idle',retry:0,timer:null,
   }
 };
 
+/* مزامنة: لما التطبيق يتصل بيطلب اللي فاته، واللي معاه الرسايل بيعيد بعتها (مشفرة) */
+function lastIncoming(c){ let t=0; for(const m of c.msgs){ if(!m.mine&&m.at>t) t=m.at; } return t; }
+async function requestSync(){
+  if(!Net.cli||!Net.cli.ok) return;
+  for(const code of Object.keys(DB.convs)){
+    const c=DB.convs[code];
+    try{ await Net.send(code,{t:'sync',from:S.me.id,since:lastIncoming(c),at:nowT()}); await Net.send(code,{t:'hi',from:S.me.id,name:S.me.name,at:nowT()}); }catch(e){}
+  }
+}
+async function answerSync(code,p){
+  const c=DB.convs[code]; if(!c||!Net.cli||!Net.cli.ok) return;
+  const since=p.since||0; const topic=await topicFor(code);
+  const mine=c.msgs.filter(m=>m.mine&&m.e&&m.at>since).slice(-100);
+  for(const m of mine){ Net.cli.publish(topic,m.e); await new Promise(r=>setTimeout(r,60)); }
+}
 function paintNet(){
   const d=$('#netdot'), t=$('#nettext'); const st=Net.state;
   d.className='dot '+(st==='online'?'on':st==='connecting'?'wait':(st==='closed'||st==='error')?'off':'');
@@ -618,6 +639,7 @@ async function onPacket(topic,m){
     else { c.unread++; notifyMsg(c,body); }
     save(); renderList(); bumpTitle(); return;
   }
+  if(p.t==='sync'){ answerSync(code,p); return; }
   if(p.t==='ty'){ S.typingUntil=nowT()+3000; S.typingName=p.name||'صاحبك'; if(S.active===code) renderChat(); return; }
   if(p.t==='react'){
     const rec=c.msgs.find(x=>x.id===p.mid); if(rec){ const b=plainOf(code,rec); b.react=p.emoji||''; PLAIN[code]=PLAIN[code]||{}; PLAIN[code][rec.id]=b; save(); if(S.active===code) renderChat(); }
@@ -630,6 +652,7 @@ async function onPacket(topic,m){
 }
 
 function notifyMsg(c,m){
+  toast('💬 '+(m.name||'صاحبك')+': '+((m.kind==='img'?'📷 صورة':m.kind==='audio'?'🎤 فويس':m.kind==='loc'?'📍 موقع':m.text)||'').slice(0,50),3200);
   if(DB.cfg.sound) beep(660);
   vibrate([40,60,40]);
   if(DB.cfg.notif&&'Notification' in window&&document.visibilityState!=='visible'&&Notification.permission==='granted'){
@@ -813,19 +836,19 @@ function sendLocation(){
 /* ============================================================
    المكالمة (WebRTC) — جودة منخفضة عشان النت يقل
    ============================================================ */
-const C={pc:null,local:null,remoteEl:null,role:null,peer:null,code:null,state:'idle',started:0,timer:null,statsT:null,
+const C={pc:null,local:null,remoteEl:null,audioOk:false,role:null,peer:null,code:null,state:'idle',started:0,timer:null,statsT:null,
   pendingIce:[],muted:false,speaker:false,wake:null,ring:null,analyser:null,raf:null,offerSdp:null,lastBytes:{in:0,out:0},lastAt:0};
 
 const ICE={iceServers:[
-  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
-  {urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'}
-]};
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}
+],iceCandidatePoolSize:2};
 
 function mungeSdp(sdp){
   try{
     const m=sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/); if(!m) return sdp;
     const pt=m[1];
-    const add='maxaveragebitrate=16000;stereo=0;sprop-stereo=0;usedtx=1;ptime=60;maxptime=120';
+    const add='maxaveragebitrate=24000;stereo=0;sprop-stereo=0;useinbandfec=1';
     const re=new RegExp('a=fmtp:'+pt+' ([^\\r\\n]*)');
     if(re.test(sdp)) return sdp.replace(re,(all,ex)=>'a=fmtp:'+pt+' '+ex+';'+add);
     return sdp.replace('a=rtpmap:'+pt+' opus/48000/2','a=rtpmap:'+pt+' opus/48000/2\r\na=fmtp:'+pt+' '+add);
@@ -834,7 +857,7 @@ function mungeSdp(sdp){
 async function tuneSender(sender){
   try{ const p=sender.getParameters();
     if(!p.encodings||!p.encodings.length) p.encodings=[{}];
-    p.encodings[0].maxBitrate=16000; p.encodings[0].networkPriority='low';
+    p.encodings[0].maxBitrate=24000;
     await sender.setParameters(p);
   }catch(e){}
 }
@@ -850,9 +873,29 @@ function newPc(){
     if(st==='failed'){ C.state='failed'; paintCall(); setTimeout(()=>{ if(C.state==='failed') retryCall(); },1200); }
     if(st==='disconnected'){ paintCall(); }
   };
-  pc.ontrack=e=>{ const [stream]=e.streams; if(stream&&C.remoteEl){ C.remoteEl.srcObject=stream; C.remoteEl.play().catch(()=>{}); } };
+  pc.ontrack=e=>{ const stream=(e.streams&&e.streams[0])||new MediaStream([e.track]); C.remoteStream=stream; attachRemote(); };
   return pc;
 }
+function remoteAudioEl(){ if(!C.remoteEl) C.remoteEl=document.getElementById('remoteAudio'); return C.remoteEl; }
+function attachRemote(){
+  const el=remoteAudioEl(); if(!el||!C.remoteStream) return;
+  el.muted=false; el.volume=1; el.playsInline=true;
+  if(el.srcObject!==C.remoteStream) el.srcObject=C.remoteStream;
+  const pr=el.play(); C.audioOk=true;
+  if(pr&&pr.catch) pr.catch(()=>{ C.audioOk=false; toast('دوس على الشاشة عشان الصوت يشتغل',4000); });
+}
+/* لازم يتشغل من لمسة: بنفتح عنصر الصوت وaudio context وقت الضغط */
+function unlockAudio(){
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state!=='running') audioCtx.resume(); }catch(e){}
+  const el=remoteAudioEl(); if(!el) return;
+  try{ if(!el.srcObject&&!C.remoteStream){ el.src=SILENT; el.loop=true; } const p=el.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
+}
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{
+  if(C.state==='idle'||C.state==='ended') return;
+  try{ if(audioCtx&&audioCtx.state!=='running') audioCtx.resume(); }catch(e){}
+  const el=remoteAudioEl(); if(el&&C.remoteStream&&(el.paused||!C.audioOk)) attachRemote();
+},true));
 function sendSig(obj){ if(C.code) Net.send(C.code,Object.assign({from:S.me.id,at:nowT()},obj)); }
 
 function showCall(){ $('#callscreen').classList.add('show'); paintCall(); }
@@ -889,6 +932,7 @@ async function startCall(){
   if(!S.active){ toast('افتح محادثة الأول'); return; }
   if(C.state!=='idle'&&C.state!=='ended'){ toast('في مكالمة شغالة'); return; }
   if(!window.RTCPeerConnection){ toast('المتصفح ده مش بيدعم المكالمات'); return; }
+  unlockAudio(); C.remoteStream=null;
   C.code=S.active; C.peerName=(DB.convs[S.active]||{}).peerName||'صاحبك'; C.role='caller'; C.state='calling';
   showCall(); ring('out');
   try{ C.local=await getMic(); }catch(e){ C.state='ended'; hideCall(); toast('محتاج إذن المايك'); return; }
@@ -938,6 +982,7 @@ async function flushIce(){
 }
 async function acceptCall(){
   if(C.state!=='incoming'||!C.offerSdp) return;
+  unlockAudio(); C.remoteStream=null;
   stopRing(); C.state='connecting'; paintCall();
   try{ C.local=await getMic(); }catch(e){ endCall(); toast('محتاج إذن المايك'); return; }
   C.pc=newPc();
@@ -962,8 +1007,7 @@ function callAction(a){
 function toggleSpeaker(){
   C.speaker=!C.speaker;
   const el=C.remoteEl; if(!el){ paintCall(); return; }
-  if(el.setSinkId){ el.setSinkId('').then(()=>toast('السبيكر اتظبط')).catch(()=>toast('المتصفح مش بيسمح بتغيير السبيكر')); }
-  el.volume=C.speaker?1:0.85;
+  el.volume=1; toast(C.speaker?'السبيكر شغال':'السبيكر اتقفل');
   paintCall();
 }
 function addCallLog(dir,status){
@@ -988,7 +1032,7 @@ function endCall(silent){
   stopRing(); stopTimer(); stopStats(); stopLevel();
   try{ if(C.pc){ C.pc.getSenders().forEach(s=>{try{s.track&&s.track.stop();}catch(e){}}); C.pc.close(); } }catch(e){}
   try{ if(C.local) C.local.getTracks().forEach(t=>t.stop()); }catch(e){}
-  if(C.remoteEl){ C.remoteEl.srcObject=null; }
+  if(C.remoteEl){ C.remoteEl.srcObject=null; try{C.remoteEl.removeAttribute('src');}catch(e){} } C.remoteStream=null;
   if(C.state==='connected'||C.state==='connecting') markCallDuration();
   C.pc=null; C.local=null; C.role=null; C.state='ended'; C.pendingIce=[]; C.offerSdp=null; C.started=0;
   stopWake();
@@ -1116,8 +1160,8 @@ function renderSettings(){
    +'<div class="stat"><span>الرسايل على الموبايل</span><b>مشفرة ✓</b></div>'
    +(SECURE?'':'<p style="color:#ffd166;font-size:12px">التشفير بيشتغل على https بس. افتح التطبيق من اللينك: yassenhossam403-source.github.io/kalam.html</p>')
    +'<p style="font-size:12px">الرسالة بتتقفل على موبايلك بمفتاح من كود المحادثة، والسيرفر بيشوف بيانات مشفرة بس. اللي معاه الكود بس هو اللي يقدر يفتحها.</p>'
-   +'<div class="stat"><span>رقم سري للتطبيق</span><b>'+(DB.pin?'مفعّل 🔒':'مش متظبط')+'</b></div>'
-   +'<button class="btn ghost wide" id="changepin" style="margin-top:8px">🔑 '+(DB.pin?'تغيير الرقم السري':'ظبط رقم سري')+'</button>'
+   +'<div class="stat"><span>رقم سري للتطبيق</span><b>'+(DB.pin?'مفعّل 🔒':'مش مفعّل (التطبيق بيفتح علطول)')+'</b></div>'
+   +'<button class="btn ghost wide" id="changepin" style="margin-top:8px">🔑 '+(DB.pin?'تغيير / إلغاء الرقم السري':'تفعيل رقم سري')+'</button>'
    +'<button class="btn red wide" id="wipe" style="margin-top:8px">🗑 امسح كل البيانات من الموبايل</button></div>';
 
   h+='<div class="card"><h3>📡 السيرفر</h3>'
@@ -1457,18 +1501,18 @@ function lockApp(){
   pinGate('enter');
 }
 async function changePinSheet(){
-  openSheet('<h2>🔑 الرقم السري</h2><p>الرقم متخزن مشفر (PBKDF2 ١٥٠ ألف دورة) — مش نص.</p>'
-   +'<div class="field"><label>الرقم الحالي</label><input id="pin0" type="password" inputmode="numeric" maxlength="8"></div>'
-   +'<div class="field"><label>الرقم الجديد</label><input id="pin1" type="password" inputmode="numeric" maxlength="8"></div>'
+  const has=!!DB.pin;
+  openSheet('<h2>🔑 الرقم السري</h2><p>'+(has?'الرقم السري شغال. تقدر تغيره أو تلغيه.':'التطبيق بيفتح من غير رقم سري. تقدر تفعله هنا لو عايز.')+' الرقم بيتخزن مشفر مش نص.</p>'
+   +(has?'<div class="field"><label>الرقم الحالي</label><input id="pin0" type="password" inputmode="numeric" maxlength="8"></div>':'')
+   +'<div class="field"><label>'+(has?'الرقم الجديد (سيبه فاضي لو عايز تلغيه)':'الرقم الجديد')+'</label><input id="pin1" type="password" inputmode="numeric" maxlength="8"></div>'
    +'<div class="field"><label>أعد الرقم الجديد</label><input id="pin2" type="password" inputmode="numeric" maxlength="8"></div>'
    +'<button class="btn wide" id="pinsave">حفظ</button>');
   $('#pinsave').onclick=async()=>{
-    const cur=$('#pin0').value.trim(), n1=$('#pin1').value.trim(), n2=$('#pin2').value.trim();
-    if(!DB.pin){ if(n1.length<4||n1!==n2){ toast('الرقم لازم ٤ أرقام ومتطابق'); return; } const h=await pinHash(n1); DB.pin={salt:h.salt,hash:h.hash,iter:PINITERS}; save(true); closeSheet(); toast('الرقم اتظبط ✓'); return; }
-    const h=await pinHash(cur,DB.pin.salt);
-    if(h.hash!==DB.pin.hash){ toast('الرقم الحالي غلط'); return; }
-    if(n1.length<4||n1!==n2){ toast('الرقم الجديد لازم ٤ أرقام ومتطابق'); return; }
-    const h2=await pinHash(n1); DB.pin={salt:h2.salt,hash:h2.hash,iter:PINITERS}; save(true); closeSheet(); toast('الرقم اتغير ✓');
+    const cur=has?$('#pin0').value.trim():'', n1=$('#pin1').value.trim(), n2=$('#pin2').value.trim();
+    if(has){ const h=await pinHash(cur,DB.pin.salt); if(h.hash!==DB.pin.hash){ toast('الرقم الحالي غلط'); return; } }
+    if(has&&!n1&&!n2){ DB.pin=null; save(true); closeSheet(); toast('الرقم السري اتلغى ✓'); renderSettings(); return; }
+    if(n1.length<4||n1!==n2){ toast('الرقم لازم ٤ أرقام على الأقل ومتطابق'); return; }
+    const h2=await pinHash(n1); DB.pin={salt:h2.salt,hash:h2.hash,iter:PINITERS}; save(true); closeSheet(); toast(has?'الرقم اتغير ✓':'الرقم السري اتفعل ✓'); renderSettings();
   };
 }
 
@@ -1491,7 +1535,10 @@ function bind(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSheet(); if(C.state==='incoming') rejectCall(); } });
   window.addEventListener('online',()=>{ Net.start(); toast('النت رجع — بيتصل…'); });
   window.addEventListener('offline',()=>{ paintNet(); toast('النت قطع — الرسايل هتستنى'); });
+  const wakeNet=()=>{ if(!S.booted) return; if(!Net.cli||!Net.cli.ok||nowT()-Net.cli.lastIn>40000){ Net.start(); } else { Net.cli.ping(); setTimeout(requestSync,500); } };
+  window.addEventListener('pageshow',wakeNet); window.addEventListener('focus',wakeNet);
   document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible') wakeNet();
     if(document.visibilityState==='visible'&&S.active&&DB.convs[S.active]){ DB.convs[S.active].unread=0; save(); renderList(); bumpTitle(); }
   });
   window.addEventListener('beforeunload',()=>{ save(true); });
@@ -1501,11 +1548,11 @@ function bind(){
 async function boot(){
   applyLook();
   bind();
-  if(SECURE){ await pinGate(DB.pin?'enter':'set'); }
+  if(SECURE&&DB.pin){ await pinGate('enter'); }
   else { const el=$('#pinlock'); if(el) el.classList.remove('show'); }
   if(!SECURE){ setTimeout(()=>toast('التشفير محتاج https — افتح التطبيق من اللينك مش من الملف',6000),2600); }
   for(const code of Object.keys(DB.convs)) await topicFor(code);
-  await Net.start();
+  await Net.start(); S.booted=true;
   for(const code of Object.keys(DB.convs)){ try{ await decryptConv(DB.convs[code]); }catch(e){} }
   renderList();
   const hash=norm((location.hash||'').replace('#',''));
