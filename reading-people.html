@@ -1,0 +1,1974 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0E14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قراءة الناس">
+<meta name="description" content="دليل صادق لقراءة الناس: إشارات الجسم والكلام، إمتى تثق فيها، وإمتى تكون خرافة. صنع بواسطة ياسين حسام.">
+<title>قراءة الناس — صنع بواسطة ياسين حسام</title>
+<style>
+*{-webkit-box-sizing:border-box;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+:root{
+--bg:#0B0E14;--bg2:#0E121A;--card:#151A24;--card2:#1A2130;--line:#242C3D;
+--txt:#EDF0F6;--muted:#9AA5B6;--dim:#6D7889;
+--gold:#E9B949;--gold2:#F7D888;--teal:#5BD1C4;--rose:#F2748A;--green:#57C99B;--violet:#A28BE8;
+--r:18px;--r2:14px;--fs:16px;
+--shadow:0 10px 30px rgba(0,0,0,.38);
+--safeb:env(safe-area-inset-bottom,0px);
+--safet:env(safe-area-inset-top,0px);
+}
+html[data-theme="light"]{
+--bg:#F6F4EF;--bg2:#EFEBE2;--card:#FFFFFF;--card2:#FAF7F0;--line:#E4DED0;
+--txt:#191C23;--muted:#5C6472;--dim:#8B929E;
+--gold:#B57F14;--gold2:#8F6410;--teal:#0E8C82;--rose:#C0392B;--green:#1E7F5C;--violet:#6C4FB8;
+--shadow:0 10px 26px rgba(60,50,30,.10);
+}
+body{
+background:var(--bg);color:var(--txt);
+font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+font-size:var(--fs);line-height:1.85;-webkit-font-smoothing:antialiased;
+overflow-x:hidden;
+}
+body.noscroll{overflow:hidden}
+img,svg{max-width:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.45;font-weight:800;letter-spacing:-.2px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding:0 20px 0 0}
+li{margin:0 0 8px}
+::selection{background:rgba(233,185,73,.28)}
+
+/* ============ SPLASH ============ */
+#splash{
+position:fixed;top:0;right:0;bottom:0;left:0;z-index:900;
+background:radial-gradient(120% 80% at 50% 18%,#1B2340 0%,#0C1018 55%,#07090D 100%);
+display:-webkit-box;display:-webkit-flex;display:flex;
+-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+-webkit-box-align:center;-webkit-align-items:center;align-items:center;
+text-align:center;padding:24px;
+-webkit-transition:opacity .55s ease,visibility .55s;transition:opacity .55s ease,visibility .55s;
+}
+#splash.hide{opacity:0;visibility:hidden}
+.sp-mark{width:128px;height:128px;margin-bottom:22px;-webkit-animation:pop .9s cubic-bezier(.2,.9,.2,1) both;animation:pop .9s cubic-bezier(.2,.9,.2,1) both}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.6);opacity:0}100%{-webkit-transform:scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.sp-title{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.5px;margin-bottom:6px}
+.sp-sub{font-size:14px;color:#A9B4C9;margin-bottom:26px;letter-spacing:.4px}
+.sp-maker{
+font-size:15px;color:#F7D888;border:1px solid rgba(233,185,73,.35);
+background:rgba(233,185,73,.08);padding:8px 18px;border-radius:100px;font-weight:700;
+}
+.sp-line{width:150px;height:3px;border-radius:3px;background:rgba(255,255,255,.10);margin-top:26px;overflow:hidden}
+.sp-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E9B949,#F7D888);-webkit-animation:fill 1.7s ease forwards;animation:fill 1.7s ease forwards}
+@-webkit-keyframes fill{to{width:100%}}
+@keyframes fill{to{width:100%}}
+
+/* ============ TOP BAR ============ */
+.top{
+position:fixed;top:0;right:0;left:0;z-index:60;
+padding:calc(8px + var(--safet)) 14px 8px;
+display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+-webkit-justify-content:space-between;justify-content:space-between;
+background:rgba(11,14,20,.86);
+border-bottom:1px solid var(--line);
+-webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
+}
+html[data-theme="light"] .top{background:rgba(246,244,239,.9)}
+.top-brand{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.top-brand .mk{width:30px;height:30px;margin-left:9px}
+.top-t{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.top-t small{display:block;font-size:10px;color:var(--dim);font-weight:600;letter-spacing:.6px;margin-top:-3px}
+.top-actions{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.icobtn{
+width:38px;height:38px;border-radius:12px;display:-webkit-flex;display:flex;
+-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+background:var(--card);border:1px solid var(--line);margin-right:8px;color:var(--txt);
+-webkit-transition:-webkit-transform .15s;transition:transform .15s;
+}
+.icobtn:active{-webkit-transform:scale(.92);transform:scale(.92)}
+.icobtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ LAYOUT ============ */
+main{padding:calc(62px + var(--safet)) 14px calc(88px + var(--safeb));max-width:720px;margin:0 auto;min-height:100%}
+.screen{display:none;-webkit-animation:fadein .28s ease;animation:fadein .28s ease}
+.screen.on{display:block}
+@-webkit-keyframes fadein{from{-webkit-transform:translateY(7px)}to{-webkit-transform:none}}
+@keyframes fadein{from{transform:translateY(7px)}to{transform:none}}
+
+/* ============ CARDS ============ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card.tap{-webkit-transition:-webkit-transform .14s;transition:transform .14s}
+.card.tap:active{-webkit-transform:scale(.985);transform:scale(.985)}
+.sec-h{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;margin:22px 2px 12px}
+.sec-h h2{font-size:17px}
+.sec-h .more{font-size:12.5px;color:var(--gold);font-weight:700}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.tiny{font-size:12px;line-height:1.7}
+
+/* HERO */
+.hero{
+position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-bottom:14px;
+background:linear-gradient(150deg,#1B2440 0%,#141A2A 45%,#111621 100%);
+border:1px solid #2A3450;box-shadow:var(--shadow);
+}
+html[data-theme="light"] .hero{background:linear-gradient(150deg,#FFF8E7 0%,#FBEFD4 50%,#F6E7C4 100%);border-color:#EAD9AE}
+.hero .glow{position:absolute;width:220px;height:220px;border-radius:50%;left:-70px;top:-90px;background:radial-gradient(circle,rgba(233,185,73,.34),rgba(233,185,73,0) 70%)}
+.hero .glow2{position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;bottom:-90px;background:radial-gradient(circle,rgba(91,209,196,.22),rgba(91,209,196,0) 70%)}
+.hero-in{position:relative;z-index:2;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:space-between;justify-content:space-between}
+.hero-txt{padding-left:10px}
+.hero-kicker{font-size:11px;letter-spacing:1.4px;color:var(--gold2);font-weight:800;margin-bottom:6px}
+.hero h1{font-size:23px;color:#fff;margin-bottom:8px}
+html[data-theme="light"] .hero h1{color:#2A2318}
+.hero p{font-size:13px;color:#AFBAD0;margin:0 0 14px;line-height:1.7}
+html[data-theme="light"] .hero p{color:#6B5F45}
+.ring{position:relative;width:84px;height:84px;-webkit-flex:0 0 84px;flex:0 0 84px}
+.ring svg{-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}
+.ring .val{position:absolute;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.ring .val b{font-size:19px;color:#fff;line-height:1}
+html[data-theme="light"] .ring .val b{color:#2A2318}
+html[data-theme="light"] .ring .val span{color:#8A7B58}
+html[data-theme="light"] .ring svg circle:first-child{stroke:rgba(0,0,0,.10)}
+.ring .val span{font-size:9px;color:#9FABC2;margin-top:3px}
+.btn{
+display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+padding:12px 20px;border-radius:14px;font-weight:800;font-size:14px;
+background:linear-gradient(135deg,#E9B949,#F3CE74);color:#1A1408;border:0;
+-webkit-transition:-webkit-transform .14s;transition:transform .14s;min-height:44px;
+}
+.btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.dark{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 14px;font-size:12.5px;min-height:36px;border-radius:11px}
+
+/* STATS */
+.stats{display:-webkit-flex;display:flex;margin:0 -4px 4px}
+.stat{-webkit-flex:1 1 0;flex:1 1 0;margin:0 4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--gold);line-height:1.2}
+.stat span{font-size:10.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+
+/* QUICK GRID */
+.qgrid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px}
+.qgrid a,.qgrid button{
+-webkit-flex:0 0 50%;flex:0 0 50%;width:50%;
+padding:0 5px;margin-bottom:10px;
+}
+.qcard{
+display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:flex-end;align-items:flex-end;
+background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+padding:14px;text-align:right;width:100%;
+}
+.qcard b,.qcard span{width:100%;text-align:right}
+.qcard .qi{width:36px;height:36px;border-radius:11px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-bottom:9px}
+.qcard .qi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qcard b{display:block;font-size:13.5px;margin-bottom:2px}
+.qcard span{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+
+/* CHAPTER LIST */
+.chrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);margin-bottom:9px}
+.chrow:active{background:var(--card2)}
+.chnum{
+width:36px;height:36px;-webkit-flex:0 0 36px;flex:0 0 36px;border-radius:11px;
+display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+font-weight:800;font-size:14px;background:rgba(233,185,73,.12);color:var(--gold);margin-left:12px;border:1px solid rgba(233,185,73,.22)
+}
+.chnum.done{background:rgba(87,201,155,.14);color:var(--green);border-color:rgba(87,201,155,.3)}
+.chbody{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+.chbody b{display:block;font-size:14px;font-weight:700;line-height:1.5}
+.chbody span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.chmeta{font-size:10.5px;color:var(--dim);-webkit-flex:0 0 auto;flex:0 0 auto;margin-right:8px}
+
+/* CHIPS */
+.chips{display:-webkit-flex;display:flex;overflow-x:auto;padding:2px 0 10px;margin:0 -14px;padding-right:14px;padding-left:14px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+-webkit-flex:0 0 auto;flex:0 0 auto;padding:7px 14px;border-radius:100px;margin-left:7px;
+background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+.chip.on{background:var(--gold);color:#1A1408;border-color:var(--gold)}
+.chip.c-high.on{background:var(--green);color:#04140E;border-color:var(--green)}
+.chip.c-mid.on{background:var(--gold);color:#1A1408;border-color:var(--gold)}
+.chip.c-low.on{background:var(--dim);color:#0B0E14;border-color:var(--dim)}
+.chip.c-myth.on{background:var(--rose);color:#1A0710;border-color:var(--rose)}
+
+/* SIGNAL CARD */
+.sig{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:13px 14px;margin-bottom:9px;position:relative;overflow:hidden}
+.sig:active{background:var(--card2)}
+.sig .bar{position:absolute;top:0;right:0;bottom:0;width:3px;background:var(--gold)}
+.sig.high .bar{background:var(--green)}
+.sig.low .bar{background:var(--dim)}
+.sig.myth .bar{background:var(--rose)}
+.sig h4{font-size:14px;margin-bottom:4px;padding-left:8px}
+.sig p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.65}
+.sig .tagrow{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:8px}
+.tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:7px;margin-left:6px;letter-spacing:.2px}
+.tag.high{background:rgba(87,201,155,.14);color:var(--green)}
+.tag.mid{background:rgba(233,185,73,.14);color:var(--gold)}
+.tag.low{background:rgba(154,165,182,.14);color:var(--muted)}
+.tag.myth{background:rgba(242,116,138,.14);color:var(--rose)}
+.tag.cat{background:rgba(162,139,232,.12);color:var(--violet)}
+.tag.fav{background:rgba(233,185,73,.16);color:var(--gold)}
+
+/* SEARCH */
+.srch{position:relative;margin-bottom:10px}
+.srch input{
+width:100%;padding:13px 44px 13px 14px;border-radius:14px;border:1px solid var(--line);
+background:var(--card);color:var(--txt);font-family:inherit;font-size:14px;outline:none;
+}
+.srch input:focus{border-color:var(--gold)}
+.srch svg{position:absolute;top:50%;right:14px;margin-top:-9px;width:18px;height:18px;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* BOTTOM NAV */
+nav.bottom{
+position:fixed;bottom:0;right:0;left:0;z-index:70;
+display:-webkit-flex;display:flex;
+background:rgba(13,17,24,.94);border-top:1px solid var(--line);
+padding:6px 4px calc(6px + var(--safeb));
+-webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);
+}
+html[data-theme="light"] nav.bottom{background:rgba(250,248,243,.95)}
+.nav-i{
+-webkit-flex:1 1 0;flex:1 1 0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;
+-webkit-align-items:center;align-items:center;padding:6px 2px;color:var(--dim);border-radius:12px;
+}
+.nav-i svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;margin-bottom:3px}
+.nav-i span{font-size:9.5px;font-weight:700;letter-spacing:.1px}
+.nav-i.on{color:var(--gold)}
+
+/* CHAPTER READER */
+.reader-head{margin-bottom:16px}
+.reader-head .kick{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:1.2px;margin-bottom:6px}
+.reader-head h1{font-size:23px;margin-bottom:8px}
+.reader-head .meta{font-size:11.5px;color:var(--dim);display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.reader-head .meta i{display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--dim);margin:0 8px}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 18px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;-webkit-transition:width .3s;transition:width .3s}
+.blk{margin-bottom:16px}
+.blk h3{font-size:16.5px;margin:22px 0 10px;padding-right:12px;position:relative}
+.blk h3:before{content:"";position:absolute;right:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--gold)}
+.blk p{font-size:15px;line-height:1.95;color:#DDE3EE;margin:0 0 14px}
+html[data-theme="light"] .blk p{color:#2B303A}
+.blk li{font-size:14.5px;line-height:1.9}
+.blk b{color:#fff;font-weight:700}
+html[data-theme="light"] .blk b{color:#111}
+.blk .em{color:var(--gold);font-weight:700}
+.note{
+border-radius:14px;padding:13px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.85;
+border:1px solid var(--line);background:var(--card2);
+}
+.note .lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:1px;margin-bottom:5px}
+.note.tip{border-color:rgba(91,209,196,.3);background:rgba(91,209,196,.07)}
+.note.tip .lbl{color:var(--teal)}
+.note.myth{border-color:rgba(242,116,138,.3);background:rgba(242,116,138,.07)}
+.note.myth .lbl{color:var(--rose)}
+.note.fact{border-color:rgba(87,201,155,.3);background:rgba(87,201,155,.07)}
+.note.fact .lbl{color:var(--green)}
+.note.ex{border-color:rgba(233,185,73,.32);background:rgba(233,185,73,.07)}
+.note.ex .lbl{color:var(--gold)}
+.note.warn{border-color:rgba(162,139,232,.3);background:rgba(162,139,232,.07)}
+.note.warn .lbl{color:var(--violet)}
+.quote{border-right:3px solid var(--gold);padding:2px 14px 2px 0;margin:0 0 16px;font-size:14.5px;color:var(--muted);line-height:1.9;font-style:normal}
+
+/* SHEET */
+#sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;display:none;background:rgba(4,6,10,.6)}
+#sheet.on{display:block}
+.sheet-in{
+position:absolute;bottom:0;right:0;left:0;max-height:88%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+background:var(--bg2);border-radius:24px 24px 0 0;border-top:1px solid var(--line);
+padding:8px 16px calc(24px + var(--safeb));
+-webkit-animation:up .3s cubic-bezier(.2,.9,.2,1);animation:up .3s cubic-bezier(.2,.9,.2,1);
+}
+@-webkit-keyframes up{from{-webkit-transform:translateY(40px);opacity:.4}to{-webkit-transform:none;opacity:1}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:8px auto 14px}
+.sheet-in h2{font-size:19px;margin-bottom:10px}
+.kv{margin-bottom:14px}
+.kv .k{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--dim);margin-bottom:4px}
+.kv .v{font-size:14px;line-height:1.85}
+.sheet-acts{display:-webkit-flex;display:flex;margin:16px -5px 0}
+.sheet-acts .btn{-webkit-flex:1 1 0;flex:1 1 0;margin:0 5px}
+
+/* SEARCH OVERLAY */
+#searchov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:210;background:var(--bg);display:none;padding:calc(10px + var(--safet)) 14px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#searchov.on{display:block}
+.sres{display:block;width:100%;text-align:right;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.sres b{display:block;font-size:13.5px;margin-bottom:3px}
+.sres span{display:block;font-size:11.5px;color:var(--muted);line-height:1.6}
+.sres em{background:rgba(233,185,73,.25);color:var(--gold);font-style:normal;border-radius:3px;padding:0 2px}
+
+/* MYTH CARDS */
+.mythcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:11px}
+.mythcard .m1{font-size:13.5px;font-weight:800;color:var(--rose);margin-bottom:6px;line-height:1.7}
+.mythcard .m1 .x{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;background:rgba(242,116,138,.16);font-size:11px;margin-left:5px}
+.mythcard .m2{font-size:13.5px;line-height:1.85;margin-bottom:8px}
+.mythcard .m2 .c{display:inline-block;width:17px;height:17px;line-height:17px;text-align:center;border-radius:50%;background:rgba(87,201,155,.16);color:var(--green);font-size:11px;margin-left:5px}
+.mythcard .m3{font-size:12px;color:var(--dim);line-height:1.7;border-top:1px dashed var(--line);padding-top:8px}
+
+/* QUIZ */
+.qopt{
+display:block;width:100%;text-align:right;padding:13px 14px;border-radius:13px;border:1px solid var(--line);
+background:var(--card);margin-bottom:9px;font-size:13.5px;line-height:1.7;
+}
+.qopt.right{border-color:var(--green);background:rgba(87,201,155,.10)}
+.qopt.wrong{border-color:var(--rose);background:rgba(242,116,138,.10)}
+.qbar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:var(--gold);-webkit-transition:width .3s;transition:width .3s}
+.qfeed{border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.8;margin:4px 0 14px;display:none}
+.qfeed.on{display:block}
+.qfeed.ok{background:rgba(87,201,155,.10);border:1px solid rgba(87,201,155,.28)}
+.qfeed.no{background:rgba(242,116,138,.10);border:1px solid rgba(242,116,138,.28)}
+
+/* FLASHCARD */
+.fcwrap{-webkit-perspective:1200px;perspective:1200px;margin-bottom:16px}
+.fcard{
+position:relative;width:100%;min-height:280px;border-radius:22px;
+-webkit-transition:-webkit-transform .55s cubic-bezier(.2,.9,.2,1);transition:transform .55s cubic-bezier(.2,.9,.2,1);
+-webkit-transform-style:preserve-3d;transform-style:preserve-3d;
+}
+.fcard.flip{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.fface{
+position:absolute;top:0;right:0;bottom:0;left:0;border-radius:22px;padding:22px;
+-webkit-backface-visibility:hidden;backface-visibility:hidden;
+display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;
+border:1px solid var(--line);
+}
+.ffront{background:linear-gradient(160deg,#222C4E,#151B29);border-color:#33405F;text-align:center}
+html[data-theme="light"] .ffront{background:linear-gradient(160deg,#FFF7E4,#FAEED3)}
+.fback{background:var(--card);-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+.ffront .lbl{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--gold2);margin-bottom:12px}
+.ffront .q{font-size:19px;font-weight:800;line-height:1.65}
+.ffront .hint{font-size:11.5px;color:var(--muted);margin-top:18px}
+.fback .q{font-size:15px;line-height:1.9;margin-bottom:10px}
+.fback .c{font-size:12.5px;color:var(--muted);line-height:1.8;border-top:1px dashed var(--line);padding-top:9px}
+
+/* PLAN */
+.day{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.day .n{width:26px;height:26px;-webkit-flex:0 0 26px;flex:0 0 26px;border-radius:8px;background:rgba(233,185,73,.12);color:var(--gold);font-size:11.5px;font-weight:800;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-left:10px}
+.day.on .n{background:rgba(87,201,155,.16);color:var(--green)}
+.day.on .dtxt{text-decoration:line-through;opacity:.55}
+.dtxt{font-size:12.5px;line-height:1.7;-webkit-flex:1 1 auto;flex:1 1 auto}
+.day .ck{width:22px;height:22px;-webkit-flex:0 0 22px;flex:0 0 22px;border-radius:7px;border:1.5px solid var(--line);margin-right:8px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:13px;color:transparent}
+.day.on .ck{background:var(--green);border-color:var(--green);color:#04140E}
+
+/* TOAST */
+#toast{
+position:fixed;bottom:calc(96px + var(--safeb));right:50%;-webkit-transform:translateX(50%);transform:translateX(50%);
+background:#222B3C;color:#fff;font-size:12.5px;font-weight:700;padding:10px 18px;border-radius:100px;
+z-index:500;opacity:0;visibility:hidden;-webkit-transition:opacity .25s,visibility .25s;transition:opacity .25s,visibility .25s;
+box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1);max-width:86%;text-align:center
+}
+#toast.on{opacity:1;visibility:visible}
+
+/* FEATURE LIST */
+.feat{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat .d{width:6px;height:6px;-webkit-flex:0 0 6px;flex:0 0 6px;border-radius:50%;background:var(--gold);margin:11px 0 0 10px}
+.feat b{font-size:13px;font-weight:700;display:block;margin-bottom:1px}
+.feat span{font-size:11.5px;color:var(--muted);line-height:1.6}
+
+/* MISC */
+.center{text-align:center}
+.footer{padding:26px 0 10px;text-align:center}
+.footer .b1{font-size:12px;color:var(--muted);font-weight:700}
+.footer .b2{font-size:10.5px;color:var(--dim);margin-top:4px;letter-spacing:.4px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:3px 9px;border-radius:100px;background:rgba(87,201,155,.14);color:var(--green);letter-spacing:.3px}
+.hr{height:1px;background:var(--line);margin:18px 0;border:0}
+.back{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:14px}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-left:5px}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);margin-bottom:9px;overflow:hidden}
+.acc-h{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:13px 14px;width:100%;text-align:right}
+.acc-h b{font-size:13.5px;font-weight:700}
+.acc-h .pm{color:var(--gold);font-size:17px;font-weight:700;line-height:1}
+.acc-b{display:none;padding:0 14px 14px;font-size:13px;color:var(--muted);line-height:1.85}
+.acc.open .acc-b{display:block}
+input[type=range]{-webkit-appearance:none;width:100%;height:26px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);margin-top:-9px;border:3px solid var(--bg)}
+.seg{display:-webkit-flex;display:flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{-webkit-flex:1 1 0;flex:1 1 0;padding:9px 4px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--gold);color:#1A1408}
+@media(min-width:640px){
+.hero h1{font-size:26px}
+.qgrid a,.qgrid button{-webkit-flex:0 0 25%;flex:0 0 25%;width:25%}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SPLASH ================= -->
+<div id="splash">
+  <div class="sp-mark">
+    <svg viewBox="0 0 120 120" width="128" height="128" aria-hidden="true">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1E2745"/><stop offset="1" stop-color="#0C1019"/>
+        </linearGradient>
+        <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F7D888"/><stop offset="1" stop-color="#D9A233"/>
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="116" height="116" rx="30" fill="url(#sg)" stroke="#2C3652" stroke-width="1.5"/>
+      <path d="M14 66 C32 40, 88 40, 106 66 C88 92, 32 92, 14 66 Z" fill="none" stroke="url(#gg)" stroke-width="5.5" stroke-linejoin="round"/>
+      <circle cx="60" cy="66" r="15" fill="url(#gg)"/>
+      <circle cx="60" cy="66" r="6" fill="#10151F"/>
+      <circle cx="55" cy="60" r="3.2" fill="#FFF6DE" opacity=".9"/>
+      <path d="M44 26 C50 21, 60 19, 68 22" fill="none" stroke="#5BD1C4" stroke-width="4" stroke-linecap="round"/>
+      <path d="M50 35 C54 32, 62 31, 67 33" fill="none" stroke="#5BD1C4" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M74 30 C80 34, 84 40, 85 47" fill="none" stroke="#5BD1C4" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+    </svg>
+  </div>
+  <div class="sp-title">قراءة الناس</div>
+  <div class="sp-sub">دليل الإشارات الحقيقية</div>
+  <div class="sp-maker">صنع بواسطة ياسين حسام</div>
+  <div class="sp-line"><i></i></div>
+</div>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top">
+  <div class="top-brand">
+    <span class="mk">
+      <svg viewBox="0 0 120 120" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="2" width="116" height="116" rx="30" fill="#182034" stroke="#2C3652" stroke-width="3"/>
+        <path d="M14 66 C32 40, 88 40, 106 66 C88 92, 32 92, 14 66 Z" fill="none" stroke="#E9B949" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="60" cy="66" r="14" fill="#E9B949"/>
+        <circle cx="60" cy="66" r="5.5" fill="#10151F"/>
+      </svg>
+    </span>
+    <div class="top-t">قراءة الناس<small>صنع بواسطة ياسين حسام</small></div>
+  </div>
+  <div class="top-actions">
+    <button class="icobtn" id="btnSearch" aria-label="بحث">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </button>
+    <button class="icobtn" id="btnTheme" aria-label="الوضع">
+      <svg viewBox="0 0 24 24" id="icoTheme"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="screen on" id="scr-home">
+  <div class="hero">
+    <div class="glow"></div><div class="glow2"></div>
+    <div class="hero-in">
+      <div class="hero-txt">
+        <div class="hero-kicker">دليل عملي</div>
+        <h1>اقرا الناس… مش الأفكار</h1>
+        <p>إشارات حقيقية، إمتى تصدّقها وإمتى تكون خرافة، وإزاي تسأل السؤال اللي يخلي الشخص يوضّح نفسه.</p>
+        <button class="btn" id="btnStart">ابدأ من الأول</button>
+      </div>
+      <div class="ring">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="35" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+          <circle id="ringArc" cx="42" cy="42" r="35" fill="none" stroke="#E9B949" stroke-width="7"
+            stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220"
+            style="transition:stroke-dashoffset .6s ease"/>
+        </svg>
+        <div class="val"><b id="ringPct">0%</b><span>خلصت</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stCh">0</b><span>فصل مقروء</span></div>
+    <div class="stat"><b id="stFav">0</b><span>إشارة محفوظة</span></div>
+    <div class="stat"><b id="stQuiz">—</b><span>أحسن نتيجة</span></div>
+  </div>
+
+  <div class="sec-h"><h2>إشارة النهارده</h2><span class="badge">تتغير كل يوم</span></div>
+  <div id="dailySig"></div>
+
+  <div class="sec-h"><h2>عايز تعمل إيه؟</h2></div>
+  <div class="qgrid">
+    <button class="qcard" data-go="quiz">
+      <span class="qi" style="background:rgba(233,185,73,.14);color:#E9B949"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 116 0c0 2-3 2-3 4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>
+      <b>اختبر نفسك</b><span>٣١ سؤال على الإشارات والخرافات</span>
+    </button>
+    <button class="qcard" data-go="cards">
+      <span class="qi" style="background:rgba(91,209,196,.14);color:#5BD1C4"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v13"/></svg></span>
+      <b>كروت المراجعة</b><span>اقلب الكارت وافتكر المعنى</span>
+    </button>
+    <button class="qcard" data-go="practice">
+      <span class="qi" style="background:rgba(87,201,155,.14);color:#57C99B"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg></span>
+      <b>تمرين النهارده</b><span>خطة ٣٠ يوم وتمارين يومية</span>
+    </button>
+    <button class="qcard" data-go="features">
+      <span class="qi" style="background:rgba(162,139,232,.14);color:#A28BE8"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></span>
+      <b>إيه اللي في البرنامج</b><span>كل الميزات والفصول</span>
+    </button>
+  </div>
+
+  <div id="continueBox"></div>
+
+  <div class="sec-h"><h2>الفصول</h2><a class="more" data-go="chapters">الكل</a></div>
+  <div id="homeChaps"></div>
+
+  <div class="card" style="background:linear-gradient(150deg,rgba(233,185,73,.10),rgba(233,185,73,.02));border-color:rgba(233,185,73,.25)">
+    <div class="tiny" style="font-weight:800;color:var(--gold);margin-bottom:5px">قبل ما تبدأ</div>
+    <div class="tiny muted" style="line-height:1.85">
+      البرنامج ده مش بيعلمك تقرا أفكار. بيعلمك تلاحظ، وتسأل، وتشك في قراءتك. كل إشارة هنا مكتوب جنبها
+      <b style="color:var(--txt)">قوتها</b> و<b style="color:var(--txt)">الشرط اللي بيغيرها</b>، وفي فصل كامل للخرافات اللي بتتقال على السوشيال ميديا.
+    </div>
+  </div>
+
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div><div class="b2">يعمل بدون إنترنت · نسخة ١.٠</div></div>
+</section>
+
+<!-- ================= CHAPTERS ================= -->
+<section class="screen" id="scr-chapters">
+  <div class="reader-head">
+    <div class="kick">المحتوى</div>
+    <h1>الفصول</h1>
+    <div class="meta"><span id="chCount">١٣ فصل</span><i></i><span>حوالي ساعة وربع قراية</span></div>
+  </div>
+  <div class="prog"><i id="chProg" style="width:0%"></i></div>
+  <div id="chapList"></div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= READER ================= -->
+<section class="screen" id="scr-chapter">
+  <button class="back" data-go="chapters"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> كل الفصول</button>
+  <div class="reader-head">
+    <div class="kick" id="rKick">الفصل ١</div>
+    <h1 id="rTitle">—</h1>
+    <div class="meta"><span id="rTime">—</span><i></i><span id="rPos">—</span></div>
+  </div>
+  <div class="prog"><i id="rProg"></i></div>
+  <div id="rBody"></div>
+  <div style="display:-webkit-flex;display:flex;margin:22px -5px 0">
+    <button class="btn ghost" id="btnPrevCh" style="margin:0 5px;flex:1">السابق</button>
+    <button class="btn" id="btnNextCh" style="margin:0 5px;flex:1">اللي بعده</button>
+  </div>
+  <button class="btn ghost wide" id="btnReadDone" style="margin-top:10px">علّم كـ مقروء</button>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= SIGNALS ================= -->
+<section class="screen" id="scr-signals">
+  <div class="reader-head">
+    <div class="kick">المكتبة</div>
+    <h1>الإشارات</h1>
+    <div class="meta"><span id="sigCount">—</span><i></i><span>مع قوة كل إشارة والشرط اللي بيغيرها</span></div>
+  </div>
+  <div class="srch">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="sigSearch" type="text" placeholder="دوّر على إشارة… مثلاً: العين، الويتر، الصمت">
+  </div>
+  <div class="chips" id="sigCats"></div>
+  <div class="chips" id="sigConf" style="margin-top:-4px"></div>
+  <div id="sigList"></div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= MYTHS ================= -->
+<section class="screen" id="scr-myths">
+  <div class="reader-head">
+    <div class="kick">الحقيقة</div>
+    <h1>الخرافات</h1>
+    <div class="meta"><span>١٤ حاجة مشهورة… وأغلبها مش مدعوم بعلم</span></div>
+  </div>
+  <div class="card" style="border-color:rgba(242,116,138,.3);background:rgba(242,116,138,.06)">
+    <div class="tiny" style="line-height:1.85">
+      كل خرافة هنا بنقولها بصيغتها المشهورة، وبعدها اللي الدراسات بتقوله فعلاً، وبعدها ليه الناس مصدقاها.
+      متزعلش لو حاجة منها كنت بتستخدمها — أغلب الناس بتستخدمها.
+    </div>
+  </div>
+  <div id="mythList"></div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="screen" id="scr-practice">
+  <div class="reader-head">
+    <div class="kick">التمرين</div>
+    <h1>خلّيها مهارة</h1>
+    <div class="meta"><span>القراية لوحدها مش بتعلّم. الملاحظة المتكررة هي اللي بتعلّم.</span></div>
+  </div>
+
+  <div class="card" style="background:linear-gradient(150deg,rgba(91,209,196,.12),rgba(91,209,196,.02));border-color:rgba(91,209,196,.25)">
+    <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between">
+      <div>
+        <div class="tiny" style="color:var(--teal);font-weight:800;letter-spacing:1px">سلسلة الأيام</div>
+        <div style="font-size:26px;font-weight:800;line-height:1.3"><span id="streakN">0</span> <span style="font-size:13px;color:var(--muted)">يوم متتابع</span></div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:26px;font-weight:800;line-height:1.3" id="planDone">0</div>
+        <div class="tiny muted">من ٣٠ يوم</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-h"><h2>تمرين النهارده</h2></div>
+  <div id="todayEx"></div>
+
+  <div class="sec-h"><h2>خطة ٣٠ يوم</h2><span class="tiny dim">دقيقة لـ ٥ كل يوم</span></div>
+  <div id="planList"></div>
+
+  <div class="sec-h"><h2>تمارين في الحياة اليومية</h2></div>
+  <div id="exList"></div>
+
+  <div class="card" style="border-color:rgba(162,139,232,.28);background:rgba(162,139,232,.06)">
+    <div class="tiny" style="font-weight:800;color:var(--violet);margin-bottom:5px">قاعدة التمرين</div>
+    <div class="tiny" style="line-height:1.85">
+      كل تمرين اكتب فيه تلات حاجات: <b style="color:var(--txt)">اللي شفته</b> / <b style="color:var(--txt)">الاحتمال</b> / <b style="color:var(--txt)">اللي بيغيّر الاحتمال</b>.
+      لو مش عارف التالت، اكتب «مش عارف» — ده أهم سطر في الدفتر.
+    </div>
+  </div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="screen" id="scr-quiz">
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> الرئيسية</button>
+  <div id="quizBox"></div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="screen" id="scr-cards">
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> الرئيسية</button>
+  <div class="reader-head">
+    <div class="kick">مراجعة</div>
+    <h1>كروت الإشارات</h1>
+    <div class="meta"><span id="fcPos">—</span></div>
+  </div>
+  <div class="fcwrap">
+    <div class="fcard" id="fcard">
+      <div class="fface ffront">
+        <div class="lbl">إشارة</div>
+        <div class="q" id="fcQ">—</div>
+        <div class="hint">دوس على الكارت تشوف المعنى والشرط</div>
+      </div>
+      <div class="fface fback">
+        <div class="q" id="fcA">—</div>
+        <div class="c" id="fcC">—</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:-webkit-flex;display:flex;margin:0 -5px">
+    <button class="btn ghost" id="fcPrev" style="margin:0 5px;flex:1">السابق</button>
+    <button class="btn ghost" id="fcFav" style="margin:0 5px;flex:1">احفظها</button>
+    <button class="btn" id="fcNext" style="margin:0 5px;flex:1">التالي</button>
+  </div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div></div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="screen" id="scr-features">
+  <button class="back" data-go="home"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg> الرئيسية</button>
+  <div class="reader-head">
+    <div class="kick">داخل البرنامج</div>
+    <h1>إيه اللي في البرنامج</h1>
+    <div class="meta"><span id="featCount">—</span></div>
+  </div>
+  <div id="featList"></div>
+  <div class="hr"></div>
+  <div class="card">
+    <div style="font-size:13px;font-weight:800;margin-bottom:6px">حاجات متعمّلة عمداً</div>
+    <div class="tiny muted" style="line-height:1.9">
+      ملف واحد بس، مفيش أي حاجة بتتحمّل من النت، مفيش خطوط ولا صور خارجية، وكل حاجة محفوظة على الجهاز نفسه.
+      البرنامج بيشتغل على سفاري القديم وكروم القديم.
+    </div>
+  </div>
+  <div class="footer"><div class="b1">صنع بواسطة ياسين حسام</div><div class="b2">نسخة ١.٠</div></div>
+</section>
+
+</main>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="bottom">
+  <button class="nav-i on" data-go="home">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/></svg><span>الرئيسية</span>
+  </button>
+  <button class="nav-i" data-go="chapters">
+    <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v18H6.5A2.5 2.5 0 014 18.5z"/><path d="M8 3v18"/></svg><span>الفصول</span>
+  </button>
+  <button class="nav-i" data-go="signals">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 000 12.8M18.4 18.4a9 9 0 000-12.8"/><path d="M8.5 8.5a5 5 0 000 7"/></svg><span>الإشارات</span>
+  </button>
+  <button class="nav-i" data-go="myths">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg><span>الخرافات</span>
+  </button>
+  <button class="nav-i" data-go="practice">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg><span>تمرين</span>
+  </button>
+</nav>
+
+<!-- ================= SHEET ================= -->
+<div id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+
+<!-- ================= SEARCH ================= -->
+<div id="searchov">
+  <div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:12px">
+    <button class="icobtn" id="btnCloseSearch" style="margin:0 0 0 10px;width:36px;height:36px" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="srch" style="margin:0;-webkit-flex:1;flex:1">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="gSearch" type="text" placeholder="دوّر في كل حاجة… إشارة، فصل، خرافة">
+    </div>
+  </div>
+  <div id="gResults"></div>
+</div>
+
+<div id="toast"></div>
+<script>
+/* =========================================================
+   قراءة الناس — بيانات المحتوى
+   صنع بواسطة ياسين حسام
+   ========================================================= */
+
+var CHAPTERS = [
+
+/* ---------------- 1 ---------------- */
+{
+id:'c1', n:1, title:'انت مش بتقرا أفكار', sub:'الفكرة الأساسية اللي كل حاجة مبنية عليها', min:5,
+blocks:[
+{t:'p', x:'كل اللي في البرنامج ده مبني على فكرة واحدة: انت بتشوف سلوك، بتقارنه بحاجة تانية، وبتطلع <b>احتمال</b>. مش بتشوف الحقيقة. الفرق بين الاتنين هو الفرق بين حد بيفهم الناس، وحد بيتخانق معاهم بسبب سوء فهم.'},
+{t:'p', x:'مثال صغير: حد بيحك في راسه وانت بتتكلم. يعني إيه؟ ممكن ملل، ممكن صداع، ممكن بيفكر في كلامك، ممكن عادة. الإشارة لوحدها ملهاش معنى. اللي بيدّيها معنى هو: بيعملها إمتى؟ قبل كلامك ولا بعد سؤال معين؟ ووشه كان مستريح ولا مشدود؟ وبعدها كمّل كلام ولا سكت؟'},
+{t:'note', k:'fact', lbl:'اللي الدراسات بتقوله', x:'لما طلبوا من ناس في دراسات كتير يفرّقوا بين الصادق والكاذب، النتيجة كانت حوالي <b>٥٤٪</b> — يعني قريبة جداً من التخمين. وحتى المتخصصين مش أحسن بكتير. السبب مش إن الناس أغبية؛ السبب إن الكذب مش بيسيب علامة ثابتة على الوش. الناس بتتوتر وهي بتقول الحقيقة، وبتكون هادية وهي بتكدب.'},
+{t:'p', x:'عشان كده البرنامج ده مش هيقولك «لو عمل كذا يبقى بيكدب». هيقولك: «لو عمل كذا، فيه احتمال أكبر إنه <b>مش مرتاح في اللحظة دي</b>» — ودي حاجة تانية خالص، وممكن يكون ليها عشر أسباب.'},
+{t:'h', x:'تلات حاجات لازم تعملها قبل أي قراءة'},
+{t:'li', x:[
+'<b>الخط الأساسي:</b> شوف الشخص ده بيبقى عامل إيه وهو مرتاح، قبل ما تقرا أي حاجة. الإشارة معناها في <b>التغيير</b>، مش في الحركة نفسها.',
+'<b>العنقود:</b> إشارة واحدة ضوضاء. تلات إشارات متفقة في نفس اللحظة = حاجة تستحق انتباه.',
+'<b>السياق:</b> المكان، السلطة، التعب، الجو، الثقافة، وانت مين بالنسبة له. السياق بيغلب أي إشارة.'
+]},
+{t:'p', x:'وفي الآخر فيه سؤال واحد بيفصل القراية الحقيقية عن التخمين: <span class="em">إيه تاني ممكن يفسّر اللي شفته؟</span> لو لقيت إجابة معقولة، يبقى قرايتك مش جاهزة. لو مفيش غير تفسير واحد، ومتفق مع كل حاجة تانية، ساعتها تقدر تقول رأيك — وبهدوء.'},
+{t:'note', k:'tip', lbl:'القاعدة الذهبية', x:'الإشارة سؤال، مش حكم. «شكله مش مرتاح» سؤال كويس. «هو بيكدب عليّ» حكم على شخص بحاجة مش كفاية.'},
+{t:'h', x:'ليه الناس بتفتكر إنها بتقرا الناس أحسن من الحقيقة'},
+{t:'p', x:'عشان في حاجة اسمها <b>الثقة الزيادة</b>. لما حد بيقول لك حاجة عن شخص وتطلع صح، دماغك بتسجل الصح وتنسى الغلط. ولما حد يقول جملة تنفع لأي حد («انت بتحب الناس بس محتاج وقت لوحدك»)، دماغك بتحس إنها دقيقة جداً. الفصل الثامن كله عن ده، وعن إزاي حد ممكن «يقراك» قدامك وانت مبهور، وهو في الحقيقة بيقرا رد فعلك مش شخصيتك.'},
+{t:'note', k:'warn', lbl:'تحذير', x:'البرنامج ده مش أداة تحقيق ولا أداة تحكم. لو استخدمته عشان تثبت لحد إنه بيكدب عليك، هتلاقي «دليل» في كل حركة — لأن دماغك بتدور على اللي بتتمناه. الفصل الأخير كله عن ده.'},
+{t:'q', x:'أول مهارة: إنك تسكت وتلاحظ، مش إنك تحكم بسرعة.'}
+]},
+
+/* ---------------- 2 ---------------- */
+{
+id:'c2', n:2, title:'الخط الأساسي', sub:'الشخص ده بيبقى عامل إيه وهو مرتاح؟', min:5,
+blocks:[
+{t:'p', x:'قبل ما تقرا أي إشارة، لازم تعرف شكل الشخص وهو <b>طبيعي</b>. كل واحد له خط أساسي: سرعة كلامه، قد إيه بيبص في عين اللي قدامه، إيديه بيعملها إيه، بيتحرك قد إيه، صوته عالي ولا واطي.'},
+{t:'p', x:'الإشارة الحقيقية هي <b>الفرق</b> بين الوضع ده واللحظة اللي بتحصل فيها حاجة. شخص هادي بطبيعته وفجأة بقى بيتكلم بسرعة = تغيير. شخص بيتكلم بسرعة على طول = مش تغيير، ده هو.'},
+{t:'h', x:'إزاي تلاحظ الخط الأساسي في دقيقتين'},
+{t:'li', x:[
+'اقعد معاه شوية في كلام عادي، مش موضوع حساس. اتكلم عن الجو، عن الأكل، عن حاجة سهلة.',
+'سجّل في دماغك تلات حاجات بس: <b>سرعة كلامه</b>، <b>كام بيبص في عينك</b>، و<b>إيديه فين</b>.',
+'لاحظ صوته: عالي ولا واطي، سريع ولا بطيء، فيه ضحك ولا لأ.',
+'بعد كده ابدأ الموضوع اللي انت عايز تفهمه، وقارن.'
+]},
+{t:'note', k:'ex', lbl:'تمرين سريع', x:'امبارح في البيت: اختار حد بتتكلم معاه كل يوم، ولاحظ تلات حاجات بس وهو مرتاح. تاني يوم، لاحظ نفس التلاتة وهو بيتكلم عن حاجة مضايقاه. الفرق ده هو اللي بتبدأ منه القراية كلها.'},
+{t:'h', x:'العنقود: ليه إشارة واحدة مش كفاية'},
+{t:'p', x:'لو شفت إشارة واحدة، عندك احتمالات كتير قوي. لو شفت تلات إشارات <b>متفقة</b> في نفس اللحظة، وكلها بتشاور لنفس الاتجاه، واللحظة ليها سبب واضح — ساعتها بس تقدر تقول إن فيه حاجة بتحصل.'},
+{t:'p', x:'مثال: حد بيتكلم عن موضوع عادي، وفجأة (١) بطّل يبص في عينك، (٢) إيديه راحت تحت الطرابيزة، (٣) صوته وطي وبقى أبطأ، (٤) وغيّر الموضوع بسرعة. ده عنقود. لو حصل واحد بس منهم، ممكن مفيش حاجة.'},
+{t:'note', k:'myth', lbl:'خرافة شائعة', x:'«لغة الجسم بتفضح كل حاجة». لأ. لغة الجسم بتقول إن فيه حاجة حصلت جوه الشخص — مش إيه هي. ممكن تكون حاجة في الموضوع، وممكن تكون حاجة في اليوم كله، وممكن تكون انت قلت حاجة زعّلته.'},
+{t:'h', x:'السياق بيغلب أي إشارة'},
+{t:'p', x:'نفس الحركة معناها مختلف تماماً في سياقين. الشخص اللي بيقفل دراعاته في مقابلة شغل قدام مدير متعجرف، مش زي الشخص اللي بيقفل دراعاته في بيتهم وهو بيتفرج على التلفزيون. الأول ممكن يكون دفاع، والتاني راحة. الفرق كله في السياق.'},
+{t:'li', x:[
+'<b>المكان:</b> البيت، الشغل، الشارع، قدام ناس.',
+'<b>السلطة:</b> هو مديرك؟ انت مديره؟ مفيش علاقة؟',
+'<b>الحالة:</b> تعبان، جعان، برد، حر، نام قليل، شارب دوا، عنده صداع.',
+'<b>الثقافة والتربية:</b> في ناس اتربت إن البص في عين الكبير قلة أدب. ده مش كذب، ده احترام.',
+'<b>انت مين بالنسبة له:</b> صاحب، غريب، حد ليه سلطة عليه، حد بيحبه.'
+]},
+{t:'q', x:'لو مش عارف الخط الأساسي، متقراش. انت بتتفرج على نفسك وانت بتتخيل.'}
+]},
+
+/* ---------------- 3 ---------------- */
+{
+id:'c3', n:3, title:'الجسم', sub:'إيه اللي بيقول حاجة فعلاً وإيه اللي كلام فاضي', min:7,
+blocks:[
+{t:'p', x:'خلّينا نبدأ بالحاجات اللي عليها شبه اتفاق، وبعدها الحاجات اللي بتتقال كتير ومش مسنودة.'},
+{t:'h', x:'اتجاه الجسم والرجلين'},
+{t:'p', x:'الناس بتتجه ناحية اللي يهمها، وبتتجه بعيد عن اللي مش يهمها. الرجلين والجسم كله بيتجهوا ناحية الباب لما الشخص عايز يمشي. ده واحد من أقوى المؤشرات العملية، وبسيط: بص على قدَم الشخص وكتفه، مش على وشه.'},
+{t:'note', k:'fact', lbl:'الشرط اللي بيغيرها', x:'لو الشخص متجه ناحية الباب بس لسه بيتكلم بحماس وبيضحك، ممكن يكون مستعجل مش زهقان. اسأل: «عندك ميعاد؟» — الإجابة هتوضح كل حاجة في ثانية.'},
+{t:'h', x:'الميل'},
+{t:'p', x:'الميل لقدام + راس مرفوعة = مشاركة وانتباه. الميل لورا + جسم مشدود = ممكن تقييم أو تشكيك، وممكن يكون راحة أو برد. الفرق بيتحدد بالباقي: لو لسه بيرد بالتفصيل ويبني على كلامك، يبقى منتبه. لو إجاباته قصرت، يبقى انسحب.'},
+{t:'h', x:'الإيدين'},
+{t:'p', x:'الإيدين المفتوحة على الطرابيزة بتقول انفتاح في اللحظة دي — لو مش متعمّد. الإيدين المخبية (تحت الطرابيزة، في الجيب) بتقلل المشاركة، أو ببساطة بتدفّي. مفيش دليل إن الإيدين المخبية = كذب.'},
+{t:'p', x:'لمس الوش والرقبة والشعر: الناس بتعمل كده لما تكون مش مرتاحة، لكن برضه لما تكون حاكة أو حرانة أو عندها عادة. ده من أضعف الإشارات، ولوحده مينفعش.'},
+{t:'h', x:'التقليد (mirroring)'},
+{t:'p', x:'لما حد بيقلد وضعك أو حركتك بعد ثواني، ده بيرتبط بالألفة في بعض الدراسات. بس الناس بتقلد بعض بشكل تلقائي في الكلام العادي، وحد ممكن يقلد عمداً. متبنيش على ده لوحده.'},
+{t:'h', x:'العين: الحدقة والرمش'},
+{t:'p', x:'اتساع حدقة العين بيحصل مع الانتباه والحمل الذهني، لكنه بيتأثر بالإضاءة وبالعمر وبأدوية كتير. زيادة الرمش بتحصل مع التوتر، ومع جفاف العين، ومع الشاشات. الاتنين مش مؤشرات كذب، وأي حد يقولك غير كده بيبيعلك حاجة.'},
+{t:'note', k:'myth', lbl:'خرافة', x:'«لو حد لمست أنفه يبقى بيكدب» (تأثير بينوكيو). مفيش دليل علمي محترم على كده. الأنف بيهرش، والجو جاف، واليد بتتحرك.'},
+{t:'note', k:'myth', lbl:'خرافة', x:'«الدراعات المتقاطعة = رافض ومدافع». أغلب الوقت معناها إنه مرتاح كده، أو برد، أو مش لاقي مكان لإيديه. الاختبار الحقيقي: لو فتح دراعاته بعد شوية وهو بيتكلم عن نفس الموضوع، تبقى الوضعية مش معناها حاجة.'},
+{t:'h', x:'أهم من الوضعية: التغيير'},
+{t:'p', x:'الشخص اللي كان مفتوح وبعدين قفل فجأة بعد سؤال معين — التغيير نفسه هو المعلومة، مش الوضعية. سجّل اللحظة: «قبل السؤال كان كذا، بعده بقى كذا». ده اللي بيستحق تسأل عنه.'},
+{t:'note', k:'tip', lbl:'طريقة عملية', x:'بدل ما تقرا الشخص كله، اقرا اللحظة: «إيه اللي اتغير لما قلت كذا؟». ده أدق بكتير، وأسهل، ومش بيخليك تظلم حد.'},
+{t:'q', x:'الجسم بيقول إن فيه حاجة حصلت. مش بيقول إيه هي.'}
+]},
+
+/* ---------------- 4 ---------------- */
+{
+id:'c4', n:4, title:'الكلام', sub:'اللي بيتقال من غير سؤال أهم من اللي بيتسأل عنه', min:7,
+blocks:[
+{t:'p', x:'أقوى مصدر معلومات مش جسم الشخص، ده كلامه. الناس بتفضح نفسها بحاجتين: اللي بتقوله من غير ما تسأل، واللي بتتفاداه وانت بتسأل.'},
+{t:'h', x:'المعلومات اللي بتتقدم لوحدها'},
+{t:'p', x:'لما حد بيحكي ويجيب تفاصيل محددة من غير ما تطلبها — اسم، مكان، وقت، حاجة حصلت في النص وملهاش لازمة — ده بيديك صورة عن اهتماماته وعلاقاته وأيامه. اللي بيتقال طوعاً بيبقى غالباً حقيقي، لأنه مش محسوب.'},
+{t:'p', x:'والعكس: اللي بيتسأل عنه بالعافية بيبقى أقل، ومش بالضرورة كذب. الناس بتمنع تفاصيل كتير لأسباب ملهاش علاقة بالكذب: خصوصية، خجل، مش فاكر، مش شايف إنه مهم.'},
+{t:'h', x:'عام ولا محدد'},
+{t:'p', x:'«إنت رحت فين امبارح؟» — «قعدت في البيت». ده عام. «كنت عند عمي في شبرا، قعدت لحد ١١ ورجعت ماشي». ده محدد. المحدد بيدي صورة، والعام بيدي فراغ. الفراغ مش دليل كذب، بس بيدي فرصة لسؤال تاني: «قعدت في البيت تعمل إيه؟».'},
+{t:'note', k:'myth', lbl:'انتبه', x:'التفصيل الزيادة مش دليل صدق، ولا دليل كذب. حد ممكن يزود تفاصيل عشان يقنعك، وحد صادق ممكن يحكي باختصار لأنه مش فاكر أو مش حابب يحكي. التفصيل مفيد لأنه بيدي معلومات، مش لأنه دليل.'},
+{t:'h', x:'لغة المسافة'},
+{t:'p', x:'لما حد بيتكلم عن حاجة مشحونة، ممكن يبعد نفسه عنها بالكلام: «الحاجة اتصرفت» بدل «أنا صرفت»، «الست دي» بدل «مراتي»، «الموضوع حصل» بدل «أنا عملت». ده اسمه في الأبحاث <b>لغة المسافة</b>، وبيظهر في مواقف كتير مش بس الكذب: الخجل، الذنب، الحزن، حتى التواضع.'},
+{t:'note', k:'fact', lbl:'اللي بيهم فعلاً', x:'مش إنه قال «الحاجة» بدل «أنا». المهم إن الأسلوب <b>بيتغير</b> لما يقرب من نقطة معينة. الناس بتبعد عن اللي بيوجعها. لو لاحظت التغيير ده، اسأل بهدوء — متتهمش.'},
+{t:'h', x:'المبالغة في التأكيد'},
+{t:'p', x:'«أقسم بالله»، «والله العظيم»، «عمر ما حصل» — من غير ما حد شكك. ده بيحصل كتير مع الناس اللي خايفة متتصدقش، ومع الناس اللي بتكدب، ومع الناس اللي اتربت إن كلامها مش بيتصدق. مش دليل، بس نقطة انتباه.'},
+{t:'h', x:'الوصف المطلق لنفسه'},
+{t:'p', x:'«أنا دايماً بفكر في الناس»، «أنا عمري ما بزعل حد»، «كل الناس بتحبني». اللي بيوصف نفسه بالمطلق غالباً بيوصف <b>الصورة اللي عايزك تشوفها</b>، مش نفسه. الناس الحقيقية بتتكلم بصيغة أقل تأكيداً: «بحاول»، «ساعات»، «مش دايماً بنجح».'},
+{t:'h', x:'الثبات في الجوهر مش في اللفظ'},
+{t:'p', x:'لو سألت حد نفس الحاجة مرتين في وقتين مختلفين، مش متوقع إنه يقول نفس الجملة — الذاكرة بتتغير، والكلام بيتغير. المهم ثبات <b>الأساسيات</b>: مين كان موجود، فين، إيه اللي حصل في الآخر. لو الأساسيات نفسها بتتغير، دي حاجة تستحق تسأل عنها بهدوء.'},
+{t:'note', k:'ex', lbl:'تمرين', x:'خد محادثة عادية مع صاحبك، واسأله سؤال مفتوح: «إيه أكتر حاجة ضايقتك الأسبوع ده؟» وبعدها اسكت ٥ ثواني كاملة. اللي هيقوله في الخمس ثواني اللي بعد السكوت غالباً هو اللي كان مخبيه.'},
+{t:'q', x:'اسأل سؤال مفتوح، وبعدها اسكت. السكوت بيرفع الستار.'}
+]},
+
+/* ---------------- 5 ---------------- */
+{
+id:'c5', n:5, title:'إزاي حد بيرد على سؤال', sub:'السرعة والتفصيل والتأخير والتفادي', min:6,
+blocks:[
+{t:'p', x:'الطريقة اللي بيرد بيها أهم من الرد نفسه. نفس السؤال، وإجابتين مختلفتين تماماً في المعنى.'},
+{t:'h', x:'التأخير'},
+{t:'p', x:'تأخير قبل الرد مش دليل كذب. ممكن بيفكر، ممكن اتفاجئ، ممكن مش فاهم السؤال. اللي بيهم أكتر: <b>تأخير + إجابة قصيرة جداً + تغيير موضوع</b>. التلاتة مع بعض بيدّوا صورة أوضح من التأخير لوحده.'},
+{t:'p', x:'وفي المقابل: إجابة سريعة جداً، بطلاقة غير عادية، على سؤال مفاجئ ومفصّل — دي كمان تستحق انتباه. الرد المحفوظ بيطلع بسرعة لأنه مش محتاج تفكير.'},
+{t:'h', x:'إجابة على سؤال تاني'},
+{t:'p', x:'سألته: «رحت فين؟» قال: «انت عايز تعرف ليه؟». ده اسمه تفادي بالسؤال. ساعات يكون محتاج توضيح فعلاً، وساعات بيتفادى. الاختبار: أعِد سؤالك بنفس الهدوء، مرة واحدة بس. لو رجع يتفادى تاني، يبقى عنده سبب.'},
+{t:'p', x:'وفي نوع تاني أذكى: بيجاوب على <b>السؤال اللي كان نفسه يتسأل</b>. انت سألته عن الفلوس، رد عليك بموضوع الشغل. الرد ده رسالة: «اتكلم في ده، مش في ده».'},
+{t:'h', x:'مستوى التفصيل'},
+{t:'p', x:'اللي كان موجود فعلاً بيجيب تفاصيل حسية من غير مجهود: ريحة المكان، حد قال جملة معينة، حاجة غريبة حصلت في النص. اللي بيحكي سيناريو محفوظ بيركز على الترتيب وعلى الحاجات اللي بتخدم القصة.'},
+{t:'note', k:'fact', lbl:'مهم', x:'الشخص الصادق كمان ممكن يبقى مرتب ومقنع، والشخص الكاذب ممكن يبقى مشوش. مفيش علامة واحدة. اللي بتعمله هنا إنك بتجمع أنماط، مش بتثبت حكم.'},
+{t:'h', x:'السؤال مرتين بصيغتين'},
+{t:'p', x:'طريقة عملية: اسأل عن نفس الحاجة بصيغتين مختلفتين، بفاصل وقت. الأول: «إيه اللي حصل في المشروع؟» وبعد شوية: «مين اللي اتكلم في الاجتماع؟». الأساسيات لازم تفضل ثابتة. لو اتناقضت، متتهمش — اسأل: «فهمت إن كذا، صح؟».'},
+{t:'note', k:'tip', lbl:'أسلوب', x:'جملة «فهمت إن كذا، صح؟» من أقوى الجمل في الدنيا. مش اتهام، وبتخلي الشخص يصحح نفسه لو حصل لبس. واللي عنده حاجة يخبيها بيتوتر منها أكتر من أي سؤال مباشر.'},
+{t:'h', x:'الأسئلة اللي بتقفل واللي بتفتح'},
+{t:'p', x:'سؤال «ليه عملت كذا؟» بيخلي الشخص يدافع. سؤال «إزاي حصل كذا؟» بيخليه يحكي. الأول بيقفل، والتاني بيفتح. لو انت عايز معلومات مش عايز خناقة، استخدم «إزاي» و«إيه» و«مين». الفصل التاسع كله عن ده.'},
+{t:'q', x:'مش مهم قال إيه. مهم رد إزاي، وبعدها عمل إيه.'}
+]},
+
+/* ---------------- 6 ---------------- */
+{
+id:'c6', n:6, title:'الاحتكاك الصغير', sub:'أقوى مؤشر في البرنامج كله، وأسهل واحد تلاحظه', min:6,
+blocks:[
+{t:'p', x:'كل اللي فوق ده إشارات لحظية. فيه حاجة أقوى بكتير، ومحتاجة وقت، ومش ممكن تتزيف بسهولة: <b>إزاي الشخص بيتصرف لما مفيش منه فايدة، أو لما يحتك بحاجة صغيرة.</b>'},
+{t:'h', x:'١. تعامله مع اللي مش بيقدر ينفعه'},
+{t:'p', x:'الويتر، التباع، السواق، عامل الأسانسير، الشخص اللي بيشتغل في الاستقبال، حد غلط في الشارع. الشخص اللي بيتعامل معاهم باحترام وهو مش مجبر — ده أقوى مؤشر على شخصيته الحقيقية. واللي بيقلل منهم قدامك، هيعمل فيك كده أول ما تبقى مش مفيد له.'},
+{t:'note', k:'fact', lbl:'ليه ده مؤشر قوي', x:'عشان مش بيحصل قدام حد بيحسب حسابه، ومش بيتحكم فيه زي تعبيرات الوش. سلوك متكرر في مواقف مش مهمة = شخصية، مش حالة.'},
+{t:'h', x:'٢. رد فعله لما حاجة صغيرة تتأخر'},
+{t:'p', x:'الطلب اتأخر ١٠ دقايق. هو بيلوم مين؟ النظام، ولا الشخص اللي قدامه، ولا نفسه، ولا بيهاجم حد؟ اللي بيلوم الشخص على طول في كل موقف، ده نمط. اللي بيهدّي ويسأل «فيه إيه؟» ده نمط تاني.'},
+{t:'h', x:'٣. رد فعله على «لأ» صغيرة'},
+{t:'p', x:'مثلاً: «مش هقدر أخرج النهارده». هل بيسيبها؟ بيزن؟ بيزعل ويحاسبك؟ بيقول «خلاص خلاص» ويحملها في قلبه أسبوع؟ قبول «لأ» من غير عقاب هو من أوضح علامات الاحترام.'},
+{t:'h', x:'٤. بيعتذر إزاي'},
+{t:'p', x:'اعتذار حقيقي بيسمّي <b>الفعل</b>: «أنا اتأخرت عليك وسبتك مستني، آسف». اعتذار مش حقيقي بيسمّي <b>إحساسك</b>: «آسف لو زعلت». الأول بيعترف، والتاني بيحمّلك المسؤولية. وده فرق تقدر تسمعه في ثانية.'},
+{t:'h', x:'٥. بيتكلم عن الناس الغايبين إزاي'},
+{t:'p', x:'لو حد بيحكي عن أصحابه أو زمايله بقسوة وانت لسه مش قريب منه، اعرف إن ده هيبقى كلامه عنك بعد شوية. الناس مش بتغير أسلوبها مع الغايبين لما تغيب انت.'},
+{t:'h', x:'٦. الوعود الصغيرة'},
+{t:'p', x:'الالتزام الحقيقي هو اللي بيكلّفه حاجة. اللي بيقول «هكلمك» وبيعملها مرة واحدة في الشهر، مش بيقول كلام كتير — بس أفعاله بتقول حاجة واضحة. القاعدة: <b>بص على اللي بيعمله لما يكون تعبان أو مشغول</b>، مش لما يكون فاضي.'},
+{t:'h', x:'٧. التعامل مع سلطة صغيرة'},
+{t:'p', x:'لما يبقى هو اللي بيستنى منه حاجة (موظف، سواق، ولد صغير، حد تحت إيده): بيستغل السلطة، ولا بيستخدمها عادي؟ الناس بتتكشف في اللحظة اللي بتبقى فيها هي اللي ماسكة.'},
+{t:'note', k:'warn', lbl:'خط أحمر', x:'متعملش «اختبارات» متعمّدة لحد عشان تشوف رد فعله. اللي بيعمله البرنامج ده إنك تلاحظ اللي بيحصل طبيعي. اختبارات متصنّعة بتخرب العلاقات، وبتخليك انت اللي بتغلط.'},
+{t:'q', x:'الشخصية بتظهر في المواقف الصغيرة اللي ملهاش فايدة. مش في الكلام الكبير.'}
+]},
+
+/* ---------------- 7 ---------------- */
+{
+id:'c7', n:7, title:'الوش والمشاعر', sub:'إمتى تثق في التعبير وإمتى يكون تمثيل', min:6,
+blocks:[
+{t:'p', x:'الوش أسرع حاجة بتعبّر، وأسرع حاجة بتتكتم. عشان كده الوش مفيد في معرفة إن فيه مشاعر، وضعيف في معرفة إن الكلام كذب.'},
+{t:'h', x:'التوقيت هو المفتاح'},
+{t:'p', x:'التعبير الحقيقي بيبقى ليه بداية ونهاية طبيعيين: بيظهر بسرعة، بيثبت لحظة، وبعدين بيرجع بالتدريج. التعبير المتمثل غالباً بيفاجئك: بيظهر فجأة كامل، وبيتقفل فجأة، أو بيفضل ثابت أكتر من اللازم.'},
+{t:'h', x:'الابتسامة'},
+{t:'p', x:'الابتسامة الحقيقية بتحرك العين (بتضيق شوية وبيظهر خطوط تحت العين)، وممكن تبقى غير متماثلة شوية. الابتسامة الاجتماعية بتحرك الشفايف بس. بس خد بالك: ناس كتير بتقدر تعمل ابتسامة «بعينها» بشكل مقنع، وفي مصر الابتسامة الاجتماعية جزء من الأدب اليومي — متقراهاش كذب.'},
+{t:'h', x:'تسريب المشاعر'},
+{t:'p', x:'حاجة مهمة: لما حد بيقول كلام ويظهر على وشه لحظة حاجة مضادة — زعل بسيط، غيظ، خوف — وبعدها بيغطيها بابتسامة، دي غالباً مشاعره الحقيقية في اللحظة. اللحظة دي أصدق من اللي بعدها.'},
+{t:'h', x:'الوجه اللي مش بيقول حاجة'},
+{t:'p', x:'وش جامد ومش بيتفاعل مش معناه برود. ممكن يكون تعبان، أو مكتئب، أو عنده ألم، أو اتربى إنه ميبينش حاجة، أو مش مرتاح معاك. الاكتئاب بيقلل تعبير الوش بشكل حقيقي وملحوظ.'},
+{t:'note', k:'myth', lbl:'خرافة', x:'«لو مش بيبص في عيني يبقى بيكدب». في ناس بتكسف، وفي ناس عندها قلق اجتماعي، وفي ناس البص في العين عندها قلة أدب، وفي ناس عندها توحد وبتلاقي البص في العين مرهق فعلاً. البص في العين عادة اجتماعية، مش مؤشر صدق.'},
+{t:'note', k:'fact', lbl:'اللي بيتقال كتير', x:'«الميكرو إكسبريشن بتفضح الكذب». التعبيرات السريعة جداً موجودة، لكن القدرة على استخدامها ككاشف كذب مش مسنودة. أغلب الناس مش شايفينها، واللي بيتدربوا مش بيوصلوا لدقة عالية في مواقف حقيقية.'},
+{t:'h', x:'الصوت أصدق من الوش'},
+{t:'p', x:'لو عايز تقرا مشاعر، اسمع النبرة قبل ما تبص على الوش. النبرة بترتفع مع التوتر، وبتوطى مع الحزن والتعب، وبتسرع مع الحماس، وبتبطأ مع التفكير. والتنفس القصير المتكرر مع تغير النبرة بيبقى أقوى من أي حركة في الوش.'},
+{t:'q', x:'الوش بيقول «فيه إحساس». مش بيقول «الإحساس ده صادق ولا لأ».'}
+]}
+];
+
+/* ---------------- 8 ---------------- */
+CHAPTERS.push({
+id:'c8', n:8, title:'القراءة الباردة', sub:'إزاي حد «يقراك» وانت مبهور، وإزاي تستخدمها بأمانة', min:7,
+blocks:[
+{t:'p', x:'القراءة الباردة مش قدرة خارقة. هي مجموعة حِيَل ذكية: تخمينات ليها احتمال كبير إنها صح، وقراية رد فعلك على التخمين، وتقديم التخمين بثقة. أي حد بيعملها كويس بيبان قدامك كأنه عارفك من سنين.'},
+{t:'h', x:'الحيلة الأولى: الكلام اللي ينفع لأي حد (Barnum)'},
+{t:'p', x:'فيه جمل بتنطبق على أغلب الناس، وكل واحد بيقراها بيحس إنها عنه هو شخصياً. جرب بنفسك:'},
+{t:'li', x:[
+'«انت بتحب الناس، بس محتاج وقت لوحدك عشان ترتاح».',
+'«فيه حاجة كنت عايز تعملها وانت صغير ولسه فاكرها».',
+'«انت بتحاول تبان أقوى من اللي جواك، ومش دايماً بتنجح».',
+'«ساعات بتفكر كتير قبل ما تاخد قرار، وبعدين تندم إنك فكرت زيادة».',
+'«بتدي للناس أكتر من اللي بتاخده، وساعات بتحس إن ده مش عادل».'
+]},
+{t:'note', k:'fact', lbl:'ليه بتشتغل', x:'اسمها <b>تأثير بارنوم</b> (أو تأثير فورير). في تجربة مشهورة، أدوا لناس تحليل شخصية «خاص بيهم» وكلهم وافقوا عليه — والتحليل كان واحد للكل. الناس بتميل تقبل الوصف العام اللي فيه حاجة إيجابية وحاجة سلبية، لأن الدماغ بيدور على الأمثلة اللي تؤكد الكلام وينسى اللي مايأكدوش.'},
+{t:'h', x:'الحيلة التانية: الطلقة الرشّاشة'},
+{t:'p', x:'إنه يرمي تخمينات كتير وسريعة، ويشوف رد فعلك على أي واحدة. لما وشك بيتغير أو بتقول «آه صح»، هو بيكمل في الاتجاه ده. هو مش بيقرا شخصيتك — هو <b>بيقرا رد فعلك</b> وبيعدّل كلامه على أساسه. الاختبار: لو سألته «ليه قلت كده؟» هتلاقي إجابة عامة أو تحويل للموضوع.'},
+{t:'h', x:'الحيلة التالتة: قوس قزح'},
+{t:'p', x:'يقولك حاجة وضدها في نفس الجملة: «انت اجتماعي جداً، بس ساعات بتنسحب خالص». أي حد هيوافق على الجزء اللي بيشبهه ويتجاهل التاني. الجملة دي مش بتحتمل إنها تكون غلط.'},
+{t:'h', x:'إزاي تستخدمها بأمانة'},
+{t:'p', x:'الاستخدام الأمين مش إنك تدّعي إنك عارف. الاستخدام الأمين إنك تستخدم التخمين <b>عشان تفتح سؤال</b>، وبعدها تسيب الشخص يصححك. الفرق بين الاتنين بسيط في الشكل وكبير في الأثر:'},
+{t:'li', x:[
+'<b>استخدام وحش:</b> «انت شخص بتحب الناس بس بتخاف من الرفض». (حكم، ومفيش مجال للتصحيح)',
+'<b>استخدام كويس:</b> «حاسس إنك بتحب الناس بس محتاج وقت لوحدك. ده صح ولا أنا بقراها غلط؟» (تخمين + سؤال + مساحة للتصحيح)'
+]},
+{t:'note', k:'tip', lbl:'قاعدة', x:'كل ما تقول جملة عن حد، اسأل نفسك: «لو غلط، هو يقدر يقولي إنها غلط؟» لو لأ، يبقى دي مش قراية، دي فرض رأي.'},
+{t:'h', x:'إزاي تعرف إن حد بيقراك بالطريقة دي'},
+{t:'li', x:[
+'كلامه عام وينفع لناس كتير، ومفيش فيه تفاصيل من حياتك انت قلتها.',
+'بيغيّر كلامه حسب رد فعلك، وبيسيب التخمينات اللي مش بتوصل.',
+'بيستخدم نبرة ثقة عالية، وأسئلة سريعة كتير.',
+'بيقولك حاجات عن ماضيك من غير ما تقولها له — اسأله: «عرفت منين؟»',
+'لما تسأله سؤال محدد، بيرجع للكلام العام.'
+]},
+{t:'q', x:'الثقة العالية مش دليل على المعرفة. أحياناً هي بس أسلوب.'}
+]});
+
+/* ---------------- 9 ---------------- */
+CHAPTERS.push({
+id:'c9', n:9, title:'الأسئلة المعايرة', sub:'أقوى أداة في البرنامج: تسأل إزاي بدل ما تحكم', min:7,
+blocks:[
+{t:'p', x:'لو مش هتاخد من البرنامج ده غير فصل واحد، خد الفصل ده. كل اللي فات بيساعدك تلاحظ. الفصل ده بيساعدك تعرف — بإنك تسأل صح.'},
+{t:'h', x:'«إزاي» بدل «ليه»'},
+{t:'p', x:'سؤال «ليه عملت كذا؟» بيحسّس الشخص إنه محاسب، فبيرد بالدفاع أو بالتبرير. سؤال «إزاي حصل كذا؟» بيخليه يحكي. نفس المعلومة، وانت هادي، وهو مش مضغوط.'},
+{t:'li', x:[
+'<b>بدل:</b> «ليه اتأخرت؟» — <b>قول:</b> «إيه اللي خلاك تتأخر؟»',
+'<b>بدل:</b> «ليه مش مهتم؟» — <b>قول:</b> «إيه اللي مخلي الموضوع صعب؟»',
+'<b>بدل:</b> «انت زعلان مني؟» — <b>قول:</b> «حاسس إن فيه حاجة مضايقاك، إيه هي؟»'
+]},
+{t:'h', x:'تسمية المشاعر (Labeling)'},
+{t:'p', x:'«شكلك حاسس إن الموضوع مش عادل». جملة زي دي بتخلي الشخص يحس إنه متشاف، وبعدها غالباً بيحكي أكتر. القاعدة: سمّي الإحساس، وبعدها <b>اسكت</b>. متكملش الجملة بشرح ولا بنصيحة.'},
+{t:'note', k:'tip', lbl:'مثال', x:'صاحبك ساكت ومضايق. متقولش «مالك؟ إيه اللي حصل؟». قول: «شكلك متضايق من حاجة، ومش عايز تتكلم عنها». في أغلب المرات، هيتكلم هو.'},
+{t:'h', x:'تكرار آخر كلمتين (Mirroring)'},
+{t:'p', x:'لما يقول «الموضوع بقى صعب»، قول بنبرة سؤال: «بقى صعب؟». وبس. الناس بتكمل الكلام عشان توضح. دي واحدة من أسهل وأقوى التقنيات، ومحتاجة إنك متزودش حاجة.'},
+{t:'h', x:'السكوت'},
+{t:'p', x:'أربع ثواني سكوت بعد رد الشخص بتعمل أكتر من عشر أسئلة. الناس مش بتحب الفراغ في الكلام، فبيكملوا. واللي بيكملوا بيفضحوا اللي كانوا مخبينه.'},
+{t:'h', x:'مقدمة الاعتراف (Accusation Audit)'},
+{t:'p', x:'قبل ما تسأل عن حاجة حساسة، قول الفكرة السيئة اللي في دماغه الأول: «أنا عارف إنك ممكن تفتكر إني بتحقق معاك، وأنا مش بعمل كده». لما تقولها انت، بتفقد قوتها، وبيبقى أسهل عليه إنه يرد.'},
+{t:'h', x:'سؤال بيبدأ بـ «لأ»'},
+{t:'p', x:'سؤال زي «هل ده وقت غلط؟» أو «انت متأكد إنك عايز تسمع ده؟» بيدي الشخص إحساس بالتحكم. الناس بترتاح أكتر لما تبقى قادرة تقول «لأ» — وبعدها بتفتح أكتر.'},
+{t:'note', k:'ex', lbl:'تمرين', x:'النهارده، في أي محادثة، استبدل كل «ليه» بـ «إزاي». وشوف الفرق في كمية المعلومات اللي هتاخدها. ده التمرين الوحيد اللي هتحس بنتيجته في نفس اليوم.'},
+{t:'q', x:'السؤال الكويس بيخلي الشخص يوضّح نفسه. السؤال الوحش بيخليه يدافع عن نفسه.'}
+]});
+
+/* ---------------- 10 ---------------- */
+CHAPTERS.push({
+id:'c10', n:10, title:'الأخطاء اللي بتخليك تقرا غلط', sub:'مش كل غلطة سببها إنك مش شايف. أغلبها إنك شايف اللي بتتمناه', min:6,
+blocks:[
+{t:'p', x:'حتى لو عرفت كل الإشارات، فيه أخطاء في دماغك هتخليك تقرا غلط. دي أهم من الإشارات نفسها.'},
+{t:'h', x:'١. بتدور على اللي بيأكد رأيك'},
+{t:'p', x:'لو دخلت الموضوع وانت شاكك في حد، هتلاقي «دليل» في كل حركة. ده اسمه <b>تحيّز التأكيد</b>. الحل: قبل ما تقعد، اكتب تلات تفسيرات تانية ممكنة. لو مش قادر تكتب تلاتة، يبقى انت مش بتحلل، انت بتدور على حكم.'},
+{t:'h', x:'٢. الهالة'},
+{t:'p', x:'الشخص الوسيم أو اللبق أو اللي بيعرف يتكلم، دماغك بتحسبه أذكى وأصدق وأكتر كفاءة. ده <b>تأثير الهالة</b>، وهو من أقوى الأخطاء وأصعبها في الملاحظة.'},
+{t:'h', x:'٣. الحالة مش الشخصية'},
+{t:'p', x:'التعب، الجوع، الألم، الحرارة، قلة النوم، القلق، الاكتئاب، الأدوية، الكافيين — كلهم بيغيروا السلوك. حد مش نايم من امبارح مش «بارد»، هو تعبان. الفرق بين الحالة والشخصية هو أهم فرق في البرنامج كله.'},
+{t:'h', x:'٤. الثقافة'},
+{t:'p', x:'البص في العين، المسافة بين الناس، الابتسامة، معنى الصمت، حتى معنى «آه» — كلهم بيتغيروا بالثقافة والتربية. في مصر، البص لتحت قدام الأكبر سنّاً احترام، والسكوت قدام حد زعلان احترام، والابتسامة في المواقف الصعبة أدب. لو قريت ده كذب أو برود، هتغلط في أغلب الناس.'},
+{t:'h', x:'٥. اختلافات حقيقية في التواصل'},
+{t:'p', x:'في ناس عندها قلق اجتماعي، أو توحد، أو فرط حركة، أو صعوبة في تنظيم التعبير. سلوكهم مش زي «المعتاد» — ومش معناه إنهم بيكدبوا أو بيكرهوك. لو حد مش بيبص في عينك وردوده حرفية، احتمال كبير إنه بيحاول يتواصل بأسلوبه، مش بيخفى حاجة.'},
+{t:'h', x:'٦. الأغلبية صادقة'},
+{t:'p', x:'أغلب الناس أغلب الوقت بيقولوا الحقيقة. لو كل قراية بتوصل بيها إن حد بيكدب، المشكلة مش في الناس. ده اسمه في الأبحاث <b>الانحياز للكذب</b>، وهو بيخلي الناس تشوف كذب في حاجات ملهاش علاقة.'},
+{t:'h', x:'٧. تكلفة الغلط'},
+{t:'p', x:'قبل ما تعتمد على قراية، اسأل: لو غلطت، إيه اللي هيحصل؟ لو التكلفة إنك تظلم حد قريب منك أو تفتح موضوع مكنش لازم، يبقى الأفضل تسأل سؤال مباشر بدل ما تلعب دور المحقق. المحققين في الأفلام بيبقوا واثقين؛ الناس الحقيقية بتغلط.'},
+{t:'note', k:'warn', lbl:'أخطر استخدام', x:'استخدام البرنامج ده عشان تتأكد إن حد بيكدب عليك أو بيخفى حاجة. في الحالة دي الدماغ بتشتغل ضدك، وهتلاقي «دليل» حتى في طريقة شربه للشاي. لو عندك شك حقيقي، اسأل مباشرة. الكلام المباشر أوضح من ألف إشارة.'},
+{t:'q', x:'لو قرايتك ديماً بتطلع سلبية، المشكلة في العين مش في الشخص.'}
+]});
+
+/* ---------------- 11 ---------------- */
+CHAPTERS.push({
+id:'c11', n:11, title:'الخطة: ٣٠ يوم', sub:'إزاي تحول القراية لمهارة حقيقية', min:4,
+blocks:[
+{t:'p', x:'القراية لوحدها مش بتعلم. اللي بيعلم هو الملاحظة المتكررة مع مراجعة. الخطة اللي في تبويب «تمرين» مبنية على تلات حاجات:'},
+{t:'li', x:[
+'<b>دقيقة لـ ٥ كل يوم</b> ملاحظة، مش أكتر. المهارة بتيجي من التكرار مش من الجلسات الطويلة.',
+'<b>كتابة</b>: اللي شفته / الاحتمال / اللي بيغيّره. الكتابة بتفضح التخمين الضعيف.',
+'<b>مراجعة أسبوعية</b>: كل أسبوع، ارجع لللي كتبته. كام توقع طلع صح؟ كام غلط؟ ليه؟'
+]},
+{t:'h', x:'إزاي تعرف إنك بتتحسن'},
+{t:'p', x:'مش هتعرف من إحساسك. هتعرف من حاجتين: (١) بقيت بتسأل أسئلة أحسن وبتسمع أكتر، (٢) توقعاتك بقت أقل ثقة وكلامك بقى فيه «ممكن» أكتر. ده تحسّن حقيقي، حتى لو مش حاسس بيه.'},
+{t:'note', k:'fact', lbl:'علامة خطر', x:'لو حسيت إنك بقيت «بتشوف كل حاجة» في الناس، وبتفهمهم من نظرة، يبقى انت ماشي في الاتجاه الغلط. الثقة الزيادة هي أول علامة على إنك بقيت تقرا غلط.'},
+{t:'h', x:'تمرين الأسبوع الأول'},
+{t:'p', x:'اختار شخص واحد بتقابله كل يوم (صاحب، زميل، حد في البيت). لاحظ تلات حاجات بس: سرعة كلامه، قد إيه بيبص في عينك، وإيديه فين. اكتبهم كل يوم لمدة أسبوع. في آخر الأسبوع هتعرف خطه الأساسي أحسن من أي حد تاني.'},
+{t:'q', x:'اللي بيتدرب على الملاحظة بيبقى أهدى. والهدوء ده لوحده بيخلي الناس تفتحلك.'}
+]});
+
+/* ---------------- 12 ---------------- */
+CHAPTERS.push({
+id:'c12', n:12, title:'الأخلاقيات', sub:'الفرق بين الفهم والتلاعب', min:5,
+blocks:[
+{t:'p', x:'أي مهارة في قراية الناس ليها استخدامين: تفهم وتتواصل أحسن، أو تتلاعب وتتحكم. الفرق مش في المهارة، الفرق في النية وفي اللي بتعمله بالمعلومة.'},
+{t:'h', x:'حاجات متعملهاش'},
+{t:'li', x:[
+'<b>متشخّصش الناس.</b> متقولش لحد «انت عندك اضطراب» أو «انت شخصيتك كذا» بناءً على ملاحظة. ده مش تخصصك، وممكن يضرّه.',
+'<b>متعملش اختبارات متعمّدة</b> لحد عشان تشوف رد فعله. اللي بيعمله البرنامج ده إنك تلاحظ اللي بيحصل طبيعي.',
+'<b>متستخدمهاش عشان تتحكم في حد</b> — تخلق ضغط، أو تخليه يحس بالذنب، أو توجهه من غير ما يعرف.',
+'<b>متسجّلش حد</b> من غير علمه. الملاحظة في مكان عام حاجة، والتسجيل والتتبع حاجة تانية خالص.',
+'<b>متستخدمهاش كأداة شك</b> في علاقة. لو عندك شك، اسأل. التحقيق بيخرّب أسرع من الحقيقة.'
+]},
+{t:'h', x:'حاجات اعملها'},
+{t:'li', x:[
+'استخدمها عشان تسأل أحسن، وتسمع أكتر، وتقلل الأحكام.',
+'لما تلاحظ حاجة، اسأل بدل ما تستنتج: «حاسس إنك مش مرتاح، فيه حاجة؟»',
+'سيب للشخص مساحة يصححك. دايمًا.',
+'افتكر إنك انت كمان بتتبص. وكل الناس بتقرا بعض غلط.'
+]},
+{t:'note', k:'tip', lbl:'مقياس بسيط', x:'قبل أي تصرف مبني على قراية، اسأل: «لو الشخص ده عرف إني قريت كده، هيحس بإيه؟» لو الإجابة إنه هيحس بالخيانة، يبقى التصرف غلط — حتى لو قرايتك صح.'},
+{t:'q', x:'القدرة على قراية الناس مسؤولية. اللي بيستخدمها في التلاعب بيكدب على نفسه الأول.'}
+]});
+
+/* ---------------- 13 ---------------- */
+CHAPTERS.push({
+id:'c13', n:13, title:'الملخص: ١٢ سؤال بدل ١٢ حكم', sub:'الورقة اللي ترجع لها كل شوية', min:4,
+blocks:[
+{t:'p', x:'كل اللي في البرنامج ده ممكن يتلخص في إنك تستبدل الحكم بسؤال. دي ١٢ سؤال جاهزين تستخدمهم في أي موقف:'},
+{t:'li', x:[
+'<b>١.</b> إيه خط أساسه؟ شوفته وهو مرتاح؟',
+'<b>٢.</b> إيه اللي اتغير بالظبط، وإمتى اتغير؟',
+'<b>٣.</b> فيه عنقود إشارات ولا إشارة واحدة؟',
+'<b>٤.</b> إيه تلات تفسيرات تانية ممكنة؟',
+'<b>٥.</b> هو تعبان/جعان/برد/مش نايم؟',
+'<b>٦.</b> ثقافته وتربيته بيعملوا إيه في الموقف ده؟',
+'<b>٧.</b> بيقول إيه من غير ما أسأل؟',
+'<b>٨.</b> بيتفادى إيه لما أسأل؟',
+'<b>٩.</b> بيرد إزاي: بسرعة، بتفصيل، بتحويل للموضوع؟',
+'<b>١٠.</b> بيعامل اللي مش بيقدر ينفعه إزاي؟',
+'<b>١١.</b> لو قرايتي غلط، إيه اللي هيحصل؟',
+'<b>١٢.</b> أقدر أسأله سؤال مباشر بدل ما أخمّن؟'
+]},
+{t:'note', k:'fact', lbl:'الخلاصة في سطر', x:'الناس مش ألغاز محتاجة تفكيك. الناس بتبان لما تلاحظ بهدوء، وتسأل باحترام، وتسكت كفاية إنهم يكمّلوا.'},
+{t:'h', x:'آخر حاجة'},
+{t:'p', x:'البرنامج ده فيه مكتبة إشارات كاملة، و١٤ خرافة مشهورة، واختبار، وكروت مراجعة، وخطة ٣٠ يوم. ارجع للفصول دي كل ما تلاقي نفسك بتحكم على حد بسرعة. الفصل اللي هتحتاجه أكتر من أي حاجة هو الفصل العاشر.'},
+{t:'q', x:'أذكى حاجة تعملها مع الناس: إنك تسأل بدل ما تفترض.'}
+]});
+
+/* ================= مكتبة الإشارات ================= */
+var SIGNALS = [
+/* ---------- جسم ---------- */
+{t:'قدَمه متجهة ناحية الباب', cat:'جسم', lvl:'mid', m:'إنه عايز يخرج من المكان، أو إن الموضوع مش شاغله.', c:'لو لسه بيشارك ويسأل، ممكن يكون عنده ميعاد مستعجل. اسأله: «عندك حاجة بعد كده؟» — الإجابة توضح كل حاجة.'},
+{t:'جسمه وكتفه متجهين ناحيتك', cat:'جسم', lvl:'high', m:'إنك محل اهتمامه في اللحظة دي.', c:'ده انتباه، مش موافقة ولا إعجاب. وممكن يكون أدب في التعامل.'},
+{t:'ميل لقدام وراس مرفوعة', cat:'جسم', lvl:'high', m:'مشاركة وانتباه حقيقي.', c:'لو لسه بيرد بتفصيل وبيبني على كلامك، ده انتباه فعلاً. لو بيبص في التليفون، يبقى مجاملة.'},
+{t:'ميل لورا مع دراعات مقفولة', cat:'جسم', lvl:'low', m:'ممكن تقييم أو تشكيك، وممكن راحة أو برد.', c:'لو رجع لقدام لما الموضوع خف، يبقى ده رد فعل على الموضوع مش على الشخص.'},
+{t:'لمس الرقبة أو الوش بسرعة', cat:'جسم', lvl:'low', m:'توتر لحظي.', c:'ممكن حكة، أو حر، أو عادة. لوحده مفيش معنى خالص.'},
+{t:'هز الرجل بسرعة', cat:'جسم', lvl:'low', m:'طاقة أو ملل أو توتر.', c:'ناس كتير بتهز رجلها وهي مركزة أو مبسوطة. مش مؤشر كذب.'},
+{t:'بيقلد وضعك بعد ثواني', cat:'جسم', lvl:'mid', m:'ألفة وانسجام في الكلام.', c:'بيحصل تلقائي في الكلام العادي، وممكن يبقى متعمد. متبنيش عليه لوحده.'},
+{t:'بياخد مساحة أكبر (بيقعد مفرود، بيسند إيديه)', cat:'جسم', lvl:'mid', m:'ثقة أو إحساس بالسلطة في المكان ده.', c:'في بيته أو مكتبه ده طبيعي. في مكان غريب ممكن يكون تحدي.'},
+{t:'بيصغّر نفسه (كتفه مسدود، جسمه ملموم)', cat:'جسم', lvl:'mid', m:'انسحاب أو خضوع أو تعب.', c:'لو حصل بعد سؤال معين، ده رد فعل. لو من الأول، يمكن مزاجه أو إنه مش مرتاح في المكان.'},
+{t:'إيديه مفتوحة على الطرابيزة', cat:'جسم', lvl:'low', m:'انفتاح في اللحظة دي — لو مش متعمد.', c:'الإيدين المفتوحة مش معناها إنه بيقول الحقيقة. مش مؤشر صدق.'},
+{t:'إيديه مخبية أو متكتفة', cat:'جسم', lvl:'low', m:'مشاركة أقل، أو برودة.', c:'برد، عادة، أو إيدين مش عارف يحطها فين. مش دليل كذب.'},
+{t:'تنفس قصير ومتكرر', cat:'جسم', lvl:'mid', m:'توتر.', c:'ممكن يكون تعبان أو عنده ضيق نفس. لو متكرر مع تغير نبرة، يبقى أقوى.'},
+{t:'بيوقف حركة كان بيعملها فجأة', cat:'جسم', lvl:'mid', m:'إن فيه حاجة شدّت انتباهه أو خلّته يتحفظ.', c:'ساعات يكون خلاص خلص الحركة. بص على اللي قاله في نفس اللحظة.'},
+{t:'بيهز راسه بالإيجاب وهو بيقول حاجة سلبية', cat:'جسم', lvl:'mid', m:'انفصال بين الكلام وحركة الجسم.', c:'ساعات مجرد عادة كلامية. لو متكرر في موضوع معين، يستحق تسأل.'},
+
+/* ---------- وش ---------- */
+{t:'ابتسامة بتحرك العين', cat:'وش', lvl:'mid', m:'فرحة حقيقية في اللحظة.', c:'ناس كتير بتتعلم تعملها في المواقف الرسمية. ومش معناها إن الكلام صدق.'},
+{t:'ابتسامة اجتماعية (الشفايف بس)', cat:'وش', lvl:'high', m:'مجاملة أو أدب، مش انفعال حقيقي.', c:'في مصر دي أدب يومي مع الغرباء والكبار — مش كذب. متقراهاش غلط.'},
+{t:'ابتسامة بتظهر وتختفي بسرعة', cat:'وش', lvl:'low', m:'محاولة تغطية مشاعر تانية.', c:'ممكن تكون كسوف أو حرج أو خضة.'},
+{t:'تعبير ظهر فجأة كامل واتقفل بسرعة', cat:'وش', lvl:'mid', m:'تعبير متمثل أو مشاعر مكبوتة.', c:'بعض الناس تعبيرهم سريع بطبيعته. لازم خط أساس.'},
+{t:'دمعة قبل الكلام أو مع أول جملة', cat:'وش', lvl:'mid', m:'تأثر حقيقي في اللحظة.', c:'البكاء مش دليل صدق. ناس بتعيط وهي بتكدب، وناس بتعيط وهي بتقول الحقيقة.'},
+{t:'فك مشدود وشفايف مضمومة مع صمت', cat:'وش', lvl:'mid', m:'كبت غضب.', c:'لو معاه نفس عميق وبعدها كلام هادي، ده كبت. لو فضل صامت، ممكن يكون انسحاب.'},
+{t:'نبرة بتعلى عند نقطة معينة', cat:'وش', lvl:'mid', m:'النقطة دي مشحونة.', c:'ممكن حماس مش غضب. اسأل عن النقطة دي تحديداً وانت هادي.'},
+{t:'صوته وطي وبطيء أكتر من العادي', cat:'وش', lvl:'mid', m:'تعب أو حزن أو تفكير عميق.', c:'لو من أول الكلام، يمكن مزاجه. لو بعد موضوع معين، ده رد فعل.'},
+{t:'بيضحك في وقت مش مناسب', cat:'وش', lvl:'mid', m:'توتر أو إحراج.', c:'ناس كتير بتضحك لما تتكسف. مش دليل خبث.'},
+{t:'عينه بتلف بسرعة في المكان', cat:'وش', lvl:'low', m:'حذر أو ملل أو مراقبة.', c:'في مكان جديد أو مزدحم ده طبيعي جداً.'},
+{t:'بيبص عليك قبل ما يرد', cat:'وش', lvl:'mid', m:'بيراقب رد فعلك.', c:'ساعات بيدور على تأكيد، وساعات بيحسب كلامه.'},
+{t:'بيتجنب البص في العين', cat:'وش', lvl:'low', m:'ممكن كسوف، احترام، قلق، توحد، أو تفادي.', c:'الثقافة هنا أهم من أي حاجة. البص لتحت قدام الكبير احترام، مش كذب.'},
+
+/* ---------- كلام ---------- */
+{t:'بيقدم تفاصيل من غير ما تسأل', cat:'كلام', lvl:'high', m:'الكلام الطوعي غالباً مش محسوب، فبيدي صورة حقيقية عن حياته.', c:'مش دليل صدق في كل حاجة، بس بيدي معلومات تقدر تبني عليها سؤال.'},
+{t:'إجابات عامة على أسئلة محددة', cat:'كلام', lvl:'mid', m:'تفادي تفاصيل، أو إنه مش شايف إن التفاصيل مهمة.', c:'اسأل سؤال أضيق: «مين كان معاك؟» بدل «كنت فين؟»'},
+{t:'بيستخدم صيغة المبني للمجهول', cat:'كلام', lvl:'mid', m:'مسافة نفسية عن الفعل.', c:'في العربي ده أسلوب طبيعي جداً في الكلام الرسمي وفي الحكايات.'},
+{t:'بيتكلم عن حد قريب بصيغة بعيدة («الست دي»)', cat:'كلام', lvl:'mid', m:'مسافة عاطفية في اللحظة دي.', c:'ممكن يكون بيحكي عن حد مش قريبه فعلاً، أو بيهزر.'},
+{t:'بيبالغ في التأكيد من غير ما حد شكك', cat:'كلام', lvl:'low', m:'خوف إنه ميتصدقش.', c:'ناس كتير اتربت على كده في الكلام العادي. متحسبهاش دليل.'},
+{t:'بيوصف نفسه بالمطلق («دايماً»، «عمري ما»)', cat:'كلام', lvl:'mid', m:'بيوصف الصورة اللي عايزك تشوفها، مش نفسه.', c:'ممكن يكون بسيط في الكلام. بص على أفعاله مش كلامه.'},
+{t:'بيحكي حكاية مرتبة زيادة عن اللزوم', cat:'كلام', lvl:'low', m:'ممكن تكون محفوظة.', c:'ناس منظمة بطبيعتها بتحكي كده. الترتيب لوحده مش دليل.'},
+{t:'بيغيّر الموضوع بسرعة لما تقرب من نقطة', cat:'كلام', lvl:'mid', m:'المنطقة دي مش مرتاح فيها.', c:'ممكن يكون ملل مش خفاء. جرّب ترجع للموضوع بهدوء مرة تانية.'},
+{t:'بيجاوب سؤال بسؤال', cat:'كلام', lvl:'mid', m:'محتاج توضيح، أو بيتفادى.', c:'أعد السؤال بهدوء مرة واحدة. لو رجع يتفادى، يبقى عنده سبب.'},
+{t:'بيصحح سؤالك قبل ما يجاوب', cat:'كلام', lvl:'low', m:'دقيق في الحدود، أو حذر.', c:'ناس دقيقة بطبيعتها بتعمل كده. ده مش تفادي بالضرورة.'},
+{t:'بيتكلم عن المستقبل بصيغة «لو» بدل «لما»', cat:'كلام', lvl:'low', m:'التزام ضعيف.', c:'ممكن يكون واقعي مش متردد. بص على أفعاله في نفس الموضوع.'},
+{t:'بيتكلم عن حد غايب بقسوة', cat:'كلام', lvl:'high', m:'ده أسلوبه مع الغايبين، وهيبقى كده معاك.', c:'ممكن يكون عنده سبب حقيقي. بس النمط المتكرر بيفضح.'},
+{t:'بيسمّي ناس بالاسم في حكاياته', cat:'كلام', lvl:'mid', m:'عنده شبكة علاقات حقيقية.', c:'مش مقياس صدق. مقياس حياة اجتماعية.'},
+{t:'أسلوبه بيتغير لما يجيب سيرة حد معين', cat:'كلام', lvl:'mid', m:'الشخص ده مشحون عنده.', c:'مش لازم يكون عداوة. ممكن إعجاب أو خوف أو حب.'},
+{t:'بيتكلم عن نفسه بصيغة الغائب', cat:'كلام', lvl:'low', m:'مسافة عن نفسه أو عن الموقف.', c:'أسلوب كلام عند ناس كتير، خصوصاً في الحكايات.'},
+
+/* ---------- أسئلة ---------- */
+{t:'رد سريع جداً وبطلاقة على سؤال مفاجئ ومفصّل', cat:'أسئلة', lvl:'mid', m:'رد محفوظ أو تدريب مسبق.', c:'في ناس بتحكي بطلاقة لأنها واثقة، وفي ناس بتحكي بطلاقة لأنها بتكدب. محتاج مقارنة مع خط أساسه.'},
+{t:'تأخير + إجابة قصيرة + تغيير موضوع', cat:'أسئلة', lvl:'high', m:'العنقود ده أقوى بكتير من التأخير لوحده.', c:'لو التأخير لوحده، يمكن بيفكر أو اتفاجئ. التلاتة مع بعض هي الحاجة.'},
+{t:'بيجاوب على سؤال تاني غير اللي سألته', cat:'أسئلة', lvl:'mid', m:'رسالة مخفية: اتكلم في ده مش في ده.', c:'ممكن يكون فهم غلط. وضّح سؤالك مرة تانية قبل أي استنتاج.'},
+{t:'بيطلب منك تعيد السؤال', cat:'أسئلة', lvl:'low', m:'محتاج وقت، مش اعتراف بحاجة.', c:'لو حصل في كل سؤال، ده أسلوب تفكير مش تفادي.'},
+{t:'بيجاوب بتفصيل زيادة على سؤال بسيط', cat:'أسئلة', lvl:'low', m:'حماس أو رغبة في الإقناع.', c:'مش دليل صدق ولا كذب. التفصيل مفيد كمعلومة، مش كدليل.'},
+{t:'بيسأل أسئلة عنك بنفس المستوى', cat:'أسئلة', lvl:'high', m:'اهتمام متبادل حقيقي.', c:'لو بيسأل بس عن الحاجات اللي بتخدم مصلحته، ده نمط تاني خالص.'},
+{t:'بيجاوب على السؤال اللي كان نفسه يتسأل', cat:'أسئلة', lvl:'mid', m:'بيديك الموضوع اللي عايز يتكلم فيه.', c:'اسأله سؤالك تاني بشكل مباشر ومهذب.'},
+{t:'بيغيّر صيغة سؤالك ويأكد عليها', cat:'أسئلة', lvl:'low', m:'بيراجع الفهم أو بياخد وقت.', c:'عادة كلامية عند ناس كتير. مش مؤشر.'},
+
+/* ---------- احتكاك ---------- */
+{t:'بيعامل الويتر أو التباع أو السواق باحترام وهو مش مجبر', cat:'احتكاك', lvl:'high', m:'أقوى مؤشر على الشخصية الحقيقية.', c:'لو يومه وحش، ده مش شخصيته. لازم تشوفه أكتر من مرة قبل ما تحكم.'},
+{t:'بيقلل من اللي مش بيقدر ينفعه', cat:'احتكاك', lvl:'high', m:'هيعمل فيك كده أول ما تبقى مش مفيد له.', c:'ممكن يكون بيهزر بأسلوب مش لطيف، بس النمط المتكرر هو الحكم.'},
+{t:'بيلوم مين لما حاجة صغيرة تتأخر', cat:'احتكاك', lvl:'high', m:'نمط المسؤولية عنده.', c:'لو مرة واحدة، يمكن اليوم كان صعب. النمط هو المعلومة.'},
+{t:'بيسيب «لأ» من غير ما يعاقب', cat:'احتكاك', lvl:'high', m:'احترام حقيقي للحدود.', c:'لو زعل شوية وتكلم، ده طبيعي. اللي مش طبيعي هو العقاب أو الزن.'},
+{t:'اعتذاره بيسمي الفعل مش إحساسك', cat:'احتكاك', lvl:'high', m:'اعتذار حقيقي.', c:'ناس كتير مش بتعرف تعتذر. ده نقص مهارة مش سوء نية.'},
+{t:'بيشكر على الحاجات الصغيرة', cat:'احتكاك', lvl:'mid', m:'بيعترف بالجميل.', c:'في ناس بتشكر كتير كأسلوب، مش كإحساس.'},
+{t:'بيحافظ على وعوده لما يكون تعبان', cat:'احتكاك', lvl:'high', m:'الالتزام اللي بيكلّفه حاجة هو الالتزام الحقيقي.', c:'لو عنده ظرف واضح وقاله، ده مش إخلال.'},
+{t:'بيستغل سلطة صغيرة عنده', cat:'احتكاك', lvl:'high', m:'شخصيته لما يبقى هو اللي ماسك.', c:'مرة واحدة ممكن تكون يوم وحش. النمط هو الحكم.'},
+{t:'بيقطع كلامك ويرجع لنقطته', cat:'احتكاك', lvl:'mid', m:'عايز يسيطر على الحوار.', c:'في نقاش حماسي ده طبيعي. لو بيحصل في الكلام العادي، ده نمط.'},
+{t:'رد فعله لما تغلط فيه بالغلط', cat:'احتكاك', lvl:'high', m:'بيسامح، بيحاسب، ولا بيهاجم.', c:'لو الغلطة كبيرة، ردة الفعل ممكن تكون منطقية. قارن بأنماطه.'},
+
+/* ---------- سياق ---------- */
+{t:'تعب أو جوع أو برد أو حر', cat:'سياق', lvl:'high', m:'بيقلل التعبير وبيزود العصبية.', c:'قبل أي قراية، اسأل: هو نام؟ أكل؟ الدنيا برد؟ ده بيغيّر كل حاجة.'},
+{t:'قلق اجتماعي', cat:'سياق', lvl:'high', m:'بيبان زي توتر أو تفادي — ومش كذب.', c:'لو النمط ثابت في المواقف الاجتماعية وبس، ده قلق مش خفاء.'},
+{t:'طيف التوحد أو فرط الحركة', cat:'سياق', lvl:'high', m:'بص في العين مختلف، حركة زيادة، إجابات حرفية.', c:'دي اختلافات حقيقية في التواصل، مش علامات كذب. خد بالك قبل ما تحكم.'},
+{t:'اكتئاب', cat:'سياق', lvl:'high', m:'وش جامد، طاقة واطية، كلام أقل.', c:'مش برود ولا زعل منك. ده حالة.'},
+{t:'اختلاف الثقافة والتربية', cat:'سياق', lvl:'high', m:'البص، المسافة، الابتسامة، معنى الصمت — كلهم بيتغيروا.', c:'قبل ما تقرا، اعرف تربيته ومكانه. البص لتحت احترام في ناس كتير.'},
+{t:'أدوية أو كافيين أو سهر', cat:'سياق', lvl:'mid', m:'حركة زيادة، نبرة متوترة، رمش أكتر.', c:'الحالة الجسدية بتغلب أي إشارة. متبنيش قراية على يوم وحش.'},
+{t:'المكان والسلطة', cat:'سياق', lvl:'high', m:'سلوك الشغل مش شخصية.', c:'نفس الشخص في البيت مختلف تماماً. قارن في نفس السياق.'},
+{t:'انت مين بالنسبة له', cat:'سياق', lvl:'high', m:'كل قراية بتتغير بحسب علاقتك بيه.', c:'لو انت مديره، سلوكه مش هو سلوكه مع صحابه.'}
+];
+
+var CATS = ['الكل','جسم','وش','كلام','أسئلة','احتكاك','سياق'];
+var LVLS = [
+{k:'كل القوة', v:''},
+{k:'قوية', v:'high'},
+{k:'متوسطة', v:'mid'},
+{k:'ضعيفة', v:'low'}
+];
+
+/* ================= الخرافات ================= */
+var MYTHS = [
+{t:'«٧٪ من التواصل كلام، ٣٨٪ نبرة، ٥٥٪ لغة جسم»', r:'الرقم ده جاي من دراسة عن الإحساس بالمشاعر لما الكلام والنبرة يتناقضوا (زي كلمة حلوة بنبرة ساخرة). صاحب الدراسة نفسه قال إنه مينفعش يتعمم على التواصل كله. لما المحتوى مهم — زي كلام في شغل أو حقيقة — الكلام نفسه هو الأهم بفارق كبير.', w:'الرقم بسيط وبيتصدق، وبيخلي «لغة الجسم» تبان علم كبير.'},
+{t:'«لما العين تروح يمين يبقى بيكدب»', r:'دي فكرة من برمجة لغوية عصبية (NLP)، ومفيش دليل علمي محترم عليها. حركة العين مرتبطة بالتفكير والتذكر، مش بالصدق.', w:'بتتقال في كورسات كتير، وسهلة التطبيق، والناس بتحب القواعد السريعة.'},
+{t:'«لو لمست أنفه يبقى بيكدب» (تأثير بينوكيو)', r:'مفيش دليل. الأنف بيهرش، والجو جاف، واليد بتتحرك. الدراسات اللي حاولت تربط بين لمس الأنف والكذب ما لقيتش نتيجة ثابتة.', w:'الحكاية بتاعت بينوكيو بتخلي الفكرة سهلة التذكر.'},
+{t:'«الدراعات المتقاطعة معناها رافض ومدافع»', r:'أغلب الوقت معناها إنه مرتاح كده، أو برد، أو مش لاقي مكان لإيديه. الدراسات اللي ربطت الوضعية بالرفض لقيت نتايج ضعيفة جداً ومش ثابتة.', w:'الوضعية «شكلها» مقفولة، فالدماغ بتربط الشكل بالمعنى.'},
+{t:'«الميكرو إكسبريشن بتكشف الكذب»', r:'التعبيرات السريعة جداً موجودة، لكن استخدامها ككاشف كذب مش مسنود. دقة الناس في كشف الكذب حوالي ٥٤٪، والتدريب بيحسّنها بشكل محدود.', w:'في مسلسلات كتير بطلها بيكشف الكذب من نظرة، والفكرة بتتبيع كأنها مهارة.'},
+{t:'«الكاذب دايماً بيتوتر»', r:'الكاذب المتمرس بيكون هادي، والصادق اللي بيتهم ظلم بيتوتر جداً. التوتر بيرتبط بالخوف من عدم التصديق، مش بالكذب.', w:'عشان إحنا بنتوتر لما بنكدب، بنفتكر إن كل اللي بيتوتر بيكدب.'},
+{t:'«لو مش بيبص في عينك يبقى بيكدب»', r:'البص في العين عادة اجتماعية مش مؤشر صدق. في ناس بتكسف، وفي ناس عندها قلق اجتماعي، وفي ناس البص في العين عندها قلة أدب، وفي ناس عندها توحد.', w:'اللي بيكدب فعلاً أحياناً بيتجنب البص، فالربط سهل — بس مش صحيح.'},
+{t:'«هز الرجل معناها عصبية أو كذب»', r:'حركة بتزيد مع الطاقة والملل والتوتر، وبتحصل عند ناس وهي مركزة أو مبسوطة. مفيش دليل تربطها بالكذب.', w:'لأنها حركة ملحوظة، بتتحسب إشارة.'},
+{t:'«الوش بيقول كل حاجة»', r:'الوش أسهل حاجة في التحكم. الناس بتقدر تتحكم في تعبيراتها بشكل كبير، واللي بيسرّب أكتر هو النبرة والجسم — وأيضاً بشكل محدود.', w:'الوش هو أول حاجة بنبصلها، فبنفتكره الأصدق.'},
+{t:'«الانطوائي = خجول = ضعيف»', r:'الانطوائية سمة في الشخصية (مصدر الطاقة)، والخجل حالة (خوف من التقييم). ناس كتير انطوائيين وواثقين، وناس اجتماعيين وخايفين.', w:'بنشوف السلوك الظاهر وبنساوي بينه وبين الداخل.'},
+{t:'«أول ٧ ثواني بتقول كل حاجة عن الشخص»', r:'الانطباع الأول بيدي إشارة، لكنه متأثر بالمظهر والصوت واللبس والتحيزات. الدراسات اللي بتتكلم عن «شرائح رقيقة» بتلاقي قدرة تنبؤية محدودة لبعض السمات، ومش لكل حاجة.', w:'الفكرة بتدي إحساس بالكفاءة السريعة، وهي جذابة.'},
+{t:'«لو حد بيبتسم كتير يبقى بيمثل»', r:'الابتسامة الكتير ممكن تكون أسلوب شخصي، أو أدب اجتماعي، أو ثقافة. في مصر الابتسامة جزء من التعامل اليومي.', w:'بنربط الابتسامة الكتير بالنفاق بسبب تجارب شخصية.'},
+{t:'«الصوت الواطي = ثقة، والصوت العالي = ضعف»', r:'الصوت بيتأثر بالحالة والمكان والثقافة والسمع. مفيش قاعدة ثابتة تربط النبرة بالثقة.', w:'ناس كتير بتقلد أسلوب «الواثق» الهادي، فالفكرة انتشرت.'},
+{t:'«شكل الوش بيقول شخصيتك» (علم الفراسة)', r:'الفكرة دي اتفحصت واترفضت. مفيش علاقة موثوقة بين ملامح الوش والشخصية، والتاريخ بتاعها مرتبط بأفكار عنصرية عن «أنواع البشر».', w:'الفكرة قديمة جداً، وبتتكرر في الإعلانات وفي محتوى بيقولك «اقرا شخصية أي حد من وشه».'}
+];
+
+/* ================= الاختبار ================= */
+var QUIZ = [
+{q:'حد قعد قدامك وقفل دراعاته. إيه أحسن استنتاج؟', o:['رافضك ومدافع عن نفسه','ممكن يكون مرتاح كده أو برد — محتاج أشوف باقي السياق','بيخفي حاجة عنك'], a:1, e:'الدراعات المتقاطعة من أضعف الإشارات. أغلب الوقت راحة أو برد. لازم خط أساس وعنقود.'},
+{q:'إيه أقوى مؤشر في البرنامج كله على شخصية حد؟', o:['نظرة عينه','طريقة تعامله مع اللي مش بيقدر ينفعه','نبرة صوته'], a:1, e:'تعامله مع الويتر والسواق والتباع = سلوك متكرر مش بيتحكم فيه، وبيحصل لما مفيش منه فايدة.'},
+{q:'في تحليل لدراسات كتير، نسبة الناس العاديين في كشف الكذب كانت حوالي؟', o:['٢٥٪','٥٤٪','٨٠٪'], a:1, e:'حوالي ٥٤٪ — قريبة من التخمين. حتى المتخصصين مش أحسن بكتير.'},
+{q:'«الخط الأساسي» معناه إيه؟', o:['شكل الشخص وهو مرتاح وطبيعي','أول انطباع عن الشخص','الوضعية اللي بيقف بيها'], a:0, e:'الخط الأساسي = سلوكه في حالته العادية. الإشارة هي الفرق بين الحالة دي واللحظة اللي بتحصل فيها حاجة.'},
+{q:'شفت إشارة واحدة بس. تعمل إيه؟', o:['تعتبرها دليل','تستنى عنقود إشارات أو تغيير واضح','تسأل حد تاني'], a:1, e:'إشارة واحدة ضوضاء. الإشارة ليها معنى في العنقود وفي التغيير.'},
+{q:'سؤال «ليه عملت كذا؟» بيعمل إيه غالباً؟', o:['بيخلي الشخص يحكي بتفصيل','بيخلي الشخص يدافع عن نفسه','مفيش فرق'], a:1, e:'«ليه» بيحسّس الشخص إنه محاسب. «إزاي» بتخليه يحكي.'},
+{q:'إيه البديل الأفضل لـ «ليه اتأخرت؟»', o:['«إيه اللي خلاك تتأخر؟»','«انت اتأخرت ليه بقى؟»','«متأخر ليه دايماً؟»'], a:0, e:'سؤال بـ «إيه» بيفتح الحكاية، وبيديك معلومة مش دفاع.'},
+{q:'تأخير قبل الرد معناه؟', o:['دليل كذب','ممكن بيفكر أو اتفاجئ — مش دليل لوحده','دليل إنه مش مهتم'], a:1, e:'التأخير لوحده ضعيف. اللي أقوى: تأخير + إجابة قصيرة + تغيير موضوع.'},
+{q:'أي عنقود يستحق انتباه أكتر؟', o:['تأخير بس','تأخير + إجابة قصيرة + تغيير موضوع','ابتسامة بس'], a:1, e:'تلات إشارات متفقة في نفس اللحظة أقوى بكتير من إشارة واحدة.'},
+{q:'حد ابتسم لك ابتسامة اجتماعية في موقف رسمي. ده معناه؟', o:['بيكدب','أدب ومجاملة — عادي جداً في مصر','خايف منك'], a:1, e:'الابتسامة الاجتماعية جزء من الأدب اليومي. متقراهاش كذب.'},
+{q:'حد بص لتحت وهو بيتكلم مع جدك. ده معناه؟', o:['بيكدب','احترام في تربية كتير','مش واثق في نفسه'], a:1, e:'البص في العين عادة اجتماعية مش مؤشر صدق. الثقافة أهم من أي إشارة.'},
+{q:'«الميكرو إكسبريشن» كأداة لكشف الكذب؟', o:['أداة دقيقة جداً','مش مسنودة علمياً ككاشف كذب','بتشتغل بس مع المتخصصين'], a:1, e:'التعبيرات السريعة موجودة، لكن استخدامها ككاشف كذب مش مسنود، ودقة الناس حوالي ٥٤٪.'},
+{q:'أهم فرق لازم تفرقه قبل أي قراية؟', o:['الراجل والست','الحالة (تعب/جوع/قلق) والشخصية','المتعلم واللي مش متعلم'], a:1, e:'الحالة بتغير السلوك بالكامل. حد مش نايم مش «بارد»، هو تعبان.'},
+{q:'رقم «٥٥٪ لغة جسم» جاي من فين؟', o:['دراسة عن الإحساس بالمشاعر لما الكلام والنبرة يتناقضوا','دراسة عن الكذب','إحصائية رسمية'], a:0, e:'الدراسة كانت عن الإحساس بالمشاعر في حالة تناقض، وصاحبها قال إنها مينفعش تتعمم.'},
+{q:'حد بيحكي عن صحابه بقسوة وانت لسه مش قريب منه. ده يقولك إيه؟', o:['إنه صريح','إن ده أسلوبه مع الغايبين، وهي بقى معاك','إن صحابه وحشين'], a:1, e:'الناس مش بتغير أسلوبها مع الغايبين لما تغيب انت.'},
+{q:'إيه أقوى أداة في البرنامج كله؟', o:['مراقبة العين','السؤال الصح: «إزاي» بدل «ليه»','تحليل نبرة الصوت'], a:1, e:'الملاحظة بتديك فرصة. السؤال الصح بيديك الحقيقة.'},
+{q:'بعد ما تسمّي إحساس الشخص (Labeling)، تعمل إيه؟', o:['تشرحله ليه حس كده','تسكت','تديله نصيحة'], a:1, e:'سمّي الإحساس واسكت. الشرح والنصيحة بيقفلوا الكلام.'},
+{q:'السؤال اللي بيبدأ بـ «لأ» (زي: هل ده وقت غلط؟) بيعمل إيه؟', o:['بيخلي الشخص يحس بالتحكم ويفتح أكتر','بيخليه يتضايق','بيخليه يكدب'], a:0, e:'الناس بترتاح لما تقدر تقول «لأ»، وبعدها بتفتح أكتر.'},
+{q:'القراءة الباردة بتشتغل بسبب إيه؟', o:['قدرة خارقة','تخمينات عالية الاحتمال + قراية رد الفعل (تأثير بارنوم)','قراية لغة الجسم بدقة'], a:1, e:'مش قدرة خارقة. تخمينات تنفع لناس كتير + تعديل الكلام على رد فعلك.'},
+{q:'إزاي تستخدم التخمين بأمانة؟', o:['تقوله بثقة كأنه حقيقة','تقوله كسؤال وتسمح للشخص يصححك','متقولهوش خالص'], a:1, e:'«ده صح ولا أنا بقراها غلط؟» — التخمين يفتح سؤال، مش يثبت حكم.'},
+{q:'إيه علامة إنك بتتحسن فعلاً؟', o:['حاسس إنك بتفهم أي حد من نظرة','بتسأل أسئلة أحسن وتوقعاتك بقت أقل ثقة','بتعرف تكشف الكذب على طول'], a:1, e:'التحسن الحقيقي = أسئلة أحسن وسماع أكتر وكلام فيه «ممكن» أكتر.'},
+{q:'إيه علامة الخطر؟', o:['إنك بتبقى هادي','إنك حاسس إنك بتفهم كل الناس من نظرة','إنك بتسأل أسئلة كتير'], a:1, e:'الثقة الزيادة أول علامة على إنك بتقرا غلط.'},
+{q:'ليه الكلام اللي بيتقال من غير سؤال أهم؟', o:['لأنه أطول','لأنه مش محسوب فبيبقى أقرب للحقيقة','لأنه بيبقى بصوت أعلى'], a:1, e:'اللي بيتقال طوعاً مش متحسب، فبيدي صورة حقيقية عن الحياة والاهتمامات.'},
+{q:'التفصيل الزيادة في الحكاية دليل على إيه؟', o:['صدق','كذب','ولا حاجة — مش دليل في حد ذاته'], a:2, e:'التفصيل مفيد كمعلومة، مش كدليل. الصادق ممكن يختصر، والكاذب ممكن يزود.'},
+{q:'اعتذار «آسف لو زعلت» بيعمل إيه؟', o:['بيعترف بالغلط','بيحمّلك المسؤولية بدل ما يعترف','بيصلح العلاقة على طول'], a:1, e:'الاعتذار الحقيقي بيسمي الفعل: «اتأخرت عليك وسبتك مستني، آسف».'},
+{q:'حد ساب «لأ» من غير زن ولا عقاب. ده بيدل على؟', o:['مش مهتم بيك','احترام حقيقي للحدود','ضعف شخصية'], a:1, e:'قبول «لأ» من غير عقاب من أوضح علامات الاحترام.'},
+{q:'أغلب الناس أغلب الوقت؟', o:['بيكدبوا','صادقين','بيخفوا حاجة'], a:1, e:'أغلب الناس صادقين. لو كل قرايتك بتطلع كذب، المشكلة في العين مش في الناس.'},
+{q:'قبل ما تعتمد على قراية، تسأل نفسك إيه؟', o:['لو غلطت هيحصل إيه؟','أنا متأكد قد إيه؟','هو لاحظ إني براقب؟'], a:0, e:'تكلفة الغلط هي اللي تحدد تعتمد على القراية ولا تسأل سؤال مباشر.'},
+{q:'المكان والسلطة بيعملوا إيه في السلوك؟', o:['مفيش تأثير','بيغيروه تماماً — فالمقارنة لازم في نفس السياق','بيغيروه شوية بس'], a:1, e:'سلوك الشغل مش الشخصية. قارن نفس الشخص في نفس السياق.'},
+{q:'إشارة الوش بتقول إيه بالظبط؟', o:['إن الكلام صدق','إن فيه إحساس حصل في اللحظة','شخصية الشخص'], a:1, e:'الوش بيقول «فيه إحساس»، مش «الإحساس ده صادق» ولا «الكلام حقيقي».'},
+{q:'«شكل الوش بيقول شخصيتك» (علم الفراسة)؟', o:['علم معتمد','اتفحص واترفض، ومفيش علاقة موثوقة','بيشتغل مع المتخصصين'], a:1, e:'مفيش علاقة موثوقة بين الملامح والشخصية، والتاريخ بتاعها مرتبط بأفكار عنصرية.'}
+];
+
+/* ================= خطة ٣٠ يوم ================= */
+var PLAN = [
+'اختار شخص بتشوفه كل يوم، ولاحظ تلات حاجات بس وهو مرتاح: سرعة كلامه، بصه، وإيديه.',
+'اكتب الخط الأساسي لشخصين في البيت. تلات سطور لكل واحد.',
+'اقعد في قهوة ١٠ دقايق ولاحظ اتجاه قدَم شخص واحد. ومتفسرش.',
+'في محادثة واحدة النهارده، بدّل كل «ليه» بـ «إزاي».',
+'جرّب تسكت ٥ ثواني كاملة بعد ما حد يرد عليك.',
+'لاحظ تعاملك انت مع ويتر أو سواق أو تباع — من غير ما تحكم على نفسك.',
+'راجع دفترك: كام توقع طلع صح؟ وليه؟',
+'لاحظ في نفس اليوم ابتسامة اجتماعية وابتسامة حقيقية. إيه الفرق؟',
+'اسأل صاحبك سؤال مفتوح عن أسبوعه، وبعدها اسكت.',
+'لاحظ حد بيتكلم عن حد غايب. سجّل أسلوبه بكلمة واحدة.',
+'سمّي إحساس حد: «شكلك متضايق من حاجة». وبعدها اسكت.',
+'لاحظ نبرتك انت في يوم كامل. إمتى بتعلى؟',
+'اقرا الفصل العاشر تاني (الأخطاء).',
+'لاحظ حد تحت ضغط (زحمة، تأخير) وشوف بيلوم مين.',
+'اسأل عن نفس الحاجة بصيغتين مختلفتين، وقارن الأساسيات.',
+'لاحظ حد بيتجنب موضوع معين. ومتتهمهوش — بس سجّل.',
+'خد قراية واحدة عملتها، واكتب تلات تفسيرات بديلة ليها.',
+'لاحظ جسمك انت لما تتوتر: إيديك فين؟ نفسك عامل إيه؟',
+'جرّب مقدمة الاعتراف: «أنا عارف إنك ممكن تفتكر إني بتحقق معاك».',
+'لاحظ حد بيتعامل مع شخص مش بيقدر ينفعه.',
+'راجع دفترك: إيه الإشارة اللي طلعت غلط أكتر؟ ليه؟',
+'اقرا ٥ إشارات بس من المكتبة، واختار واحدة تلاحظها بكره.',
+'لاحظ حد في موقف سلطة صغيرة: بيستغلها ولا بيستخدمها عادي؟',
+'جرّب سؤال بيبدأ بـ «لأ»: «هل ده وقت غلط؟»',
+'لاحظ الفرق بين حد تعبان وحد مش مهتم. إيه اللي بيفرقهم؟',
+'اسأل حد سؤال مباشر بدل ما تخمّن. مرة واحدة بس.',
+'لاحظ الصمت في محادثة: مين بيكسره الأول؟',
+'اكتب ١٢ سؤال الملخص في ورقة وصورها على تليفونك.',
+'اعمل الاختبار كله وشوف نتيجتك.',
+'راجع الشهر: إيه اللي اتغير في طريقة كلامك مع الناس؟'
+];
+
+/* ================= تمارين ================= */
+var EXERCISES = [
+{t:'قهوة ١٠ دقايق', d:'اقعد في مكان عام ١٠ دقايق. اختار ٣ أشخاص، وسجّل في دماغك اتجاه قدَمهم وجسمهم. متفسرش، بس لاحظ.'},
+{t:'الخط الأساسي في البيت', d:'اختار حد بتتكلم معاه كل يوم. لاحظ سرعة كلامه وبصه وإيديه وهو مرتاح. اكتبهم. ده خط أساسك.'},
+{t:'السكوت الخمس ثواني', d:'بعد ما حد يرد عليك، اسكت ٥ ثواني. اللي هيقوله في الخمس ثواني دي غالباً هو المهم.'},
+{t:'بدّل ليه بإزاي', d:'في محادثة واحدة، استبدل كل «ليه» بـ «إزاي». لاحظ الفرق في كمية الكلام اللي بتسمعه.'},
+{t:'دفتر الملاحظة', d:'كل يوم اكتب ٣ سطور: اللي شفته / الاحتمال / اللي بيغيّره. لو مش عارف التالت، اكتب «مش عارف».'},
+{t:'تسمية الإحساس', d:'مرة واحدة النهارده، سمّي إحساس حد: «شكلك متضايق». وبعدها اسكت خالص. متديش نصيحة.'},
+{t:'مرآة الكلام', d:'لما حد يقول جملة فيها إحساس، كرر آخر كلمتين بنبرة سؤال. وشوف هيكمل ولا لأ.'},
+{t:'الويتر', d:'راقب ازاي الناس حواليك بيعاملوا الويتر أو الكاشير. ده أقوى درس في الشخصية هتاخده من غير ما تتكلم.'},
+{t:'اللي مش بيقدر ينفعك', d:'لاحظ شخص بيتعامل مع حد مش بيقدر ينفعه (سواق، عامل، موظف). سجّل ملاحظتك بكلمة واحدة.'},
+{t:'لأ صغيرة', d:'قول «لأ» صغيرة لحد (مش هقدر النهارده). لاحظ رد فعله. اللي بيسيبها من غير عقاب = احترام.'},
+{t:'اسأل مرتين', d:'اسأل عن نفس الحاجة بصيغتين مختلفتين في وقتين مختلفين. قارن الأساسيات، مش الكلام.'},
+{t:'الابتسامة', d:'في يوم واحد، لاحظ ابتسامة اجتماعية وابتسامة حقيقية. إيه الفرق في العين؟'},
+{t:'حد تحت ضغط', d:'راقب حد في موقف ضغط (زحمة، تأخير، مشكلة صغيرة). بيلوم مين: الشخص، النظام، ولا نفسه؟'},
+{t:'تلات تفسيرات', d:'خد قراية واحدة عملتها النهارده، واكتب تلات تفسيرات تانية ممكنة. لو مقدرتش، يبقى قرايتك مش جاهزة.'},
+{t:'اقرا نبرتك', d:'سجل نفسك وانت بتتكلم ٣٠ ثانية. اسمع: نبرتك بتعلى فين؟ بتسرع فين؟ ده خط أساسك انت.'},
+{t:'الحدود', d:'حدد حد صغير واضح في تعاملك مع حد، وشوف هل بيتحترم ولا بيتفاوض. الحدود بتكشف الناس أسرع من الكلام.'},
+{t:'الاعتذار', d:'لما حد يعتذر لك، اسمع: بيسمي الفعل ولا إحساسك؟ «آسف إني اتأخرت» مش زي «آسف لو زعلت».'},
+{t:'الغايب', d:'اسمع حد بيتكلم عن شخص غايب. ده أسلوبه معاك لما تغيب انت.'},
+{t:'سؤال مباشر', d:'بدل ما تخمّن، اسأل سؤال مباشر ومهذب. «حاسس إن فيه حاجة، عايز نتكلم؟» — وده أذكى من ألف إشارة.'},
+{t:'مراجعة الأسبوع', d:'كل أسبوع، ارجع لملاحظاتك. كام توقع طلع صح؟ إيه اللي غلط؟ إيه اللي هتغيره الأسبوع الجاي؟'}
+];
+
+/* ================= الميزات ================= */
+var FEATURES = [
+{g:'المحتوى', i:[
+'١٣ فصل كاملين بترتيب منطقي من «انت مش بتقرا أفكار» لحد «الأخلاقيات»',
+'مكتبة إشارات فيها ٦٧ إشارة، كل واحدة بمعناها والشرط اللي بيغيرها',
+'كل إشارة ليها درجة قوة: قوية / متوسطة / ضعيفة — عشان تعرف تصدقها قد إيه',
+'١٤ خرافة مشهورة، وكل واحدة فيها الخرافة والحقيقة وليه الناس مصدقاها',
+'٣١ سؤال اختبار مع شرح لكل إجابة',
+'خطة ٣٠ يوم عملية، يوم بيوم',
+'٢٠ تمرين تقدر تعملهم في حياتك اليومية',
+'١٢ سؤال ملخص تستخدمهم بدل ١٢ حكم',
+'فصل كامل عن الأخطاء اللي بتخليك تقرا غلط (التحيزات والحالة والثقافة)',
+'فصل كامل عن القراءة الباردة: إزاي حد بيقراك وانت مبهور',
+'فصل كامل عن الأسئلة المعايرة: «إزاي» بدل «ليه»، تسمية الإحساس، السكوت',
+'فصل أخلاقيات: الفرق بين الفهم والتلاعب'
+]},
+{g:'القراية والتصفح', i:[
+'شريط تقدم لكل فصل، ونسبة تقدم إجمالية في الصفحة الرئيسية',
+'زرار «علّم كمقروء» و«اللي بعده» في آخر كل فصل',
+'تابع من حيث وقفت: البرنامج بيفتحلك آخر فصل قرأته',
+'بحث فوري في كل المحتوى: فصول وإشارات وخرافات',
+'فلترة الإشارات بالتصنيف (جسم، وش، كلام، أسئلة، احتكاك، سياق)',
+'فلترة الإشارات بدرجة القوة',
+'إشارة اليوم: بتتغير كل يوم لوحدها',
+'كروت مراجعة بتتقلب، وبتنقلك من إشارة للتانية',
+'حفظ أي إشارة في المفضلة، وترجع لها في أي وقت',
+'نسخ ومشاركة أي إشارة بضغطة',
+'شاشة «إيه اللي في البرنامج» فيها كل حاجة بالتفصيل'
+]},
+{g:'التمرين', i:[
+'سلسلة أيام: بتحسب الأيام اللي خلصت فيها تمرين',
+'عدّاد خطة الثلاثين يوم مع تعليم كل يوم',
+'تمرين النهارده بيتغير كل يوم لوحده',
+'قايمة العشرين تمرين مع تعليم اللي خلصته',
+'أحسن نتيجة في الاختبار محفوظة على الجهاز',
+'مراجعة إجابات الاختبار في الآخر مع الشرح'
+]},
+{g:'الشكل والاستخدام', i:[
+'سفلايش «صنع بواسطة ياسين حسام» عند الفتح',
+'اسمه في الهيدر وفي آخر كل صفحة',
+'وضع ليلي ووضع نهاري ووضع تلقائي',
+'تحكم في حجم الخط (٣ أحجام)',
+'قراءة صوتية للفصل بالصوت العربي لو الجهاز بيدعمها',
+'واجهة عربي بالكامل من اليمين للشمال',
+'ملف واحد بس، بدون أي ملفات تانية',
+'بدون إنترنت نهائياً: مفيش خطوط ولا صور ولا أي حاجة بتتحمل من النت',
+'شغال على سفاري القديم وكروم القديم',
+'كل حاجة محفوظة على الجهاز: تقدمك ومفضلتك ونتايجك',
+'مصمم للموبايل الأول، وبيشتغل على الكمبيوتر برضه',
+'أيقونة خاصة وكارت QR خاص بالبرنامج'
+]}
+];
+
+/* =========================================================
+   قراءة الناس — محرك التطبيق
+   ========================================================= */
+(function(){
+'use strict';
+
+var KEY = 'qranas_v1';
+var S = {theme:'dark', fs:16, read:{}, fav:{}, best:null, plan:{}, ex:{}, lastCh:'', streakN:0, streakDay:''};
+
+function load(){
+  try{
+    var raw = window.localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      for(var k in o){ if(o.hasOwnProperty(k)) S[k]=o[k]; }
+    }
+  }catch(e){}
+}
+function save(){
+  try{ window.localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function $(id){ return document.getElementById(id); }
+function today(){
+  var d = new Date();
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function dayNum(){ return Math.floor(Date.now()/86400000); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function A(n){
+  var s = String(n), out = '', map = '٠١٢٣٤٥٦٧٨٩', i, c;
+  for(i=0;i<s.length;i++){ c = s.charAt(i); out += (c>='0' && c<='9') ? map.charAt(c.charCodeAt(0)-48) : c; }
+  return out;
+}
+
+var toastT = null;
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'on';
+  if(toastT) clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.className=''; }, 2000);
+}
+
+/* ---------------- الثيم والخط ---------------- */
+function applyTheme(){
+  var th = S.theme;
+  if(th === 'auto'){
+    th = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', th);
+  var m = document.querySelector('meta[name=theme-color]');
+  if(m) m.setAttribute('content', th==='light' ? '#F6F4EF' : '#0B0E14');
+}
+function applyFont(){
+  document.body.style.fontSize = S.fs + 'px';
+}
+
+/* ---------------- التنقل ---------------- */
+var SCREENS = ['home','chapters','chapter','signals','myths','practice','quiz','cards','features'];
+var NAVMAP = {home:'home', chapters:'chapters', chapter:'chapters', signals:'signals', myths:'myths', practice:'practice'};
+
+function show(name){
+  var i;
+  for(i=0;i<SCREENS.length;i++){
+    var s = $('scr-'+SCREENS[i]);
+    if(s) s.className = 'screen' + (SCREENS[i]===name ? ' on' : '');
+  }
+  var navs = document.querySelectorAll('.nav-i');
+  for(i=0;i<navs.length;i++){
+    var g = navs[i].getAttribute('data-go');
+    navs[i].className = 'nav-i' + (NAVMAP[name]===g ? ' on' : '');
+  }
+  window.scrollTo(0,0);
+}
+function go(name, arg){
+  if(name==='chapter'){ location.hash = '#/ch/' + arg; return; }
+  location.hash = '#/' + name;
+}
+function route(){
+  var hash = location.hash.replace(/^#\/?/, '');
+  var parts = hash.split('/');
+  var name = parts[0] || 'home';
+  if(name==='ch' && parts[1]){ openChapter(parts[1]); show('chapter'); return; }
+  if(SCREENS.indexOf(name) === -1) name = 'home';
+  if(name==='chapter'){ openChapter(S.lastCh || CHAPTERS[0].id); }
+  if(name==='home') renderHome();
+  if(name==='chapters') renderChapters();
+  if(name==='signals') renderSignals();
+  if(name==='myths') renderMyths();
+  if(name==='practice') renderPractice();
+  if(name==='features') renderFeatures();
+  if(name==='quiz') renderQuizStart();
+  if(name==='cards') renderCards();
+  show(name);
+}
+
+/* ---------------- الرئيسية ---------------- */
+function readCount(){
+  var n=0, i;
+  for(i=0;i<CHAPTERS.length;i++){ if(S.read[CHAPTERS[i].id]) n++; }
+  return n;
+}
+function favCount(){
+  var n=0, k;
+  for(k in S.fav){ if(S.fav.hasOwnProperty(k) && S.fav[k]) n++; }
+  return n;
+}
+function renderHome(){
+  var rc = readCount(), total = CHAPTERS.length;
+  var pct = Math.round(rc/total*100);
+  $('ringPct').textContent = A(pct) + '٪';
+  var circ = 2*Math.PI*35;
+  $('ringArc').setAttribute('stroke-dasharray', circ.toFixed(1));
+  $('ringArc').setAttribute('stroke-dashoffset', (circ*(1-pct/100)).toFixed(1));
+  $('stCh').textContent = A(rc) + '/' + A(total);
+  $('stFav').textContent = A(favCount());
+  $('stQuiz').textContent = (S.best===null ? '—' : A(S.best) + '/' + A(QUIZ.length));
+
+  var ds = SIGNALS[dayNum() % SIGNALS.length];
+  var lv = ds.lvl==='high'?'قوية':(ds.lvl==='mid'?'متوسطة':'ضعيفة');
+  $('dailySig').innerHTML =
+    '<div class="card tap" data-sig="'+(dayNum() % SIGNALS.length)+'">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:6px">'+
+        '<span class="tag cat">'+ds.cat+'</span><span class="tag '+(ds.lvl==='high'?'high':(ds.lvl==='mid'?'mid':'low'))+'">'+lv+'</span>'+
+      '</div>'+
+      '<div style="font-size:15px;font-weight:800;margin-bottom:5px">'+esc(ds.t)+'</div>'+
+      '<div class="tiny muted" style="line-height:1.75">'+esc(ds.m)+'</div>'+
+      '<div class="tiny" style="color:var(--gold);font-weight:700;margin-top:9px">اعرف الشرط اللي بيغيرها ›</div>'+
+    '</div>';
+
+  if(S.lastCh){
+    var ch = chapterById(S.lastCh);
+    if(ch){
+      $('continueBox').innerHTML =
+        '<div class="card tap" data-ch="'+ch.id+'" style="border-color:rgba(233,185,73,.3)">'+
+          '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between">'+
+            '<div><div class="tiny" style="color:var(--gold);font-weight:800;letter-spacing:1px;margin-bottom:3px">كمل من حيث وقفت</div>'+
+            '<div style="font-size:14.5px;font-weight:800">'+esc(ch.title)+'</div></div>'+
+            '<div class="chnum'+(S.read[ch.id]?' done':'')+'">'+(S.read[ch.id]?'✓':ch.n)+'</div>'+
+          '</div>'+
+        '</div>';
+    }
+  } else { $('continueBox').innerHTML = ''; }
+
+  var html = '', i;
+  for(i=0;i<5 && i<CHAPTERS.length;i++){
+    var c = CHAPTERS[i];
+    html += chRow(c);
+  }
+  $('homeChaps').innerHTML = html;
+}
+function chRow(c){
+  return '<div class="chrow" data-ch="'+c.id+'">'+
+    '<div class="chnum'+(S.read[c.id]?' done':'')+'">'+(S.read[c.id]?'✓':c.n)+'</div>'+
+    '<div class="chbody"><b>'+esc(c.title)+'</b><span>'+esc(c.sub)+'</span></div>'+
+    '<div class="chmeta">'+A(c.min)+' د</div>'+
+  '</div>';
+}
+function chapterById(id){
+  for(var i=0;i<CHAPTERS.length;i++){ if(CHAPTERS[i].id===id) return CHAPTERS[i]; }
+  return null;
+}
+
+/* ---------------- الفصول ---------------- */
+function renderChapters(){
+  var rc = readCount();
+  $('chProg').style.width = Math.round(rc/CHAPTERS.length*100)+'%';
+  $('chCount').textContent = A(CHAPTERS.length) + ' فصل';
+  var html='', i;
+  for(i=0;i<CHAPTERS.length;i++) html += chRow(CHAPTERS[i]);
+  $('chapList').innerHTML = html;
+}
+
+/* ---------------- قارئ الفصل ---------------- */
+var curCh = null;
+function openChapter(id){
+  var c = chapterById(id);
+  if(!c) return;
+  curCh = c;
+  S.lastCh = c.id; save();
+  $('rKick').textContent = 'الفصل ' + A(c.n);
+  $('rTitle').textContent = c.title;
+  $('rTime').textContent = A(c.min) + ' دقايق قراية';
+  $('rPos').textContent = 'فصل ' + A(c.n) + ' من ' + A(CHAPTERS.length);
+  var html = '', i;
+  html += '<div style="display:-webkit-flex;display:flex;margin:0 -4px 16px">'+
+    '<button class="btn ghost sm" id="btnFsDown" style="margin:0 4px">أ-</button>'+
+    '<button class="btn ghost sm" id="btnFsUp" style="margin:0 4px">أ+</button>'+
+    '<button class="btn ghost sm" id="btnSpeak" style="margin:0 4px;-webkit-flex:1;flex:1">اسمع الفصل</button>'+
+    '<button class="btn ghost sm" id="btnStopSpeak" style="margin:0 4px">إيقاف</button>'+
+  '</div>';
+  for(i=0;i<c.blocks.length;i++){
+    var b = c.blocks[i];
+    if(b.t==='h') html += '<div class="blk"><h3>'+b.x+'</h3></div>';
+    else if(b.t==='p') html += '<div class="blk"><p>'+b.x+'</p></div>';
+    else if(b.t==='li'){
+      html += '<div class="blk"><ul>';
+      for(var j=0;j<b.x.length;j++) html += '<li>'+b.x[j]+'</li>';
+      html += '</ul></div>';
+    }
+    else if(b.t==='note') html += '<div class="note '+b.k+'"><span class="lbl">'+esc(b.lbl)+'</span>'+b.x+'</div>';
+    else if(b.t==='q') html += '<div class="quote">'+b.x+'</div>';
+  }
+  $('rBody').innerHTML = html;
+  $('btnReadDone').textContent = S.read[c.id] ? '✓ مقروء — اضغط للتغيير' : 'علّم كـ مقروء';
+  $('btnReadDone').style.borderColor = S.read[c.id] ? 'var(--green)' : '';
+  $('btnReadDone').style.color = S.read[c.id] ? 'var(--green)' : '';
+  var idx = CHAPTERS.indexOf(c);
+  $('btnPrevCh').style.visibility = idx===0 ? 'hidden' : 'visible';
+  $('btnNextCh').textContent = idx===CHAPTERS.length-1 ? 'خلصت الكتاب' : 'اللي بعده';
+  var fd = $('btnFsDown'), fu = $('btnFsUp'), sp = $('btnSpeak'), st = $('btnStopSpeak');
+  if(fd) fd.onclick = function(){ S.fs = Math.max(14, S.fs-1); applyFont(); save(); toast('حجم الخط: '+A(S.fs)); };
+  if(fu) fu.onclick = function(){ S.fs = Math.min(22, S.fs+1); applyFont(); save(); toast('حجم الخط: '+A(S.fs)); };
+  if(sp) sp.onclick = function(){ speakChapter(c); };
+  if(st) st.onclick = function(){ stopSpeak(); };
+  updateReadProgress();
+}
+function speakChapter(c){
+  if(!('speechSynthesis' in window)){ toast('القراءة الصوتية مش متاحة على الجهاز ده'); return; }
+  stopSpeak();
+  var txt = c.title + '. ';
+  for(var i=0;i<c.blocks.length;i++){
+    var b = c.blocks[i];
+    if(b.t==='h'||b.t==='p'||b.t==='q') txt += b.x.replace(/<[^>]+>/g,'') + '. ';
+    else if(b.t==='li'){ for(var j=0;j<b.x.length;j++) txt += b.x[j].replace(/<[^>]+>/g,'') + '. '; }
+    else if(b.t==='note') txt += b.lbl + '. ' + b.x.replace(/<[^>]+>/g,'') + '. ';
+  }
+  var u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'ar-EG';
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+  toast('بسمع الفصل…');
+}
+function stopSpeak(){
+  if('speechSynthesis' in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+}
+function updateReadProgress(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var p = h>0 ? Math.min(100, Math.round(window.scrollY/h*100)) : 0;
+  var el = $('rProg');
+  if(el) el.style.width = p + '%';
+}
+
+/* ---------------- الإشارات ---------------- */
+var fCat = 'الكل', fLvl = '', fQ = '';
+function renderSignals(){
+  var cats = '', i;
+  for(i=0;i<CATS.length;i++){
+    cats += '<button class="chip'+(CATS[i]===fCat?' on':'')+'" data-cat="'+CATS[i]+'">'+CATS[i]+'</button>';
+  }
+  $('sigCats').innerHTML = cats;
+  var lv='';
+  for(i=0;i<LVLS.length;i++){
+    lv += '<button class="chip c-'+(LVLS[i].v||'all')+(LVLS[i].v===fLvl?' on':'')+'" data-lvl="'+LVLS[i].v+'">'+LVLS[i].k+'</button>';
+  }
+  $('sigConf').innerHTML = lv;
+
+  var q = fQ.trim();
+  var out = '', n = 0;
+  for(i=0;i<SIGNALS.length;i++){
+    var s = SIGNALS[i];
+    if(fCat!=='الكل' && s.cat!==fCat) continue;
+    if(fLvl && s.lvl!==fLvl) continue;
+    if(q && (s.t+' '+s.m+' '+s.c).indexOf(q)===-1) continue;
+    n++;
+    var lvTxt = s.lvl==='high'?'قوية':(s.lvl==='mid'?'متوسطة':'ضعيفة');
+    var cls = s.lvl==='high'?'high':(s.lvl==='mid'?'mid':'low');
+    out += '<div class="sig '+cls+'" data-sig="'+i+'"><div class="bar"></div>'+
+      '<h4>'+esc(s.t)+'</h4>'+
+      '<p>'+esc(s.m)+'</p>'+
+      '<div class="tagrow"><span class="tag '+cls+'">'+lvTxt+'</span><span class="tag cat">'+s.cat+'</span>'+
+      (S.fav['s'+i]?'<span class="tag fav">محفوظة</span>':'')+'</div></div>';
+  }
+  $('sigCount').textContent = A(n) + ' إشارة';
+  $('sigList').innerHTML = out || '<div class="card center muted tiny">مفيش نتايج. جرّب كلمة تانية.</div>';
+}
+
+/* ---------------- الخرافات ---------------- */
+function renderMyths(){
+  var html='', i;
+  for(i=0;i<MYTHS.length;i++){
+    var m = MYTHS[i];
+    html += '<div class="mythcard">'+
+      '<div class="m1"><span class="x">✕</span>'+esc(m.t)+'</div>'+
+      '<div class="m2"><span class="c">✓</span>'+esc(m.r)+'</div>'+
+      '<div class="m3">ليه الناس مصدقاها: '+esc(m.w)+'</div>'+
+    '</div>';
+  }
+  $('mythList').innerHTML = html;
+}
+
+/* ---------------- التمرين ---------------- */
+function renderPractice(){
+  var doneN = 0, k;
+  for(k in S.plan){ if(S.plan.hasOwnProperty(k) && S.plan[k]) doneN++; }
+  $('planDone').textContent = A(doneN);
+  $('streakN').textContent = A(S.streakN || 0);
+
+  var ex = EXERCISES[dayNum() % EXERCISES.length];
+  var exKey = 'd' + (dayNum() % EXERCISES.length);
+  $('todayEx').innerHTML =
+    '<div class="card" style="border-color:rgba(91,209,196,.3)">'+
+      '<div class="tiny" style="color:var(--teal);font-weight:800;letter-spacing:1px;margin-bottom:4px">تمرين النهارده</div>'+
+      '<div style="font-size:15px;font-weight:800;margin-bottom:5px">'+esc(ex.t)+'</div>'+
+      '<div class="tiny muted" style="line-height:1.8;margin-bottom:12px">'+esc(ex.d)+'</div>'+
+      '<button class="btn '+(S.ex[exKey]?'ghost':'')+' wide sm" data-ex="'+exKey+'">'+(S.ex[exKey]?'✓ خلصته النهارده':'علّم إنك عملته')+'</button>'+
+    '</div>';
+
+  var html='', i;
+  for(i=0;i<PLAN.length;i++){
+    var key = 'p'+i;
+    html += '<div class="day'+(S.plan[key]?' on':'')+'" data-plan="'+key+'">'+
+      '<div class="n">'+A(i+1)+'</div><div class="dtxt">'+esc(PLAN[i])+'</div><div class="ck">✓</div></div>';
+  }
+  $('planList').innerHTML = html;
+
+  var eh='';
+  for(i=0;i<EXERCISES.length;i++){
+    var ek='e'+i;
+    eh += '<div class="day'+(S.ex[ek]?' on':'')+'" data-ex="'+ek+'">'+
+      '<div class="n">'+(S.ex[ek]?'✓':A(i+1))+'</div>'+
+      '<div class="dtxt"><b style="font-size:13px;display:block;margin-bottom:2px">'+esc(EXERCISES[i].t)+'</b>'+
+      '<span style="color:var(--muted);font-size:11.5px">'+esc(EXERCISES[i].d)+'</span></div>'+
+      '<div class="ck">✓</div></div>';
+  }
+  $('exList').innerHTML = eh;
+}
+function bumpStreak(){
+  var t = today();
+  if(S.streakDay === t) return;
+  var y = new Date(Date.now()-86400000);
+  var ys = y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  if(S.streakDay === ys) S.streakN = (S.streakN||0)+1;
+  else S.streakN = 1;
+  S.streakDay = t;
+}
+
+/* ---------------- الاختبار ---------------- */
+var Q = {i:0, score:0, ans:[]};
+function renderQuizStart(){
+  var best = S.best===null ? 'لسه معملتهوش' : A(S.best) + ' من ' + A(QUIZ.length);
+  $('quizBox').innerHTML =
+    '<div class="reader-head"><div class="kick">اختبار</div><h1>اختبر نفسك</h1>'+
+    '<div class="meta"><span>'+A(QUIZ.length)+' سؤال</span><i></i><span>أحسن نتيجة: '+best+'</span></div></div>'+
+    '<div class="card"><div class="tiny muted" style="line-height:1.9">الأسئلة على المحتوى اللي في البرنامج: الإشارات، الخرافات، والأسئلة. مفيش وقت. هتشوف الشرح بعد كل سؤال.</div></div>'+
+    '<button class="btn wide" id="quizGo" style="margin-top:8px">ابدأ</button>';
+  $('quizGo').onclick = function(){ Q = {i:0, score:0, ans:[]}; renderQuizQ(); };
+}
+function renderQuizQ(){
+  var q = QUIZ[Q.i];
+  var pct = Math.round(Q.i/QUIZ.length*100);
+  var html = '<div class="qbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="tiny dim" style="margin-bottom:8px">سؤال '+A(Q.i+1)+' من '+A(QUIZ.length)+'</div>'+
+    '<div style="font-size:17px;font-weight:800;line-height:1.7;margin-bottom:16px">'+esc(q.q)+'</div>';
+  for(var i=0;i<q.o.length;i++){
+    html += '<button class="qopt" data-opt="'+i+'">'+esc(q.o[i])+'</button>';
+  }
+  html += '<div class="qfeed" id="qfeed"></div><div id="qnextWrap"></div>';
+  $('quizBox').innerHTML = html;
+  var opts = document.querySelectorAll('#quizBox .qopt');
+  for(var j=0;j<opts.length;j++){
+    opts[j].onclick = function(){
+      answerQ(parseInt(this.getAttribute('data-opt'),10));
+    };
+  }
+}
+function answerQ(pick){
+  var q = QUIZ[Q.i];
+  var opts = document.querySelectorAll('#quizBox .qopt');
+  for(var i=0;i<opts.length;i++){
+    opts[i].onclick = null;
+    var oi = parseInt(opts[i].getAttribute('data-opt'),10);
+    if(oi===q.a) opts[i].className = 'qopt right';
+    else if(oi===pick) opts[i].className = 'qopt wrong';
+  }
+  var ok = pick===q.a;
+  if(ok) Q.score++;
+  Q.ans.push({pick:pick, ok:ok});
+  var f = $('qfeed');
+  f.className = 'qfeed on ' + (ok?'ok':'no');
+  f.innerHTML = '<b>'+(ok?'صح. ':'مش صح. ')+'</b>' + esc(q.e);
+  $('qnextWrap').innerHTML = '<button class="btn wide" id="qnext">'+(Q.i===QUIZ.length-1?'شوف النتيجة':'السؤال اللي بعده')+'</button>';
+  $('qnext').onclick = function(){
+    if(Q.i===QUIZ.length-1){ renderQuizEnd(); }
+    else { Q.i++; renderQuizQ(); }
+  };
+}
+function renderQuizEnd(){
+  if(S.best===null || Q.score>S.best){ S.best = Q.score; save(); }
+  var pct = Math.round(Q.score/QUIZ.length*100);
+  var rate = pct>=85 ? 'ممتاز — انت فاهم إن الإشارة سؤال مش حكم' : (pct>=60 ? 'كويس — راجع فصل الخرافات والفصل العاشر' : 'محتاج مراجعة — ابدأ بالفصل الأول والتاني');
+  var html = '<div class="reader-head"><div class="kick">النتيجة</div><h1>'+A(Q.score)+' من '+A(QUIZ.length)+'</h1>'+
+    '<div class="meta"><span>'+A(pct)+'٪</span><i></i><span>'+rate+'</span></div></div>'+
+    '<div class="card"><div class="tiny" style="line-height:1.9">أحسن نتيجة محفوظة على جهازك: <b>'+A(S.best||0)+' من '+A(QUIZ.length)+'</b></div></div>';
+  html += '<div class="sec-h"><h2>مراجعة</h2></div>';
+  for(var i=0;i<QUIZ.length;i++){
+    var a = Q.ans[i];
+    html += '<div class="mythcard" style="padding:12px">'+
+      '<div class="tiny" style="font-weight:800;margin-bottom:4px;color:'+(a&&a.ok?'var(--green)':'var(--rose)')+'">'+(a&&a.ok?'✓':'✕')+' '+esc(QUIZ[i].q)+'</div>'+
+      '<div class="tiny muted" style="line-height:1.7">الإجابة الصح: '+esc(QUIZ[i].o[QUIZ[i].a])+'</div></div>';
+  }
+  html += '<button class="btn wide" id="quizAgain" style="margin-top:8px">اعمله تاني</button>';
+  $('quizBox').innerHTML = html;
+  $('quizAgain').onclick = function(){ Q={i:0,score:0,ans:[]}; renderQuizQ(); };
+}
+
+/* ---------------- الكروت ---------------- */
+var FC = {order:[], i:0};
+function renderCards(){
+  if(!FC.order.length){
+    for(var i=0;i<SIGNALS.length;i++) FC.order.push(i);
+  }
+  drawCard();
+}
+function drawCard(){
+  var idx = FC.order[FC.i % FC.order.length];
+  var s = SIGNALS[idx];
+  var c = $('fcard');
+  if(c) c.className = 'fcard';
+  $('fcQ').textContent = s.t;
+  $('fcA').textContent = s.m;
+  var lv = s.lvl==='high'?'قوة الإشارة: قوية':(s.lvl==='mid'?'قوة الإشارة: متوسطة':'قوة الإشارة: ضعيفة');
+  $('fcC').textContent = lv + ' — اللي بيغيرها: ' + s.c;
+  $('fcPos').textContent = 'كارت ' + A((FC.i % FC.order.length)+1) + ' من ' + A(FC.order.length);
+  $('fcFav').textContent = S.fav['s'+idx] ? '✓ محفوظة' : 'احفظها';
+}
+function flipCard(){
+  var c = $('fcard');
+  if(!c) return;
+  c.className = (c.className.indexOf('flip')===-1) ? 'fcard flip' : 'fcard';
+}
+
+/* ---------------- الميزات ---------------- */
+function renderFeatures(){
+  var n = 0, html='', i, j;
+  for(i=0;i<FEATURES.length;i++) n += FEATURES[i].i.length;
+  var content = CHAPTERS.length + SIGNALS.length + MYTHS.length + QUIZ.length + PLAN.length + EXERCISES.length;
+  var total = content + n;
+  $('featCount').textContent = A(total) + ' حاجة في ملف واحد';
+  var brk = A(CHAPTERS.length) + ' فصل + ' + A(SIGNALS.length) + ' إشارة + ' + A(MYTHS.length) + ' خرافة + ' +
+            A(QUIZ.length) + ' سؤال + ' + A(PLAN.length) + ' يوم خطة + ' + A(EXERCISES.length) + ' تمرين + ' +
+            A(n) + ' ميزة';
+  html += '<div class="card" style="background:linear-gradient(150deg,rgba(233,185,73,.10),rgba(233,185,73,.02));border-color:rgba(233,185,73,.25)">' +
+          '<div class="tiny" style="color:var(--gold);font-weight:800;margin-bottom:5px">العدد الكامل</div>' +
+          '<div class="tiny muted" style="line-height:1.9">' + brk + '</div></div>';
+  for(i=0;i<FEATURES.length;i++){
+    html += '<div class="sec-h"><h2>'+esc(FEATURES[i].g)+'</h2></div><div class="card">';
+    for(j=0;j<FEATURES[i].i.length;j++){
+      html += '<div class="feat"><div class="d"></div><div><span>'+esc(FEATURES[i].i[j])+'</span></div></div>';
+    }
+    html += '</div>';
+  }
+  $('featList').innerHTML = html;
+}
+
+/* ---------------- شيت التفاصيل ---------------- */
+function openSignal(i){
+  var s = SIGNALS[i];
+  if(!s) return;
+  var lv = s.lvl==='high'?'قوية':(s.lvl==='mid'?'متوسطة':'ضعيفة');
+  var cls = s.lvl==='high'?'high':(s.lvl==='mid'?'mid':'low');
+  var saved = S.fav['s'+i] ? true : false;
+  $('sheetIn').innerHTML =
+    '<div class="grab"></div>'+
+    '<div style="display:-webkit-flex;display:flex;margin-bottom:8px"><span class="tag '+cls+'">'+lv+'</span><span class="tag cat">'+s.cat+'</span></div>'+
+    '<h2>'+esc(s.t)+'</h2>'+
+    '<div class="kv"><div class="k">بتقترح إيه</div><div class="v">'+esc(s.m)+'</div></div>'+
+    '<div class="kv"><div class="k">اللي بيغيرها (الشرط)</div><div class="v">'+esc(s.c)+'</div></div>'+
+    '<div class="sheet-acts">'+
+      '<button class="btn '+(saved?'':'ghost')+'" id="shFav">'+(saved?'✓ محفوظة':'احفظها')+'</button>'+
+      '<button class="btn ghost" id="shCopy">انسخ</button>'+
+      '<button class="btn ghost" id="shShare">شارك</button>'+
+    '</div>'+
+    '<button class="btn ghost wide" id="shClose" style="margin-top:10px">اقفل</button>';
+  $('sheet').className = 'on';
+  document.body.className = 'noscroll';
+  $('shClose').onclick = closeSheet;
+  $('shFav').onclick = function(){
+    S.fav['s'+i] = !S.fav['s'+i]; save();
+    openSignal(i); renderSignals(); renderHome();
+    toast(S.fav['s'+i] ? 'اتحفظت' : 'اتشالت من المحفوظات');
+  };
+  $('shCopy').onclick = function(){ copyText(s.t + ' — ' + s.m + ' | اللي بيغيرها: ' + s.c); };
+  $('shShare').onclick = function(){ shareText(s.t, s.t + ' — ' + s.m + ' | اللي بيغيرها: ' + s.c); };
+}
+function closeSheet(){
+  $('sheet').className = '';
+  document.body.className = '';
+}
+function copyText(txt){
+  var done = false;
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    done = document.execCommand('copy');
+    document.body.removeChild(ta);
+  }catch(e){ done = false; }
+  toast(done ? 'اتنسخت' : 'مش قادر أنسخ على الجهاز ده');
+}
+function shareText(title, txt){
+  if(navigator.share){
+    try{ navigator.share({title:title, text:txt}); return; }catch(e){}
+  }
+  copyText(txt);
+}
+
+/* ---------------- البحث ---------------- */
+function openSearch(){
+  $('searchov').className = 'on';
+  document.body.className = 'noscroll';
+  setTimeout(function(){ var i=$('gSearch'); if(i) i.focus(); }, 120);
+}
+function closeSearch(){
+  $('searchov').className = '';
+  document.body.className = '';
+}
+function runSearch(q){
+  q = q.trim();
+  var box = $('gResults');
+  if(q.length < 2){ box.innerHTML = '<div class="card tiny muted">اكتب حرفين على الأقل.</div>'; return; }
+  var html = '', i, j, n=0;
+
+  var hits = [];
+  for(i=0;i<SIGNALS.length;i++){
+    if((SIGNALS[i].t+' '+SIGNALS[i].m+' '+SIGNALS[i].c).indexOf(q)>-1) hits.push({k:'s', i:i, t:SIGNALS[i].t, d:SIGNALS[i].m});
+  }
+  for(i=0;i<MYTHS.length;i++){
+    if((MYTHS[i].t+' '+MYTHS[i].r).indexOf(q)>-1) hits.push({k:'m', i:i, t:MYTHS[i].t, d:MYTHS[i].r});
+  }
+  for(i=0;i<CHAPTERS.length;i++){
+    var found = -1;
+    for(j=0;j<CHAPTERS[i].blocks.length;j++){
+      var b = CHAPTERS[i].blocks[j];
+      var txt = '';
+      if(b.x && typeof b.x === 'string') txt = b.x;
+      else if(b.x && b.x.length) txt = b.x.join(' ');
+      if(b.lbl) txt += ' ' + b.lbl;
+      if(txt.indexOf(q)>-1){ found = j; break; }
+    }
+    if(found>-1) hits.push({k:'c', i:i, t:CHAPTERS[i].title, d:CHAPTERS[i].sub});
+  }
+
+  if(!hits.length){ box.innerHTML = '<div class="card tiny muted">مفيش نتايج لـ «'+esc(q)+'».</div>'; return; }
+  for(i=0;i<hits.length && i<40;i++){
+    var h = hits[i];
+    var tag = h.k==='s' ? 'إشارة' : (h.k==='m' ? 'خرافة' : 'فصل');
+    html += '<button class="sres" data-res="'+h.k+':'+h.i+'">'+
+      '<b>'+esc(h.t)+'</b><span>'+tag+' — '+esc(h.d)+'</span></button>';
+  }
+  box.innerHTML = html;
+}
+
+/* ---------------- ربط الأحداث ---------------- */
+function bind(){
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var node = t;
+    while(node && node !== document.body){
+      var g = node.getAttribute ? node.getAttribute('data-go') : null;
+      if(g){ go(g); return; }
+      var ch = node.getAttribute ? node.getAttribute('data-ch') : null;
+      if(ch){ openChapter(ch); show('chapter'); location.hash = '#/ch/'+ch; return; }
+      var sg = node.getAttribute ? node.getAttribute('data-sig') : null;
+      if(sg){ openSignal(parseInt(sg,10)); return; }
+      var res = node.getAttribute ? node.getAttribute('data-res') : null;
+      if(res){
+        var p = res.split(':');
+        closeSearch();
+        if(p[0]==='s'){ openSignal(parseInt(p[1],10)); }
+        else if(p[0]==='c'){ openChapter(CHAPTERS[parseInt(p[1],10)].id); show('chapter'); location.hash='#/ch/'+CHAPTERS[parseInt(p[1],10)].id; }
+        else if(p[0]==='m'){ go('myths'); }
+        return;
+      }
+      var cat = node.getAttribute ? node.getAttribute('data-cat') : null;
+      if(cat){ fCat = cat; renderSignals(); return; }
+      var lvl = node.getAttribute ? node.getAttribute('data-lvl') : null;
+      if(lvl !== null && lvl !== undefined && node.getAttribute && node.getAttribute('data-lvl')!==null){ fLvl = lvl; renderSignals(); return; }
+      var pl = node.getAttribute ? node.getAttribute('data-plan') : null;
+      if(pl){ S.plan[pl] = !S.plan[pl]; save(); renderPractice(); return; }
+      var ex = node.getAttribute ? node.getAttribute('data-ex') : null;
+      if(ex){ S.ex[ex] = !S.ex[ex]; if(S.ex[ex]) bumpStreak(); save(); renderPractice(); return; }
+      node = node.parentNode;
+    }
+  });
+
+  $('btnTheme').onclick = function(){
+    S.theme = S.theme==='dark' ? 'light' : (S.theme==='light' ? 'auto' : 'dark');
+    applyTheme(); save();
+    toast(S.theme==='dark'?'وضع ليلي':(S.theme==='light'?'وضع نهاري':'تلقائي'));
+  };
+  $('btnSearch').onclick = openSearch;
+  $('btnCloseSearch').onclick = closeSearch;
+  $('gSearch').oninput = function(){ runSearch(this.value); };
+  $('sigSearch').oninput = function(){ fQ = this.value; renderSignals(); };
+  $('btnStart').onclick = function(){ openChapter(CHAPTERS[0].id); show('chapter'); location.hash='#/ch/'+CHAPTERS[0].id; };
+  $('btnReadDone').onclick = function(){
+    if(!curCh) return;
+    S.read[curCh.id] = !S.read[curCh.id];
+    save(); openChapter(curCh.id); renderChapters(); renderHome();
+    toast(S.read[curCh.id] ? 'تم التعليم كمقروء' : 'اتشال');
+  };
+  $('btnPrevCh').onclick = function(){
+    var i = CHAPTERS.indexOf(curCh);
+    if(i>0){ openChapter(CHAPTERS[i-1].id); location.hash='#/ch/'+CHAPTERS[i-1].id; }
+  };
+  $('btnNextCh').onclick = function(){
+    var i = CHAPTERS.indexOf(curCh);
+    if(i<CHAPTERS.length-1){ openChapter(CHAPTERS[i+1].id); location.hash='#/ch/'+CHAPTERS[i+1].id; }
+    else { go('home'); toast('خلصت الكتاب — ارجع للفصل العاشر كل شوية'); }
+  };
+  $('sheet').onclick = function(e){ if(e.target === this) closeSheet(); };
+
+  var fc = $('fcard');
+  if(fc) fc.onclick = flipCard;
+  $('fcNext').onclick = function(){ FC.i++; drawCard(); };
+  $('fcPrev').onclick = function(){ FC.i = FC.i>0 ? FC.i-1 : FC.order.length-1; drawCard(); };
+  $('fcFav').onclick = function(){
+    var idx = FC.order[FC.i % FC.order.length];
+    S.fav['s'+idx] = !S.fav['s'+idx]; save(); drawCard();
+    toast(S.fav['s'+idx] ? 'اتحفظت' : 'اتشالت');
+  };
+
+  window.onscroll = function(){ if($('scr-chapter').className.indexOf('on')>-1) updateReadProgress(); };
+  window.onhashchange = route;
+
+  var navs = document.querySelectorAll('.nav-i');
+  for(var i=0;i<navs.length;i++){
+    navs[i].onclick = function(){ go(this.getAttribute('data-go')); };
+  }
+}
+
+/* ---------------- الإقلاع ---------------- */
+function boot(){
+  load();
+  applyTheme();
+  applyFont();
+  bind();
+
+  var nosplash = location.search.indexOf('nosplash') > -1;
+  var sp = $('splash');
+  if(nosplash){
+    sp.className = 'hide';
+    sp.style.display = 'none';
+  } else {
+    setTimeout(function(){ sp.className = 'hide'; }, 1900);
+    sp.onclick = function(){ sp.className = 'hide'; };
+  }
+
+  if(!location.hash){ location.hash = '#/home'; }
+  route();
+}
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+})();
+</script>
+</body>
+</html>
