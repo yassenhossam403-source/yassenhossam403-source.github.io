@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>قصص الأنبياء — صنع بواسطة ياسين حسام</title>
+<link rel="apple-touch-icon" href="anbiya-touch-icon.png">
+<link rel="icon" href="anbiya-touch-icon.png">
+<style>
+:root{
+  --bg:#0a0d12; --bg2:#101720; --card:#141c26; --card2:#1a2430;
+  --gold:#e3b872; --gold2:#c99a4e; --txt:#eef2f6; --mut:#93a1b0; --line:#243040;
+  --ok:#37b17a; --soon:#8b98a8; --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;
+  font-size:16px;line-height:1.7;overscroll-behavior-y:contain}
+body{padding-bottom:88px}
+img{max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%,#16202c,#06090d 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s}
+#splash .ring{width:104px;height:104px;border-radius:50%;border:2px solid rgba(227,184,114,.25);
+  display:flex;align-items:center;justify-content:center;position:relative}
+#splash .ring:before{content:"";position:absolute;inset:-2px;border-radius:50%;
+  border:2px solid transparent;border-top-color:var(--gold);animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#splash .mark{font-size:40px;color:var(--gold)}
+#splash .made{font-size:19px;color:var(--gold);letter-spacing:.3px}
+#splash .sub{font-size:13px;color:var(--mut)}
+#splash.hide{opacity:0;pointer-events:none}
+header.hero{padding:22px 0 6px;text-align:center}
+header.hero .kicker{font-size:12.5px;color:var(--gold);letter-spacing:2px}
+header.hero h1{margin:6px 0 4px;font-size:26px;letter-spacing:.2px}
+header.hero p{margin:0;color:var(--mut);font-size:14px}
+.bar{display:flex;gap:8px;margin:16px 0 10px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,var(--bg) 70%,rgba(10,13,18,.6));padding:10px 0}
+.bar input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);
+  border-radius:14px;padding:12px 14px;font-size:15px;outline:none}
+.bar input:focus{border-color:var(--gold2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--mut);
+  padding:7px 14px;border-radius:999px;font-size:13.5px}
+.chip.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;border-color:transparent;font-weight:700}
+.feat{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2b3a4c;
+  background:linear-gradient(135deg,#1b2531,#101822);box-shadow:var(--shadow);margin-bottom:18px}
+.feat .glow{position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(227,184,114,.22),transparent 60%)}
+.feat .in{position:relative;padding:18px}
+.feat .tag{display:inline-block;font-size:11.5px;background:rgba(227,184,114,.15);color:var(--gold);
+  border:1px solid rgba(227,184,114,.35);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.feat h2{margin:0 0 6px;font-size:21px}
+.feat p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;align-items:center}
+.btn{border:none;border-radius:14px;padding:12px 18px;font-size:15px;font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;display:inline-flex;gap:8px;align-items:center}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600}
+.btn.sm{padding:9px 14px;font-size:13.5px;border-radius:12px}
+.pbar{height:6px;border-radius:6px;background:#0a0f15;overflow:hidden;margin-top:14px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.pcard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:12px;transition:.18s;text-align:right}
+.pcard:active{transform:scale(.99)}
+.pcard .av{width:52px;height:52px;border-radius:14px;flex:0 0 52px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;background:linear-gradient(135deg,#22303f,#16202b);
+  border:1px solid #2c3b4d;color:var(--gold)}
+.pcard .t{flex:1;min-width:0}
+.pcard .t h3{margin:0;font-size:16.5px}
+.pcard .t span{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid}
+.badge.ok{color:var(--ok);border-color:rgba(55,177,122,.45);background:rgba(55,177,122,.1)}
+.badge.soon{color:var(--soon);border-color:#2b3746;background:#131b24}
+h4.sec{font-size:13px;color:var(--gold);letter-spacing:1.5px;margin:26px 0 10px}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.foot b{color:var(--gold)}
+/* player */
+#player{position:fixed;inset:0;z-index:9000;background:#000;display:none;flex-direction:column}
+#player.on{display:flex}
+#player .top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#000c,#0000)}
+#player .top .ttl{flex:1;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .x{width:38px;height:38px;border-radius:50%;background:#ffffff14;border:none;color:#fff;font-size:19px}
+#player video{width:100%;background:#000;flex:1;object-fit:contain}
+#player .ctrls{padding:10px 14px 22px;background:linear-gradient(#0000,#000c);display:flex;flex-direction:column;gap:10px}
+#player .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#player .line .btn{padding:8px 12px;font-size:13px;border-radius:11px}
+#player .line .btn.dk{background:#ffffff12;color:#fff;border:1px solid #ffffff1f}
+#player .note{font-size:12px;color:#9fb0c0}
+#chapters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px}
+#chapters button{white-space:nowrap;background:#ffffff10;color:#dfe8f0;border:1px solid #ffffff1c;
+  border-radius:999px;padding:6px 12px;font-size:12.5px}
+#chapters button.cur{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1206;font-weight:700;border-color:transparent}
+.sheet{position:fixed;inset:0;z-index:9500;background:#000a;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .body{width:100%;background:var(--bg2);border-radius:22px 22px 0 0;padding:18px 16px 26px;
+  max-height:82vh;overflow:auto;border-top:1px solid var(--line)}
+.sheet h3{margin:0 0 10px;font-size:17px}
+.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%);background:#1b2634;color:#fff;
+  padding:11px 18px;border-radius:14px;font-size:14px;z-index:9800;opacity:0;transition:.3s;border:1px solid #2b3a4c}
+.toast.on{opacity:1}
+.tl{position:relative;padding-right:22px}
+.tl:before{content:"";position:absolute;right:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:16px}
+.tl .ev:before{content:"";position:absolute;right:-21px;top:8px;width:10px;height:10px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 3px rgba(227,184,114,.18)}
+.tl .ev b{display:block;font-size:14.5px}
+.tl .ev span{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="ring"><span class="mark">﷽</span></div>
+  <div class="made">صنع بواسطة ياسين حسام</div>
+  <div class="sub">قصص الأنبياء بالفيديو</div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">سِيرَةٌ وَقِصَص</div>
+    <h1>قصص الأنبياء</h1>
+    <p>كل نبيٍّ في قائمة واحدة، بفيديو يحكي قصته كاملة</p>
+  </header>
+
+  <div class="bar"><input id="q" type="search" placeholder="ابحث عن نبي…" autocomplete="off"></div>
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">الكل</button>
+    <button class="chip" data-f="ready">فيديو متاح</button>
+    <button class="chip" data-f="soon">قريبًا</button>
+    <button class="chip" data-f="fav">المفضلة</button>
+  </div>
+
+  <div id="feat"></div>
+  <div id="continueBox"></div>
+
+  <h4 class="sec">الأنبياء والرسل</h4>
+  <div class="grid" id="list"></div>
+
+  <h4 class="sec">خط زمني مختصر</h4>
+  <div class="tl" id="tl"></div>
+
+  <div class="foot">
+    <div style="font-size:16px;color:var(--gold);margin-bottom:6px">صنع بواسطة ياسين حسام</div>
+    <div>Yassen Hossam · كل الحقوق محفوظة</div>
+    <div style="margin-top:8px;opacity:.8">المصادر: القرآن الكريم، صحيح البخاري ومسلم، الرحيق المختوم للمباركفوري، وسير الأنبياء في كتب التفسير والتاريخ المعتمدة.</div>
+  </div>
+</div>
+
+<div id="player">
+  <div class="top">
+    <div class="ttl" id="pTitle">—</div>
+    <button class="x" id="pClose">✕</button>
+  </div>
+  <video id="vid" playsinline controls preload="metadata"></video>
+  <div class="ctrls">
+    <div id="chapters"></div>
+    <div class="line">
+      <button class="btn dk sm" id="pPrev">⟶ السابق</button>
+      <button class="btn dk sm" id="pNext">التالي ⟵</button>
+      <button class="btn dk sm" id="pFav">☆ مفضلة</button>
+      <button class="btn dk sm" id="pShare">مشاركة</button>
+      <button class="btn dk sm" id="pPick">فيديو من جهازك</button>
+    </div>
+    <div class="note" id="pNote">—</div>
+  </div>
+  <input type="file" id="fileIn" accept="video/*" multiple style="display:none">
+</div>
+
+<div class="sheet" id="sheet"><div class="body" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ بيانات الأنبياء ============ */
+var SITE="https://yassenhossam403-source.github.io/anbiya.html";
+var P=[
+ {id:"muhammad",n:"محمَّد ﷺ",t:"خاتم النبيين — السيرة الكاملة",era:"571م — 632م",place:"مكة والمدينة",ic:"مح",ready:true,
+  parts:[], chapters:[["البداية", 0], ["الأرض التي ستُشرق عليها الشمس", 43.4], ["المولود اليتيم", 169.5], ["الأمين", 345.4], ["النور", 607.2], ["سنوات الحصار", 926.5], ["الطريق إلى المدينة", 1267.2], ["دولة في المدينة", 1594.5], ["سنوات الاختبار", 1950.1], ["الحديبية وخيبر", 2273.9], ["فتح مكة", 2562.1], ["الوداع", 2800.9]],
+  about:"قصة النبي محمد ﷺ كاملة من مولده في عام الفيل إلى وفاته: النشأة، الوحي، الدعوة في مكة، الهجرة، بناء المدينة، الغزوات، فتح مكة، وحجة الوداع. سرد عربي مؤثر مع مشاهد متحركة."},
+ {id:"adam",n:"آدم",t:"أبو البشر",era:"بداية الخلق",place:"الجنة ثم الأرض",ic:"آ",about:"خلقه الله بيده ونفخ فيه من روحه، وأسجد له الملائكة، وسكن الجنة مع زوجه، ثم أُهبط إلى الأرض بعد الأكل من الشجرة، فتاب الله عليه واجتباه."},
+ {id:"idris",n:"إدريس",t:"رفعه الله مكانًا عليًّا",era:"ما قبل الطوفان",place:"بابل ومصر",ic:"إ",about:"نبيٌّ صديق، أثنى الله عليه بالصدق والنبوة، ورفعه إلى مكانة عالية. ذكره القرآن في موضعين."},
+ {id:"nuh",n:"نوح",t:"شيخ المرسلين",era:"عشر قرون",place:"قوم نوح",ic:"ن",about:"دعا قومه ألف سنة إلا خمسين عامًا، فما آمن معه إلا قليل، فأمره الله ببناء السفينة، ثم أغرق الله المكذبين ونجّى المؤمنين."},
+ {id:"hud",n:"هود",t:"نبي عاد",era:"بعد نوح",place:"الأحقاف",ic:"ه",about:"أرسله الله إلى عاد أصحاب القوة والبنيان، فاستكبروا، فأهلكهم الله بريح صرصر عاتية، ونجّى هودًا والذين آمنوا معه."},
+ {id:"salih",n:"صالح",t:"نبي ثمود",era:"بعد عاد",place:"الحِجر",ic:"ص",about:"آتاه الله آية الناقة، فعقروها ظلمًا، فأنذرهم العذاب، فأخذتهم الصيحة، ونجّى الله صالحًا والمؤمنين."},
+ {id:"ibrahim",n:"إبراهيم",t:"خليل الرحمن",era:"~1900 ق.م",place:"بابل والشام ومكة",ic:"إب",about:"حطّم الأصنام، فأُلقي في النار فكانت بردًا وسلامًا، وهاجر في سبيل الله، ورفع قواعد البيت مع ابنه إسماعيل، وأُمر بذبح ابنه ففداه الله."},
+ {id:"lut",n:"لوط",t:"نبي سدوم",era:"زمن إبراهيم",place:"سدوم",ic:"ل",about:"دعا قومه إلى ترك الفاحشة، فتمادوا، فجاءتهم الملائكة، وقلب الله قراهم، ونجّى لوطًا وأهله إلا امرأته."},
+ {id:"ismail",n:"إسماعيل",t:"الذبيح — أبو العرب",era:"~1800 ق.م",place:"مكة",ic:"إس",about:"ابن إبراهيم، تُرك رضيعًا في وادٍ غير ذي زرع، ففجّر الله له زمزم، ورفع مع أبيه قواعد البيت، وبشّره الله بالنبوة."},
+ {id:"ishaq",n:"إسحاق",t:"بشارة إبراهيم",era:"~1800 ق.م",place:"فلسطين",ic:"إح",about:"بُشّر به إبراهيم وسارة على الكبر، وجعله الله نبيًّا، ومن ذريته يعقوب وإسرائيل."},
+ {id:"yaqub",n:"يعقوب",t:"إسرائيل",era:"~1700 ق.م",place:"كنعان ومصر",ic:"ي",about:"أبو الأسباط الاثني عشر، صبر على فقد يوسف سنوات، حتى ردّ الله عليه بصره وقرّت عينه."},
+ {id:"yusuf",n:"يوسف",t:"صاحب أحسن القصص",era:"~1650 ق.م",place:"كنعان ومصر",ic:"يو",about:"رأى الرؤيا صغيرًا، فألقاه إخوته في الجب، وبيع عبدًا، ثم سُجن ظلمًا، ثم صار على خزائن مصر، فجمع الله له شمل أهله."},
+ {id:"ayyub",n:"أيوب",t:"مثال الصبر",era:"قديم",place:"أرض حوران",ic:"أ",about:"ابتلاه الله في ماله وولده وجسده، فما شكا ولا جزع، فلما دعا ربه كشف عنه وردّ إليه أهله ومثلهم معهم."},
+ {id:"shuayb",n:"شعيب",t:"خطيب الأنبياء",era:"~1500 ق.م",place:"مدين وأصحاب الأيكة",ic:"ش",about:"دعا قومه إلى العدل في الميزان وإلى ترك البخس، فكذّبوه، فأخذهم عذاب يوم الظلة."},
+ {id:"musa",n:"موسى",t:"كليم الله",era:"~1300 ق.م",place:"مصر وسيناء",ic:"م",about:"أُلقي في اليم رضيعًا، وكلمه الله في الطور، وأرسله إلى فرعون، وانفلق له البحر، وأنزلت عليه التوراة."},
+ {id:"harun",n:"هارون",t:"أخو موسى ووزيره",era:"~1300 ق.م",place:"مصر وسيناء",ic:"هر",about:"جعل الله له نبوة مع أخيه موسى، وكان فصيحًا، ثبت قومه حين غاب موسى."},
+ {id:"dhulkifl",n:"ذو الكفل",t:"من الصابرين",era:"قديم",place:"الشام",ic:"ذ",about:"ذكره الله مع الصابرين والأخيار، وكان من الذين صدقوا ما عاهدوا الله عليه."},
+ {id:"dawud",n:"داود",t:"النبي الملك",era:"~1000 ق.م",place:"القدس",ic:"د",about:"قتل جالوت، وآتاه الله الملك والحكمة والزبور، وسخّر له الجبال والطير، وكان صوّامًا قوّامًا."},
+ {id:"sulayman",n:"سليمان",t:"نبي الجن والإنس",era:"~950 ق.م",place:"القدس",ic:"س",about:"ورث داود، وعُلّم منطق الطير، وسُخّرت له الريح والجن، وملك ملكًا لم يكن لأحد بعده."},
+ {id:"ilyas",n:"إلياس",t:"نبي بني إسرائيل",era:"~870 ق.م",place:"بعلبك",ic:"إل",about:"دعا قومه إلى ترك عبادة بعل والرجوع إلى الله، فكذّبه أكثرهم."},
+ {id:"alyasa",n:"اليسع",t:"خليفة إلياس",era:"قديم",place:"الشام",ic:"أل",about:"جعله الله نبيًّا وفضّله على العالمين في زمانه، وواصل دعوة بني إسرائيل."},
+ {id:"yunus",n:"يونس",t:"صاحب الحوت",era:"~800 ق.م",place:"نينوى",ic:"يون",about:"خرج مغاضبًا قبل أن يؤمر، فالتقمه الحوت، فنادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين، فنجّاه الله."},
+ {id:"zakariya",n:"زكريا",t:"دعا في المحراب",era:"~100 ق.م",place:"القدس",ic:"ز",about:"دعا ربه سرًّا أن يرزقه ذرية طيبة، فبشّره الله بيحيى على الكبر، وجعل له آية ألا يكلم الناس ثلاث ليال."},
+ {id:"yahya",n:"يحيى",t:"سيدًا وحصورًا",era:"~90 ق.م",place:"القدس",ic:"ي",about:"آتاه الله الحكم صبيًّا، وكان سيدًا وحصورًا ونبيًّا من الصالحين، ولم يكن جبارًا عصيًّا."},
+ {id:"isa",n:"عيسى",t:"روح الله وكلمته",era:"~1م",place:"بيت لحم والناصرة",ic:"ع",about:"وُلد من غير أب، وتكلّم في المهد، وأحيا الموتى بإذن الله، وأُنجي من الصلب، وأُنزل عليه الإنجيل."}
+];
+</script>
+<script>
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+        set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var favs=LS.get("anb_favs",[]), prog=LS.get("anb_prog",{});
+var cur=null, curPart=0, filter="all", query="";
+var $=function(s){return document.querySelector(s)};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(id){var p=prog[id];return p&&p.d?Math.min(100,Math.round(p.t/p.d*100)):0}
+function isReady(p){return (p.parts&&p.parts.length>0)||(p.id==="muhammad"&&MUH_PARTS.length>0)}
+var MUH_PARTS=["anbiya-muhammad-00.mp4", "anbiya-muhammad-01.mp4", "anbiya-muhammad-02.mp4", "anbiya-muhammad-03.mp4", "anbiya-muhammad-04.mp4", "anbiya-muhammad-05.mp4", "anbiya-muhammad-06.mp4", "anbiya-muhammad-07.mp4", "anbiya-muhammad-08.mp4", "anbiya-muhammad-09.mp4", "anbiya-muhammad-10.mp4", "anbiya-muhammad-11.mp4", "anbiya-muhammad-12.mp4", "anbiya-muhammad-13.mp4"];
+var MUH_PARTS=window.MUH_PARTS||[];
+
+function card(p){
+  var ready=isReady(p);
+  var pc=pct(p.id);
+  return '<div class="pcard" data-id="'+p.id+'">'+
+    '<div class="av">'+esc(p.ic||p.n.charAt(0))+'</div>'+
+    '<div class="t"><h3>'+esc(p.n)+'</h3><span>'+esc(p.t)+'</span>'+
+      (pc>0?'<span style="color:var(--gold)">شوهد '+pc+'%</span>':'')+'</div>'+
+    (ready?'<span class="badge ok">متاح</span>':'<span class="badge soon">قريبًا</span>')+
+  '</div>';
+}
+function renderList(){
+  var el=$("#list"); var out="";
+  for(var i=0;i<P.length;i++){var p=P[i];
+    if(filter==="ready"&&!isReady(p))continue;
+    if(filter==="soon"&&isReady(p))continue;
+    if(filter==="fav"&&favs.indexOf(p.id)<0)continue;
+    if(query&&(p.n+" "+p.t+" "+p.place).indexOf(query)<0)continue;
+    out+=card(p);
+  }
+  el.innerHTML=out||'<div style="color:var(--mut);padding:16px">مفيش نتائج…</div>';
+  var cs=el.querySelectorAll(".pcard");
+  for(var j=0;j<cs.length;j++)cs[j].onclick=function(){openP(this.getAttribute("data-id"))};
+}
+function renderFeat(){
+  var m=P[0], pc=pct(m.id), ready=isReady(m);
+  $("#feat").innerHTML='<div class="feat"><div class="glow"></div><div class="in">'+
+    '<span class="tag">أول فيديو — السيرة الكاملة</span>'+
+    '<h2>قصة سيدنا محمَّد ﷺ</h2>'+
+    '<p>من مولده في عام الفيل إلى وفاته ﷺ… سرد كامل بصوت واضح ومشاهد متحركة.</p>'+
+    '<div class="row"><button class="btn" id="playM">▶ '+(pc>0?"كمّل من "+pc+"%":"ابدأ المشاهدة")+'</button>'+
+    '<button class="btn ghost sm" id="infoM">التفاصيل</button></div>'+
+    (pc>0?'<div class="pbar"><i style="width:'+pc+'%"></i></div>':'')+
+  '</div></div>';
+  $("#playM").onclick=function(){openP("muhammad")};
+  $("#infoM").onclick=function(){showInfo(P[0])};
+}
+function renderContinue(){
+  var best=null;
+  for(var k in prog){if(prog[k]&&prog[k].t>30&&(!best||prog[k].at>best.at))best=Object.assign({id:k},prog[k])}
+  if(!best){$("#continueBox").innerHTML="";return}
+  var p=byId(best.id); if(!p)return;
+  $("#continueBox").innerHTML='<div class="pcard" style="margin-bottom:16px;border-color:#3a4b5f">'+
+    '<div class="av">▶</div><div class="t"><h3>كمّل من حيث وقفت</h3><span>'+esc(p.n)+' — '+pct(p.id)+'%</span></div>'+
+    '<span class="badge ok">متابعة</span></div>';
+  $("#continueBox").firstChild.onclick=function(){openP(p.id)};
+}
+function renderTL(){
+  var evs=[["قبل التاريخ","خلق آدم ونزوله إلى الأرض"],["~3000 ق.م","نوح والطوفان"],["~1900 ق.م","إبراهيم وبناء البيت"],["~1650 ق.م","يوسف في مصر"],["~1300 ق.م","موسى وفرعون"],["~1000 ق.م","داود وسليمان"],["~800 ق.م","يونس في نينوى"],["~1 م","عيسى ابن مريم"],["571 م","مولد النبي محمَّد ﷺ"],["610 م","بدء الوحي في غار حراء"],["622 م","الهجرة إلى المدينة"],["630 م","فتح مكة"],["632 م","وفاة النبي ﷺ"]];
+  $("#tl").innerHTML=evs.map(function(e){return '<div class="ev"><b>'+esc(e[1])+'</b><span>'+esc(e[0])+'</span></div>'}).join("");
+}
+function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
+
+/* ===== المشغّل ===== */
+function partsOf(p){ if(p.id==="muhammad")return (p.parts&&p.parts.length?p.parts:MUH_PARTS); return p.parts||[] }
+function openP(id){
+  var p=byId(id); if(!p)return;
+  cur=p; curPart=0;
+  $("#pTitle").textContent=p.n+" — "+p.t;
+  $("#player").classList.add("on");
+  $("#pFav").textContent=(favs.indexOf(p.id)>=0?"★ في المفضلة":"☆ مفضلة");
+  var parts=partsOf(p);
+  if(!parts.length){
+    var local=LS.get("anb_local_"+p.id,null);
+    $("#vid").removeAttribute("src");
+    $("#pNote").textContent="فيديو "+p.n+" لسه بيتجهّز — علامة «قريبًا». تقدر تشغّل نسخة من جهازك بالزرار اللي تحت، وهتتحفظ على تليفونك وتشتغل أوفلاين.";
+    $("#vid").poster="";
+    $("#chapters").innerHTML="";
+    if(local){ $("#pNote").textContent="فيه نسخة محفوظة على جهازك من فيديو "+p.n+"."; }
+  } else {
+    loadPart(0);
+  }
+  renderChapters();
+  document.body.style.overflow="hidden";
+}
+function loadPart(i){
+  var parts=partsOf(cur); if(!parts.length)return;
+  curPart=i;
+  var v=$("#vid"); v.src=parts[i];
+  var pr=prog[cur.id];
+  v.onloadedmetadata=function(){
+    if(pr&&pr.part===i&&pr.t>5){v.currentTime=Math.min(pr.t,v.duration-3)}
+    v.play().catch(function(){});
+  };
+  $("#pNote").textContent="الجزء "+(i+1)+" من "+parts.length+(cur.id==="muhammad"?" — السيرة الكاملة":"");
+}
+var PART_DUR=[234.199, 218.856, 229.568, 223.464, 226.656, 224.584, 219.072, 233.176, 225.384, 221.44, 223.936, 219.856, 228.52, 157.876];
+function goTo(gt){
+  var parts=partsOf(cur), v=$("#vid");
+  if(parts.length<2){v.currentTime=gt;v.play();return}
+  var acc=0,idx=0;
+  for(var i=0;i<parts.length;i++){ if(gt<acc+PART_DUR[i]){idx=i;break} acc+=PART_DUR[i]; idx=i; }
+  var local=Math.max(0,gt-acc);
+  curPart=idx;
+  if(v.getAttribute("src")===parts[idx]){ v.currentTime=local; v.play(); }
+  else { v.src=parts[idx]; v.onloadedmetadata=function(){v.currentTime=local;v.play().catch(function(){})} }
+  $("#pNote").textContent="الجزء "+(idx+1)+" من "+parts.length;
+}
+function renderChapters(){
+  var ch=(cur&&cur.chapters)||[];
+  var el=$("#chapters");
+  if(!ch.length){el.innerHTML="";return}
+  el.innerHTML=ch.map(function(c,i){return '<button data-t="'+c[1]+'">'+esc(c[0])+'</button>'}).join("");
+  var bs=el.querySelectorAll("button");
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){ goTo(parseFloat(this.getAttribute("data-t"))) };
+}
+function closeP(){
+  $("#player").classList.remove("on"); $("#vid").pause(); $("#vid").removeAttribute("src"); $("#vid").load();
+  document.body.style.overflow=""; renderFeat(); renderList(); renderContinue();
+}
+$("#pClose").onclick=closeP;
+$("#vid").addEventListener("timeupdate",function(){
+  if(!cur)return;
+  var v=this; if(!v.duration)return;
+  prog[cur.id]={t:v.currentTime,d:v.duration,part:curPart,at:Date.now()};
+  LS.set("anb_prog",prog);
+  var parts=partsOf(cur);
+  if(parts.length>1&&v.currentTime>v.duration-1.2&&curPart<parts.length-1){loadPart(curPart+1)}
+});
+$("#vid").addEventListener("ended",function(){
+  var parts=partsOf(cur);
+  if(parts.length>1&&curPart<parts.length-1){loadPart(curPart+1);return}
+  if(cur){prog[cur.id]={t:0,d:1,part:0,at:Date.now()};LS.set("anb_prog",prog)}
+  toast("خلصت الفيديو — جزاك الله خيرًا");
+});
+$("#pFav").onclick=function(){
+  if(!cur)return; var i=favs.indexOf(cur.id);
+  if(i>=0){favs.splice(i,1);$("#pFav").textContent="☆ مفضلة";toast("اتشالت من المفضلة")}
+  else{favs.push(cur.id);$("#pFav").textContent="★ في المفضلة";toast("اتضافت للمفضلة")}
+  LS.set("anb_favs",favs); renderList();
+};
+$("#pShare").onclick=function(){
+  var d={title:"قصص الأنبياء — صنع بواسطة ياسين حسام",text:"قصص الأنبياء بالفيديو",url:SITE};
+  if(navigator.share){navigator.share(d).catch(function(){})}else{navigator.clipboard&&navigator.clipboard.writeText(SITE);toast("اتنسخ اللينك")}
+};
+$("#pPrev").onclick=function(){nav(-1)};
+$("#pNext").onclick=function(){nav(1)};
+function nav(d){ if(!cur)return; var i=P.map(function(x){return x.id}).indexOf(cur.id); var j=(i+d+P.length)%P.length; openP(P[j].id) }
+$("#pPick").onclick=function(){$("#fileIn").click()};
+$("#fileIn").onchange=function(e){
+  var f=e.target.files[0]; if(!f||!cur)return;
+  var url=URL.createObjectURL(f);
+  var v=$("#vid"); v.src=url; v.play().catch(function(){});
+  $("#pNote").textContent="بيتشغّل من جهازك: "+f.name;
+  saveLocal(cur.id,f);
+};
+function saveLocal(id,f){
+  try{
+    var r=new FileReader();
+    r.onload=function(){
+      try{var db=window.__db;db.transaction(["v"],"readwrite").objectStore("v").put({id:id,blob:f});toast("اتحفظ على جهازك — هيشتغل أوفلاين")}catch(e){}
+    };
+    r.readAsArrayBuffer(f.slice(0,1));
+  }catch(e){}
+}
+try{
+  var req=indexedDB.open("anbiya",1);
+  req.onupgradeneeded=function(e){e.target.result.createObjectStore("v",{keyPath:"id"})};
+  req.onsuccess=function(e){window.__db=e.target.result};
+}catch(e){}
+
+function showInfo(p){
+  var b=$("#sheetBody");
+  b.innerHTML='<h3>'+esc(p.n)+'</h3><p style="color:var(--mut);margin-top:0">'+esc(p.t)+'</p>'+
+   '<p>'+esc(p.about||"")+'</p>'+
+   '<p style="color:var(--mut);font-size:13px">العصر: '+esc(p.era||"—")+'<br>المكان: '+esc(p.place||"—")+'</p>'+
+   '<div class="row" style="margin-top:12px"><button class="btn" id="sPlay">▶ شاهد</button>'+
+   '<button class="btn ghost sm" id="sClose">إغلاق</button></div>';
+  $("#sheet").classList.add("on");
+  $("#sPlay").onclick=function(){$("#sheet").classList.remove("on");openP(p.id)};
+  $("#sClose").onclick=function(){$("#sheet").classList.remove("on")};
+}
+$("#sheet").onclick=function(e){if(e.target===this)this.classList.remove("on")};
+
+$("#q").oninput=function(){query=this.value.trim();renderList()};
+var chs=document.querySelectorAll("#chips .chip");
+for(var i=0;i<chs.length;i++)chs[i].onclick=function(){
+  for(var j=0;j<chs.length;j++)chs[j].classList.remove("on");
+  this.classList.add("on"); filter=this.getAttribute("data-f"); renderList();
+};
+
+renderFeat(); renderList(); renderContinue(); renderTL();
+setTimeout(function(){$("#splash").classList.add("hide")},2200);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeP()});
+</script>
+</body>
+</html>
