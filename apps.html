@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متجر برامج ياسين — صنع بواسطة ياسين حسام</title>
+<meta name="description" content="كل برامج ياسين حسام في صفحة واحدة: منيو كافيه بكود QR، مخزن، دفتر ديون، القرآن، ألعاب وأدوات. بتفتح من المتصفح على طول من غير تحميل.">
+<meta name="theme-color" content="#070B14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="برامج ياسين">
+<link rel="apple-touch-icon" href="apps-icon-180.png">
+<meta property="og:title" content="متجر برامج ياسين — صنع بواسطة ياسين حسام">
+<meta property="og:description" content="٢٦ برنامج عربي شغّال من المتصفح. من غير تحميل ومن غير حساب.">
+<meta property="og:type" content="website">
+<link rel="icon" href="apps-icon-180.png">
+<style>
+:root{--bg:#070B14;--card:#111A2C;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+--txt:#EDF2FF;--dim:#93A2C0;--gold:#F6C453;--gold2:#F0912A;--r:22px;--wrap:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;
+font-family:"SF Arabic","Geeza Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 18px}
+/* splash */
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;
+background:radial-gradient(600px 400px at 50% 32%,#1B2350,#070B14 72%);transition:opacity .5s,visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+.spl{display:grid;gap:12px;justify-items:center;text-align:center;animation:pop .55s ease both}
+.spl .mark{width:86px;height:86px}
+.spl b{font-size:21px}
+.spl span{font-size:12.5px;color:var(--dim);letter-spacing:.4px}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+/* hero */
+.hero{position:relative;padding:22px 0 6px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-140px -30% auto;height:440px;pointer-events:none;
+background:radial-gradient(620px 260px at 50% 0,rgba(246,196,83,.16),transparent 70%)}
+.brand{position:relative;display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12.5px}
+.brand b{display:block;color:var(--txt);font-size:15px;line-height:1.3}
+.brand .mark{width:40px;height:40px;flex:0 0 auto}
+h1{position:relative;font-size:clamp(28px,7.2vw,46px);line-height:1.25;letter-spacing:-.4px;margin:20px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{position:relative;color:var(--dim);font-size:clamp(15px,4vw,18px);max-width:54ch;margin:0 0 20px}
+.cta{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;
+font-size:15px;border:1px solid transparent;transition:transform .15s,box-shadow .2s}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1A1200;
+box-shadow:0 10px 26px rgba(246,196,83,.22)}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--txt)}
+.btn:active{transform:scale(.98)}
+.stats{position:relative;display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:22px 0 0}
+.stats li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;
+padding:7px 13px;font-size:12.5px;color:var(--dim)}
+.stats b{color:var(--txt)}
+/* controls */
+.controls{position:sticky;top:0;z-index:20;padding:12px 0 10px;
+background:linear-gradient(#070B14 62%,rgba(7,11,20,.82));backdrop-filter:blur(12px)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+border-radius:16px;padding:11px 14px}
+.search svg{color:var(--dim);flex:0 0 auto}
+.search input{flex:1;min-width:0;background:none;border:0;color:var(--txt);font:inherit;font-size:15px;outline:none}
+.search input::placeholder{color:#6C7A96}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim);
+padding:8px 14px;border-radius:999px;font:inherit;font-size:13.5px;cursor:pointer;transition:.18s}
+.chip.on{background:var(--txt);color:#0A1020;border-color:var(--txt);font-weight:700}
+/* grid */
+.sec{padding:4px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:16px 0 14px}
+.sec-head h2{margin:0;font-size:20px}
+.sec-head .count{font-size:13px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;padding:14px;
+background:linear-gradient(160deg,var(--card),#0D1526);border:1px solid var(--line);border-radius:var(--r);
+transition:border-color .2s,transform .18s}
+.card:hover{border-color:rgba(246,196,83,.45);transform:translateY(-2px)}
+.card .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+background:linear-gradient(140deg,var(--c1),var(--c2));
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 18px rgba(0,0,0,.35)}
+.card .ic svg{width:27px;height:27px;stroke:#0A1020;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card .ic svg .f{fill:#0A1020;stroke:none}
+.card h3{margin:0 0 3px;font-size:16.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.55}
+.card .tag{display:inline-block;margin-top:9px;font-size:11px;color:#B9C6E0;background:rgba(255,255,255,.06);
+border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.badge{font-size:10.5px;font-weight:800;color:#0A1020;background:var(--gold);padding:2px 7px;border-radius:999px}
+.card .go{display:inline-flex;align-items:center;gap:5px;align-self:center;color:var(--dim);font-size:12px;
+border:1px solid var(--line);border-radius:999px;padding:7px 10px;transition:.18s;white-space:nowrap}
+.card .go svg{width:11px;height:11px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .go{color:#0A1020;background:var(--gold);border-color:var(--gold);font-weight:700}
+.card[hidden]{display:none}
+.empty{padding:30px 0;color:var(--dim);text-align:center}
+#apps{scroll-margin-top:120px}
+@media(min-width:900px){.hero .wrap{max-width:840px}.hero h1,.hero .lead{text-align:center}.hero .lead{margin-left:auto;margin-right:auto}.hero .cta,.hero .stats{justify-content:center}}
+/* band */
+.band{margin:34px auto;border:1px solid rgba(246,196,83,.28);border-radius:26px;padding:24px 20px;
+background:radial-gradient(520px 200px at 100% 0,rgba(246,196,83,.14),transparent 70%),
+linear-gradient(160deg,#141C2E,#0B1220)}
+.band h2{margin:0 0 8px;font-size:clamp(20px,5vw,26px)}
+.band p{margin:0 0 16px;color:var(--dim);max-width:56ch}
+/* steps */
+.steps{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:14px}
+.step b{display:block;font-size:14px;margin-bottom:4px}
+.step span{color:var(--dim);font-size:13px}
+.step .n{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;margin-bottom:8px;
+background:rgba(246,196,83,.16);color:var(--gold);font-weight:800;font-size:13px}
+h2.sh{font-size:20px;margin:34px 0 6px}
+p.sh{color:var(--dim);margin:0 0 14px;font-size:14px}
+/* footer */
+footer{margin-top:30px;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.foot a{color:var(--txt);border-bottom:1px solid rgba(246,196,83,.5)}
+.foot .links{display:flex;gap:14px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="spl"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A34C9"/><stop offset="1" stop-color="#0B1020"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#mg1)"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".95"/><rect x="26" y="9" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".72"/><rect x="9" y="26" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".72"/><rect x="26" y="26" width="13" height="13" rx="4" fill="#F6C453"/></svg><b>متجر برامج ياسين</b><span>صنع بواسطة ياسين حسام</span></div></div>
+<header class="hero"><div class="wrap">
+<div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A34C9"/><stop offset="1" stop-color="#0B1020"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#mg2)"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".95"/><rect x="26" y="9" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".72"/><rect x="9" y="26" width="13" height="13" rx="4" fill="#EDE9FF" opacity=".72"/><rect x="26" y="26" width="13" height="13" rx="4" fill="#F6C453"/></svg><div><b>متجر برامج ياسين</b><span>YASSEN APPS STORE</span></div></div>
+<h1>كل <em>برامجي</em> في صفحة واحدة</h1>
+<p class="lead">٢٦ برنامج عربي شغّالين من المتصفح: منيو كافيه بكود QR، مخزن للمحل، دفتر ديون، القرآن، ألعاب وأدوات. بتفتح على طول من غير تحميل ومن غير حساب.</p>
+<div class="cta">
+<a class="btn primary" href="https://wa.me/201284163559" target="_blank" rel="noopener">كلمني على واتساب</a>
+<a class="btn ghost" href="#apps">شوف البرامج ↓</a>
+</div>
+<ul class="stats"><li><b>٢٦</b> برنامج</li><li><b>٧</b> تصنيفات</li><li>من غير تحميل</li><li>في برامج أوفلاين</li></ul>
+</div></header>
+<div class="controls"><div class="wrap">
+<label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+<input id="q" type="search" placeholder="دوّر على برنامج… منيو، مخزن، قرآن" autocomplete="off" aria-label="دوّر على برنامج">
+</label>
+<div class="chips" role="tablist"><button class="chip on" role="tab" data-cat="all" aria-selected="true">الكل</button><button class="chip" role="tab" data-cat="shop" aria-selected="false">للمحلات</button><button class="chip" role="tab" data-cat="deen" aria-selected="false">دين</button><button class="chip" role="tab" data-cat="learn" aria-selected="false">تعليم</button><button class="chip" role="tab" data-cat="health" aria-selected="false">صحة وسلامة</button><button class="chip" role="tab" data-cat="tools" aria-selected="false">أدوات</button><button class="chip" role="tab" data-cat="games" aria-selected="false">ألعاب</button><button class="chip" role="tab" data-cat="fun" aria-selected="false">ترفيه</button></div>
+</div></div>
+<section class="wrap sec" id="apps">
+<div class="sec-head"><h2>البرامج</h2><p class="count" id="count">٢٦ برنامج</p></div>
+<div class="grid" id="grid">
+<a class="card" href="https://yassenhossam403-source.github.io/cafe.html" target="_blank" rel="noopener" data-cat="shop" data-txt="منيو الكافيه منيو الكافيه بكود QR على الطربيزة — الزبون يطلب وطلبه يوصلك على واتساب. للمحلات" aria-label="منيو الكافيه — منيو الكافيه بكود QR على الطربيزة — الزبون يطلب وطلبه يوصلك على واتساب.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v5a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V8Z"/><path d="M16 9h2.4a2.4 2.4 0 0 1 0 4.8H16"/><path d="M7.5 3v2M11.5 3v2"/></svg></div>
+<div><h3>منيو الكافيه</h3><p>منيو الكافيه بكود QR على الطربيزة — الزبون يطلب وطلبه يوصلك على واتساب.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/mkhzn.html" target="_blank" rel="noopener" data-cat="shop" data-txt="مخزن مخزن المحل: مشتريات ومبيعات وموردين وأرصدة، وكل حاجة محفوظة على الجهاز. للمحلات" aria-label="مخزن — مخزن المحل: مشتريات ومبيعات وموردين وأرصدة، وكل حاجة محفوظة على الجهاز.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4V8Z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg></div>
+<div><h3>مخزن</h3><p>مخزن المحل: مشتريات ومبيعات وموردين وأرصدة، وكل حاجة محفوظة على الجهاز.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/daftar.html" target="_blank" rel="noopener" data-cat="shop" data-txt="دفتر الديون دفتر الديون: مين عليه فلوس ومين له، والتسديد أول بأول. للمحلات" aria-label="دفتر الديون — دفتر الديون: مين عليه فلوس ومين له، والتسديد أول بأول.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 7.5h8M8 11.5h8M8 15.5h4"/></svg></div>
+<div><h3>دفتر الديون</h3><p>دفتر الديون: مين عليه فلوس ومين له، والتسديد أول بأول.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/barber.html" target="_blank" rel="noopener" data-cat="shop" data-txt="صالون ويدنو صالون ويدنو: حجز المواعيد ومواعيد العملاء في شاشة واحدة. للمحلات" aria-label="صالون ويدنو — صالون ويدنو: حجز المواعيد ومواعيد العملاء في شاشة واحدة.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M8 7.6 20 18M8 16.4 20 6"/></svg></div>
+<div><h3>صالون ويدنو</h3><p>صالون ويدنو: حجز المواعيد ومواعيد العملاء في شاشة واحدة.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/pay.html" target="_blank" rel="noopener" data-cat="shop" data-txt="كود الدفع كود دفع: تكتب رقم فودافون كاش، واللي هيدفع يدخل المبلغ وبس. للمحلات" aria-label="كود الدفع — كود دفع: تكتب رقم فودافون كاش، واللي هيدفع يدخل المبلغ وبس.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 14h3v3h-3zM20 14v2M14 20h3M20 20h1"/></svg></div>
+<div><h3>كود الدفع</h3><p>كود دفع: تكتب رقم فودافون كاش، واللي هيدفع يدخل المبلغ وبس.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/mal3aby.html" target="_blank" rel="noopener" data-cat="shop" data-txt="ملعبي ملعبي: حجز ملاعب الكورة الخماسي والمواعيد الفاضية. للمحلات" aria-label="ملعبي — ملعبي: حجز ملاعب الكورة الخماسي والمواعيد الفاضية.">
+<div class="ic" style="--c1:#F6C453;--c2:#F0912A"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3.6 2.6-1.4 4.2H9.8L8.4 9.8 12 7.2Z"/><path d="M12 3v4.2M4.2 10.2 8.4 9.8M19.8 10.2l-4.2-.4M6.6 19l1.8-5M17.4 19l-1.8-5"/></svg></div>
+<div><h3>ملعبي</h3><p>ملعبي: حجز ملاعب الكورة الخماسي والمواعيد الفاضية.</p><span class="tag">للمحلات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/noor.html" target="_blank" rel="noopener" data-cat="deen" data-txt="القرآن الكريم القرآن الكريم: المصحف ومواقيت الصلاة والأذكار في برنامج واحد. دين" aria-label="القرآن الكريم — القرآن الكريم: المصحف ومواقيت الصلاة والأذكار في برنامج واحد.">
+<div class="ic" style="--c1:#3FE0A8;--c2:#129C77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2C9.6 2.7 6.6 2.2 4 2.8v14.6c2.6-.6 5.6-.1 8 1.4 2.4-1.5 5.4-2 8-1.4V2.8c-2.6-.6-5.6-.1-8 1.4Z"/><path d="M12 4.2v14.6"/></svg></div>
+<div><h3>القرآن الكريم</h3><p>القرآن الكريم: المصحف ومواقيت الصلاة والأذكار في برنامج واحد.</p><span class="tag">دين</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/nour-taqwa.html" target="_blank" rel="noopener" data-cat="deen" data-txt="نور التقوى نور التقوى: تلاوة القرآن بصوت الشيوخ، سورة سورة. دين" aria-label="نور التقوى — نور التقوى: تلاوة القرآن بصوت الشيوخ، سورة سورة.">
+<div class="ic" style="--c1:#3FE0A8;--c2:#129C77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></div>
+<div><h3>نور التقوى</h3><p>نور التقوى: تلاوة القرآن بصوت الشيوخ، سورة سورة.</p><span class="tag">دين</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/qasas-alanbiya.html" target="_blank" rel="noopener" data-cat="deen" data-txt="قصص الأنبياء قصص الأنبياء: كل القصص مكتوبة ومرتبة، من آدم لسيدنا محمد. دين" aria-label="قصص الأنبياء — قصص الأنبياء: كل القصص مكتوبة ومرتبة، من آدم لسيدنا محمد.">
+<div class="ic" style="--c1:#3FE0A8;--c2:#129C77"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8.5h6"/></svg></div>
+<div><h3>قصص الأنبياء</h3><p>قصص الأنبياء: كل القصص مكتوبة ومرتبة، من آدم لسيدنا محمد.</p><span class="tag">دين</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/kalimati.html" target="_blank" rel="noopener" data-cat="learn" data-txt="كلماتي كلماتي: تعلّم كلمات الإنجليزي بالنطق والترجمة. تعليم" aria-label="كلماتي — كلماتي: تعلّم كلمات الإنجليزي بالنطق والترجمة.">
+<div class="ic" style="--c1:#9B8CFF;--c2:#5B3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 8 6l4 12M5.6 14h4.8"/><path d="M13.5 18v-8h3a2.6 2.6 0 0 1 0 5.2h-3"/></svg></div>
+<div><h3>كلماتي</h3><p>كلماتي: تعلّم كلمات الإنجليزي بالنطق والترجمة.</p><span class="tag">تعليم</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/braille.html" target="_blank" rel="noopener" data-cat="learn" data-txt="برايل برايل: تعلّم طريقة برايل حرف حرف. تعليم" aria-label="برايل — برايل: تعلّم طريقة برايل حرف حرف.">
+<div class="ic" style="--c1:#9B8CFF;--c2:#5B3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="7" cy="6" r="1.7"/><circle class="f" cx="7" cy="12" r="1.7"/><circle class="f" cx="7" cy="18" r="1.7"/><circle class="f" cx="17" cy="6" r="1.7"/><circle class="f" cx="17" cy="18" r="1.7"/></svg></div>
+<div><h3>برايل</h3><p>برايل: تعلّم طريقة برايل حرف حرف.</p><span class="tag">تعليم</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/reading-people.html" target="_blank" rel="noopener" data-cat="learn" data-txt="قراءة الناس قراءة الناس: إزاي تفهم اللي قدامك من كلامه وإشاراته. تعليم" aria-label="قراءة الناس — قراءة الناس: إزاي تفهم اللي قدامك من كلامه وإشاراته.">
+<div class="ic" style="--c1:#9B8CFF;--c2:#5B3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.2 12S5.8 6 12 6s9.8 6 9.8 6-3.6 6-9.8 6-9.8-6-9.8-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+<div><h3>قراءة الناس</h3><p>قراءة الناس: إزاي تفهم اللي قدامك من كلامه وإشاراته.</p><span class="tag">تعليم</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/tadwir.html" target="_blank" rel="noopener" data-cat="learn" data-txt="تدوير تدوير: إعادة التدوير — حوّل الحاجة القديمة لحاجة تنفع. تعليم" aria-label="تدوير — تدوير: إعادة التدوير — حوّل الحاجة القديمة لحاجة تنفع.">
+<div class="ic" style="--c1:#9B8CFF;--c2:#5B3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 13-6.3"/><path d="M20 10a8 8 0 0 1-13 6.3"/><path d="M17 4v4h-4M7 20v-4h4"/></svg></div>
+<div><h3>تدوير</h3><p>تدوير: إعادة التدوير — حوّل الحاجة القديمة لحاجة تنفع.</p><span class="tag">تعليم</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/first-aid.html" target="_blank" rel="noopener" data-cat="health" data-txt="الإسعافات الأولية الإسعافات الأولية: أول حاجة تعملها في أي إصابة قبل الدكتور. صحة وسلامة" aria-label="الإسعافات الأولية — الإسعافات الأولية: أول حاجة تعملها في أي إصابة قبل الدكتور.">
+<div class="ic" style="--c1:#FF8E9E;--c2:#E03E63"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.2A1.8 1.8 0 0 1 10.8 3.4h2.4A1.8 1.8 0 0 1 15 5.2V7"/><path d="M12 11v5M9.5 13.5h5"/></svg></div>
+<div><h3>الإسعافات الأولية</h3><p>الإسعافات الأولية: أول حاجة تعملها في أي إصابة قبل الدكتور.</p><span class="tag">صحة وسلامة</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/khatar.html" target="_blank" rel="noopener" data-cat="health" data-txt="علامات الخطر علامات الخطر: اعرف الخطر، اتصل، أنقذ. صحة وسلامة" aria-label="علامات الخطر — علامات الخطر: اعرف الخطر، اتصل، أنقذ.">
+<div class="ic" style="--c1:#FF8E9E;--c2:#E03E63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 21 19.4H3L12 3.4Z"/><path d="M12 9.2v4.4M12 16.6v.1"/></svg></div>
+<div><h3>علامات الخطر</h3><p>علامات الخطر: اعرف الخطر، اتصل، أنقذ.</p><span class="tag">صحة وسلامة</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/mental-health.html" target="_blank" rel="noopener" data-cat="health" data-txt="الصحة النفسية الصحة النفسية: تمارين ومساندة لما اليوم يبقى تقيل. صحة وسلامة" aria-label="الصحة النفسية — الصحة النفسية: تمارين ومساندة لما اليوم يبقى تقيل.">
+<div class="ic" style="--c1:#FF8E9E;--c2:#E03E63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S4.6 15.6 4.6 10.7A4.3 4.3 0 0 1 12 7.9a4.3 4.3 0 0 1 7.4 2.8c0 4.9-7.4 9.5-7.4 9.5Z"/></svg></div>
+<div><h3>الصحة النفسية</h3><p>الصحة النفسية: تمارين ومساندة لما اليوم يبقى تقيل.</p><span class="tag">صحة وسلامة</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/sleep.html" target="_blank" rel="noopener" data-cat="health" data-txt="تنظيم النوم تنظيم النوم: خطة نوم منظمة بدل السهر. صحة وسلامة" aria-label="تنظيم النوم — تنظيم النوم: خطة نوم منظمة بدل السهر.">
+<div class="ic" style="--c1:#FF8E9E;--c2:#E03E63"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg></div>
+<div><h3>تنظيم النوم</h3><p>تنظيم النوم: خطة نوم منظمة بدل السهر.</p><span class="tag">صحة وسلامة</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/qari.html" target="_blank" rel="noopener" data-cat="tools" data-txt="القارئ القارئ: يقرا اللي على الشاشة بصوت عالي — للمكفوفين ولمين بيتعب من القراية. أدوات" aria-label="القارئ — القارئ: يقرا اللي على الشاشة بصوت عالي — للمكفوفين ولمين بيتعب من القراية.">
+<div class="ic" style="--c1:#6FB4FF;--c2:#2D6BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="4" width="13" height="10" rx="2"/><path d="M6.2 20h5.6M9 14v6"/><path d="M18 8.4a4 4 0 0 1 0 5.2M20.6 5.8a7.6 7.6 0 0 1 0 10.4"/></svg></div>
+<div><h3>القارئ</h3><p>القارئ: يقرا اللي على الشاشة بصوت عالي — للمكفوفين ولمين بيتعب من القراية.</p><span class="tag">أدوات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/khareta.html" target="_blank" rel="noopener" data-cat="tools" data-txt="خريطة أوفلاين خريطة أوفلاين: موقعك واسم المكان من غير إنترنت. أدوات" aria-label="خريطة أوفلاين — خريطة أوفلاين: موقعك واسم المكان من غير إنترنت.">
+<div class="ic" style="--c1:#6FB4FF;--c2:#2D6BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.2S19 15 19 10.2a7 7 0 1 0-14 0C5 15 12 21.2 12 21.2Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+<div><h3>خريطة أوفلاين<span class="badge">أوفلاين</span></h3><p>خريطة أوفلاين: موقعك واسم المكان من غير إنترنت.</p><span class="tag">أدوات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/zakhrafa.html" target="_blank" rel="noopener" data-cat="tools" data-txt="زخرفة زخرفة: اسمك أو أي كلام بأشكال وزخارف حلوة. أدوات" aria-label="زخرفة — زخرفة: اسمك أو أي كلام بأشكال وزخارف حلوة.">
+<div class="ic" style="--c1:#6FB4FF;--c2:#2D6BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.7 4.4L17 9.1l-4.3 1.7L11 15.2 9.3 10.8 5 9.1l4.3-1.7L11 3Z"/><path d="M18 14.6l.9 2.2 2.1.9-2.1.9-.9 2.2-.9-2.2-2.1-.9 2.1-.9.9-2.2Z"/></svg></div>
+<div><h3>زخرفة</h3><p>زخرفة: اسمك أو أي كلام بأشكال وزخارف حلوة.</p><span class="tag">أدوات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/metro.html" target="_blank" rel="noopener" data-cat="tools" data-txt="مترو الأنفاق مترو الأنفاق: خريطة مترو القاهرة ومحطاته. أدوات" aria-label="مترو الأنفاق — مترو الأنفاق: خريطة مترو القاهرة ومحطاته.">
+<div class="ic" style="--c1:#6FB4FF;--c2:#2D6BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8.6 20l1.9-4M15.4 20l-1.9-4M8.4 6.8h.1M15.6 6.8h.1"/></svg></div>
+<div><h3>مترو الأنفاق</h3><p>مترو الأنفاق: خريطة مترو القاهرة ومحطاته.</p><span class="tag">أدوات</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/moto.html" target="_blank" rel="noopener" data-cat="games" data-txt="موتو موتو: لعبة موتوسيكلات على المتصفح. ألعاب" aria-label="موتو — موتو: لعبة موتوسيكلات على المتصفح.">
+<div class="ic" style="--c1:#FF9D5C;--c2:#E0432E"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3.2"/><circle cx="18" cy="17" r="3.2"/><path d="M9.2 17h3.4l3-6.2h-3.2L10.6 8H7.8"/></svg></div>
+<div><h3>موتو</h3><p>موتو: لعبة موتوسيكلات على المتصفح.</p><span class="tag">ألعاب</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/bank-el-hazz.html" target="_blank" rel="noopener" data-cat="games" data-txt="بنك الحظ بنك الحظ: لعبة بنك الحظ للعيلة والأصحاب. ألعاب" aria-label="بنك الحظ — بنك الحظ: لعبة بنك الحظ للعيلة والأصحاب.">
+<div class="ic" style="--c1:#FF9D5C;--c2:#E0432E"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.6"/><circle class="f" cx="8.6" cy="8.6" r="1.4"/><circle class="f" cx="12" cy="12" r="1.4"/><circle class="f" cx="15.4" cy="15.4" r="1.4"/></svg></div>
+<div><h3>بنك الحظ</h3><p>بنك الحظ: لعبة بنك الحظ للعيلة والأصحاب.</p><span class="tag">ألعاب</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/cinema.html" target="_blank" rel="noopener" data-cat="fun" data-txt="سينما سينما: أحدث الأفلام والمسلسلات في مكان واحد. ترفيه" aria-label="سينما — سينما: أحدث الأفلام والمسلسلات في مكان واحد.">
+<div class="ic" style="--c1:#C48BFF;--c2:#7A3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.4" width="18" height="15.2" rx="2.6"/><path d="M3 9.4h18M8 4.4v5M16 4.4v5M8 19.6v-5M16 19.6v-5"/></svg></div>
+<div><h3>سينما</h3><p>سينما: أحدث الأفلام والمسلسلات في مكان واحد.</p><span class="tag">ترفيه</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/hekaya.html" target="_blank" rel="noopener" data-cat="fun" data-txt="حكاية بطلها طفلك حكاية بطلها طفلك: قصة تبقى طفلك هو بطلها. ترفيه" aria-label="حكاية بطلها طفلك — حكاية بطلها طفلك: قصة تبقى طفلك هو بطلها.">
+<div class="ic" style="--c1:#C48BFF;--c2:#7A3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7.6" r="3"/><path d="M4.4 20a5.6 5.6 0 0 1 11.2 0"/><path d="M18.4 3.6l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2Z"/></svg></div>
+<div><h3>حكاية بطلها طفلك</h3><p>حكاية بطلها طفلك: قصة تبقى طفلك هو بطلها.</p><span class="tag">ترفيه</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+<a class="card" href="https://yassenhossam403-source.github.io/lamma.html" target="_blank" rel="noopener" data-cat="fun" data-txt="لمّة لمّة: لعبة جماعية لصحابك على تليفون واحد. ترفيه" aria-label="لمّة — لمّة: لعبة جماعية لصحابك على تليفون واحد.">
+<div class="ic" style="--c1:#C48BFF;--c2:#7A3BE0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.4 20.2 9 8.4l6.6 6.6-11.2 5.2Z"/><path d="M15 3.6v3M18.8 5.6l-1.6 2.4M20.4 9.6h-3"/></svg></div>
+<div><h3>لمّة</h3><p>لمّة: لعبة جماعية لصحابك على تليفون واحد.</p><span class="tag">ترفيه</span></div>
+<span class="go">افتح<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span></a>
+</div>
+<p class="empty" id="empty" hidden>مفيش برنامج بالاسم ده. جرّب كلمة تانية.</p>
+</section>
+<section class="wrap"><div class="band">
+<h2>عندك محل أو مشروع؟</h2>
+<p>منيو بكود QR على كل طربيزة، مخزن للمحل، دفتر ديون، حجز مواعيد… أقدر أعملك نسخة باسم محلك تفتح من تليفونك ومن تليفون زباينك — ومعاها إعلان فيديو للمحل.</p>
+<div class="cta">
+<a class="btn primary" href="https://wa.me/201284163559" target="_blank" rel="noopener">اتفق معايا على واتساب</a>
+<a class="btn ghost" href="https://yassenhossam403-source.github.io/" target="_blank" rel="noopener">شوف شغل الإعلانات</a>
+</div>
+</div></section>
+
+<section class="wrap">
+<h2 class="sh">إزاي تحط البرنامج على شاشة تليفونك</h2>
+<p class="sh">كل البرامج بتفتح من المتصفح على طول. لو عايزها تبقى زي الأبلكيشن على الشاشة:</p>
+<div class="steps">
+<div class="step"><div class="n">١</div><b>افتح البرنامج</b><span>دوس على أي كارت فوق، البرنامج هيفتح في تاب جديد على طول.</span></div>
+<div class="step"><div class="n">٢</div><b>آيفون (Safari)</b><span>زرار المشاركة تحت ← «إضافة إلى الشاشة الرئيسية» ← إضافة.</span></div>
+<div class="step"><div class="n">٣</div><b>أندرويد (Chrome)</b><span>النقط التلاتة فوق ← «إضافة إلى الشاشة الرئيسية» ← إضافة.</span></div>
+</div></section>
+
+<footer><div class="wrap foot">
+<div>صنع بواسطة <b style="color:var(--gold)">ياسين حسام</b> · ٢٠٢٦</div>
+<div class="links">
+<a href="https://wa.me/201284163559" target="_blank" rel="noopener">واتساب</a>
+<a href="https://www.tiktok.com/@yassen.creative" target="_blank" rel="noopener">تيك توك</a>
+<a href="https://www.instagram.com/yassen.creative" target="_blank" rel="noopener">إنستجرام</a>
+<a href="https://yassenhossam403-source.github.io/" target="_blank" rel="noopener">الموقع</a>
+</div></div></footer>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),grid=document.getElementById('grid'),
+      empty=document.getElementById('empty'),count=document.getElementById('count'),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      cards=[].slice.call(document.querySelectorAll('.card')),cat='all';
+  function norm(s){return (s||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/[\u0624\u0626]/g,'\u0621').trim();}
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d];});}
+  function apply(){
+    var t=norm(q.value),shown=0;
+    cards.forEach(function(c){
+      var ok=(cat==='all'||c.getAttribute('data-cat')===cat)&&(!t||norm(c.getAttribute('data-txt')).indexOf(t)>-1);
+      c.hidden=!ok; if(ok)shown++;
+    });
+    empty.hidden=shown>0;
+    count.textContent=ar(shown)+' برنامج';
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false');});
+      ch.classList.add('on');ch.setAttribute('aria-selected','true');
+      cat=ch.getAttribute('data-cat');apply();
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
+  });
+  apply();
+  var sp=document.getElementById('splash');
+  function hide(){if(!sp||sp.classList.contains('hide'))return;sp.classList.add('hide');
+    setTimeout(function(){sp.style.display='none';},600);}
+  var seen=false;
+  try{seen=sessionStorage.getItem('ys-splash')==='1';sessionStorage.setItem('ys-splash','1');}catch(e){}
+  setTimeout(hide,seen?600:1700);
+  sp.addEventListener('click',hide);
+  document.querySelectorAll('a.card').forEach(function(a){
+    a.addEventListener('click',function(){a.style.opacity='.7';setTimeout(function(){a.style.opacity='';},900);});
+  });
+})();
+</script>
+</body>
+</html>
