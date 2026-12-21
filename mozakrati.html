@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مذاكرتي — شريكك الذكي للمذاكرة | صنع بواسطة ياسين حسام</title>
+<meta name="description" content="مذاكرتي: ارفع كتابك وحوّله لشرح وملخص وأسئلة وفلاش كارد وكويز وخطة مذاكرة — ملف واحد يعمل أوفلاين.">
+<meta name="theme-color" content="#0b1020">
+<link rel="apple-touch-icon" href="mozakrati-icon.png">
+<link rel="icon" href="mozakrati-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0e1428; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --tx:#eef2ff; --tx2:#a9b3d0; --tx3:#77809c;
+  --acc:#7c5cff; --acc2:#22d3ee; --ok:#34d399; --warn:#fbbf24; --bad:#fb7185;
+  --grad:linear-gradient(135deg,#7c5cff,#22d3ee);
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --r:18px; --r2:14px; --r3:999px;
+  --fs:16px;
+  --sb:268px;
+}
+html[data-theme="light"]{
+  --bg:#f5f6fb; --bg2:#eef1fa; --panel:#ffffff; --panel2:#f2f4fc;
+  --line:#e2e6f2; --line2:#cfd6ea;
+  --tx:#151a2d; --tx2:#4b5573; --tx3:#7b85a3;
+  --shadow:0 14px 40px rgba(30,40,80,.12);
+}
+html[data-theme="sepia"]{
+  --bg:#1b1712; --bg2:#221d17; --panel:rgba(255,240,215,.05); --panel2:rgba(255,240,215,.09);
+  --line:rgba(255,235,200,.12); --line2:rgba(255,235,200,.2);
+  --tx:#fbf3e4; --tx2:#d6c6ac; --tx3:#a89880;
+  --acc:#e0a458; --acc2:#9ad6a4; --grad:linear-gradient(135deg,#e0a458,#9ad6a4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo','Tajawal','Segoe UI',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--tx); font-size:var(--fs); line-height:1.7;
+  min-height:100vh; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:-20% -10% auto -10%; height:70vh; pointer-events:none; z-index:0;
+  background:radial-gradient(45% 60% at 20% 0%, rgba(124,92,255,.28), transparent 70%),
+             radial-gradient(40% 55% at 85% 5%, rgba(34,211,238,.18), transparent 70%);
+}
+body::after{
+  content:""; position:fixed; inset:auto -10% -30% -10%; height:60vh; pointer-events:none; z-index:0;
+  background:radial-gradient(45% 60% at 80% 100%, rgba(124,92,255,.16), transparent 70%);
+}
+html[data-theme="light"] body::before{opacity:.5}
+html[data-theme="light"] body::after{opacity:.35}
+a{color:var(--acc2);text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.35;font-weight:800}
+h1{font-size:1.55rem} h2{font-size:1.22rem} h3{font-size:1.05rem}
+p{margin:0 0 .8em}
+::selection{background:rgba(124,92,255,.45)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(140,150,190,.35);border-radius:10px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- splash ---------- */
+#splash{
+  position:fixed; inset:0; z-index:9999; display:grid; place-items:center; text-align:center;
+  background:radial-gradient(60% 60% at 50% 40%, #171f3d, #070a16 75%);
+  transition:opacity .6s ease, visibility .6s;
+}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-mark{
+  position:relative;overflow:hidden;
+  width:112px;height:112px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;
+  background:var(--grad); box-shadow:0 20px 60px rgba(124,92,255,.5);
+  animation:pop .9s cubic-bezier(.2,.9,.3,1.4) both;
+}
+.splash-mark svg{width:64px;height:64px}
+.splash-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.splash-title{font-size:1.9rem;font-weight:900;color:#fff;letter-spacing:.5px}
+.splash-sub{color:#9fb0d8;font-size:.95rem;margin-top:4px}
+.splash-made{
+  margin-top:26px; display:inline-block; padding:10px 20px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.18); color:#dfe6ff; font-weight:700; font-size:.92rem;
+  background:rgba(255,255,255,.10); animation:fadeUp .5s 0s both;
+}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- layout ---------- */
+.app{position:relative;z-index:1;display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sb); flex:0 0 var(--sb); padding:18px 14px 20px; position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column; gap:6px; border-left:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,.03), transparent 60%);
+  backdrop-filter:blur(10px);
+}
+html[dir="ltr"] .sidebar{border-left:0;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;padding:6px 8px 16px;cursor:pointer}
+.brand .logo{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--grad);
+  box-shadow:0 8px 22px rgba(124,92,255,.4);flex:0 0 44px;
+}
+.brand .logo svg{width:26px;height:26px}
+.brand b{font-size:1.1rem;display:block;line-height:1.2}
+.brand span{font-size:.72rem;color:var(--tx3);letter-spacing:.4px}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;cursor:pointer;
+  color:var(--tx2);font-weight:600;font-size:.94rem;border:1px solid transparent;transition:.15s;
+}
+.nav-item:hover{background:var(--panel);color:var(--tx)}
+.nav-item.active{background:linear-gradient(90deg, rgba(124,92,255,.24), rgba(34,211,238,.10));color:var(--tx);border-color:rgba(124,92,255,.35)}
+.nav-item .ic{width:20px;height:20px;flex:0 0 20px;opacity:.95}
+.nav-sep{font-size:.7rem;color:var(--tx3);font-weight:800;letter-spacing:1px;padding:14px 12px 4px;text-transform:uppercase}
+.side-foot{padding-top:10px;border-top:1px solid var(--line);font-size:.74rem;color:var(--tx3);text-align:center;line-height:1.6}
+.side-foot b{color:var(--tx2)}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 20px;
+  border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter:blur(14px);
+}
+.topbar .grow{flex:1;min-width:0}
+.crumb{font-size:.82rem;color:var(--tx3);font-weight:700}
+.crumb b{color:var(--tx2)}
+.icon-btn{
+  width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;cursor:pointer;
+  background:var(--panel);border:1px solid var(--line);color:var(--tx2);transition:.15s;
+}
+.icon-btn:hover{background:var(--panel2);color:var(--tx);transform:translateY(-1px)}
+.icon-btn svg{width:19px;height:19px}
+.content{padding:22px 22px 90px;max-width:1180px;width:100%;margin:0 auto;animation:fadeUp .35s ease both}
+#burger{display:none}
+
+/* ---------- primitives ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card.flat{box-shadow:none}
+.card.pad-sm{padding:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.spacer{flex:1}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--tx);font-weight:800;cursor:pointer;
+  transition:.16s; white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(124,92,255,.5)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn svg{width:18px;height:18px}
+.btn.primary{background:var(--grad);border:0;color:#08101f;box-shadow:0 10px 26px rgba(124,92,255,.35)}
+.btn.primary:hover{box-shadow:0 14px 32px rgba(124,92,255,.5)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#fff;background:linear-gradient(135deg,#fb7185,#f43f5e);border:0}
+.btn.sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.btn.sm svg{width:15px;height:15px}
+.btn.wide{width:100%}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:800;
+  background:var(--panel2);border:1px solid var(--line);color:var(--tx2);
+}
+.chip.acc{background:rgba(124,92,255,.16);border-color:rgba(124,92,255,.4);color:#c9bcff}
+.chip.ok{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:#7ff0c4}
+.chip.warn{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.4);color:#ffd97a}
+.chip.bad{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.4);color:#ffb3c0}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+.input,.textarea,.select{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);
+  color:var(--tx);outline:none;transition:.15s;
+}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.textarea{resize:vertical;min-height:120px;line-height:1.8}
+label.lbl{display:block;font-size:.82rem;font-weight:800;color:var(--tx2);margin:0 0 6px}
+.field{margin-bottom:14px}
+.hint{font-size:.78rem;color:var(--tx3);margin-top:6px;line-height:1.6}
+.muted{color:var(--tx2)}
+.tiny{font-size:.78rem}
+.center{text-align:center}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.kbd{font-family:ui-monospace,monospace;font-size:.75rem;padding:2px 6px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2)}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.scroll-x{overflow-x:auto}
+.hide{display:none!important}
+
+/* ---------- hero / stats ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;padding:26px;border:1px solid rgba(124,92,255,.28);
+  background:linear-gradient(135deg, rgba(124,92,255,.22), rgba(34,211,238,.10) 60%, transparent), var(--panel);
+}
+.hero h1{font-size:1.7rem;margin-bottom:6px}
+.hero p{color:var(--tx2);max-width:60ch;margin:0}
+.hero .halo{position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);pointer-events:none}
+.stat{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.stat .v{font-size:1.5rem;font-weight:900;line-height:1.2}
+.stat .k{font-size:.78rem;color:var(--tx3);font-weight:700}
+.stat .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(124,92,255,.16);color:#c9bcff;margin-bottom:8px}
+.stat .ic svg{width:18px;height:18px}
+
+/* ---------- mode cards ---------- */
+.mode{
+  position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);transition:.18s;text-align:right;
+}
+html[dir="ltr"] .mode{text-align:left}
+.mode:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.5);background:var(--panel2)}
+.mode .mic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.18));color:#dcd6ff}
+.mode .mic svg{width:21px;height:21px}
+.mode b{font-size:1rem}
+.mode small{color:var(--tx3);font-size:.8rem;line-height:1.5}
+.mode .tag{position:absolute;top:12px;left:12px}
+html[dir="ltr"] .mode .tag{left:auto;right:12px}
+
+/* ---------- book list ---------- */
+.book{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.15s}
+.book:hover{border-color:rgba(124,92,255,.45);background:var(--panel2)}
+.book .cover{
+  width:52px;height:64px;border-radius:10px;flex:0 0 52px;display:grid;place-items:center;font-weight:900;
+  background:linear-gradient(150deg,rgba(124,92,255,.35),rgba(34,211,238,.2));border:1px solid var(--line2);
+}
+.book .meta{min-width:0;flex:1}
+.book .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book .meta small{color:var(--tx3)}
+.progress{height:8px;border-radius:99px;background:rgba(140,150,190,.2);overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .4s}
+
+/* ---------- result / prose ---------- */
+.prose{font-size:1rem;line-height:2}
+.prose h2{margin-top:1.1em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.prose h3{margin-top:1em;color:#cfc4ff}
+.prose ul,.prose ol{padding-inline-start:1.3em;margin:0 0 1em}
+.prose li{margin-bottom:.35em}
+.prose strong{color:#fff}
+html[data-theme="light"] .prose strong{color:#000}
+.prose blockquote{margin:1em 0;padding:10px 14px;border-inline-start:3px solid var(--acc);background:var(--panel2);border-radius:10px;color:var(--tx2)}
+.prose code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-family:ui-monospace,monospace;direction:ltr;display:inline-block}
+.prose .qa{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--panel)}
+.prose .qa .a{color:#a8f0d8;margin-top:8px}
+.skeleton{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--panel2),rgba(140,150,190,.22),var(--panel2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+/* ---------- flashcards ---------- */
+.fc-stage{perspective:1400px}
+.fc{
+  position:relative;min-height:320px;border-radius:20px;cursor:pointer;transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.3,1); display:grid;place-items:center;padding:26px;text-align:center;
+}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;padding:34px;
+  border:1px solid var(--line2);background:linear-gradient(150deg,rgba(124,92,255,.14),var(--panel) 55%,rgba(34,211,238,.08));
+  font-size:1.25rem;font-weight:800;line-height:1.9;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.fc-face.back{transform:rotateY(180deg);background:linear-gradient(150deg,rgba(34,211,238,.14),rgba(124,92,255,.12))}
+.fc-face .side{position:absolute;top:12px;inset-inline-start:16px;font-size:.7rem;color:var(--tx3);font-weight:800;letter-spacing:1px}
+
+/* ---------- quiz ---------- */
+.opt{
+  display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--panel);cursor:pointer;transition:.14s;margin-bottom:10px;font-weight:600;
+}
+.opt:hover{border-color:rgba(124,92,255,.5);background:var(--panel2)}
+.opt .num{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);font-size:.8rem;font-weight:900}
+.opt.sel{border-color:var(--acc);background:rgba(124,92,255,.14)}
+.opt.ok{border-color:var(--ok);background:rgba(52,211,153,.14)}
+.opt.bad{border-color:var(--bad);background:rgba(251,113,133,.14)}
+.opt.dis{pointer-events:none;opacity:.75}
+.explain{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:.86rem;color:var(--tx2)}
+.timer{font-variant-numeric:tabular-nums;font-weight:900}
+
+/* ---------- chat ---------- */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:380px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:82%;padding:11px 15px;border-radius:16px;line-height:1.85;font-size:.95rem;white-space:pre-wrap;word-wrap:break-word}
+.msg.me{align-self:flex-start;background:var(--grad);color:#08101f;border-bottom-inline-start-radius:4px;font-weight:600}
+html[dir="ltr"] .msg.me{align-self:flex-end}
+.msg.ai{align-self:flex-end;background:var(--panel2);border:1px solid var(--line)}
+html[dir="ltr"] .msg.ai{align-self:flex-start}
+.msg.sys{align-self:center;background:transparent;color:var(--tx3);font-size:.8rem;border:1px dashed var(--line2)}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--panel2)}
+.chat-in .input{border-radius:12px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 10px}
+
+/* ---------- weak points / plan ---------- */
+.weak{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+.sev{display:flex;gap:3px}
+.sev i{width:6px;height:18px;border-radius:3px;background:rgba(140,150,190,.3)}
+.sev i.on{background:linear-gradient(180deg,#fb7185,#f43f5e)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);margin-bottom:8px}
+.task input[type=checkbox]{width:20px;height:20px;accent-color:#7c5cff;margin-top:3px;cursor:pointer}
+.task.done .t{text-decoration:line-through;color:var(--tx3)}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:rgba(140,150,190,.14)}
+.heat i.l1{background:rgba(124,92,255,.35)}.heat i.l2{background:rgba(124,92,255,.6)}.heat i.l3{background:rgba(124,92,255,.9)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}
+.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars .b i{width:100%;border-radius:8px 8px 4px 4px;background:var(--grad);min-height:4px;transition:height .5s}
+.bars .b span{font-size:.68rem;color:var(--tx3)}
+
+/* ---------- misc ---------- */
+.empty{text-align:center;padding:44px 18px;color:var(--tx3)}
+.empty svg{width:54px;height:54px;opacity:.45;margin-bottom:12px}
+.toast-wrap{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+html[dir="rtl"] .toast-wrap{transform:translateX(50%)}
+.toast{padding:11px 18px;border-radius:999px;background:#101733;border:1px solid var(--line2);color:#e9eeff;font-weight:700;font-size:.88rem;box-shadow:var(--shadow);animation:fadeUp .3s both;max-width:90vw}
+.toast.ok{border-color:rgba(52,211,153,.5)}.toast.bad{border-color:rgba(251,113,133,.5)}
+.modal-bg{position:fixed;inset:0;z-index:8000;background:rgba(4,7,18,.66);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:fadeUp .2s both}
+.modal{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.modal h2{margin-top:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:800;font-size:.88rem;color:var(--tx2);border:1px solid transparent}
+.tab:hover{background:var(--panel)}
+.tab.active{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.4);color:var(--tx)}
+.list-num{counter-reset:f;display:grid;gap:6px}
+.list-num .fi{display:flex;gap:10px;padding:7px 10px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:.85rem}
+.list-num .fi b{color:var(--acc2);font-variant-numeric:tabular-nums;min-width:2.2em}
+.footer-credit{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:var(--tx3)}
+.footer-credit b{color:var(--tx2)}
+.mobile-nav{display:none}
+.drop{border:2px dashed var(--line2);border-radius:18px;padding:34px 18px;text-align:center;transition:.18s;cursor:pointer;background:var(--panel)}
+.drop:hover,.drop.over{border-color:var(--acc);background:rgba(124,92,255,.09)}
+.drop svg{width:46px;height:46px;color:var(--acc);margin-bottom:10px}
+
+@media(max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  :root{--sb:0px}
+  #burger{display:grid}
+  .sidebar{position:fixed;inset-inline-start:0;top:0;z-index:200;transform:translateX(110%);transition:transform .25s;box-shadow:var(--shadow);background:var(--bg2);width:280px;flex-basis:280px}
+  html[dir="rtl"] .sidebar{transform:translateX(110%)}
+  html[dir="ltr"] .sidebar{transform:translateX(-110%)}
+  .sidebar.open{transform:none!important}
+  .scrim{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+  .content{padding:16px 14px 110px}
+  .topbar{padding:10px 14px}
+  h1{font-size:1.3rem}
+  .hero{padding:20px}
+  .g2,.g3{grid-template-columns:1fr}
+  .chat-wrap{height:calc(100vh - 240px)}
+  .mobile-nav{
+    display:flex;position:fixed;bottom:0;inset-inline:0;z-index:120;justify-content:space-around;
+    padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+    background:color-mix(in srgb, var(--bg2) 92%, transparent);backdrop-filter:blur(14px);
+  }
+  .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.66rem;color:var(--tx3);font-weight:800;padding:4px 10px;border-radius:10px}
+  .mobile-nav a.active{color:var(--acc2)}
+  .mobile-nav svg{width:21px;height:21px}
+  .msg{max-width:90%}
+}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,body::after,.sidebar,.topbar,.mobile-nav,.toast-wrap,.no-print{display:none!important}
+  .app{display:none!important}
+  .content{padding:0;max-width:none}
+  #printArea{display:block!important;padding:0}
+  .card,.prose .qa{border-color:#ccc!important;background:#fff!important;box-shadow:none!important;color:#000!important}
+  .prose strong,.prose h2,.prose h3{color:#000!important}
+  .print-head{display:block!important;margin-bottom:18px;border-bottom:2px solid #000;padding-bottom:10px}
+}
+.print-head{display:none}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div>
+    <div class="splash-mark">
+      <img src="mozakrati-icon.png" alt="" onerror="this.remove()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+        <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/>
+        <path d="M9 8h6M9 11.5h4"/>
+      </svg>
+    </div>
+    <div class="splash-title">مذاكرتي</div>
+    <div class="splash-sub">شريكك الذكي للمذاكرة</div>
+    <div class="splash-made">صنع بواسطة ياسين حسام</div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" data-act="go" data-view="home">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/>
+          <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/>
+          <path d="M9 8h6M9 11.5h4"/>
+        </svg>
+      </div>
+      <div><b>مذاكرتي</b><span>MOZAKRATI · AI STUDY</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">صنع بواسطة <b>ياسين حسام</b><br><span id="sideVer">v1.0 · يعمل أوفلاين</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="icon-btn" id="burger" data-act="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </div>
+      <div class="grow">
+        <div class="crumb" id="crumb">الرئيسية</div>
+      </div>
+      <div class="icon-btn" data-act="search" title="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+      <div class="icon-btn" data-act="theme" title="الوضع الليلي / النهاري" id="themeBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </div>
+      <div class="icon-btn" data-act="go" data-view="settings" title="الإعدادات">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+      </div>
+    </header>
+    <main class="content" id="main"></main>
+  </div>
+</div>
+
+<nav class="mobile-nav" id="mnav"></nav>
+<div class="toast-wrap" id="toasts"></div>
+<div id="modalRoot"></div>
+<div id="printArea"></div>
+<script>
+/* ============================================================
+   مذاكرتي — Mozakrati · AI Study App
+   صنع بواسطة ياسين حسام  |  Single file · Offline first
+   ============================================================ */
+"use strict";
+const $  = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const todayKey = (d=new Date()) => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const arDate = d => new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
+const pl = (n,f) => { if(n===2) return f[1]; const k=n%100; return nf(n)+' '+((n===1)?f[0]:((k>=3&&k<=10)?f[2]:f[3])); };
+const nf = n => (typeof n==='number' && isFinite(n)) ? n.toLocaleString('en-US') : String(n==null?'0':n);
+const words = t => (t||'').trim().split(/\s+/).filter(Boolean).length;
+
+/* ---------------- icons ---------------- */
+const P = {
+  home:'M3 10.5 12 3l9 7.5V21H14v-6h-4v6H3z',
+  lib:'M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5',
+  spark:'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18',
+  cards:'M7 7h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 3h10a2 2 0 0 1 2 2v9',
+  quiz:'M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 2M12 17h.01M4 4h16v16H4z',
+  chat:'M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8z',
+  weak:'M12 3 3 20h18L12 3zM12 9v5M12 17h.01',
+  plan:'M8 2v4M16 2v4M3 8h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z',
+  star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z',
+  plus:'M12 5v14M5 12h14',
+  up:'M12 16V4M6 10l6-6 6 6M4 20h16',
+  down:'M12 4v12M6 10l6 6 6-6M4 20h16',
+  copy:'M9 9h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1',
+  print:'M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M6 14h12v7H6z',
+  trash:'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',
+  back:'M9 18l6-6-6-6',
+  play:'M6 4l14 8-14 8z',
+  check:'M20 6 9 17l-5-5',
+  x:'M18 6 6 18M6 6l12 12',
+  clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  fire:'M12 22c4 0 7-2.7 7-6.5 0-4.5-4-6.5-4-9.5 0 0-1.5 2-3 3.5C10 7 9 5 9 5c0 3-4 4.5-4 10C5 19.3 8 22 12 22z',
+  download:'M12 3v12M7 10l5 5 5-5M4 21h16',
+  upload:'M12 21V9M7 14l5-5 5 5M4 3h16',
+  brain:'M9 3a3 3 0 0 0-3 3 3 3 0 0 0-1 5.8V15a3 3 0 0 0 4 2.8V21M15 3a3 3 0 0 1 3 3 3 3 0 0 1 1 5.8V15a3 3 0 0 1-4 2.8V21M9 8h6M9 13h6',
+  book:'M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5',
+  edit:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  menu:'M4 6h16M4 12h16M4 18h16',
+  search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',
+  volume:'M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
+  mic:'M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zM19 11a7 7 0 0 1-14 0M12 18v4',
+  target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z',
+  moon:'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+  shuffle:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5',
+  refresh:'M21 12a9 9 0 1 1-3-6.7M21 3v6h-6',
+  file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6',
+  save:'M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM7 3v6h10M7 21v-6h10v6',
+  wand:'M15 4V2M15 10V8M11 6H9M21 6h-2M18.4 3.6 17 5M12.6 8.4 11 10M3 21l9-9',
+  flag:'M4 21V4h9l-1 3h8l-2 6 2 6h-9l-1-3H4',
+  lock:'M6 11V8a6 6 0 1 1 12 0v3M5 11h14v10H5z',
+  layers:'M12 3 3 8l9 5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5'
+};
+function ic(n, s){ const d=P[n]||P.spark; return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'; }
+
+/* ---------------- i18n ---------------- */
+const I18N = {
+  ar:{ home:'الرئيسية', library:'مكتبتي', modes:'الأوضاع الدراسية', cards:'الفلاش كارد', quiz:'الكويز', chat:'الشات مع الكتاب', weak:'نقاط الضعف', plan:'خطة المذاكرة', progress:'تقدمي', settings:'الإعدادات', features:'الميزات', help:'مساعدة',
+    study:'المذاكرة', tools:'الأدوات', account:'الحساب',
+    gen:'توليد', generating:'جاري التوليد…', save:'حفظ', copy:'نسخ', print:'تصدير PDF', del:'حذف', rename:'تعديل الاسم', open:'فتح', new:'جديد',
+    overview:'فكرة عامة', detail:'شرح تفصيلي', points:'نقاط رئيسية', summary:'ملخص', essay:'أسئلة مقالية', flash:'فلاش كارد', mindmap:'خريطة ذهنية',
+    noKey:'محتاج مفتاح Gemini للوظائف الذكية — البرنامج شغال بردو بالأوضاع المحلية.'},
+  en:{ home:'Home', library:'My Library', modes:'Study Modes', cards:'Flashcards', quiz:'Quiz', chat:'Chat with Book', weak:'Weak Points', plan:'Study Plan', progress:'Progress', settings:'Settings', features:'Features', help:'Help',
+    study:'Study', tools:'Tools', account:'Account',
+    gen:'Generate', generating:'Generating…', save:'Save', copy:'Copy', print:'Export PDF', del:'Delete', rename:'Rename', open:'Open', new:'New',
+    overview:'Overview', detail:'Deep explanation', points:'Key points', summary:'Summary', essay:'Essay questions', flash:'Flashcards', mindmap:'Mind map',
+    noKey:'A Gemini API key is needed for AI features — local modes still work.'},
+  fr:{ home:'Accueil', library:'Ma bibliothèque', modes:'Modes d’étude', cards:'Cartes', quiz:'Quiz', chat:'Chat avec le livre', weak:'Points faibles', plan:'Plan d’étude', progress:'Progrès', settings:'Réglages', features:'Fonctions', help:'Aide',
+    study:'Étude', tools:'Outils', account:'Compte',
+    gen:'Générer', generating:'Génération…', save:'Enregistrer', copy:'Copier', print:'Export PDF', del:'Supprimer', rename:'Renommer', open:'Ouvrir', new:'Nouveau',
+    overview:'Aperçu', detail:'Explication détaillée', points:'Points clés', summary:'Résumé', essay:'Questions rédigées', flash:'Cartes', mindmap:'Carte mentale',
+    noKey:'Une clé Gemini est nécessaire pour l’IA — les modes locaux fonctionnent quand même.'}
+};
+const LANGS = [{c:'ar',n:'العربية',d:'rtl'},{c:'en',n:'English',d:'ltr'},{c:'fr',n:'Français',d:'ltr'}];
+
+/* ---------------- state ---------------- */
+const KEY='mozakrati_v1';
+function blank(){
+  return { v:1, books:[], cards:[], quizzes:[], chats:[], weak:[], outputs:[],
+    plan:{exam:'',hours:2,subjects:[],tasks:[],created:''},
+    stats:{days:{},minutes:0,streak:0,lastDay:'',sessions:0},
+    settings:{lang:'ar',theme:'dark',fs:16,key:'',model:'gemini-2.5-flash',goal:''},
+    seen:{onboard:false} };
+}
+let S = blank();
+try{ const raw = localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); S = Object.assign(blank(), o, {settings:Object.assign(blank().settings,o.settings||{}), plan:Object.assign(blank().plan,o.plan||{}), stats:Object.assign(blank().stats,o.stats||{})}); } }catch(e){ console.warn('load',e); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('مساحة التخزين امتلت — احذف كتب قديمة','bad'); } }
+const t = k => (I18N[S.settings.lang]||I18N.ar)[k] || I18N.ar[k] || k;
+const dir = () => (LANGS.find(l=>l.c===S.settings.lang)||LANGS[0]).d;
+
+/* ---------------- ui helpers ---------------- */
+function toast(msg, kind){
+  const w=$('#toasts'); if(!w) return;
+  const el=document.createElement('div'); el.className='toast '+(kind||''); el.textContent=msg; w.appendChild(el);
+  setTimeout(()=>{ el.style.transition='opacity .35s'; el.style.opacity='0'; setTimeout(()=>el.remove(),380); }, 2600);
+}
+function modal(html, onOpen){
+  const r=$('#modalRoot');
+  r.innerHTML='<div class="modal-bg" data-close="1"><div class="modal">'+html+'</div></div>';
+  r.querySelector('.modal-bg').addEventListener('click',e=>{ if(e.target.dataset.close) closeModal(); });
+  if(onOpen) onOpen(r.querySelector('.modal'));
+  return r;
+}
+function closeModal(){ $('#modalRoot').innerHTML=''; }
+function confirmBox(msg, cb){
+  modal('<h2>تأكيد</h2><p class="muted">'+esc(msg)+'</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn danger" id="cfmYes">تأكيد</button></div>', m=>{
+    m.querySelector('#cfmYes').onclick=()=>{ closeModal(); cb(); };
+  });
+}
+function copyText(txt){
+  const done=()=>toast('اتنسخ ✅','ok');
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallback()); }
+  else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){ toast('مقدرتش أنسخ','bad'); } ta.remove(); }
+}
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', S.settings.theme||'dark');
+  document.documentElement.style.setProperty('--fs', (S.settings.fs||16)+'px');
+  document.documentElement.lang = S.settings.lang||'ar';
+  document.documentElement.dir = dir();
+  const tb=$('#themeBtn'); if(tb) tb.innerHTML = ic('moon',19);
+}
+
+/* ---------------- router ---------------- */
+const V = { name:'home', p:{} };
+function go(name, p){ V.name=name; V.p=p||{}; render(); window.scrollTo({top:0,behavior:'smooth'}); $('#sidebar').classList.remove('open'); const sc=$('.scrim'); if(sc) sc.remove(); }
+function render(){
+  const map={ home:viewHome, library:viewLibrary, book:viewBook, mode:viewMode, cards:viewCards, quiz:viewQuiz, chat:viewChat, weak:viewWeak, plan:viewPlan, progress:viewProgress, settings:viewSettings, features:viewFeatures, help:viewHelp, result:viewResult };
+  const fn = map[V.name]||viewHome;
+  $('#main').innerHTML = fn();
+  const titles={home:t('home'),library:t('library'),book:'الكتاب',mode:'وضع دراسي',cards:t('cards'),quiz:t('quiz'),chat:t('chat'),weak:t('weak'),plan:t('plan'),progress:t('progress'),settings:t('settings'),features:'الميزات (200)',help:'مساعدة',result:'النتيجة'};
+  $('#crumb').innerHTML = '<b>'+esc(titles[V.name]||'')+'</b>';
+  renderNav(); applyTheme();
+  if(QZ_TIMER){ clearInterval(QZ_TIMER); QZ_TIMER=null; }
+  if(V.name==='quiz' && QZ && QZ.active){
+    QZ_TIMER=setInterval(()=>{ const el=$('#qzTimer'); if(!el) return;
+      const sec=Math.floor((Date.now()-QZ.t0)/1000);
+      el.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); },1000);
+  }
+  if(fn.after) fn.after();
+}
+const NAV = [
+  {k:'main', items:[{v:'home',i:'home'},{v:'library',i:'lib'},{v:'cards',i:'cards'},{v:'quiz',i:'quiz'},{v:'chat',i:'chat'}]},
+  {k:'tools', items:[{v:'weak',i:'weak'},{v:'plan',i:'plan'},{v:'progress',i:'chart'}]},
+  {k:'account', items:[{v:'settings',i:'gear'},{v:'features',i:'star'},{v:'help',i:'list'}]}
+];
+function renderNav(){
+  const n=$('#nav'); if(!n) return;
+  n.innerHTML = NAV.map(g=>'<div class="nav-sep">'+esc(t(g.k))+'</div>'+g.items.map(it=>
+    '<div class="nav-item'+(V.name===it.v?' active':'')+'" data-act="go" data-view="'+it.v+'"><span class="ic">'+ic(it.i,20)+'</span>'+esc(t(it.v))+'</div>').join('')).join('');
+  const m=$('#mnav'); if(m) m.innerHTML = [['home','home'],['library','lib'],['quiz','quiz'],['cards','cards'],['progress','chart']].map(([v,i])=>
+    '<a class="'+(V.name===v?'active':'')+'" data-act="go" data-view="'+v+'">'+ic(i,21)+'<span>'+esc(t(v))+'</span></a>').join('');
+}
+
+/* ============================================================
+   TEXT ENGINE — local (offline) analysis
+   ============================================================ */
+const STOP = new Set(('فصل باب وحده درس جزء مقدمه خاتمه ملحق اول ثاني ثالث رابع خامس سادس سابع ثامن تاسع عاشر من في على إلى عن مع هذا هذه ذلك تلك التي الذي التى ان أن إن كان كانت يكون تكون ما لا لم لن هو هي هم نحن أنا انت أنت قد كل بعض غير بين عند حتى ثم أو و لكن كما حيث إذا لو أي به بها له لها فيه فيها منه منها عليه عليها إليه إليها ولا وما وهو وهي كي لكي سوف كانوا هناك هنالك أيضا أيضًا داخل خارج خلال بعد قبل أثناء عملية جزء عدة شكل أنواع نوع نفس ذات نحو حوالي أكثر أقل أفضل كبير صغير مهم أساسية أساسي أول ثاني ثالث آخر أخرى الأخرى يمكن ممكن جدا جدًا كذلك لذلك حين عندما بينما إلا سوى مثل مثلا مثال وفي وهذا وهذه والتي والذي وكذلك very the and for with that this from are was were will have has had not but they you we it his her their which what when where how who whom also into during each such other more most than then them these those been being'.split(/\s+/)));
+
+function norm(s){ return String(s||'').replace(/[إأآا]/g,'ا').replace(/[ىي]/g,'ي').replace(/[ةه]/g,'ه').replace(/[\u064B-\u0652\u0670\u0640]/g,''); }
+const STOPN = new Set(Array.from(STOP).map(x=>norm(x)));
+
+function sentences(text){
+  return String(text||'')
+    .replace(/\r/g,'')
+    .replace(/\n{2,}/g,'\n')
+    .split(/(?<=[.!?؟…])\s+|\n+/)
+    .map(s=>s.replace(/\s+/g,' ').trim())
+    .filter(s=>s.length>28 && s.length<600 && !/^\d+$/.test(s));
+}
+function tokenize(s){
+  return norm(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/)
+    .filter(w=>w.length>2 && !STOPN.has(w) && !STOPN.has(w.replace(/^ال/,'')));
+}
+function surfaceMap(text){
+  const m={}; (String(text).match(/[\p{L}\p{N}]+/gu)||[]).forEach(w=>{ const k=norm(w).toLowerCase(); if(k.length>2 && !m[k]) m[k]=w; });
+  return m;
+}
+function topKeywordsDisplay(text, n){
+  const sm=surfaceMap(text);
+  return topKeywords(text,n).map(k=>sm[k]||k);
+}
+function keywordScores(text){
+  const f={}; tokenize(text).forEach(w=>f[w]=(f[w]||0)+1);
+  return f;
+}
+function topKeywords(text, n=12){
+  const f=keywordScores(text);
+  return Object.keys(f).sort((a,b)=>f[b]-f[a]).slice(0,n);
+}
+function rankSentences(text, n){
+  const f=keywordScores(text);
+  const ss=sentences(text);
+  const scored=ss.map((s,i)=>{
+    const ws=tokenize(s);
+    let sc=0; ws.forEach(w=>sc+=(f[w]||0));
+    sc = sc/Math.sqrt(ws.length+2);
+    if(i<2) sc*=1.25;               // intro lines matter
+    if(/^(الفصل|الباب|الوحدة|Chapter)/i.test(s)) sc*=.6;
+    return {s,i,sc};
+  }).sort((a,b)=>b.sc-a.sc).slice(0,n).sort((a,b)=>a.i-b.i);
+  return scored.map(o=>o.s);
+}
+function localSummary(text, n){
+  const parts=rankSentences(text, n);
+  return parts.length? parts.join(' ') : String(text||'').slice(0,600);
+}
+function localPoints(text, n=8){
+  return rankSentences(text, n).map(s=>s.length>220? s.slice(0,215)+'…' : s);
+}
+function defPairs(text, n=14){
+  const out=[]; const ss=sentences(text);
+  const pats=[/^(.{3,70}?)\s*(?::|هو|هي|يعني|هي عملية|عبارة عن)\s+(.{20,300})$/u, /^(.{3,60}?)\s+[-–—]\s+(.{20,300})$/u];
+  for(const s of ss){
+    for(const p of pats){ const m=s.match(p); if(m){ out.push({f:m[1].trim(), b:m[2].trim()}); break; } }
+    if(out.length>=n) break;
+  }
+  return out;
+}
+function localCards(text, n=10){
+  const pairs=defPairs(text, n);
+  const cards=pairs.map(p=>({front:p.f, back:p.b}));
+  if(cards.length<n){
+    const kws=topKeywords(text, n*2);
+    for(const k of kws){
+      if(cards.length>=n) break;
+      if(cards.some(c=>norm(c.front).includes(k))) continue;
+      const s=sentences(text).find(x=>norm(x).includes(k));
+      if(s) cards.push({front:k, back:s.length>240? s.slice(0,235)+'…' : s});
+    }
+  }
+  return cards.slice(0,n);
+}
+function localQuiz(text, n=6){
+  const ss=sentences(text).filter(s=>s.length>70);
+  const kws=topKeywords(text, 40);
+  const qs=[]; const used=new Set();
+  for(const s of ss){
+    if(qs.length>=n) break;
+    const ws=tokenize(s).filter(w=>kws.includes(w) && w.length>3);
+    if(!ws.length) continue;
+    const ans=ws[0];
+    const idx=norm(s).toLowerCase().indexOf(ans);
+    if(idx<0) continue;
+    const raw=s.replace(new RegExp('('+ans.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','i'),'______');
+    if(used.has(raw)) continue; used.add(raw);
+    const distract = kws.filter(k=>k!==ans && Math.abs(k.length-ans.length)<6).slice(0,3);
+    const opts=[ans,...distract].sort(()=>Math.random()-.5);
+    qs.push({q:'أكمل: '+raw, options:opts, answer:opts.indexOf(ans), explain:'الإجابة الصحيحة: '+ans, topic:ans});
+  }
+  return qs;
+}
+function localMindmap(text){
+  const kws=topKeywordsDisplay(text, 6);
+  const ss=sentences(text);
+  return { root: (kws[0]||'الموضوع'), branches: kws.slice(1,6).map(k=>{
+    const rel=ss.filter(s=>norm(s).includes(norm(k))).slice(0,3).map(s=>s.length>130? s.slice(0,125)+'…' : s);
+    return {name:k, items:rel};
+  })};
+}
+function splitChapters(text){
+  const raw=String(text||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+  if(!raw) return [];
+  const re=/(?:^|\n)[ \t]*(?:ال)?(?:فصل|باب|وحدة|درس|مقدمة|خاتمة|ملحق|Chapter|Unit|Lesson|Part)[^\n]{0,80}(?=\n)/gi;
+  const idx=[]; let m;
+  while((m=re.exec(raw))!==null){ idx.push({at:m.index, title:m[0].trim()}); if(idx.length>80) break; }
+  if(idx.length>=2 && idx[0].at < raw.length*0.5){
+    const ch=[];
+    if(idx[0].at>60) ch.push({title:'المقدمة', text:raw.slice(0,idx[0].at).trim()});
+    idx.forEach((o,i)=>{
+      const end = i+1<idx.length? idx[i+1].at : raw.length;
+      const body = raw.slice(o.at,end).trim();
+      if(body.length>120) ch.push({title:o.title.slice(0,90), text:body});
+    });
+    if(ch.length) return ch;
+  }
+  // fallback: paragraph chunks
+  const paras=raw.split(/\n{2,}/); const ch=[]; let buf='';
+  paras.forEach(p=>{
+    if((buf+p).length>3600 && buf){ ch.push({title:'الجزء '+(ch.length+1), text:buf.trim()}); buf=''; }
+    buf+=p+'\n\n';
+  });
+  if(buf.trim()) ch.push({title:'الجزء '+(ch.length+1), text:buf.trim()});
+  return ch.length? ch : [{title:'النص الكامل', text:raw}];
+}
+function bookText(b, scope){
+  if(!b) return '';
+  if(scope && scope!=='all' && b.chapters[+scope]) return b.chapters[+scope].text;
+  return b.chapters.map(c=>c.text).join('\n\n');
+}
+function clipText(txt, max){
+  max=max||18000;
+  if(txt.length<=max) return txt;
+  const head=txt.slice(0, Math.floor(max*0.7));
+  const tail=txt.slice(-Math.floor(max*0.25));
+  return head+'\n…\n'+tail;
+}
+
+/* ============================================================
+   AI — Gemini
+   ============================================================ */
+const AI_STATE={ busy:false, lastErr:'' };
+function hasKey(){ return !!(S.settings.key && S.settings.key.trim().length>10); }
+function aiError(e){
+  const msg=String(e&&e.message||e||'');
+  if(msg==='NOKEY') return 'محتاج مفتاح Gemini الأول. افتح الإعدادات → مفتاح Gemini والصقه (مجاني من Google AI Studio). الأوضاع المحلية شغالة بردو.';
+  if(/401|403|API key|API_KEY_INVALID|permission/i.test(msg)) return 'المفتاح مش مقبول. راجع المفتاح في الإعدادات أو اعمل مفتاح جديد من Google AI Studio.';
+  if(/429|quota|RESOURCE_EXHAUSTED/i.test(msg)) return 'وصلت لحد الاستخدام المجاني دلوقتي. استنى شوية أو جرّب موديل تاني من الإعدادات.';
+  if(/404|not found|is not found/i.test(msg)) return 'الموديل ده مش متاح على مفتاحك. غيّر الموديل من الإعدادات (مثلاً gemini-2.0-flash).';
+  if(/Failed to fetch|NetworkError|network/i.test(msg)) return 'مفيش اتصال بالنت. الوظائف الذكية محتاجة نت — الأوضاع المحلية شغالة أوفلاين.';
+  if(/SAFETY|blocked/i.test(msg)) return 'الرد اتحجب من الفلتر. جرّب نص تاني أو قسم أصغر.';
+  return 'حصل خطأ: '+msg.slice(0,160);
+}
+async function gemini(prompt, opt){
+  opt=opt||{};
+  if(!hasKey()) throw new Error('NOKEY');
+  const models=[opt.model||S.settings.model||'gemini-2.5-flash','gemini-2.0-flash','gemini-1.5-flash'].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  let lastErr=null;
+  for(const model of models){
+    try{
+      const body={ contents:[{role:'user',parts:[{text:prompt}]}], generationConfig:{ temperature: opt.temp==null?0.65:opt.temp, maxOutputTokens: opt.max||4096, topP:0.95 } };
+      if(opt.system) body.systemInstruction={parts:[{text:opt.system}]};
+      if(opt.json) body.generationConfig.responseMimeType='application/json';
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(S.settings.key.trim()),{
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+      });
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok){ lastErr=new Error((data.error&&data.error.message)||('HTTP '+r.status)); if(/404|not found/i.test(lastErr.message)) continue; throw lastErr; }
+      const cand=(data.candidates||[])[0];
+      const txt=((cand&&cand.content&&cand.content.parts)||[]).map(p=>p.text||'').join('').trim();
+      if(!txt) throw new Error('رد فاضي من الموديل');
+      return txt;
+    }catch(e){ lastErr=e; if(/Failed to fetch|NetworkError/i.test(String(e.message))) break; }
+  }
+  throw lastErr||new Error('فشل الاتصال');
+}
+const LANG_NAME={ar:'العربية الفصحى المبسطة',en:'English',fr:'Français'};
+function sysPrompt(){
+  return 'أنت «مذاكرتي»، شريك مذاكرة ذكي مصري بيساعد طالب ثانوي/جامعي. اكتب بال'+LANG_NAME[S.settings.lang]+' وبأسلوب واضح ومباشر وسهل، من غير حشو. '
+   + 'اعتمد حصريًا على النص اللي المستخدم بعته، ولو المعلومة مش موجودة فيه قول كده بصراحة. '
+   + 'استخدم Markdown بسيط: عناوين ## و ###، قوايم -، وتغليظ ** **. متكتبش أي كلام عن نفسك أو عن إنك موديل ذكاء اصطناعي.';
+}
+
+/* markdown-lite */
+function md(txt){
+  let s=esc(txt||'');
+  s=s.replace(/```([\s\S]*?)```/g,(m,c)=>'<pre class="mono" style="padding:12px;border-radius:12px;background:var(--panel2);overflow:auto">'+c+'</pre>');
+  s=s.replace(/^###\s+(.+)$/gm,'<h3>$1</h3>');
+  s=s.replace(/^##\s+(.+)$/gm,'<h2>$1</h2>');
+  s=s.replace(/^#\s+(.+)$/gm,'<h2>$1</h2>');
+  s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|\n)[-*]\s+(.+)/g,'$1<li>$2</li>');
+  s=s.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g,'<ul>$1</ul>');
+  s=s.replace(/^\d+\.\s+(.+)$/gm,'<li>$1</li>');
+  s=s.replace(/^&gt;\s?(.+)$/gm,'<blockquote>$1</blockquote>');
+  s=s.split(/\n{2,}/).map(p=>{
+    if(/^\s*<(h2|h3|ul|ol|pre|blockquote|li)/.test(p)||/<\/?(h2|h3|ul|ol|pre|blockquote)>/.test(p)) return p;
+    return '<p>'+p.replace(/\n/g,'<br>')+'</p>';
+  }).join('');
+  return s;
+}
+
+/* ---------------- stats ---------------- */
+function dayStat(d){ const k=typeof d==='string'?d:todayKey(d); return S.stats.days[k]||{min:0,cards:0,quiz:0,correct:0,wrong:0}; }
+function bump(patch){
+  const k=todayKey(); const d=Object.assign({min:0,cards:0,quiz:0,correct:0,wrong:0}, S.stats.days[k]||{});
+  Object.keys(patch||{}).forEach(x=>d[x]=(d[x]||0)+patch[x]);
+  S.stats.days[k]=d;
+  if(patch.min) S.stats.minutes=(S.stats.minutes||0)+patch.min;
+  if(S.stats.lastDay!==k){
+    const y=new Date(Date.now()-864e5);
+    S.stats.streak = (S.stats.lastDay===todayKey(y)) ? (S.stats.streak||0)+1 : 1;
+    S.stats.lastDay=k;
+  }
+  save();
+}
+function weekSeries(){
+  const out=[]; for(let i=6;i>=0;i--){ const d=new Date(Date.now()-i*864e5); const st=dayStat(d);
+    out.push({d, label:new Intl.DateTimeFormat('ar-EG',{weekday:'short'}).format(d), v:st.min+st.cards*0.5+st.quiz*1.5}); }
+  return out;
+}
+
+/* ============================================================
+   VIEW: HOME
+   ============================================================ */
+function viewHome(){
+  const nb=S.books.length, nc=S.cards.length, nq=S.quizzes.length, nw=S.weak.filter(w=>!w.done).length;
+  const st=dayStat(); const streak=S.stats.streak||0;
+  const lastBook = S.books[S.books.length-1];
+  const tasks=(S.plan.tasks||[]).filter(x=>x.date===todayKey());
+  const doneTasks=tasks.filter(x=>x.done).length;
+  const modes=[
+    {m:'explain', i:'brain', n:'شرح كامل', d:'فكرة عامة + تفصيلي + نقاط + كويز + فلاش كارد'},
+    {m:'summary', i:'list', n:'ملخص احترافي', d:'الملخص والنقاط المهمة في صفحة واحدة'},
+    {m:'essay', i:'edit', n:'أسئلة مقالية', d:'أسئلة + إجابة نموذجية جاهزة'},
+    {m:'cards', i:'cards', n:'فلاش كارد', d:'بطاقات مراجعة سريعة بمراجعة متباعدة'},
+    {m:'quiz', i:'quiz', n:'كويز', d:'اختبر نفسك وقيس مستواك'},
+    {m:'chat', i:'chat', n:'شات مع الكتاب', d:'اسأل أي حاجة في كتابك'},
+  ];
+  return `
+  <div class="hero">
+    <div class="halo"></div>
+    <div class="row between">
+      <div>
+        <h1>${greet()}${S.settings.goal? ' — '+esc(S.settings.goal):''} 👋</h1>
+        <p>حوّل أي كتاب أو PDF لشرح وملخص وأسئلة وفلاش كارد وكويز، وشريك ذكي يتابع نقاط ضعفك وينظم خطتك. كل حاجة على جهازك، والبرنامج شغال أوفلاين.</p>
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" data-act="addBook">${ic('plus',18)} ارفع كتاب</button>
+          ${lastBook? `<button class="btn" data-act="openBook" data-id="${lastBook.id}">${ic('play',18)} كمّل مذاكرة</button>`:''}
+          <button class="btn ghost" data-act="go" data-view="features">${ic('star',18)} شوف الـ200 ميزة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    ${statCard('lib','الكتب', nb)}
+    ${statCard('cards','فلاش كارد', nc)}
+    ${statCard('quiz','كويزات', nq)}
+    ${statCard('weak','نقاط ضعف', nw)}
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    ${statCard('fire','أيام متواصلة', streak)}
+    ${statCard('clock','دقايق مذاكرة', S.stats.minutes||0)}
+    ${statCard('target','مهام النهاردة', doneTasks+'/'+tasks.length)}
+    ${statCard('chart','إجابات صح', (dayStat().correct||0))}
+  </div>
+
+  <h2 style="margin-top:26px">الأوضاع الدراسية</h2>
+  <div class="grid g3">
+    ${modes.map(m=>`<div class="mode" data-act="pickMode" data-mode="${m.m}">
+      <div class="mic">${ic(m.i,21)}</div><b>${m.n}</b><small>${m.d}</small></div>`).join('')}
+  </div>
+
+  ${tasks.length? `<h2 style="margin-top:26px">مهام النهاردة</h2>
+    <div class="card">${tasks.map(x=>`<div class="task ${x.done?'done':''}">
+      <input type="checkbox" ${x.done?'checked':''} data-act="toggleTask" data-id="${x.id}">
+      <div><div class="t"><b>${esc(x.title)}</b></div><small class="muted">${x.minutes||30} دقيقة</small></div></div>`).join('')}</div>`:''}
+
+  <h2 style="margin-top:26px">مكتبتك</h2>
+  ${S.books.length? `<div class="grid" style="gap:10px">${S.books.slice(-4).reverse().map(bookRow).join('')}</div>`
+    : `<div class="empty card">${ic('lib',54)}<p>مفيش كتب لسه. ارفع أول كتاب وابدأ.</p><button class="btn primary" data-act="addBook">${ic('plus',18)} ارفع كتاب</button></div>`}
+
+  <div class="card" style="margin-top:22px;border-color:rgba(34,211,238,.3)">
+    <div class="row"><div class="mic" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.15);color:#9be8f7">${ic('star',20)}</div>
+    <div style="flex:1"><b>نصيحة النهاردة</b><div class="tiny muted">${esc(tip())}</div></div></div>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b> · مذاكرتي v1.0 · بياناتك محفوظة على جهازك بس</div>`;
+}
+function statCard(i,k,v){ return `<div class="stat"><div class="ic">${ic(i,18)}</div><div class="v">${nf(v)}</div><div class="k">${esc(k)}</div></div>`; }
+function greet(){
+  const h=new Date().getHours();
+  if(h<5) return 'سهران؟';
+  if(h<12) return 'صباح الخير';
+  if(h<18) return 'نهارك سعيد';
+  return 'مساء الخير';
+}
+const TIPS=[
+  'ذاكر ٢٥ دقيقة وارتاح ٥ — دماغك بتثبت أكتر مع الراحات القصيرة.',
+  'الفلاش كارد أفضل طريقة لمراجعة سريعة قبل الامتحان. راجع اللي عليك النهاردة بس.',
+  'بعد ما تخلص كويز، راجع الأخطاء فورًا — ده أهم جزء في المذاكرة.',
+  'اشرح الفكرة بصوت عالي كأنك بتشرحها لحد تاني. لو قدرت تشرحها يبقى فهمتها.',
+  'قسم الفصل الكبير لأجزاء صغيرة، كل جزء ملخص لوحده.',
+  'نام كفاية قبل الامتحان — الذاكرة بتترتب أثناء النوم.',
+  'اكتب نقاط ضعفك في مكان واحد وراجعها كل يوم قبل ما تنام.',
+  'اختبر نفسك بدل ما تقرا تاني — الاسترجاع بيثبت المعلومة أكتر من إعادة القراءة.',
+  'ابدأ بأصعب مادة وأنت فايق، وسيب السهل لآخر اليوم.',
+  'الخريطة الذهنية بتخليك تشوف الصورة الكبيرة قبل التفاصيل.'
+];
+function tip(){ return TIPS[new Date().getDate()%TIPS.length]; }
+function bookRow(b){
+  const words_=b.words||0;
+  return `<div class="book" data-act="openBook" data-id="${b.id}">
+    <div class="cover">${esc((b.title||'ك').trim().charAt(0))}</div>
+    <div class="meta"><b>${esc(b.title)}</b>
+      <small>${pl(b.chapters.length,['فصل','فصلان','فصول','فصلًا'])} · ${nf(words_)} كلمة · ${arDate(b.created)}</small></div>
+    <div class="chip">${ic('back',14)}</div>
+  </div>`;
+}
+
+/* ============================================================
+   VIEW: LIBRARY
+   ============================================================ */
+function viewLibrary(){
+  return `
+  <div class="row between"><h1>${t('library')}</h1>
+    <div class="row">
+      <button class="btn" data-act="pasteText">${ic('edit',18)} الصق نص</button>
+      <button class="btn primary" data-act="addBook">${ic('up',18)} ارفع كتاب</button>
+    </div></div>
+  <p class="muted tiny">PDF أو TXT أو لصق نص. لو رفعت PDF أول مرة لازم نت عشان قارئ الـPDF يتحمّل؛ بعد كده النص بيتحفظ عندك ويشتغل أوفلاين.</p>
+
+  <div class="drop" data-act="addBook" id="dropZone">
+    ${ic('upload',46)}
+    <div><b>اسحب الملف هنا أو اضغط للاختيار</b></div>
+    <div class="tiny muted">PDF · TXT · MD · حتى ٣٠ ميجا</div>
+  </div>
+
+  <h2 style="margin-top:24px">الكتب (${S.books.length})</h2>
+  ${S.books.length? `<div class="grid" style="gap:10px">${S.books.slice().reverse().map(bookRow).join('')}</div>`
+    : `<div class="empty">${ic('lib',54)}<p>لسه مفيش كتب.</p></div>`}
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   VIEW: BOOK
+   ============================================================ */
+function viewBook(){
+  const b=S.books.find(x=>x.id===V.p.id);
+  if(!b) return `<div class="empty">الكتاب مش موجود</div>`;
+  const cards=S.cards.filter(c=>c.bookId===b.id).length;
+  const quizzes=S.quizzes.filter(q=>q.bookId===b.id);
+  const weak=S.weak.filter(w=>w.bookId===b.id && !w.done).length;
+  const modes=[
+    {m:'explain',i:'brain',n:'شرح كامل',d:'٥ أوضاع في بعض'},
+    {m:'summary',i:'list',n:'ملخص احترافي',d:'ملخص + نقاط'},
+    {m:'essay',i:'edit',n:'أسئلة مقالية',d:'+ إجابة نموذجية'},
+    {m:'cards',i:'cards',n:'فلاش كارد',d:'توليد بطاقات'},
+    {m:'quiz',i:'quiz',n:'كويز',d:'اختبر نفسك'},
+    {m:'mindmap',i:'layers',n:'خريطة ذهنية',d:'الفروع والعلاقات'},
+    {m:'chat',i:'chat',n:'شات مع الكتاب',d:'اسأل أي حاجة'},
+  ];
+  return `
+  <div class="row" style="margin-bottom:8px"><button class="btn sm ghost" data-act="go" data-view="library">${ic('back',15)} المكتبة</button></div>
+  <div class="card">
+    <div class="row between">
+      <div style="flex:1;min-width:200px">
+        <h1 style="margin-bottom:4px">${esc(b.title)}</h1>
+        <div class="row tiny muted"><span class="chip">${pl(b.chapters.length,["فصل","فصلان","فصول","فصلًا"])}</span><span class="chip">${nf(b.words||0)} كلمة</span><span class="chip">${nf(cards)} كارت</span><span class="chip">${quizzes.length} كويز</span>${weak?`<span class="chip bad">${weak} نقطة ضعف</span>`:''}</div>
+      </div>
+      <div class="row">
+        <button class="btn sm" data-act="renameBook" data-id="${b.id}">${ic('edit',15)} تعديل</button>
+        <button class="btn sm ghost" data-act="exportBook" data-id="${b.id}">${ic('download',15)} JSON</button>
+        <button class="btn sm danger" data-act="delBook" data-id="${b.id}">${ic('trash',15)}</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:20px">ابدأ من</h2>
+  <div class="grid g3">${modes.map(m=>`<div class="mode" data-act="pickMode" data-mode="${m.m}" data-book="${b.id}">
+    <div class="mic">${ic(m.i,21)}</div><b>${m.n}</b><small>${m.d}</small></div>`).join('')}</div>
+
+  <h2 style="margin-top:24px">الفصول (${b.chapters.length})</h2>
+  <div class="grid" style="gap:8px">
+    ${b.chapters.map((c,i)=>`<div class="book" data-act="readChapter" data-book="${b.id}" data-ch="${i}" style="padding:12px">
+      <div class="cover" style="width:38px;height:44px;flex-basis:38px;font-size:.85rem">${i+1}</div>
+      <div class="meta"><b>${esc(c.title)}</b><small>${nf(words(c.text))} كلمة · ~${Math.max(1,Math.round(words(c.text)/180))} دقيقة قراءة</small></div>
+      <div class="chip">${ic('eye',14)}</div>
+    </div>`).join('')}
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   VIEW: MODE (generation)
+   ============================================================ */
+const MODES={
+  explain:{n:'شرح كامل', i:'brain', d:'فكرة عامة + شرح تفصيلي + نقاط + كويز + فلاش كارد'},
+  summary:{n:'ملخص احترافي', i:'list', d:'ملخص مركز + النقاط المهمة'},
+  essay:{n:'أسئلة مقالية', i:'edit', d:'أسئلة مقالية مع إجابة نموذجية'},
+  cards:{n:'فلاش كارد', i:'cards', d:'بطاقات سؤال/جواب للمراجعة'},
+  quiz:{n:'كويز', i:'quiz', d:'أسئلة اختيار من متعدد بتصحيح'},
+  mindmap:{n:'خريطة ذهنية', i:'layers', d:'الموضوع الرئيسي والفروع'},
+  chat:{n:'شات مع الكتاب', i:'chat', d:'اسأل أي حاجة في الكتاب'}
+};
+function viewMode(){
+  const b=S.books.find(x=>x.id===V.p.book);
+  const mode=V.p.mode||'explain';
+  const meta=MODES[mode]||MODES.explain;
+  if(!b) return `<div class="empty">اختار كتاب الأول.<br><br><button class="btn primary" data-act="go" data-view="library">المكتبة</button></div>`;
+  const ai=hasKey();
+  return `
+  <div class="row" style="margin-bottom:8px"><button class="btn sm ghost" data-act="openBook" data-id="${b.id}">${ic('back',15)} ${esc(b.title)}</button></div>
+  <div class="card">
+    <div class="row between">
+      <div class="row"><div class="mic" style="width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(34,211,238,.2))">${ic(meta.i,22)}</div>
+        <div><h2 style="margin:0">${meta.n}</h2><div class="tiny muted">${meta.d}</div></div></div>
+      <span class="chip ${ai?'ok':'warn'}">${ai? 'ذكاء اصطناعي (Gemini)':'وضع محلي بدون نت'}</span>
+    </div>
+    <div class="divider"></div>
+    <div class="grid g3">
+      <div><label class="lbl">النطاق</label>
+        <select class="select" id="mScope">
+          <option value="all">الكتاب كله (${pl(b.chapters.length,["فصل","فصلان","فصول","فصلًا"])})</option>
+          ${b.chapters.map((c,i)=>`<option value="${i}" ${String(V.p.ch)===String(i)?'selected':''}>${esc(c.title.slice(0,60))}</option>`).join('')}
+        </select></div>
+      <div><label class="lbl">${mode==='quiz'||mode==='cards'||mode==='essay'? 'العدد':'مستوى التفصيل'}</label>
+        ${mode==='quiz'? `<select class="select" id="mCount"><option>5</option><option selected>8</option><option>10</option><option>15</option><option>20</option></select>`
+         : mode==='cards'? `<select class="select" id="mCount"><option>6</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select>`
+         : mode==='essay'? `<select class="select" id="mCount"><option>3</option><option selected>5</option><option>7</option><option>10</option></select>`
+         : `<select class="select" id="mCount"><option value="short">مختصر</option><option value="mid" selected>متوسط</option><option value="long">مفصّل جدًا</option></select>`}
+      </div>
+      <div><label class="lbl">الصعوبة</label>
+        <select class="select" id="mLevel"><option value="easy">سهل</option><option value="mid" selected>متوسط</option><option value="hard">صعب</option></select></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="mGo" data-act="runMode" data-mode="${mode}" data-book="${b.id}">${ic('wand',18)} ${t('gen')}</button>
+      ${!ai? `<span class="tiny muted">${t('noKey')} <a href="#" data-act="go" data-view="settings">الإعدادات</a></span>`:''}
+    </div>
+  </div>
+  <div id="out" style="margin-top:16px"></div>`;
+}
+
+function outLoading(title){
+  const el=$('#out'); if(!el) return;
+  el.innerHTML=`<div class="card"><div class="row"><span class="typing"><i></i><i></i><i></i></span><b>${esc(title)}</b></div>
+  <div style="margin-top:14px;display:grid;gap:8px">
+    <div class="skeleton" style="width:70%"></div><div class="skeleton"></div><div class="skeleton" style="width:88%"></div>
+    <div class="skeleton" style="width:55%"></div><div class="skeleton"></div><div class="skeleton" style="width:76%"></div></div></div>`;
+}
+function outError(msg, retryAct){
+  const el=$('#out'); if(!el) return;
+  el.innerHTML=`<div class="card" style="border-color:rgba(251,113,133,.45)">
+    <div class="row"><span class="chip bad">مشكلة</span></div>
+    <p style="margin-top:10px">${esc(msg)}</p>
+    <div class="row"><button class="btn" data-act="go" data-view="settings">${ic('gear',18)} الإعدادات</button>
+    ${retryAct? `<button class="btn primary" data-act="retryOut">${ic('refresh',18)} جرّب تاني</button>`:''}</div></div>`;
+}
+function outShell(html, title){
+  const el=$('#out'); if(!el) return;
+  el.innerHTML=`<div class="card">
+    <div class="row between no-print"><div class="row"><b>${esc(title)}</b>${hasKey()?'':'<span class="chip warn">محلي</span>'}</div>
+    <div class="row"><button class="btn sm" data-act="copyOut">${ic('copy',15)} ${t('copy')}</button>
+    <button class="btn sm" data-act="printOut">${ic('print',15)} PDF</button>
+    <button class="btn sm ghost" data-act="saveOut">${ic('list',15)} السجل</button></div></div>
+    <div class="prose" id="prose" style="margin-top:10px">${html}</div></div>`;
+}
+let LASTRUN=null;
+async function runMode(mode, bookId){
+  const b=S.books.find(x=>x.id===bookId); if(!b) return;
+  const scope=$('#mScope')? $('#mScope').value : 'all';
+  const count=$('#mCount')? $('#mCount').value : 'mid';
+  const level=$('#mLevel')? $('#mLevel').value : 'mid';
+  const text=clipText(bookText(b,scope), 16000);
+  if(!text || words(text)<40){ outError('النص قصير جدًا أو فاضي. جرّب فصل تاني أو كتاب أكبر.'); return; }
+  const scopeName = scope==='all'? b.title : (b.chapters[+scope]||{}).title||b.title;
+  LASTRUN={mode, bookId, scope, count, level, scopeName};
+  outLoading(hasKey()? 'بيفكر ويكتب…' : 'بيحلل النص محليًا…');
+  const t0=Date.now();
+  try{
+    let res;
+    if(hasKey()) res=await genAI(mode, text, {count, level, scopeName});
+    else res=genLocal(mode, text, {count, level, scopeName});
+    res.elapsed=Math.round((Date.now()-t0)/1000);
+    res.title=MODES[mode].n+' — '+scopeName;
+    res.ts=Date.now();
+    renderModeResult(res);
+    S.outputs.unshift(res); S.outputs=S.outputs.slice(0,20); save();
+  }catch(e){
+    console.error(e);
+    // graceful degrade to local
+    try{
+      const res=genLocal(mode, text, {count, level, scopeName});
+      res.title=MODES[mode].n+' — '+scopeName; res.ts=Date.now(); res.fallback=true;
+      renderModeResult(res);
+      outError(aiError(e)+'\n(عملتلك نسخة محلية بالبديل، تحت.)', true);
+      const el=$('#out');
+      el.insertAdjacentHTML('beforeend', '<div class="card" style="margin-top:12px"><div class="row"><span class="chip warn">نسخة محلية</span></div><div class="prose">'+res.html+'</div></div>');
+    }catch(e2){ outError(aiError(e), true); }
+  }
+}
+function renderModeResult(res){
+  outShell(res.html, res.title + (res.elapsed? ' · '+res.elapsed+'ث':''));
+  const el=$('#prose');
+  if(res.mode==='cards' && res.cards){
+    el.insertAdjacentHTML('afterbegin', `<div class="row no-print" style="margin-bottom:14px">
+      <button class="btn primary sm" data-act="addAllCards" data-i="${S.outputs.indexOf(res)}">${ic('plus',15)} ضيف الـ${res.cards.length} بطاقة لمجموعتي</button>
+      <button class="btn sm" data-act="studyTheseCards" data-i="${S.outputs.indexOf(res)}">${ic('play',15)} راجعهم دلوقتي</button></div>`);
+  }
+  if(res.mode==='quiz' && res.questions){
+    el.insertAdjacentHTML('afterbegin', `<div class="row no-print" style="margin-bottom:14px">
+      <button class="btn primary sm" data-act="startQuizFrom" data-i="${S.outputs.indexOf(res)}">${ic('play',15)} ابدأ الكويز (${pl(res.questions.length,['سؤال','سؤالان','أسئلة','سؤالًا'])})</button>
+      <button class="btn sm" data-act="saveQuiz" data-i="${S.outputs.indexOf(res)}">${ic('save',15)} احفظه</button></div>`);
+  }
+}
+function genAI(mode, text, o){
+  const L=LANG_NAME[S.settings.lang];
+  const head='النص الدراسي:\n"""\n'+text+'\n"""\n\n';
+  const lvl={easy:'مبتدئ',mid:'متوسط',hard:'متقدم'}[o.level]||'متوسط';
+  if(mode==='quiz'){
+    const p=head+'اعمل كويز اختيار من متعدد ('+o.count+' أسئلة، مستوى '+lvl+') من النص ده بال'+L+'، يركز على الأفكار والمصطلحات المهمة.\n'
+      +'رجّع JSON فقط بالشكل: [{"q":"السؤال","options":["أ","ب","ج","د"],"answer":0,"explain":"ليه دي الصح","topic":"الموضوع الفرعي"}]\n'
+      +'شروط: ٤ اختيارات لكل سؤال، answer رقم الاختيار الصح (0-3)، الأسئلة مختلفة ومش سهلة بزيادة، وكل سؤال من النص.';
+    return gemini(p,{system:sysPrompt(), json:true, temp:.5}).then(raw=>{
+      const qs=parseJSON(raw);
+      if(!Array.isArray(qs)||!qs.length) throw new Error('رد مش مفهوم');
+      return {mode, questions:qs.map(q=>({q:q.q, options:(q.options||[]).slice(0,4), answer:clamp(+q.answer||0,0,3), explain:q.explain||'', topic:q.topic||''})), html:quizPreview(qs), raw};
+    });
+  }
+  if(mode==='cards'){
+    const p=head+'اعمل '+o.count+' فلاش كارد من النص بال'+L+' (مستوى '+lvl+').\n'
+      +'رجّع JSON فقط: [{"front":"السؤال أو المصطلح","back":"الإجابة المختصرة الواضحة"}]\n'
+      +'الواجهة سؤال محدد مش غامض، والظهر إجابة من ١-٣ سطور من النص.';
+    return gemini(p,{system:sysPrompt(), json:true, temp:.5}).then(raw=>{
+      const cs=parseJSON(raw);
+      if(!Array.isArray(cs)||!cs.length) throw new Error('رد مش مفهوم');
+      const cards=cs.map(c=>({front:c.front||c.q||'', back:c.back||c.a||''})).filter(c=>c.front&&c.back);
+      return {mode, cards, html:cardsPreview(cards), raw};
+    });
+  }
+  const prompts={
+    explain: head+'اشرح النص ده شرح دراسي كامل بال'+L+' بمستوى '+lvl+'. استخدم الشكل ده بالظبط:\n'
+      +'## الفكرة العامة\n(٣-٥ أسطر تشرح الموضوع ببساطة)\n'
+      +'## شرح تفصيلي\n(كل فكرة رئيسية بعنوان ### وتحتها شرح واضح + مثال لو ينفع)\n'
+      +'## نقاط رئيسية\n(٧ نقاط قصيرة)\n'
+      +'## كويز سريع\n(٣ أسئلة اختيار من متعدد مع الإجابة الصح في آخر كل سؤال)\n'
+      +'## فلاش كارد\n(٥ بطاقات بالشكل: **س:** … / **ج:** …)',
+    summary: head+'لخّص النص ده بال'+L+' في ملخص احترافي '+(o.count==='long'?'مفصّل (٨٠٠-١٢٠٠ كلمة)':o.count==='short'?'قصير جدًا (١٥٠-٢٥٠ كلمة)':'متوسط (٤٠٠-٦٠٠ كلمة)')+'.\n'
+      +'الشكل:\n## الملخص\n(فقرات مترابطة)\n## أهم النقاط\n(٧-١٠ نقاط)\n## كلمات ومصطلحات مهمة\n(٥ مصطلحات بمعناها من النص)\n## أسئلة متوقعة في الامتحان\n(٣ أسئلة)',
+    essay: head+'اعمل '+o.count+' أسئلة مقالية ('+lvl+') من النص بال'+L+'.\n'
+      +'لكل سؤال: السؤال، بعدين "**الإجابة النموذجية:**" بإجابة كاملة من ٤-٨ أسطر فيها النقاط اللي المصحح بيدور عليها.\n'
+      +'ابدأ بعنوان ## أسئلة مقالية، وكل سؤال في قسم ### لوحده، وفي الآخر ## نصائح للإجابة.',
+    mindmap: head+'اعمل خريطة ذهنية نصية للنص ده بال'+L+'.\n'
+      +'الشكل: ## الموضوع الرئيسي، وبعده كل فرع بعنوان ### وتحته ٣-٥ نقاط قصيرة + العلاقة بين الفروع في الآخر تحت ## العلاقات.'
+  };
+  const p=prompts[mode]||prompts.explain;
+  return gemini(p,{system:sysPrompt(), temp:.6, max:6144}).then(raw=>({mode, raw, html:md(raw)}));
+}
+function parseJSON(raw){
+  let s=String(raw||'').trim();
+  s=s.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+  const a=s.indexOf('['), b=s.lastIndexOf(']');
+  if(a>=0&&b>a) s=s.slice(a,b+1);
+  try{ return JSON.parse(s); }catch(e){ return null; }
+}
+function cardsPreview(cards){
+  return '<div class="grid g2">'+cards.map((c,i)=>`<div class="card flat pad-sm" style="border-color:var(--line2)">
+    <div class="tiny muted">بطاقة ${i+1}</div><b>${esc(c.front)}</b><div class="divider" style="margin:8px 0"></div><div class="tiny">${esc(c.back)}</div></div>`).join('')+'</div>';
+}
+function quizPreview(qs){
+  return '<div class="list-num">'+qs.map((q,i)=>`<div class="fi"><b>${i+1}</b><div><div>${esc(q.q)}</div><div class="tiny muted" style="margin-top:4px">${(q.options||[]).map((o,j)=>esc(String.fromCharCode(0x0623+j)+') '+o)).join(' · ')}</div><div class="tiny" style="color:var(--ok);margin-top:4px">الإجابة: ${esc((q.options||[])[q.answer]||'')}</div></div></div>`).join('')+'</div>';
+}
+function genLocal(mode, text, o){
+  const n=parseInt(o.count,10)||8;
+  if(mode==='quiz'){
+    const qs=localQuiz(text,n);
+    if(!qs.length) throw new Error('النص مش كفاية لتوليد كويز محلي');
+    return {mode, questions:qs, html:quizPreview(qs), local:true};
+  }
+  if(mode==='cards'){
+    const cards=localCards(text,n);
+    return {mode, cards, html:cardsPreview(cards), local:true};
+  }
+  if(mode==='summary'){
+    const k=o.count==='long'?18:o.count==='short'?5:10;
+    const sm=localSummary(text,k);
+    const pts=localPoints(text,8);
+    const kws=topKeywordsDisplay(text,6);
+    return {mode, local:true, html:md(
+      '## الملخص\n'+sm+'\n\n## أهم النقاط\n'+pts.map(p=>'- '+p).join('\n')+
+      '\n\n## كلمات ومصطلحات مهمة\n'+kws.map(k=>'- **'+k+'**').join('\n')+
+      '\n\n> ده ملخص محلي (بدون ذكاء اصطناعي). ضيف مفتاح Gemini من الإعدادات وملخص أحسن بكتير هيتولد تلقائيًا.')};
+  }
+  if(mode==='essay'){
+    const pts=rankSentences(text, Math.max(3, Math.min(n,8)));
+    const html='## أسئلة مقالية\n'+pts.map((p,i)=>{
+      const topic=topKeywords(p,2).join(' و ')||'الموضوع';
+      return '### س'+(i+1)+': اشرح بالتفصيل: '+p.split(/[.،]/)[0].slice(0,110)+'؟\n'
+        +'**الإجابة النموذجية:** '+p+'\n\n**النقاط اللي المصحح بيدور عليها:** '+topKeywords(p,4).join(' · ');
+    }).join('\n\n')+'\n\n## نصائح للإجابة\n- ابدأ بتعريف المصطلح ثم اشرح ثم مثال.\n- رتّب أفكارك في نقاط مرقّمة.\n- اختم بجملة تلخّص الفكرة.';
+    return {mode, local:true, html:md(html)};
+  }
+  if(mode==='mindmap'){
+    const mm=localMindmap(text);
+    const html='## '+mm.root+'\n'+mm.branches.map(b=>'### '+b.name+'\n'+b.items.map(i=>'- '+i).join('\n')).join('\n\n')
+      +'\n\n## العلاقات\n- كل الفروع مرتبطة بالموضوع الرئيسي: **'+mm.root+'**\n- اربط كل مصطلح بمثال من النص.';
+    return {mode, local:true, html:md(html)};
+  }
+  // explain (local)
+  const kws=topKeywordsDisplay(text,8);
+  const pts=localPoints(text,8);
+  const cards=localCards(text,5);
+  const qs=localQuiz(text,3);
+  const html='## الفكرة العامة\n'+localSummary(text,3)+'\n\n'
+   +'## شرح تفصيلي\n'+localSummary(text,12)+'\n\n'
+   +'## نقاط رئيسية\n'+pts.map(p=>'- '+p).join('\n')+'\n\n'
+   +'## مصطلحات مهمة\n'+kws.map(k=>'- **'+k+'**').join('\n')+'\n\n'
+   +'## كويز سريع\n'+qs.map((q,i)=>(i+1)+'. '+q.q+'\n   - الإجابة: **'+q.options[q.answer]+'**').join('\n')+'\n\n'
+   +'## فلاش كارد\n'+cards.map(c=>'**س:** '+c.front+'  \n**ج:** '+c.back).join('\n\n')
+   +'\n\n> ده شرح محلي (استخراج من النص بدون ذكاء اصطناعي). ضيف مفتاح Gemini من الإعدادات وهتلاقي شرح أكاديمي كامل.';
+  return {mode, local:true, html:md(html)};
+}
+
+function outputsModal(){
+  const list=S.outputs||[];
+  modal('<h2>سجل النواتج ('+list.length+')</h2>'+(list.length? '<div class="list-num" style="margin-top:12px">'+list.map((o,i)=>
+    '<div class="fi" data-act="openResult" data-i="'+i+'" style="cursor:pointer"><b>'+(i+1)+'</b><span>'+esc(o.title||'ناتج')+'</span></div>').join('')+'</div>'
+    : '<p class="tiny muted">مفيش نواتج محفوظة لسه. أي وضع تولده بيتحفظ هنا تلقائيًا.</p>'));
+}
+
+/* ============================================================
+   VIEW: RESULT (saved)
+   ============================================================ */
+function viewResult(){
+  const r=S.outputs[+V.p.i] || S.outputs.find(x=>x.ts===V.p.ts);
+  if(!r) return `<div class="empty">النتيجة مش موجودة</div>`;
+  return `<div class="row" style="margin-bottom:10px"><button class="btn sm ghost" data-act="go" data-view="home">${ic('back',15)} رجوع</button></div>
+  <div class="card"><h2>${esc(r.title||'نتيجة')}</h2><div class="prose">${r.html||''}</div></div>`;
+}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+const BOX_DAYS=[0,1,3,7,14,30,60];
+let FC={ list:[], i:0, flipped:false, mode:'due', group:'' };
+function dueCards(group){
+  const now=Date.now();
+  return S.cards.filter(c=>(!group||c.group===group) && (!c.due||c.due<=now));
+}
+function viewCards(){
+  const groups={};
+  S.cards.forEach(c=>{ groups[c.group||'عام']=(groups[c.group||'عام']||0)+1; });
+  const due=dueCards().length;
+  return `
+  <div class="row between"><h1>${t('cards')}</h1>
+    <div class="row">
+      <button class="btn" data-act="newCard">${ic('plus',18)} بطاقة يدوي</button>
+      <button class="btn primary" data-act="genCards">${ic('wand',18)} ولّد من كتاب</button>
+    </div></div>
+  <div class="grid g4">
+    ${statCard('cards','إجمالي البطاقات', S.cards.length)}
+    ${statCard('clock','مستحقة النهاردة', due)}
+    ${statCard('check','أتقنتها', S.cards.filter(c=>(c.box||0)>=4).length)}
+    ${statCard('weak','صعبة عليّ', S.cards.filter(c=>(c.wrong||0)>1).length)}
+  </div>
+  ${due? `<div class="card" style="margin-top:16px;border-color:rgba(124,92,255,.4)">
+    <div class="row between"><div><b>عندك ${due} بطاقة مستحقة للمراجعة</b><div class="tiny muted">المراجعة المتباعدة بتخلي المعلومة تثبت في دماغك.</div></div>
+    <button class="btn primary" data-act="startCards" data-mode="due">${ic('play',18)} ابدأ المراجعة</button></div></div>`:''}
+
+  <h2 style="margin-top:24px">المجموعات</h2>
+  ${Object.keys(groups).length? `<div class="grid g2">${Object.entries(groups).map(([g,n])=>`
+    <div class="card flat"><div class="row between"><div><b>${esc(g)}</b><div class="tiny muted">${n} بطاقة · ${dueCards(g).length} مستحقة</div></div>
+    <div class="row"><button class="btn sm primary" data-act="startCards" data-mode="group" data-group="${esc(g)}">${ic('play',15)} راجع</button>
+    <button class="btn sm ghost" data-act="listCards" data-group="${esc(g)}">${ic('list',15)}</button>
+    <button class="btn sm ghost" data-act="delGroup" data-group="${esc(g)}">${ic('trash',15)}</button></div></div></div>`).join('')}</div>`
+    : `<div class="empty card">${ic('cards',54)}<p>مفيش بطاقات لسه. ولّد بطاقات من أي كتاب أو ضيف واحدة يدوي.</p></div>`}
+
+  <div class="row" style="margin-top:20px">
+    <button class="btn sm" data-act="startCards" data-mode="all">${ic('shuffle',15)} راجع الكل عشوائي</button>
+    <button class="btn sm ghost" data-act="exportCSV">${ic('download',15)} تصدير CSV</button>
+    <button class="btn sm ghost" data-act="importCSV">${ic('upload',15)} استيراد CSV</button>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+function viewCardStudy(){
+  const c=FC.list[FC.i];
+  if(!c) return viewCards();
+  const pct=Math.round((FC.i/Math.max(1,FC.list.length))*100);
+  return `
+  <div class="row between" style="margin-bottom:12px">
+    <button class="btn sm ghost" data-act="go" data-view="cards">${ic('x',15)} خروج</button>
+    <div class="chip">بطاقة ${FC.i+1} من ${FC.list.length}</div>
+    <button class="btn sm ghost" data-act="speakCard">${ic('volume',15)} نطق</button>
+  </div>
+  <div class="progress" style="margin-bottom:18px"><i style="width:${pct}%"></i></div>
+  <div class="fc-stage">
+    <div class="fc ${FC.flipped?'flipped':''}" data-act="flipCard">
+      <div class="fc-face"><span class="side">السؤال</span><div>${esc(c.front)}</div></div>
+      <div class="fc-face back"><span class="side">الإجابة</span><div>${esc(c.back)}</div></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:18px;justify-content:center">
+    <button class="btn" data-act="cardAnswer" data-ok="0" style="border-color:rgba(251,113,133,.5)">${ic('x',18)} مش عارفها</button>
+    <button class="btn" data-act="flipCard">${ic('refresh',18)} اقلب</button>
+    <button class="btn primary" data-act="cardAnswer" data-ok="1">${ic('check',18)} عارفها</button>
+  </div>
+  <div class="center tiny muted" style="margin-top:14px">اضغط على البطاقة للقلب · مراجعة متباعدة تلقائية</div>
+  <div class="center tiny muted" style="margin-top:6px">المستوى ${(c.box||0)} / 6 · ${c.correct||0} صح · ${c.wrong||0} غلط</div>`;
+}
+function startCards(mode, group){
+  FC.list = mode==='due'? dueCards(group||'') : mode==='group'? S.cards.filter(c=>c.group===group) : S.cards.slice();
+  if(mode==='all') FC.list=FC.list.sort(()=>Math.random()-.5);
+  if(!FC.list.length){ toast('مفيش بطاقات للمراجعة','bad'); return; }
+  FC.i=0; FC.flipped=false; FC.mode=mode; FC.group=group||'';
+  V.name='cards'; render(); $('#main').innerHTML=viewCardStudy();
+}
+function cardAnswer(ok){
+  const c=FC.list[FC.i]; if(!c) return;
+  const rec=S.cards.find(x=>x.id===c.id);
+  if(rec){
+    if(ok){ rec.box=clamp((rec.box||0)+1,0,6); rec.correct=(rec.correct||0)+1; }
+    else { rec.box=clamp((rec.box||0)-1,0,6); rec.wrong=(rec.wrong||0)+1; }
+    rec.due=Date.now()+BOX_DAYS[rec.box]*864e5;
+  }
+  bump({cards:1,min:ok?0.5:1});
+  FC.i++; FC.flipped=false;
+  if(FC.i>=FC.list.length){
+    toast('خلصت المراجعة 🎉','ok');
+    $('#main').innerHTML=`<div class="card center" style="padding:40px"><h1>خلصت! 🎉</h1><p class="muted">راجعت ${FC.list.length} بطاقة.</p>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="go" data-view="cards">رجوع للفلاش كارد</button></div></div>`;
+    renderNav(); return;
+  }
+  $('#main').innerHTML=viewCardStudy();
+}
+function newCardModal(){
+  modal(`<h2>بطاقة جديدة</h2>
+  <div class="field"><label class="lbl">السؤال / المصطلح</label><input class="input" id="ncF" placeholder="مثال: يعني إيه Entropy؟"></div>
+  <div class="field"><label class="lbl">الإجابة</label><textarea class="textarea" id="ncB" placeholder="الإجابة المختصرة…"></textarea></div>
+  <div class="field"><label class="lbl">المجموعة</label><input class="input" id="ncG" value="${esc(S.books[0]?S.books[0].title:'عام')}"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button>
+  <button class="btn primary" id="ncSave">حفظ البطاقة</button></div>`, m=>{
+    m.querySelector('#ncSave').onclick=()=>{
+      const f=m.querySelector('#ncF').value.trim(), b=m.querySelector('#ncB').value.trim(), g=m.querySelector('#ncG').value.trim()||'عام';
+      if(!f||!b){ toast('اكتب السؤال والإجابة','bad'); return; }
+      S.cards.push({id:uid(), front:f, back:b, group:g, box:0, due:Date.now(), correct:0, wrong:0, created:Date.now()});
+      save(); closeModal(); render(); toast('اتضافت ✅','ok');
+    };
+  });
+}
+function cardsListModal(group){
+  const list=S.cards.filter(c=>c.group===group);
+  modal(`<h2>${esc(group)} — ${list.length} بطاقة</h2>
+  <div class="field"><input class="input" id="cfSearch" placeholder="بحث…"></div>
+  <div id="cfBody">${list.map(c=>`<div class="card flat pad-sm" style="margin-bottom:8px"><div class="row between"><b class="tiny">${esc(c.front)}</b>
+    <button class="btn sm ghost" data-act="delCard" data-id="${c.id}">${ic('trash',14)}</button></div>
+    <div class="tiny muted">${esc(c.back)}</div></div>`).join('')}</div>`, m=>{
+    m.querySelector('#cfSearch').addEventListener('input',e=>{
+      const q=e.target.value.toLowerCase();
+      m.querySelectorAll('#cfBody .card').forEach((el,i)=>{
+        el.style.display = list[i].front.toLowerCase().includes(q)||list[i].back.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  });
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+let QZ=null; let QZ_TIMER=null;
+function viewQuiz(){
+  if(QZ && QZ.active) return viewQuizRun();
+  if(QZ && QZ.done) return viewQuizDone();
+  const hist=S.quizzes.slice().reverse();
+  return `
+  <div class="row between"><h1>${t('quiz')}</h1>
+    <div class="row"><button class="btn" data-act="quickQuiz">${ic('spark',18)} كويز سريع (٥)</button>
+    <button class="btn primary" data-act="genQuiz">${ic('wand',18)} كويز جديد</button></div></div>
+  <div class="grid g4">
+    ${statCard('quiz','كويزات محفوظة', S.quizzes.length)}
+    ${statCard('target','متوسط النتائج', avgScore()+'%')}
+    ${statCard('star','أفضل نتيجة', bestScore()+'%')}
+    ${statCard('clock','أسئلة اتجاوبت', totalAnswered())}
+  </div>
+  <h2 style="margin-top:24px">سجل الكويزات</h2>
+  ${hist.length? `<div class="grid" style="gap:10px">${hist.map(q=>{
+      const last=q.results&&q.results.length? q.results[q.results.length-1]:null;
+      return `<div class="card flat"><div class="row between">
+        <div><b>${esc(q.title||'كويز')}</b><div class="tiny muted">${pl(q.questions.length,["سؤال","سؤالان","أسئلة","سؤالًا"])} · ${arDate(q.ts)}</div></div>
+        <div class="row">${last?`<span class="chip ${last.score/last.total>=.7?'ok':last.score/last.total>=.5?'warn':'bad'}">${Math.round(last.score/last.total*100)}%</span>`:''}
+        <button class="btn sm primary" data-act="runSavedQuiz" data-id="${q.id}">${ic('play',15)} ابدأ</button>
+        <button class="btn sm ghost" data-act="delQuiz" data-id="${q.id}">${ic('trash',15)}</button></div></div></div>`;
+    }).join('')}</div>`: `<div class="empty card">${ic('quiz',54)}<p>مفيش كويزات لسه. اعمل كويز من أي كتاب.</p></div>`}
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+function avgScore(){ const all=S.quizzes.flatMap(q=>q.results||[]); if(!all.length) return 0; return Math.round(all.reduce((a,r)=>a+r.score/r.total,0)/all.length*100); }
+function bestScore(){ const all=S.quizzes.flatMap(q=>q.results||[]); if(!all.length) return 0; return Math.round(Math.max(...all.map(r=>r.score/r.total))*100); }
+function totalAnswered(){ return S.quizzes.flatMap(q=>q.results||[]).reduce((a,r)=>a+r.total,0); }
+function startQuiz(qs, title, bookId){
+  if(!qs||!qs.length){ toast('مفيش أسئلة','bad'); return; }
+  QZ={ active:true, done:false, qs, i:0, ans:new Array(qs.length).fill(null), title:title||'كويز', bookId:bookId||'', t0:Date.now(), elapsed:0, timer:null };
+  V.name='quiz'; render();
+}
+function viewQuizRun(){
+  const q=QZ.qs[QZ.i]; const sel=QZ.ans[QZ.i];
+  const pct=Math.round(QZ.i/QZ.qs.length*100);
+  return `
+  <div class="row between"><button class="btn sm ghost" data-act="quitQuiz">${ic('x',15)} خروج</button>
+    <div class="row"><span class="chip">سؤال ${QZ.i+1} من ${QZ.qs.length}</span><span class="chip acc timer" id="qzTimer">00:00</span></div></div>
+  <div class="progress" style="margin:14px 0 18px"><i style="width:${pct}%"></i></div>
+  <div class="card">
+    <div class="tiny muted">سؤال ${QZ.i+1}${q.topic? ' · '+esc(q.topic):''}</div>
+    <h2 style="margin:8px 0 18px;line-height:1.7">${esc(q.q)}</h2>
+    ${q.options.map((o,j)=>{
+      let cls=''; if(sel!=null){ cls = j===q.answer? 'ok' : (j===sel? 'bad':''); }
+      return `<div class="opt ${cls} ${sel!=null?'dis':''}" data-act="pickOpt" data-j="${j}">
+        <span class="num">${String.fromCharCode(0x0623+j)}</span><span>${esc(o)}</span></div>`;
+    }).join('')}
+    ${sel!=null? `<div class="explain">${sel===q.answer? '✅ صح! ':'❌ غلط — الصح: <b>'+esc(q.options[q.answer])+'</b>. '}${q.explain? esc(q.explain):''}</div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn primary" data-act="nextQ">${QZ.i+1<QZ.qs.length?'السؤال اللي بعده':'النتيجة'} ${ic('back',16)}</button></div>`:''}
+  </div>`;
+}
+function viewQuizDone(){
+  const total=QZ.qs.length, score=QZ.ans.filter((a,i)=>a===QZ.qs[i].answer).length;
+  const pct=Math.round(score/total*100);
+  const wrong=QZ.qs.map((q,i)=>({q,i})).filter(o=>QZ.ans[o.i]!==o.q.answer);
+  const msg = pct>=90? 'ممتاز! 🔥' : pct>=75? 'كويس جدًا 👏' : pct>=50? 'محتاج مراجعة 💪' : 'ذاكر تاني 📚';
+  return `
+  <div class="card center" style="padding:34px">
+    <div style="font-size:3rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">${pct}%</div>
+    <h2 style="margin:4px 0">${msg}</h2>
+    <div class="muted">${score} صح من ${total} · ${Math.round((Date.now()-QZ.t0)/1000)} ثانية</div>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <button class="btn primary" data-act="saveQuizResult">${ic('save',18)} احفظ النتيجة</button>
+      ${wrong.length?`<button class="btn" data-act="retryWrong">${ic('refresh',18)} عيد اللي غلط (${wrong.length})</button>`:''}
+      <button class="btn ghost" data-act="quitQuiz">رجوع</button>
+    </div>
+  </div>
+  ${wrong.length? `<h2 style="margin-top:22px">راجع أخطاءك</h2>
+    ${wrong.map(o=>`<div class="card flat" style="margin-bottom:10px">
+      <b>${esc(o.q.q)}</b>
+      <div class="tiny" style="color:var(--bad);margin-top:6px">إجابتك: ${esc(o.q.options[QZ.ans[o.i]]||'—')}</div>
+      <div class="tiny" style="color:var(--ok)">الصح: ${esc(o.q.options[o.q.answer])}</div>
+      ${o.q.explain?`<div class="explain">${esc(o.q.explain)}</div>`:''}
+      <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="askWhy" data-q="${esc(o.q.q)}">${ic('chat',14)} اسأل ليه</button>
+      <button class="btn sm ghost" data-act="addWeak" data-topic="${esc(o.q.topic||'عام')}">${ic('weak',14)} ضيف لنقاط الضعف</button></div>
+    </div>`).join('')}`:''}`;
+}
+
+/* ============================================================
+   CHAT WITH BOOK
+   ============================================================ */
+let CH={ msgs:[], bookId:'', chatId:'' };
+function viewChat(){
+  const b=S.books.find(x=>x.id===CH.bookId) || S.books[0];
+  if(b && !CH.bookId) CH.bookId=b.id;
+  const convs=S.chats.slice(-8).reverse();
+  return `
+  <div class="row between"><h1>${t('chat')}</h1>
+    <div class="row">
+      <select class="select" id="chatBook" style="width:auto" data-act="chatBook">
+        <option value="">بدون كتاب (شريك دراسي)</option>
+        ${S.books.map(x=>`<option value="${x.id}" ${x.id===CH.bookId?'selected':''}>${esc(x.title.slice(0,40))}</option>`).join('')}
+      </select>
+      <button class="btn sm ghost" data-act="newChat">${ic('plus',15)} محادثة جديدة</button>
+    </div></div>
+  <div class="chat-wrap">
+    <div class="chat-log" id="chatLog">
+      ${CH.msgs.length? CH.msgs.map(m=>`<div class="msg ${m.role==='user'?'me':'ai'}">${esc(m.text)}</div>`).join('')
+        : `<div class="msg sys">${b? 'اسألني أي حاجة في «'+esc(b.title)+'» — أنا فاهم الكتاب كله.' : 'ارفع كتاب الأول عشان أقدر أجاوب من محتواه.'}</div>`}
+    </div>
+    <div class="sugg">
+      ${['لخصلي الفصل ده','اعمللي ٥ أسئلة على الجزء ده','اشرح أصعب فكرة ببساطة','إيه أهم حاجة تحفظها؟'].map(s=>`<button class="chip" data-act="chatQuick" data-q="${esc(s)}">${esc(s)}</button>`).join('')}
+    </div>
+    <div class="chat-in">
+      <input class="input" id="chatInput" placeholder="اكتب سؤالك…" autocomplete="off">
+      <button class="btn" data-act="chatMic" title="كلام">${ic('mic',18)}</button>
+      <button class="btn primary" data-act="chatSend">${ic('up',18)}</button>
+    </div>
+  </div>
+  ${convs.length? `<h3 style="margin-top:18px">محادثات محفوظة</h3><div class="grid" style="gap:8px">${convs.map(c=>`
+    <div class="card flat pad-sm"><div class="row between"><div><b class="tiny">${esc(c.title)}</b><div class="tiny muted">${c.msgs.length} رسالة · ${arDate(c.ts)}</div></div>
+    <div class="row"><button class="btn sm" data-act="loadChat" data-id="${c.id}">فتح</button>
+    <button class="btn sm ghost" data-act="delChat" data-id="${c.id}">${ic('trash',14)}</button></div></div></div>`).join('')}</div>`:''}
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+async function chatSend(txt){
+  const input=$('#chatInput');
+  const q=(txt|| (input&&input.value) || '').trim();
+  if(!q) return;
+  if(input) input.value='';
+  CH.msgs.push({role:'user', text:q});
+  const log=$('#chatLog');
+  if(log){ log.insertAdjacentHTML('beforeend','<div class="msg me">'+esc(q)+'</div>'); log.scrollTop=log.scrollHeight; }
+  const b=S.books.find(x=>x.id===CH.bookId);
+  if(!hasKey()){
+    const msg='محتاج مفتاح Gemini عشان أجاوبك بالذكاء الاصطناعي. من غير مفتاح أقدر أساعدك بالأوضاع المحلية (شرح/ملخص/كويز من النص). الإعدادات → مفتاح Gemini.';
+    CH.msgs.push({role:'ai',text:msg});
+    if(log){ log.insertAdjacentHTML('beforeend','<div class="msg ai">'+esc(msg)+'</div>'); log.scrollTop=log.scrollHeight; }
+    saveChat();
+    return;
+  }
+  if(log){ log.insertAdjacentHTML('beforeend','<div class="msg ai" id="typing"><span class="typing"><i></i><i></i><i></i></span></div>'); log.scrollTop=log.scrollHeight; }
+  try{
+    const ctx = b? clipText(bookText(b, CH.chapter||'all'), 14000) : '';
+    const hist = CH.msgs.slice(-8).map(m=>(m.role==='user'?'الطالب: ':'المساعد: ')+m.text).join('\n');
+    const prompt = (ctx? 'نص الكتاب:\n"""\n'+ctx+'\n"""\n\n':'') + 'المحادثة:\n'+hist+'\n\nجاوب سؤال الطالب الأخير بدقة وبساطة، واعتمد على نص الكتاب لو موجود. لو السؤال مش في الكتاب قول كده وقول المعلومة العامة باختصار.';
+    const ans=await gemini(prompt,{system:sysPrompt(), temp:.6, max:2048});
+    CH.msgs.push({role:'ai',text:ans});
+    const tp=$('#typing'); if(tp) tp.outerHTML='<div class="msg ai">'+esc(ans)+'</div>';
+    if(log) log.scrollTop=log.scrollHeight;
+    saveChat();
+  }catch(e){
+    const tp=$('#typing'); const msg=aiError(e);
+    if(tp) tp.outerHTML='<div class="msg ai">'+esc(msg)+'</div>';
+    CH.msgs.push({role:'ai',text:msg});
+  }
+}
+function saveChat(){
+  if(!CH.msgs.length) return;
+  const b=S.books.find(x=>x.id===CH.bookId);
+  if(!CH.chatId){ CH.chatId=uid(); }
+  const rec={id:CH.chatId, bookId:CH.bookId, title:(b? b.title.slice(0,40):'شريك دراسي')+' — '+(CH.msgs.find(m=>m.role==='user')||{text:''}).text.slice(0,30), msgs:CH.msgs.slice(-40), ts:Date.now()};
+  const i=S.chats.findIndex(c=>c.id===CH.chatId);
+  if(i>=0) S.chats[i]=rec; else S.chats.push(rec);
+  save();
+}
+
+/* ============================================================
+   WEAK POINTS
+   ============================================================ */
+function viewWeak(){
+  const list=S.weak.filter(w=>!w.done).sort((a,b)=>b.severity-a.severity);
+  const done=S.weak.filter(w=>w.done);
+  return `
+  <div class="row between"><h1>${t('weak')}</h1>
+    <div class="row"><button class="btn" data-act="addWeakModal">${ic('plus',18)} ضيف نقطة ضعف</button>
+    <button class="btn primary" data-act="treatWeak">${ic('wand',18)} خطة علاج</button></div></div>
+  <p class="muted tiny">البرنامج بيسجل كل سؤال بتغلط فيه تلقائيًا ويبني منه خريطة نقاط ضعفك.</p>
+  ${list.length? list.map(w=>`
+    <div class="weak">
+      <div class="sev">${[1,2,3,4,5].map(n=>`<i class="${n<=w.severity?'on':''}"></i>`).join('')}</div>
+      <div style="flex:1;min-width:0">
+        <b>${esc(w.topic)}</b>
+        <div class="tiny muted">${esc(bookName(w.bookId))} · ${w.errors||1} مرة غلط · ${arDate(w.created)}</div>
+      </div>
+      <div class="row">
+        <button class="btn sm" data-act="drillWeak" data-id="${w.id}">${ic('play',14)} تدريب</button>
+        <button class="btn sm ghost" data-act="doneWeak" data-id="${w.id}">${ic('check',14)}</button>
+        <button class="btn sm ghost" data-act="delWeak" data-id="${w.id}">${ic('trash',14)}</button>
+      </div>
+    </div>`).join('') : `<div class="empty card">${ic('check',54)}<p>مفيش نقاط ضعف مسجلة. اعمل كويز والبرنامج هيسجل اللي بتغلط فيه.</p></div>`}
+  ${done.length? `<h3 style="margin-top:22px">تمت مراجعتها (${done.length})</h3>${done.slice(-6).map(w=>`<div class="weak" style="opacity:.6"><div class="sev"></div><div style="flex:1"><b>${esc(w.topic)}</b><div class="tiny muted">تمت</div></div><button class="btn sm ghost" data-act="undoneWeak" data-id="${w.id}">${ic('refresh',14)}</button></div>`).join('')}`:''}
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+function bookName(id){ const b=S.books.find(x=>x.id===id); return b? b.title : 'عام'; }
+function addWeak(topic, bookId, sev){
+  const ex=S.weak.find(w=>norm(w.topic)===norm(topic) && w.bookId===bookId);
+  if(ex){ ex.errors=(ex.errors||1)+1; ex.severity=clamp((ex.severity||1)+1,1,5); ex.done=false; }
+  else S.weak.push({id:uid(), topic, bookId:bookId||'', severity:sev||2, errors:1, created:Date.now(), done:false});
+  save();
+}
+function addWeakModal(){
+  modal(`<h2>نقطة ضعف جديدة</h2>
+  <div class="field"><label class="lbl">الموضوع</label><input class="input" id="wT" placeholder="مثال: الإنتروبي / القواعد النحوية"></div>
+  <div class="field"><label class="lbl">الكتاب</label><select class="select" id="wB"><option value="">عام</option>${S.books.map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join('')}</select></div>
+  <div class="field"><label class="lbl">شدة الضعف (١-٥)</label><input class="input" id="wS" type="range" min="1" max="5" value="3" oninput="this.nextElementSibling.textContent=this.value"><div class="tiny">3</div></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn primary" id="wSave">حفظ</button></div>`, m=>{
+    m.querySelector('#wSave').onclick=()=>{
+      const tp=m.querySelector('#wT').value.trim(); if(!tp){ toast('اكتب الموضوع','bad'); return; }
+      addWeak(tp, m.querySelector('#wB').value, +m.querySelector('#wS').value);
+      closeModal(); render(); toast('اتسجلت ✅','ok');
+    };
+  });
+}
+async function treatWeakPlan(){
+  const list=S.weak.filter(w=>!w.done).sort((a,b)=>b.severity-a.severity);
+  if(!list.length){ toast('مفيش نقاط ضعف','bad'); return; }
+  const topics=list.map((w,i)=>(i+1)+'. '+w.topic+' (شدة '+w.severity+'/5، '+bookName(w.bookId)+')').join('\n');
+  modal(`<h2>خطة علاج نقاط الضعف</h2><div class="tiny muted">بتتولد من ${list.length} نقطة ضعف مسجلة.</div>
+  <div id="twBody" class="prose" style="margin-top:12px"><span class="typing"><i></i><i></i><i></i></span></div>`);
+  const local='## خطة علاج\n'+list.map((w,i)=>`### ${i+1}. ${w.topic}\n- **المشكلة:** غلطت فيها ${w.errors||1} مرة.\n- **الحل:** راجع الفصل المرتبط، اعمل ٥ فلاش كارد عليها، وبعدها كويز ٥ أسئلة.\n- **الوقت المقترح:** ${w.severity>=4?40:20} دقيقة.`).join('\n\n')
+    +'\n\n## ترتيب الأولويات\n'+list.map((w,i)=>'- '+(i+1)+') '+w.topic+' — شدة '+w.severity+'/5').join('\n');
+  const body=$('#twBody'); if(body) body.innerHTML=md(local);
+  if(hasKey()){
+    try{
+      const ans=await gemini('دي نقاط ضعف طالب:\n'+topics+'\n\nاعمل خطة علاج عملية مرتبة بالأولوية بالعربية: لكل نقطة سبب محتمل، و٣ خطوات محددة للمراجعة، ووقت مقترح، وكيف يتأكد إنه اتقنها. اختتم بجدول مراجعة ٧ أيام.',{system:sysPrompt(),temp:.6});
+      if(body) body.innerHTML=md(ans);
+    }catch(e){ if(body) body.insertAdjacentHTML('afterbegin','<div class="chip warn" style="margin-bottom:8px">'+esc(aiError(e))+'</div>'); }
+  }
+}
+
+/* ============================================================
+   STUDY PLAN
+   ============================================================ */
+function viewPlan(){
+  const p=S.plan;
+  const tasks=(p.tasks||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const byDate={}; tasks.forEach(x=>{ (byDate[x.date]=byDate[x.date]||[]).push(x); });
+  const done=tasks.filter(x=>x.done).length;
+  const daysLeft = p.exam? Math.ceil((new Date(p.exam)-new Date())/864e5) : null;
+  return `
+  <div class="row between"><h1>${t('plan')}</h1>
+    <div class="row"><button class="btn" data-act="planModal">${ic('gear',18)} إعدادات الخطة</button>
+    <button class="btn primary" data-act="genPlan">${ic('wand',18)} ولّد الخطة</button></div></div>
+
+  <div class="grid g4">
+    ${statCard('plan','تاريخ الامتحان', p.exam? new Date(p.exam).toLocaleDateString('ar-EG',{day:'numeric',month:'long'}) : '—')}
+    ${statCard('clock','فاضل', daysLeft!=null? daysLeft+' يوم':'—')}
+    ${statCard('target','ساعات يوميًا', p.hours||0)}
+    ${statCard('check','خلصت', done+'/'+tasks.length)}
+  </div>
+  ${tasks.length? `<div class="card" style="margin-top:14px"><div class="row between"><b>تقدم الخطة</b><span class="tiny muted">${Math.round(done/Math.max(1,tasks.length)*100)}%</span></div>
+    <div class="progress" style="margin-top:8px"><i style="width:${Math.round(done/Math.max(1,tasks.length)*100)}%"></i></div></div>`:''}
+
+  ${Object.keys(byDate).length? Object.entries(byDate).map(([d,items])=>`
+    <h3 style="margin-top:20px">${d===todayKey()? 'النهاردة': arDate(d)} ${items.every(x=>x.done)?'✅':''}</h3>
+    ${items.map(x=>`<div class="task ${x.done?'done':''}">
+      <input type="checkbox" ${x.done?'checked':''} data-act="toggleTask" data-id="${x.id}">
+      <div style="flex:1"><div class="t"><b>${esc(x.title)}</b></div>
+      <div class="tiny muted">${esc(x.subject||'')} · ${x.minutes||30} دقيقة ${x.bookId? '· '+esc(bookName(x.bookId)):''}</div></div>
+      <button class="btn sm ghost" data-act="delTask" data-id="${x.id}">${ic('x',14)}</button>
+    </div>`).join('')}`).join('')
+   : `<div class="empty card">${ic('plan',54)}<p>مفيش خطة لسه. اضغط «إعدادات الخطة» وحدد الامتحان والمواد والساعات، وبعدها «ولّد الخطة».</p></div>`}
+
+  <div class="row" style="margin-top:20px">
+    <button class="btn sm ghost" data-act="printPlan">${ic('print',15)} تصدير الخطة PDF</button>
+    <button class="btn sm ghost" data-act="addTaskModal">${ic('plus',15)} مهمة يدوي</button>
+    <button class="btn sm ghost" data-act="clearPlan">${ic('trash',15)} مسح الخطة</button>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+function planModal(){
+  const p=S.plan;
+  modal(`<h2>إعدادات الخطة</h2>
+  <div class="field"><label class="lbl">تاريخ الامتحان</label><input class="input" type="date" id="pExam" value="${esc(p.exam||'')}"></div>
+  <div class="field"><label class="lbl">ساعات المذاكرة في اليوم</label><input class="input" type="number" id="pHours" min="1" max="12" value="${p.hours||2}"></div>
+  <div class="field"><label class="lbl">المواد (سطر لكل مادة، أو اسم الكتاب)</label><textarea class="textarea" id="pSubs" placeholder="كيمياء&#10;فيزياء&#10;رياضة">${esc((p.subjects||[]).join('\n'))}</textarea></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn primary" id="pSave">حفظ</button></div>`, m=>{
+    m.querySelector('#pSave').onclick=()=>{
+      S.plan.exam=m.querySelector('#pExam').value;
+      S.plan.hours=+m.querySelector('#pHours').value||2;
+      S.plan.subjects=m.querySelector('#pSubs').value.split('\n').map(s=>s.trim()).filter(Boolean);
+      save(); closeModal(); render(); toast('اتحفظت ✅','ok');
+    };
+  });
+}
+async function genPlan(){
+  const p=S.plan;
+  if(!p.exam){ planModal(); toast('حدد تاريخ الامتحان الأول'); return; }
+  const subs = (p.subjects&&p.subjects.length)? p.subjects : S.books.map(b=>b.title);
+  if(!subs.length){ toast('ضيف مواد أو ارفع كتاب','bad'); return; }
+  const days=Math.max(1, Math.ceil((new Date(p.exam)-new Date())/864e5));
+  const tasks=[];
+  const perDay=Math.max(1, Math.round(subs.length));
+  for(let d=0; d<days; d++){
+    const date=new Date(Date.now()+d*864e5); const key=todayKey(date);
+    const sub=subs[d%subs.length];
+    const b=S.books.find(x=>norm(x.title).includes(norm(sub).slice(0,6)));
+    const stage = d%4===0? 'مراجعة أولى' : d%4===1? 'قراءة وملخص' : d%4===2? 'فلاش كارد' : 'كويز وتقييم';
+    tasks.push({id:uid(), date:key, title:sub+' — '+stage, subject:sub, minutes:Math.round(60*(p.hours||2)/perDay), bookId:b?b.id:'', done:false});
+    if(d%7===6) tasks.push({id:uid(), date:key, title:'مراجعة نقاط الضعف', subject:'مراجعة', minutes:30, done:false});
+  }
+  S.plan.tasks=tasks; S.plan.created=Date.now(); save(); render();
+  toast('اتولدت خطة '+tasks.length+' مهمة ✅','ok');
+}
+function addTaskModal(){
+  modal(`<h2>مهمة جديدة</h2>
+  <div class="field"><label class="lbl">العنوان</label><input class="input" id="tT" placeholder="مراجعة الفصل ٣"></div>
+  <div class="field"><label class="lbl">التاريخ</label><input class="input" type="date" id="tD" value="${todayKey()}"></div>
+  <div class="field"><label class="lbl">الدقايق</label><input class="input" type="number" id="tM" value="30"></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn primary" id="tSave">حفظ</button></div>`, m=>{
+    m.querySelector('#tSave').onclick=()=>{
+      const title=m.querySelector('#tT').value.trim(); if(!title){ toast('اكتب العنوان','bad'); return; }
+      S.plan.tasks.push({id:uid(), date:m.querySelector('#tD').value||todayKey(), title, minutes:+m.querySelector('#tM').value||30, done:false});
+      save(); closeModal(); render();
+    };
+  });
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function viewProgress(){
+  const days=[]; for(let i=55;i>=0;i--){ const d=new Date(Date.now()-i*864e5); const st=dayStat(d); days.push({d, v:st.min+st.cards*.5+st.quiz*1.5}); }
+  const max=Math.max(1,...days.map(x=>x.v));
+  const wk=weekSeries(); const wmax=Math.max(1,...wk.map(x=>x.v));
+  const answered=(S.stats.days? Object.values(S.stats.days).reduce((a,d)=>a+(d.correct||0)+(d.wrong||0),0):0);
+  const correct=(S.stats.days? Object.values(S.stats.days).reduce((a,d)=>a+(d.correct||0),0):0);
+  const acc=answered? Math.round(correct/answered*100):0;
+  return `
+  <h1>${t('progress')}</h1>
+  <div class="grid g4">
+    ${statCard('clock','إجمالي الدقايق', S.stats.minutes||0)}
+    ${statCard('fire','أطول سلسلة', S.stats.streak||0)}
+    ${statCard('target','دقة الإجابات', acc+'%')}
+    ${statCard('cards','بطاقات راجعتها', S.cards.reduce((a,c)=>a+(c.correct||0)+(c.wrong||0),0))}
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <b>نشاطك آخر ٧ أيام</b>
+    <div class="bars" style="margin-top:14px">
+      ${wk.map(x=>`<div class="b"><i style="height:${Math.max(4,Math.round(x.v/wmax*100))}%"></i><span>${x.label}</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>خريطة النشاط (٨ أسابيع)</b>
+    <div class="heat" style="margin-top:12px">
+      ${days.map(x=>`<i class="${x.v>max*.66?'l3':x.v>max*.33?'l2':x.v>0?'l1':''}" title="${arDate(x.d)}"></i>`).join('')}
+    </div>
+  </div>
+
+  <h2 style="margin-top:22px">مستواك في كل كتاب</h2>
+  ${S.books.length? S.books.map(b=>{
+    const qs=S.quizzes.filter(q=>q.bookId===b.id).flatMap(q=>q.results||[]);
+    const sc=qs.length? Math.round(qs.reduce((a,r)=>a+r.score/r.total,0)/qs.length*100):0;
+    return `<div class="card flat" style="margin-bottom:10px">
+      <div class="row between"><b>${esc(b.title)}</b><span class="chip ${sc>=70?'ok':sc>=40?'warn':''}">${sc}%</span></div>
+      <div class="progress" style="margin-top:8px"><i style="width:${sc}%"></i></div>
+      <div class="tiny muted" style="margin-top:6px">${S.cards.filter(c=>c.group===b.title).length} بطاقة · ${S.weak.filter(w=>w.bookId===b.id&&!w.done).length} نقطة ضعف</div>
+    </div>`;
+  }).join('') : `<div class="empty card">ارفع كتاب عشان تشوف تقدمك.</div>`}
+
+  <div class="row" style="margin-top:18px">
+    <button class="btn" data-act="printProgress">${ic('print',18)} تقرير PDF</button>
+    <button class="btn ghost" data-act="resetStats">${ic('refresh',18)} تصفير الإحصائيات</button>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function viewSettings(){
+  const s=S.settings;
+  return `
+  <h1>${t('settings')}</h1>
+
+  <div class="card">
+    <div class="row between"><div><b>مفتاح Gemini (مجاني)</b><div class="tiny muted">بيشغّل الشات والشرح وتوليد الأسئلة. المفتاح بيتحفظ على جهازك بس.</div></div>
+      <span class="chip ${hasKey()?'ok':'warn'}">${hasKey()?'متوصل':'مش متوصل'}</span></div>
+    <div class="field" style="margin-top:14px">
+      <label class="lbl">المفتاح</label>
+      <div class="row"><input class="input" id="keyInput" type="password" placeholder="AIza…" value="${esc(s.key||'')}" style="flex:1">
+        <button class="btn sm ghost" data-act="toggleKey">${ic('eye',15)}</button></div>
+      <div class="hint">هاته من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> → Get API key → Create API key. الصقه هنا واضغط حفظ.</div>
+    </div>
+    <div class="row">
+      <button class="btn primary" data-act="saveKey">${ic('save',18)} حفظ المفتاح</button>
+      <button class="btn" data-act="testKey">${ic('check',18)} اختبر الاتصال</button>
+      <button class="btn ghost" data-act="delKey">${ic('trash',18)} حذف</button>
+    </div>
+    <div id="keyMsg" class="tiny" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>الموديل</b>
+    <div class="field" style="margin-top:10px"><select class="select" id="modelSel">
+      ${['gemini-2.5-flash','gemini-2.0-flash','gemini-1.5-flash','gemini-2.5-pro'].map(m=>`<option ${s.model===m?'selected':''}>${m}</option>`).join('')}
+    </select><div class="hint">لو موديل رفض، جرّب gemini-2.0-flash.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>اللغة والمظهر</b>
+    <div class="grid g3" style="margin-top:12px">
+      <div><label class="lbl">اللغة</label><select class="select" id="langSel">
+        ${LANGS.map(l=>`<option value="${l.c}" ${s.lang===l.c?'selected':''}>${l.n}</option>`).join('')}</select></div>
+      <div><label class="lbl">الثيم</label><select class="select" id="themeSel">
+        <option value="dark" ${s.theme==='dark'?'selected':''}>ليلي</option>
+        <option value="light" ${s.theme==='light'?'selected':''}>نهاري</option>
+        <option value="sepia" ${s.theme==='sepia'?'selected':''}>دافئ</option></select></div>
+      <div><label class="lbl">حجم الخط</label><select class="select" id="fsSel">
+        ${[14,15,16,17,18,20].map(n=>`<option value="${n}" ${s.fs===n?'selected':''}>${n}px</option>`).join('')}</select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label class="lbl">هدفك (يظهر في الرئيسية)</label>
+      <input class="input" id="goalInput" value="${esc(s.goal||'')}" placeholder="مثال: أجيب ٩٠٪ في الكيمياء"></div>
+    <button class="btn primary" data-act="savePrefs">${ic('save',18)} حفظ الإعدادات</button>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>بياناتك</b>
+    <div class="hint">كل حاجة محفوظة على جهازك (المتصفح). اعمل نسخة احتياطية قبل أي تحديث.</div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" data-act="backup">${ic('download',18)} نسخة احتياطية</button>
+      <button class="btn" data-act="restore">${ic('upload',18)} استرجاع</button>
+      <button class="btn ghost" data-act="replayOnboard">${ic('eye',18)} الجولة التعريفية</button>
+      <button class="btn danger" data-act="wipe">${ic('trash',18)} مسح كل البيانات</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="row between"><div><b>مذاكرتي v1.0</b><div class="tiny muted">صنع بواسطة ياسين حسام · ملف واحد · يعمل أوفلاين</div></div>
+    <button class="btn sm" data-act="go" data-view="features">${ic('star',15)} الـ200 ميزة</button></div>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   FEATURES (200)
+   ============================================================ */
+const FEATURES=[
+ ['الرفع والمكتبة',[
+ 'رفع ملف PDF وتحويله لنص','رفع ملف TXT أو MD','لصق نص مباشرة بدون ملف','سحب وإفلات الملف على الصفحة','مكتبة كتب غير محدودة',
+ 'تقسيم الكتاب لفصول تلقائيًا من عناوينه','لو مفيش عناوين: تقسيم لأجزاء متساوية','إعادة تسمية أي كتاب','حذف كتاب مع كل بياناته',
+ 'عدد كلمات الكتاب','عدد كلمات كل فصل','وقت قراءة تقديري لكل فصل','عرض الفصل كامل في نافذة قراءة','حفظ كل حاجة على الجهاز',
+ 'استرجاع الكتب بعد قفل البرنامج','تنبيه لو مساحة التخزين امتلت','تصدير كتاب كملف JSON','بحث داخل الكتاب','قائمة فصول للتنقل السريع',
+ 'أول حرف من الكتاب كغلاف مصغر','تاريخ إضافة الكتاب','عدّاد بطاقات وكويزات لكل كتاب','عدّاد نقاط الضعف لكل كتاب','فتح آخر كتاب بضغطة من الرئيسية','تأكيد قبل أي حذف']],
+ ['الأوضاع الدراسية والذكاء الاصطناعي',[
+ 'وضع شرح كامل (٥ أوضاع في ناتج واحد)','فكرة عامة عن الفصل','شرح تفصيلي بعناوين فرعية','نقاط رئيسية مرقمة','كويز سريع داخل الشرح',
+ 'فلاش كارد داخل الشرح','ملخص احترافي','ملخص قصير جدًا','ملخص مفصّل','كلمات ومصطلحات مهمة بمعناها','أسئلة متوقعة في الامتحان',
+ 'أسئلة مقالية مع إجابة نموذجية','النقاط اللي المصحح بيدور عليها','نصائح للإجابة على الأسئلة المقالية','خريطة ذهنية نصية','العلاقات بين فروع الخريطة',
+ 'توليد فلاش كارد من النص','توليد كويز من النص','اختيار النطاق: الكتاب كله أو فصل واحد','اختيار عدد الأسئلة أو البطاقات','اختيار مستوى الصعوبة',
+ 'اختيار مستوى التفصيل','إعادة توليد الناتج بضغطة','نسخ الناتج','حفظ الناتج في سجل النواتج','تصدير الناتج PDF','سجل آخر ٤٠ ناتج',
+ 'كل الأوضاع تشتغل بمفتاح Gemini','بديل محلي لكل وضع لما مفيش مفتاح','تنبيه واضح: إيه اللي محتاج مفتاح وإيه اللي شغال أوفلاين']],
+ ['الفلاش كارد',[
+ 'إنشاء بطاقة يدوي','توليد بطاقات من أي فصل','مجموعات بطاقات باسم الكتاب','مراجعة بالتقليب سؤال/جواب','زرار «عارفها» و«مش عارفها»',
+ 'مراجعة متباعدة تلقائية بـ٧ مستويات','تاريخ استحقاق لكل بطاقة','عدّاد البطاقات المستحقة النهاردة','مراجعة مجموعة معينة','مراجعة كل البطاقات عشوائي',
+ 'عدّاد إتقان البطاقة','تسجيل عدد مرات الخطأ','قسم البطاقات الصعبة','نطق البطاقة بالصوت','قائمة بطاقات المجموعة','بحث داخل البطاقات',
+ 'حذف بطاقة','حذف مجموعة كاملة','تصدير البطاقات CSV','استيراد بطاقات CSV','إضافة كل بطاقات ناتج مرة واحدة','مراجعة بطاقات ناتج معين فورًا',
+ 'شريط تقدم المراجعة','شاشة تهنئة بعد إنهاء المراجعة','عدّاد إجمالي البطاقات','عدّاد البطاقات المتقنة','تحديث الإحصائيات مع كل مراجعة',
+ 'البطاقات محفوظة أوفلاين','مراجعة بدون نت خالص','مجموعات منفصلة لكل مادة']],
+ ['الكويز',[
+ 'كويز اختيار من متعدد','كويز مولّد بالذكاء الاصطناعي','كويز محلي بدون نت','كويز سريع ٥ أسئلة','اختيار عدد الأسئلة من ٥ لـ٢٠',
+ 'اختيار مستوى الصعوبة','تصحيح فوري بعد كل سؤال','شرح سبب الإجابة','مؤقت للكويز','شريط تقدم الأسئلة','النتيجة بالنسبة','رسالة تشجيع حسب النتيجة',
+ 'مراجعة الأخطاء بعد الكويز','إعادة الأسئلة الغلط بس','زرار «اسأل ليه» على أي سؤال غلط','حفظ الكويز للاستخدام بعدين','تشغيل كويز محفوظ','حذف كويز',
+ 'سجل كل الكويزات','متوسط النتائج','أفضل نتيجة','عدد الأسئلة اللي اتجاوبت','تسجيل النتيجة في التقدم','تحويل الأخطاء لنقاط ضعف تلقائي',
+ 'كويز من فصل محدد','كويز من الكتاب كله','حفظ نتيجة كل محاولة','خروج آمن من الكويز','أسئلة بمصطلحات من النص نفسه','شغال على الموبايل واللابتوب']],
+ ['نقاط الضعف والتقدم',[
+ 'لوحة نقاط ضعف','تسجيل تلقائي من أخطاء الكويز','إضافة نقطة ضعف يدوي','شدة الضعف من ١ لـ٥','عدّاد مرات الغلط','زيادة الشدة مع كل غلطة',
+ 'تعليم نقطة ضعف كـ«تمت»','رجوع نقطة ضعف تمت','حذف نقطة ضعف','خطة علاج لكل نقاط الضعف','أولويات مرتبة بالشدة','اقتراح وقت مراجعة لكل نقطة',
+ 'تدريب مخصص على نقطة ضعف','إحصائيات يومية','سلسلة الأيام المتواصلة','دقايق المذاكرة','دقة الإجابات','رسم بياني لآخر ٧ أيام','خريطة نشاط ٨ أسابيع',
+ 'مستوى كل كتاب بالنسبة','عدد البطاقات لكل كتاب','عدد نقاط الضعف لكل كتاب','تقرير PDF للتقدم','تصفير الإحصائيات','كل الأرقام على الصفحة الرئيسية']],
+ ['خطة المذاكرة',[
+ 'تحديد تاريخ الامتحان','عدّاد الأيام الفاضلة','تحديد ساعات المذاكرة اليومية','تحديد المواد','توليد خطة تلقائيًا','توزيع المواد على الأيام',
+ '٤ مراحل لكل مادة (مراجعة/قراءة/بطاقات/كويز)','يوم مراجعة نقاط ضعف كل أسبوع','مهام قابلة للتشيك','إضافة مهمة يدوي','حذف مهمة','مهام النهاردة في الرئيسية',
+ 'نسبة تقدم الخطة','تجميع المهام بالتاريخ','تصدير الخطة PDF','مسح الخطة','ربط المهمة بكتاب','مدة كل مهمة بالدقايق','الخطة محفوظة أوفلاين','تعديل الخطة في أي وقت']],
+ ['الشات',[
+ 'شات مع الكتاب','شات بدون كتاب (شريك دراسي)','اختيار الكتاب من قائمة','سياق الكتاب بيتبعت للموديل','اختيار الفصل كسياق','اقتراحات أسئلة جاهزة',
+ 'إدخال صوتي','حفظ المحادثة تلقائيًا','قائمة المحادثات المحفوظة','فتح محادثة قديمة','حذف محادثة','مؤشر «بيفكر…»','رسائل خطأ واضحة بالعربي',
+ 'شات شغال على الموبايل','بيقولك لو المعلومة مش في الكتاب']],
+ ['الواجهة والتصدير والإعدادات',[
+ 'تصميم عربي RTL كامل','٣ لغات: عربي/إنجليزي/فرنسي','تبديل اتجاه الصفحة تلقائيًا','الوضع الليلي','الوضع النهاري','ثيم دافئ',
+ 'حجم خط قابل للتغيير','شاشة سبلاش «صنع بواسطة ياسين حسام»','كريدت في كل صفحة','تنقل جانبي على اللابتوب','تنقل سفلي على الموبايل',
+ 'تصميم متوافق مع كل الشاشات','تصدير أي ناتج PDF','نسخ أي ناتج','إعدادات مفتاح Gemini','اختبار المفتاح','اختيار موديل Gemini',
+ 'إخفاء وإظهار المفتاح','حذف المفتاح','نسخة احتياطية JSON لكل البيانات','استرجاع نسخة احتياطية','مسح كل البيانات','قائمة الـ٢٠٠ ميزة جوه البرنامج',
+ 'صفحة مساعدة وشرح سريع','يعمل بدون نت (كل حاجة محلية ما عدا الذكاء الاصطناعي)']]
+];
+function viewFeatures(){
+  let n=0;
+  const total=FEATURES.reduce((a,g)=>a+g[1].length,0);
+  return `
+  <h1>الميزات (${total})</h1>
+  <p class="muted">كل الميزات دي جوه الملف الواحد. اللي محتاج مفتاح Gemini مكتوب جنبه 🤖، والباقي شغال أوفلاين.</p>
+  ${FEATURES.map(g=>`<div class="card" style="margin-top:14px">
+    <div class="row between"><h2 style="margin:0">${esc(g[0])}</h2><span class="chip">${g[1].length} ميزة</span></div>
+    <div class="list-num" style="margin-top:12px">${g[1].map(x=>{ n++; return `<div class="fi"><b>${n}</b><span>${esc(x)}</span></div>`; }).join('')}</div>
+  </div>`).join('')}
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   HELP
+   ============================================================ */
+function viewHelp(){
+  return `
+  <h1>مساعدة سريعة</h1>
+  <div class="card"><h2>ابدأ في ٣ خطوات</h2>
+    <ol style="line-height:2.2;padding-inline-start:1.2em">
+      <li><b>ارفع كتاب</b> (PDF أو TXT) أو الصق نص من مكتبتي.</li>
+      <li><b>اختار وضع</b>: شرح، ملخص، أسئلة مقالية، فلاش كارد، كويز، خريطة ذهنية.</li>
+      <li><b>ذاكر</b>: راجع البطاقات، اعمل كويز، وشوف نقاط ضعفك وخطتك في «تقدمي».</li>
+    </ol>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>مفتاح Gemini</h2>
+    <p>الوظائف الذكية (شات، شرح، توليد أسئلة) محتاجة مفتاح مجاني من Google AI Studio. من غير مفتاح البرنامج شغال بالأوضاع المحلية: استخراج النص، ملخص استخراجي، كويز من النص، فلاش كارد، خطة مذاكرة، تصدير PDF.</p>
+    <p class="tiny muted">خطوات: افتح <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> → Create API key → انسخ المفتاح → الإعدادات → الصقه → حفظ → اختبر الاتصال.</p>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>أسئلة شائعة</h2>
+    <p><b>البرنامج محتاج نت؟</b> لأ، إلا الوظائف الذكية ورفع PDF أول مرة.</p>
+    <p><b>بياناتي فين؟</b> على جهازك في المتصفح. اعمل نسخة احتياطية من الإعدادات.</p>
+    <p><b>ينفع على الموبايل؟</b> أيوه، افتح الملف من Chrome واضغط «إضافة للشاشة الرئيسية».</p>
+    <p><b>ليه الكويز مش دقيق؟</b> الوضع المحلي بيبني أسئلة من النص مباشرة. مع مفتاح Gemini الأسئلة أدق بكتير.</p>
+  </div>
+  <div class="footer-credit">صنع بواسطة <b>ياسين حسام</b></div>`;
+}
+
+/* ============================================================
+   FILES / PDF
+   ============================================================ */
+function pickFile(accept, cb){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept=accept||'.pdf,.txt,.md,.csv,application/pdf,text/plain';
+  inp.onchange=()=>{ if(inp.files&&inp.files[0]) cb(inp.files[0]); };
+  inp.click();
+}
+function loadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=()=>{ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(); }catch(e){ rej(e); } };
+    s.onerror=()=>rej(new Error('NOPDFJS'));
+    document.head.appendChild(s);
+  });
+}
+async function extractPdf(file){
+  await loadPdfJs();
+  const buf=await file.arrayBuffer();
+  const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+  let out='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i);
+    const tc=await page.getTextContent();
+    const txt=tc.items.map(it=>it.str).join(' ').replace(/\s+/g,' ');
+    out += (txt.trim()? txt.trim()+'\n\n' : '');
+    if(i%5===0) out += '\n';
+  }
+  return out.trim();
+}
+function addBookFlow(){
+  pickFile('.pdf,.txt,.md,.csv,application/pdf,text/plain', async f=>{
+    const name=f.name.replace(/\.[^.]+$/,'');
+    toast('بيقرأ الملف…');
+    try{
+      let text='';
+      if(/\.pdf$/i.test(f.name)) text=await extractPdf(f);
+      else text=await f.text();
+      if(!text || words(text)<30){ toast('الملف مفيهوش نص كفاية (يمكن سكانر/صور). جرّب تلصق النص يدوي.','bad'); return; }
+      finishBook(name, text);
+    }catch(e){
+      console.error(e);
+      if(String(e.message)==='NOPDFJS'){
+        modal(`<h2>محتاج نت أول مرة</h2><p>قارئ الـPDF بيتحمّل من النت أول مرة. لو مفيش نت، اختار ملف TXT أو الصق النص يدوي.</p>
+        <div class="row" style="justify-content:flex-end"><button class="btn" data-act="pasteText">الصق نص</button><button class="btn primary" data-act="closeModal">تمام</button></div>`);
+      } else {
+        toast('مقدرتش أقرأ الـPDF. جرّب TXT أو الصق النص.','bad');
+      }
+    }
+  });
+}
+function finishBook(title, text){
+  const chs=splitChapters(text);
+  const b={id:uid(), title:title||'كتاب جديد', chapters:chs, words:words(text), created:Date.now()};
+  if(text.length>400000) toast('الكتاب كبير — ممكن التخزين يمتلي.','bad');
+  S.books.push(b); save(); go('book',{id:b.id});
+  toast('اتضاف «'+b.title+'» — '+chs.length+' فصل ✅','ok');
+}
+function pasteTextFlow(){
+  modal(`<h2>الصق نص الكتاب</h2>
+  <div class="field"><label class="lbl">اسم الكتاب / الفصل</label><input class="input" id="pTitle" placeholder="مثال: كيمياء — الفصل الثالث"></div>
+  <div class="field"><label class="lbl">النص</label><textarea class="textarea" id="pText" style="min-height:220px" placeholder="الصق هنا…"></textarea>
+  <div class="hint">لو النص فيه عناوين زي «الفصل الأول» أو «الباب ٢» هيقسمها فصول لوحده.</div></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn primary" id="pOk">أضف الكتاب</button></div>`, m=>{
+    m.querySelector('#pOk').onclick=()=>{
+      const tx=m.querySelector('#pText').value.trim();
+      if(words(tx)<30){ toast('النص قصير جدًا','bad'); return; }
+      const ti=m.querySelector('#pTitle').value.trim()||'نص جديد';
+      closeModal(); finishBook(ti, tx);
+    };
+  });
+}
+function readChapterModal(bookId, i){
+  const b=S.books.find(x=>x.id===bookId); if(!b) return;
+  const c=b.chapters[+i]; if(!c) return;
+  modal(`<div class="row between"><h2 style="margin:0">${esc(c.title)}</h2>
+    <button class="btn sm ghost" data-act="closeModal">${ic('x',15)}</button></div>
+  <div class="row" style="margin:10px 0">
+    <button class="btn sm" data-act="modeFromChapter" data-book="${b.id}" data-ch="${i}" data-mode="explain">${ic('brain',15)} شرح</button>
+    <button class="btn sm" data-act="modeFromChapter" data-book="${b.id}" data-ch="${i}" data-mode="summary">${ic('list',15)} ملخص</button>
+    <button class="btn sm" data-act="modeFromChapter" data-book="${b.id}" data-ch="${i}" data-mode="cards">${ic('cards',15)} بطاقات</button>
+    <button class="btn sm" data-act="modeFromChapter" data-book="${b.id}" data-ch="${i}" data-mode="quiz">${ic('quiz',15)} كويز</button>
+  </div>
+  <div class="prose" style="max-height:60vh;overflow:auto">${esc(c.text).split(/\n{2,}/).map(p=>'<p>'+p+'</p>').join('')}</div>`);
+}
+
+/* ============================================================
+   EXPORT / PRINT
+   ============================================================ */
+function printHTML(title, bodyHtml){
+  const pa=$('#printArea');
+  pa.innerHTML='<div class="print-head"><b style="font-size:18px">'+esc(title)+'</b><div style="font-size:12px">مذاكرتي — صنع بواسطة ياسين حسام</div></div>'+bodyHtml;
+  setTimeout(()=>{ window.print(); }, 120);
+}
+function printCurrentOutput(){
+  const prose=$('#prose');
+  if(!prose){ toast('مفيش ناتج للتصدير','bad'); return; }
+  printHTML((LASTRUN? MODES[LASTRUN.mode].n+' — '+LASTRUN.scopeName : 'مذاكرتي'), prose.innerHTML);
+}
+
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+function onboard(){
+  const steps=[
+    {i:'lib', t:'١) ارفع كتابك', d:'PDF أو TXT أو الصق نص. البرنامج بيقسمه فصول لوحده ويحفظه على جهازك.'},
+    {i:'brain', t:'٢) اختار وضع', d:'شرح كامل، ملخص، أسئلة مقالية، فلاش كارد، كويز، خريطة ذهنية — ٦ أوضاع.'},
+    {i:'quiz', t:'٣) اختبر نفسك', d:'كل غلطة بتتسجل تلقائيًا في نقاط الضعف، والبرنامج يبني منها خطة علاج.'},
+    {i:'gear', t:'٤) ضيف مفتاح Gemini', d:'مجاني من Google AI Studio. من غيره البرنامج شغال بالأوضاع المحلية بدون نت.'}
+  ];
+  let k=0;
+  const draw=()=>{
+    const s=steps[k];
+    modal(`<div class="center"><div style="width:64px;height:64px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;background:var(--grad);color:#08101f">${ic(s.i,30)}</div>
+      <h2>${s.t}</h2><p class="muted">${s.d}</p>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        ${k>0?'<button class="btn ghost" id="obPrev">السابق</button>':''}
+        <button class="btn primary" id="obNext">${k<steps.length-1?'التالي':'يلا نبدأ'}</button>
+        <button class="btn ghost" data-act="closeModal">تخطي</button>
+      </div>
+      <div class="tiny muted" style="margin-top:12px">${k+1} / ${steps.length}</div></div>`, m=>{
+      const nx=m.querySelector('#obNext'); if(nx) nx.onclick=()=>{ if(k<steps.length-1){ k++; draw(); } else { closeModal(); S.seen.onboard=true; save(); } };
+      const pv=m.querySelector('#obPrev'); if(pv) pv.onclick=()=>{ k--; draw(); };
+    });
+  };
+  draw();
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function searchModal(){
+  modal(`<h2>بحث</h2><input class="input" id="sq" placeholder="اكتب كلمة… (اسم كتاب، بطاقة، نقطة ضعف)" autofocus>
+  <div id="sres" style="margin-top:14px"></div>`, m=>{
+    const inp=m.querySelector('#sq');
+    inp.focus();
+    inp.addEventListener('input',()=>{
+      const q=norm(inp.value); const box=m.querySelector('#sres');
+      if(q.length<2){ box.innerHTML='<div class="tiny muted">اكتب حرفين على الأقل…</div>'; return; }
+      const hits=[];
+      S.books.forEach(b=>{ if(norm(b.title).includes(q)) hits.push({t:'كتاب', n:b.title, a:'openBook', id:b.id}); });
+      S.cards.forEach(c=>{ if(norm(c.front).includes(q)||norm(c.back).includes(q)) hits.push({t:'بطاقة', n:c.front}); });
+      S.weak.forEach(w=>{ if(norm(w.topic).includes(q)) hits.push({t:'نقطة ضعف', n:w.topic}); });
+      S.outputs.forEach((o,i)=>{ if(norm(o.title||'').includes(q)) hits.push({t:'ناتج', n:o.title, a:'openResult', i}); });
+      box.innerHTML = hits.length? hits.slice(0,20).map(h=>`<div class="fi" ${h.a?`data-act="${h.a}" data-id="${h.id||''}" data-i="${h.i!=null?h.i:''}"`:''} style="cursor:pointer">
+        <b>${esc(h.t)}</b><span>${esc(h.n)}</span></div>`).join('') : '<div class="tiny muted">مفيش نتائج</div>';
+    });
+  });
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+const ACTIONS={
+  go:(el,p)=>{ closeModal(); go(p.view, p.id? {id:p.id}:{}); },
+  menu:()=>{ const sb=$('#sidebar'); sb.classList.toggle('open');
+    if(sb.classList.contains('open')){ const sc=document.createElement('div'); sc.className='scrim'; sc.onclick=()=>{ sb.classList.remove('open'); sc.remove(); }; document.body.appendChild(sc); }
+    else { const sc=$('.scrim'); if(sc) sc.remove(); } },
+  theme:()=>{ S.settings.theme = S.settings.theme==='dark'?'light': S.settings.theme==='light'?'sepia':'dark'; save(); applyTheme(); toast('الثيم: '+({dark:'ليلي',light:'نهاري',sepia:'دافئ'})[S.settings.theme]); },
+  search:()=>searchModal(),
+  addBook:()=>addBookFlow(),
+  pasteText:()=>{ closeModal(); pasteTextFlow(); },
+  openBook:(el,p)=>{ const b=S.books.find(x=>x.id===p.id); if(b) go('book',{id:b.id}); },
+  pickMode:(el,p)=>{ if(p.mode==='chat'){ CH.bookId=p.book||S.books[0]&&S.books[0].id||''; go('chat'); return; } go('mode',{mode:p.mode, book:p.book|| (S.books[S.books.length-1]||{}).id}); },
+  readChapter:(el,p)=>readChapterModal(p.book,p.ch),
+  modeFromChapter:(el,p)=>{ closeModal(); go('mode',{mode:p.mode, book:p.book, ch:p.ch}); },
+  renameBook:(el,p)=>{ const b=S.books.find(x=>x.id===p.id); if(!b) return;
+    modal(`<h2>تعديل اسم الكتاب</h2><input class="input" id="rn" value="${esc(b.title)}">
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" data-act="closeModal">إلغاء</button><button class="btn primary" id="rnOk">حفظ</button></div>`, m=>{
+      m.querySelector('#rnOk').onclick=()=>{ const v=m.querySelector('#rn').value.trim(); if(v){ b.title=v; save(); closeModal(); render(); } };
+    }); },
+  delBook:(el,p)=>{ const b=S.books.find(x=>x.id===p.id); if(!b) return;
+    confirmBox('هتحذف «'+b.title+'» وكل بطاقاته وكويزاته. متأكد؟',()=>{
+      S.books=S.books.filter(x=>x.id!==b.id); S.cards=S.cards.filter(c=>c.bookId!==b.id);
+      S.quizzes=S.quizzes.filter(q=>q.bookId!==b.id); S.weak=S.weak.filter(w=>w.bookId!==b.id);
+      save(); go('library'); toast('اتحذف','ok');
+    }); },
+  exportBook:(el,p)=>{ const b=S.books.find(x=>x.id===p.id); if(b) downloadJSON(b.title+'.json', b); },
+  runMode:(el,p)=>runMode(p.mode, p.book),
+  retryOut:()=>{ if(LASTRUN) runMode(LASTRUN.mode, LASTRUN.bookId); },
+  copyOut:()=>{ const pr=$('#prose'); if(pr) copyText(pr.innerText); },
+  printOut:()=>printCurrentOutput(),
+  saveOut:()=>outputsModal(),
+  openResult:(el,p)=>{ closeModal(); go('result',{i:p.i}); },
+  addAllCards:(el,p)=>{ const o=S.outputs[+p.i]; if(!o||!o.cards) return;
+    const g=LASTRUN? LASTRUN.scopeName : 'عام';
+    o.cards.forEach(c=>S.cards.push({id:uid(), front:c.front, back:c.back, group:g, box:0, due:Date.now(), correct:0, wrong:0, created:Date.now()}));
+    save(); toast('اتضافوا '+o.cards.length+' بطاقة ✅','ok'); },
+  studyTheseCards:(el,p)=>{ const o=S.outputs[+p.i]; if(!o||!o.cards) return;
+    const g=LASTRUN? LASTRUN.scopeName : 'عام';
+    o.cards.forEach(c=>S.cards.push({id:uid(), front:c.front, back:c.back, group:g, box:0, due:Date.now(), correct:0, wrong:0, created:Date.now()}));
+    save(); startCards('group', g); },
+  startQuizFrom:(el,p)=>{ const o=S.outputs[+p.i]; if(o&&o.questions) startQuiz(o.questions, o.title, LASTRUN?LASTRUN.bookId:''); },
+  saveQuiz:(el,p)=>{ const o=S.outputs[+p.i]; if(!o||!o.questions) return;
+    S.quizzes.push({id:uid(), title:o.title||'كويز', bookId:LASTRUN?LASTRUN.bookId:'', questions:o.questions, results:[], ts:Date.now()});
+    save(); toast('الكويز اتحفظ ✅','ok'); },
+  newCard:()=>newCardModal(),
+  genCards:()=>{ if(!S.books.length){ addBookFlow(); return; } go('mode',{mode:'cards', book:S.books[S.books.length-1].id}); },
+  startCards:(el,p)=>{ startCards(p.mode||'due', p.group); },
+  listCards:(el,p)=>cardsListModal(p.group),
+  delGroup:(el,p)=>confirmBox('هتحذف كل بطاقات «'+p.group+'»؟',()=>{ S.cards=S.cards.filter(c=>c.group!==p.group); save(); render(); }),
+  delCard:(el,p)=>{ S.cards=S.cards.filter(c=>c.id!==p.id); save(); render(); toast('اتحذفت','ok'); },
+  flipCard:()=>{ FC.flipped=!FC.flipped; const f=$('.fc'); if(f) f.classList.toggle('flipped'); },
+  cardAnswer:(el,p)=>cardAnswer(p.ok==='1'),
+  speakCard:()=>{ const c=FC.list[FC.i]; if(!c) return; speak(c.front+' . '+c.back); },
+  exportCSV:()=>{ const rows=[['front','back','group']].concat(S.cards.map(c=>[c.front,c.back,c.group]));
+    const csv=rows.map(r=>r.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\n');
+    downloadText('mozakrati-cards.csv', '\ufeff'+csv); },
+  importCSV:()=>pickFile('.csv,text/csv', async f=>{ const txt=await f.text();
+    const lines=txt.split(/\r?\n/).filter(Boolean); let n=0;
+    lines.forEach((l,i)=>{ if(i===0 && /front/i.test(l)) return; const parts=l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];
+      const cells=parts.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"').trim());
+      if(cells[0]&&cells[1]){ S.cards.push({id:uid(),front:cells[0],back:cells[1],group:cells[2]||'مستورد',box:0,due:Date.now(),correct:0,wrong:0,created:Date.now()}); n++; } });
+    save(); render(); toast('اتضافوا '+n+' بطاقة','ok'); }),
+  quickQuiz:()=>{ if(!S.books.length){ addBookFlow(); return; }
+    const b=S.books[S.books.length-1]; const qs=localQuiz(bookText(b,'all'),5);
+    if(!qs.length){ toast('النص مش كفاية','bad'); return; } startQuiz(qs,'كويز سريع — '+b.title, b.id); },
+  genQuiz:()=>{ if(!S.books.length){ addBookFlow(); return; } go('mode',{mode:'quiz', book:S.books[S.books.length-1].id}); },
+  runSavedQuiz:(el,p)=>{ const q=S.quizzes.find(x=>x.id===p.id); if(q) startQuiz(q.questions, q.title, q.bookId); },
+  delQuiz:(el,p)=>confirmBox('تحذف الكويز ده؟',()=>{ S.quizzes=S.quizzes.filter(q=>q.id!==p.id); save(); render(); }),
+  pickOpt:(el,p)=>{ const j=+p.j; if(QZ.ans[QZ.i]!=null) return; QZ.ans[QZ.i]=j;
+    const q=QZ.qs[QZ.i]; bump(j===q.answer?{correct:1}:{wrong:1});
+    if(j!==q.answer) addWeak(q.topic||q.q.slice(0,40), QZ.bookId, 2);
+    $('#main').innerHTML=viewQuizRun(); },
+  nextQ:()=>{ if(QZ.i+1<QZ.qs.length){ QZ.i++; $('#main').innerHTML=viewQuizRun(); } else { QZ.active=false; QZ.done=true; $('#main').innerHTML=viewQuizDone(); } },
+  quitQuiz:()=>{ QZ=null; go('quiz'); },
+  saveQuizResult:()=>{ const total=QZ.qs.length, score=QZ.ans.filter((a,i)=>a===QZ.qs[i].answer).length;
+    let q=S.quizzes.find(x=>x.title===QZ.title);
+    if(!q){ q={id:uid(), title:QZ.title, bookId:QZ.bookId, questions:QZ.qs, results:[], ts:Date.now()}; S.quizzes.push(q); }
+    q.results.push({date:Date.now(), score, total}); save(); bump({quiz:1});
+    toast('النتيجة اتحفظت ✅','ok'); },
+  retryWrong:()=>{ const wrong=QZ.qs.filter((q,i)=>QZ.ans[i]!==q.answer); startQuiz(wrong, 'إعادة الأخطاء — '+QZ.title, QZ.bookId); },
+  askWhy:(el,p)=>{ go('chat'); setTimeout(()=>{ CH.msgs.push({role:'user',text:'ليه إجابة: '+p.q+'؟ اشرحلي بالتفصيل.'}); render(); chatSend(); }, 100); },
+  addWeak:(el,p)=>{ addWeak(p.topic||'عام', QZ?QZ.bookId:'', 3); toast('اتضافت لنقاط الضعف ✅','ok'); },
+  addWeakModal:()=>addWeakModal(),
+  treatWeak:()=>treatWeakPlan(),
+  doneWeak:(el,p)=>{ const w=S.weak.find(x=>x.id===p.id); if(w){ w.done=true; save(); render(); } },
+  undoneWeak:(el,p)=>{ const w=S.weak.find(x=>x.id===p.id); if(w){ w.done=false; save(); render(); } },
+  delWeak:(el,p)=>{ S.weak=S.weak.filter(x=>x.id!==p.id); save(); render(); },
+  drillWeak:(el,p)=>{ const w=S.weak.find(x=>x.id===p.id); if(!w) return;
+    const b=S.books.find(x=>x.id===w.bookId)||S.books[0];
+    if(!b){ toast('ارفع كتاب الأول','bad'); return; }
+    const text=bookText(b,'all'); const rel=sentences(text).filter(s=>norm(s).includes(norm(w.topic).split(' ')[0]));
+    const src=rel.length? rel.join(' ') : text;
+    const qs=localQuiz(src,5);
+    if(qs.length) startQuiz(qs,'تدريب: '+w.topic, b.id); else toast('مقدرتش أعمل تدريب على النقطة دي','bad'); },
+  chatSend:()=>chatSend(),
+  chatQuick:(el,p)=>chatSend(p.q),
+  chatMic:()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ toast('المتصفح ده مش بيدعم الإدخال الصوتي','bad'); return; }
+    const r=new SR(); r.lang=S.settings.lang==='ar'?'ar-EG':'en-US'; r.interimResults=false;
+    r.onresult=e=>{ const txt=e.results[0][0].transcript; chatSend(txt); };
+    r.onerror=()=>toast('مشكلة في المايك','bad'); r.start(); toast('اتكلم…'); },
+  newChat:()=>{ CH.msgs=[]; CH.chatId=''; render(); },
+  loadChat:(el,p)=>{ const c=S.chats.find(x=>x.id===p.id); if(c){ CH.msgs=c.msgs.slice(); CH.bookId=c.bookId||''; CH.chatId=c.id; render(); } },
+  delChat:(el,p)=>{ S.chats=S.chats.filter(c=>c.id!==p.id); save(); render(); },
+  planModal:()=>planModal(),
+  genPlan:()=>genPlan(),
+  toggleTask:(el,p)=>{ const t=(S.plan.tasks||[]).find(x=>x.id===p.id); if(t){ t.done=!t.done; if(t.done) bump({min:t.minutes||30}); save(); render(); } },
+  delTask:(el,p)=>{ S.plan.tasks=(S.plan.tasks||[]).filter(x=>x.id!==p.id); save(); render(); },
+  addTaskModal:()=>addTaskModal(),
+  clearPlan:()=>confirmBox('هتمسح كل مهام الخطة؟',()=>{ S.plan.tasks=[]; save(); render(); }),
+  printPlan:()=>{ const ts=(S.plan.tasks||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+    printHTML('خطة المذاكرة', '<div class="prose">'+ts.map(x=>'<p><b>'+esc(x.date)+'</b> — '+esc(x.title)+' ('+(x.minutes||30)+' دقيقة) '+(x.done?'✅':'')+'</p>').join('')+'</div>'); },
+  printProgress:()=>{ printHTML('تقرير التقدم', '<div class="prose"><p>دقايق المذاكرة: '+nf(S.stats.minutes||0)+'</p><p>سلسلة الأيام: '+nf(S.stats.streak||0)+'</p><p>بطاقات: '+nf(S.cards.length)+'</p><p>كويزات: '+nf(S.quizzes.length)+'</p><p>نقاط ضعف: '+nf(S.weak.filter(w=>!w.done).length)+'</p></div>'); },
+  resetStats:()=>confirmBox('تصفير الإحصائيات؟ (الكتب والبطاقات هتفضل)',()=>{ S.stats={days:{},minutes:0,streak:0,lastDay:'',sessions:0}; save(); render(); }),
+  saveKey:()=>{ const v=$('#keyInput').value.trim(); S.settings.key=v; const m=$('#modelSel'); if(m) S.settings.model=m.value; save(); toast(v?'المفتاح اتحفظ ✅':'المفتاح اتشال','ok'); render(); },
+  toggleKey:()=>{ const i=$('#keyInput'); i.type = i.type==='password'?'text':'password'; },
+  delKey:()=>{ S.settings.key=''; save(); render(); toast('اتشال','ok'); },
+  testKey:async()=>{ const msg=$('#keyMsg'); if(!hasKey()){ if(msg) msg.innerHTML='<span style="color:var(--warn)">مفيش مفتاح محفوظ</span>'; return; }
+    if(msg) msg.innerHTML='<span class="typing"><i></i><i></i><i></i></span> بيختبر…';
+    try{ const r=await gemini('اكتب كلمة: تمام',{max:20,temp:0}); if(msg) msg.innerHTML='<span style="color:var(--ok)">✅ شغال — رد الموديل: '+esc(r.slice(0,40))+'</span>'; }
+    catch(e){ if(msg) msg.innerHTML='<span style="color:var(--bad)">'+esc(aiError(e))+'</span>'; } },
+  savePrefs:()=>{ S.settings.lang=$('#langSel').value; S.settings.theme=$('#themeSel').value; S.settings.fs=+$('#fsSel').value; S.settings.goal=$('#goalInput').value.trim(); save(); applyTheme(); render(); toast('اتحفظ ✅','ok'); },
+  backup:()=>downloadJSON('mozakrati-backup.json', S),
+  restore:()=>pickFile('.json,application/json', async f=>{ try{ const o=JSON.parse(await f.text()); if(!o.books) throw new Error('ملف مش صحيح');
+    confirmBox('الاسترجاع هيستبدل بياناتك الحالية. متأكد؟',()=>{ S=Object.assign(blank(),o); save(); applyTheme(); go('home'); toast('اتسترجع ✅','ok'); }); }
+    catch(e){ toast('الملف مش نسخة احتياطية صحيحة','bad'); } }),
+  replayOnboard:()=>{ closeModal(); onboard(); },
+  wipe:()=>confirmBox('هتمسح كل حاجة: الكتب، البطاقات، الكويزات، الإحصائيات. متأكد؟',()=>{ S=blank(); save(); applyTheme(); go('home'); toast('اتمسح','ok'); }),
+  closeModal:()=>closeModal()
+};
+function downloadText(name, txt, mime){
+  const b=new Blob([txt],{type:mime||'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+}
+function downloadJSON(name, obj){ downloadText(name, JSON.stringify(obj,null,2), 'application/json'); }
+function speak(txt){
+  if(!('speechSynthesis' in window)){ toast('النطق مش مدعوم هنا','bad'); return; }
+  const u=new SpeechSynthesisUtterance(String(txt).slice(0,600));
+  u.lang = S.settings.lang==='ar'?'ar-SA': S.settings.lang==='fr'?'fr-FR':'en-US';
+  u.rate=.95; speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   WIRING
+   ============================================================ */
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  if(el.tagName==='SELECT'||el.tagName==='INPUT') return;
+  const act=el.dataset.act; const fn=ACTIONS[act];
+  if(fn){ e.preventDefault(); try{ fn(el, el.dataset); }catch(err){ console.error(err); toast('حصل خطأ: '+err.message,'bad'); } }
+});
+document.addEventListener('change', e=>{
+  const el=e.target;
+  if(el.id==='chatBook'){ CH.bookId=el.value; CH.msgs=[]; CH.chatId=''; render(); return; }
+  if(el.id==='modelSel'){ S.settings.model=el.value; save(); }
+  const a=el.closest('[data-act]');
+  if(a && a.dataset.act==='toggleTask'){ ACTIONS.toggleTask(a, a.dataset); }
+});
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); searchModal(); }
+  if(e.key==='Escape'){ closeModal(); }
+  if(e.key==='Enter' && document.activeElement && document.activeElement.id==='chatInput'){ chatSend(); }
+});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev, e=>{
+  const dz=e.target.closest('#dropZone'); if(dz){ e.preventDefault(); dz.classList.add('over'); }
+}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev, e=>{
+  const dz=e.target.closest('#dropZone'); if(dz){ e.preventDefault(); dz.classList.remove('over');
+    if(ev==='drop' && e.dataTransfer.files[0]){
+      const f=e.dataTransfer.files[0]; const name=f.name.replace(/\.[^.]+$/,'');
+      (async()=>{ try{ const text=/\.pdf$/i.test(f.name)? await extractPdf(f) : await f.text();
+        if(words(text)<30){ toast('الملف مفيهوش نص كفاية','bad'); return; } finishBook(name,text); }
+        catch(err){ toast('مقدرتش أقرأ الملف. جرّب TXT أو الصق النص.','bad'); } })();
+    } }
+}));
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  applyTheme();
+  render();
+  if(!S.seen.onboard && !S.books.length) setTimeout(()=>{ if(!S.seen.onboard && !S.books.length) onboard(); }, 2400);
+  setTimeout(()=>{ const sp=$('#splash'); if(sp){ sp.classList.add('hide'); setTimeout(()=>sp.remove(), 700); } }, 1900);
+  if(!S.stats.lastDay){ S.stats.lastDay=todayKey(); save(); }
+  console.log('%c مذاكرتي v1.0 — صنع بواسطة ياسين حسام ', 'background:#7c5cff;color:#fff;padding:4px 8px;border-radius:6px');
+}
+init();
+</script>
+</body>
+</html>
