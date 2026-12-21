@@ -215,7 +215,7 @@ function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearT
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function pct(id){var p=prog[id];return p&&p.d?Math.min(100,Math.round(p.t/p.d*100)):0}
 function isReady(p){return (p.parts&&p.parts.length>0)||(p.id==="muhammad"&&MUH_PARTS.length>0)}
-var MUH_PARTS=["anbiya-muhammad-00.mp4", "anbiya-muhammad-01.mp4", "anbiya-muhammad-02.mp4", "anbiya-muhammad-03.mp4", "anbiya-muhammad-04.mp4", "anbiya-muhammad-05.mp4", "anbiya-muhammad-06.mp4", "anbiya-muhammad-07.mp4", "anbiya-muhammad-08.mp4", "anbiya-muhammad-09.mp4", "anbiya-muhammad-10.mp4", "anbiya-muhammad-11.mp4", "anbiya-muhammad-12.mp4", "anbiya-muhammad-13.mp4"];
+var MUH_PARTS=["sira-01 (2).mp4", "sira-02 (2).mp4", "sira-03.mp4", "sira-04.mp4", "sira-05.mp4", "sira-06.mp4", "sira-07.mp4", "sira-08.mp4", "sira-09.mp4", "sira-10.mp4", "sira-11.mp4", "sira-12.mp4", "sira-13.mp4", "sira-14.mp4"];
 var MUH_PARTS=window.MUH_PARTS||[];
 
 function card(p){
